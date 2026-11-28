@@ -174,7 +174,7 @@ def purchased(screws, inserts, magnets):
         ("E6", "Power supply", "Mean Well GST25A12-P1J 12 V 2.08 A + IEC C7 cord (customer's country)", 1, 17.00, 14.00, 2),
         ("E7", "DC panel jack", "5.5 x 2.1 mm, 11 mm thread, with nut", 1, 1.50, 0.80, 4),
         ("E8", "Power rocker", "round 20 mm, 2 pin, unlit (in the 12 V lead to J1)", 1, 1.50, 0.90, 4),
-        ("E9", "START button", "16 mm stainless momentary 1NO, 12 V ring LED", 1, 3.50, 2.50, 4),
+        ("E9", "START button", "16 mm stainless momentary 1NO1NC, 12 V ring LED, with its plug-in socket + leads (APIELE on engine #1)", 1, 3.50, 2.50, 4),
         ("E10", "Speed pot + knob", "10 k linear, 16 mm, M7 bushing, 6 mm shaft + 20 mm aluminium knob", 1, 3.50, 2.50, 4),
         ("E11", "Stepper motor", "StepperOnline 17HS4401S (1.7 A, 40 Ncm, 40 mm)", 1, 12.00, 10.00, 2),
         ("E13", "Controller PCB", "rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB "

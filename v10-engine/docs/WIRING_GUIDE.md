@@ -98,12 +98,26 @@ The legs have little holes: hook the wire through, then solder. Heat-shrink on e
 
 ![J7](img/wiring/05_start.png)
 
-1. Look at the back of the button. **Next to each tab there are tiny letters.** Find **NO**, **C**
-   (sometimes **COM**), **+** and **-**. Use a phone flashlight; they're small.
-2. Check the button's bag or label says **12 V** for the light. (If it says 3 V or 6 V, tell me
-   before you connect it: it would burn out.)
-3. Join: **pin 1 → NO**, **pin 2 → C**, **pin 3 → +**, **pin 4 → -**. Heat-shrink on each.
-4. A 5th tab marked **NC**? Leave it empty.
+Your button (APIELE 16 mm, ring light **12 V**, which is the right one) **plugs into a red socket
+that already has 5 wires**. So nothing gets soldered on the button: you join the socket's wires
+to a 4-pin lead.
+
+| Lead pin | Socket wire | What it is |
+|---|---|---|
+| **1** | **blue** | NO (normally open): the button contact |
+| **2** | **green** | C (common): the other side of the contact |
+| **3** | **red** | ring light **+** |
+| **4** | **black** | ring light **-** |
+| (none) | **yellow** | NC: **not used**. Cut it short and put heat-shrink over the end so it can't touch anything |
+
+1. Join the 4 wires (blue, green, red, black) to the 4-pin lead, each with heat-shrink.
+2. The socket wires are 17 cm long: fine for the bench. If the button ends up farther from the
+   board in the engine, the lead's wires make up the difference.
+3. Push the socket onto the back of the button until it clicks (it only fits one way).
+
+**Don't follow the wiring pictures on the button's product page** (battery and light bulb): those
+are for using the button on its own. Here the board switches the light, so it goes exactly as in
+the table.
 
 ---
 
@@ -124,7 +138,7 @@ This checks the hall sensor, knob and button before any real power goes in.
 | Do this | You should see | If not |
 |---|---|---|
 | Turn the knob all the way **left**, then all the way **right** | knob goes from about **0 %** to **100 %** | Backwards (100 → 0)? Swap the RIGHT and LEFT leg wires. Stuck at one number? Check all 3 joints. |
-| Press and hold **START** | `START PRESSED` | Check the NO and C wires. |
+| Press and hold **START** | `START PRESSED` | Check the blue and green wires, and that the socket is clicked onto the button. |
 | Hold a **magnet** right against the sensor's flat face | `hall MAGNET`, and `-` again when you take it away | Always `MAGNET` or never: check the 3 legs (order 1-2-3), and that no legs touch. |
 
 Any magnet works for this test: a 6 x 3 mm disc, a magnetic screwdriver bit holder, a fridge

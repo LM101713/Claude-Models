@@ -201,17 +201,23 @@ def knob(d):
 
 
 def start(d):
+    # APIELE 16 mm ring-LED button: it plugs into a red socket that comes with 5 wires
     pts = plug(d, 820, 200, 4, 115, ["START", "GND", "+12 V", "ring -"])
-    for i, (c, t) in enumerate((("white", "NO"), ("black", "C"), ("red", "+"), ("blue", "-"))):
-        hwire(d, pts[i], 1080, c, t)
-    d.text((1300, 112), "button from the back", font=f(22), fill=INK)
-    d.ellipse((1290, 150, 1530, 390), fill=(185, 185, 190), outline=INK, width=4)
-    d.ellipse((1345, 205, 1475, 335), fill=(120, 120, 125))
-    for i, (x, c, t) in enumerate(((1330, "white", "NO"), (1385, "black", "C"), (1440, "red", "+"), (1495, "blue", "-"))):
-        d.rectangle((x - 9, 385, x + 9, 480), fill=(200, 160, 60), outline=INK, width=2)
-        tagdot(d, x, 480 + (i % 2) * 44, c, t)
-    note(d, 760, 660, ["Read the tiny letters by each tab: NO, C (or COM), + and -. The tabs may sit in a different order on yours: the letters decide, not the position.",
-                       "An extra NC tab? Leave it empty."])
+    for i, c in enumerate(("blue", "green", "red", "black")):
+        hwire(d, pts[i], 1010, c, {"blue": "blue (NO)", "green": "green (C)", "red": "red (+)", "black": "black (-)"}[c])
+    d.text((1330, 112), "the button's red socket", font=f(22), fill=INK)
+    d.rounded_rectangle((1440, 150, 1580, 290), 18, fill=(235, 80, 60), outline=INK, width=4)
+    for i, c in enumerate(("blue", "green", "red", "black", "yellow")):
+        y = 170 + i * 24
+        if c == "yellow":
+            d.line([(1440, y), (1380, y), (1380, 380)], fill=INK, width=13)
+        d.line([(1440, y), (1380, y), (1380, 380)] if c == "yellow" else [(1440, y), (1400 - i * 4, y)], fill=COL[c], width=9)
+    d.ellipse((1368, 372, 1392, 396), fill=(120, 120, 120), outline=INK, width=3)
+    d.text((1300, 460), "yellow (NC):", font=f(24), fill=INK)
+    d.text((1300, 492), "not used, cut short,", font=f(22, False), fill=INK)
+    d.text((1300, 520), "heat-shrink the end", font=f(22, False), fill=INK)
+    note(d, 760, 660, ["Join each socket wire to one wire of a 4-pin lead: pin 1 = blue, pin 2 = green, pin 3 = red, pin 4 = black. Solder + heat-shrink.",
+                       "Nothing gets soldered on the button itself: it just plugs into its red socket."])
 
 
 PLUGS = [
