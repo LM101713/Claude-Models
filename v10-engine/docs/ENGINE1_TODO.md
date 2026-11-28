@@ -31,7 +31,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 ## Paperwork (Claude)
 
-- [ ] `docs/BOM.md` / `tools/bom.py` still list the LED strip, level shifter, perfboard, the
-      D24V22F5 and a numbered plate; `docs/PRODUCTION_PARTS_PLAN.md` is the current list.
+- [x] `docs/BOM.md` brought up to date (no LED strip, level shifter or perfboard; D24V25F5; unlit rocker;
+      controller PCB; brass name plate not numbered; brand bearings, Ruthex inserts; 102 screws).
 - [ ] Rebuild parts/plates so the new crankpin chamfer (D92) and the 2.65 pilot (D93) are in
       the print files.

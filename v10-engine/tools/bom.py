@@ -131,7 +131,7 @@ def printed_parts():
 
 # Machined parts: (part, qty per engine, material / process, each x1, each in a 50-unit batch)
 MACHINED = [
-    ("M01 split crankpin (drawing M01)", C.N_THROWS, "416 / 303 stainless, turned + offset journal, ground journals, tapped M3",
+    ("M01 crankpin (drawing M01)", C.N_THROWS, "416 / 303 stainless, turned, ground journal, D-flat each end, tapped M3 both ends",
      45.0, 9.0),
     ("M02 main shaft (drawing M02)" + (" - rear M02R + longer front M02F" if C.VARIANT == "v8" else ""), 2, "303 stainless, turned, 3-hole flange, flat", 35.0, 8.0),
     ("M03 guide rail 3 x 57 mm (drawing M03)", C.N_CYL, "cut from 3 mm h6 ground stainless rod, ends chamfered", 0.8, 0.5),
@@ -150,11 +150,11 @@ def purchased(screws, inserts, magnets):
     m = sum(magnets.values())
     return [
         # mechanical
-        ("H1", "Ball bearing 608ZZ", "8x22x7 mm, metal shields (ZZ, not 2RS - low drag)", 2, 0.80, 0.35, 5),
-        ("H2", "Ball bearing 686ZZ", "6x13x5 mm, metal shields", 2 * C.N_THROWS, 0.90, 0.40, 5),
+        ("H1", "Ball bearing 608ZZ", "8x22x7 mm, metal shields (ZZ, not 2RS - low drag), a known brand (SKF / NSK / FAG class)", 2, 0.80, 0.35, 5),
+        ("H2", "Ball bearing 686ZZ", "6x13x5 mm, metal shields, same brand", 2 * C.N_THROWS, 0.90, 0.40, 5),
         ("H3", "Sintered bronze bushing", "3x5x4 mm (ID 3, OD 5, length 4), oil-impregnated", 3 * C.N_CYL, 0.20, 0.08, 10),
         ("H4", "Wrist pin", "3x20 mm dowel pin, stainless, ISO 8734 m6", C.N_CYL, 0.15, 0.06, 10),
-        ("H5", "Heat-set insert", "M3 x 5.7 mm brass, 4.6 mm OD (for a 4.0 mm hole)", i, 0.08, 0.03, 10),
+        ("H5", "Heat-set insert", f"M3 x 5.7 mm brass, 4.6 mm OD, Ruthex or equal (printed hole {C.INSERT_HOLE_DIA} mm, D87)", i, 0.08, 0.03, 10),
         ("H6", "Socket head cap screw", "M3 x 8 mm, ISO 4762, A2 stainless - the ONLY screw size in the engine", s,
          0.06, 0.025, 10),
         ("H7", "Neodymium disc magnet", "6 x 3 mm N52, nickel plated", m, 0.10, 0.05, 10),
@@ -164,27 +164,25 @@ def purchased(screws, inserts, magnets):
         ("H11", "Rubber feet", "20 mm round self-adhesive, 3-5 mm thick", 8, 0.15, 0.08, 10),
         ("H12", "Threadlocker", "Vibra-TITE VC-3 (plastic-safe, removable), 1 drop per screw", 0.02, 12.00, 12.00, 0),
         ("H13", "Light oil", "clock / sewing-machine oil, 1 drop per rail", 0.01, 6.00, 6.00, 0),
-        ("H14", "Edition plate", "custom engraved metal nameplate 120 x 30 mm, 0.8 mm brushed aluminium (black "
-         "anodised, laser-engraved) or brass, R3 corners, self-adhesive (3M 467MP), numbered 01-50 - "
-         "drawings/H14_edition_plate.png", 1, 12.00, 5.00, 4),
+        ("H14", "Name plate", "engraved brass plate for the walnut base, NOT numbered, laser-engraved in the family "
+         "shop (cut file: tools/presentation/cutfiles.py)", 1, 12.00, 5.00, 4),
         # electronics (see docs/ELECTRONICS.md)
         ("E1", "ESP32 board", "Espressif ESP32-DevKitC-32E (ESP32-WROOM-32E, 38 pin)", 1, 10.00, 9.00, 4),
         ("E2", "Stepper driver", "BIGTREETECH TMC2209 V1.3", 1, 6.00, 4.50, 4),
-        ("E3", "5 V regulator", "Pololu D24V22F5 (5 V 2.5 A)", 1, 11.00, 9.50, 4),
-        ("E4", "Level shifter", "TI SN74AHCT125N DIP-14 + DIP-14 socket", 1, 0.90, 0.60, 4),
+        ("E3", "5 V regulator", "Pololu D24V25F5 (5 V 2.5 A; pins EN, VIN, GND, GND, OUT)", 1, 11.00, 9.50, 4),
         ("E5", "Hall switch", "TI DRV5033AJQLPG (TO-92, omnipolar)", 1, 0.80, 0.60, 10),
         ("E6", "Power supply", "Mean Well GST25A12-P1J 12 V 2.08 A + IEC C7 cord (customer's country)", 1, 17.00, 14.00, 2),
         ("E7", "DC panel jack", "5.5 x 2.1 mm, 11 mm thread, with nut", 1, 1.50, 0.80, 4),
-        ("E8", "Power rocker", "round 20 mm illuminated (KCD1 round, 3 pin, 12 V lamp)", 1, 1.50, 0.90, 4),
+        ("E8", "Power rocker", "round 20 mm, 2 pin, unlit (in the 12 V lead to J1)", 1, 1.50, 0.90, 4),
         ("E9", "START button", "16 mm stainless momentary 1NO, 12 V ring LED", 1, 3.50, 2.50, 4),
         ("E10", "Speed pot + knob", "10 k linear, 16 mm, M7 bushing, 6 mm shaft + 20 mm aluminium knob", 1, 3.50, 2.50, 4),
         ("E11", "Stepper motor", "StepperOnline 17HS4401S (1.7 A, 40 Ncm, 40 mm)", 1, 12.00, 10.00, 2),
-        ("E12", "LED strip", "BTF-LIGHTING WS2812B 60 LED/m, black PCB, IP30, 5 V (m)", round(2 * (C.LED_STRIP["n"] + getattr(C, "BOOT_STRIP", {"n": 0})["n"]) / 60.0 + 0.05, 2), 4.00, 3.20, 10),
-        ("E13", "Prototype board", "70 x 90 mm double-sided FR4", 1, 0.80, 0.40, 4),
+        ("E13", "Controller PCB", "rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB "
+         "through-hole assembly", 1, 8.00, 1.50, 4),
         ("E14", "JST XH set", "headers 2/3/3/3/3/4/4 pin + housings + pre-crimped leads", 1, 3.00, 2.00, 4),
-        ("E15", "Small parts set", "RXEF200, 1N5822, P6KE18A, 1N5817, 220uF 35V, 470uF 16V, 3x100nF/10nF, "
-         "1k x2, 10k x2, 330R x2, 100k, 2N3904, female headers", 1, 3.50, 2.00, 4),
-        ("E16", "Wire + sleeving set", "silicone 20/22/24/26 AWG, 6 mm braided sleeve, heat-shrink, 4.8 mm spades", 1,
+        ("E15", "Board parts set", "2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, "
+         "1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md)", 1, 3.50, 2.00, 4),
+        ("E16", "Wire + sleeving set", "silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink", 1,
          3.00, 2.00, 4),
         ("E17", "Cable ties", "100 mm, small", 12, 0.02, 0.01, 10),
     ]
@@ -247,8 +245,6 @@ def main():
             order_s = "4 bottles"
         if pid == "H13":
             order_s = "1 bottle"
-        if pid == "E12":
-            order_s = f"{order:.1f} m (= {int(order / 5) + 1} x 5 m reels)"
         L.append(f"| {pid} | {item} | {spec} | {q:g} | ${c1:.2f} | ${c50:.2f} | ${q * c1:.2f} | ${q * c50:.2f} | {order_s} |")
     L.append(f"| | **Total purchased** | | | | | **${b1:.2f}** | **${b50:.2f}** | |")
     L += ["", "### Where the screws, inserts and magnets go (counted from the CAD)", "",

@@ -49,7 +49,7 @@ Filament: 3.02 kg ASA = $75 per engine at $25/kg (151 kg for 50 engines; buy 163
 
 | Part | Qty | Material / process | Each x1 | Each x50 | Per engine x1 | Per engine x50 |
 |---|---|---|---|---|---|---|
-| M01 split crankpin (drawing M01) | 4 | 416 / 303 stainless, turned + offset journal, ground journals, tapped M3 | $45.00 | $9.00 | $180.00 | $36.00 |
+| M01 crankpin (drawing M01) | 4 | 416 / 303 stainless, turned, ground journal, D-flat each end, tapped M3 both ends | $45.00 | $9.00 | $180.00 | $36.00 |
 | M02 main shaft (drawing M02) - rear M02R + longer front M02F | 2 | 303 stainless, turned, 3-hole flange, flat | $35.00 | $8.00 | $70.00 | $16.00 |
 | M03 guide rail 3 x 57 mm (drawing M03) | 8 | cut from 3 mm h6 ground stainless rod, ends chamfered | $0.80 | $0.50 | $6.40 | $4.00 |
 | M04 pulley spacer (drawing M04) | 1 | 303 stainless, parted off | $8.00 | $1.50 | $8.00 | $1.50 |
@@ -60,11 +60,11 @@ Filament: 3.02 kg ASA = $75 per engine at $25/kg (151 kg for 50 engines; buy 163
 
 | ID | Item | Exact spec | Qty / engine | Each x1 | Each x50 | Per engine x1 | Per engine x50 | Order for 50 (incl. spares) |
 |---|---|---|---|---|---|---|---|---|
-| H1 | Ball bearing 608ZZ | 8x22x7 mm, metal shields (ZZ, not 2RS - low drag) | 2 | $0.80 | $0.35 | $1.60 | $0.70 | 105 |
-| H2 | Ball bearing 686ZZ | 6x13x5 mm, metal shields | 8 | $0.90 | $0.40 | $7.20 | $3.20 | 420 |
+| H1 | Ball bearing 608ZZ | 8x22x7 mm, metal shields (ZZ, not 2RS - low drag), a known brand (SKF / NSK / FAG class) | 2 | $0.80 | $0.35 | $1.60 | $0.70 | 105 |
+| H2 | Ball bearing 686ZZ | 6x13x5 mm, metal shields, same brand | 8 | $0.90 | $0.40 | $7.20 | $3.20 | 420 |
 | H3 | Sintered bronze bushing | 3x5x4 mm (ID 3, OD 5, length 4), oil-impregnated | 24 | $0.20 | $0.08 | $4.80 | $1.92 | 1320 |
 | H4 | Wrist pin | 3x20 mm dowel pin, stainless, ISO 8734 m6 | 8 | $0.15 | $0.06 | $1.20 | $0.48 | 440 |
-| H5 | Heat-set insert | M3 x 5.7 mm brass, 4.6 mm OD (for a 4.0 mm hole) | 74 | $0.08 | $0.03 | $5.92 | $2.22 | 4070 |
+| H5 | Heat-set insert | M3 x 5.7 mm brass, 4.6 mm OD, Ruthex or equal (printed hole 4.05 mm, D87) | 74 | $0.08 | $0.03 | $5.92 | $2.22 | 4070 |
 | H6 | Socket head cap screw | M3 x 8 mm, ISO 4762, A2 stainless - the ONLY screw size in the engine | 102 | $0.06 | $0.03 | $6.12 | $2.55 | 5610 |
 | H7 | Neodymium disc magnet | 6 x 3 mm N52, nickel plated | 44 | $0.10 | $0.05 | $4.40 | $2.20 | 2420 |
 | H8 | GT2 pulley 60T | 60 teeth, 8 mm bore, 6 mm belt, 2 grub screws, ~16 mm wide | 1 | $6.00 | $4.00 | $6.00 | $4.00 | 51 |
@@ -73,25 +73,23 @@ Filament: 3.02 kg ASA = $75 per engine at $25/kg (151 kg for 50 engines; buy 163
 | H11 | Rubber feet | 20 mm round self-adhesive, 3-5 mm thick | 8 | $0.15 | $0.08 | $1.20 | $0.64 | 440 |
 | H12 | Threadlocker | Vibra-TITE VC-3 (plastic-safe, removable), 1 drop per screw | 0.02 | $12.00 | $12.00 | $0.24 | $0.24 | 4 bottles |
 | H13 | Light oil | clock / sewing-machine oil, 1 drop per rail | 0.01 | $6.00 | $6.00 | $0.06 | $0.06 | 1 bottle |
-| H14 | Edition plate | custom engraved metal nameplate 120 x 30 mm, 0.8 mm brushed aluminium (black anodised, laser-engraved) or brass, R3 corners, self-adhesive (3M 467MP), numbered 01-50 - drawings/H14_edition_plate.png | 1 | $12.00 | $5.00 | $12.00 | $5.00 | 52 |
+| H14 | Name plate | engraved brass plate for the walnut base, NOT numbered, laser-engraved in the family shop (cut file: tools/presentation/cutfiles.py) | 1 | $12.00 | $5.00 | $12.00 | $5.00 | 52 |
 | E1 | ESP32 board | Espressif ESP32-DevKitC-32E (ESP32-WROOM-32E, 38 pin) | 1 | $10.00 | $9.00 | $10.00 | $9.00 | 52 |
 | E2 | Stepper driver | BIGTREETECH TMC2209 V1.3 | 1 | $6.00 | $4.50 | $6.00 | $4.50 | 52 |
-| E3 | 5 V regulator | Pololu D24V22F5 (5 V 2.5 A) | 1 | $11.00 | $9.50 | $11.00 | $9.50 | 52 |
-| E4 | Level shifter | TI SN74AHCT125N DIP-14 + DIP-14 socket | 1 | $0.90 | $0.60 | $0.90 | $0.60 | 52 |
+| E3 | 5 V regulator | Pololu D24V25F5 (5 V 2.5 A; pins EN, VIN, GND, GND, OUT) | 1 | $11.00 | $9.50 | $11.00 | $9.50 | 52 |
 | E5 | Hall switch | TI DRV5033AJQLPG (TO-92, omnipolar) | 1 | $0.80 | $0.60 | $0.80 | $0.60 | 55 |
 | E6 | Power supply | Mean Well GST25A12-P1J 12 V 2.08 A + IEC C7 cord (customer's country) | 1 | $17.00 | $14.00 | $17.00 | $14.00 | 51 |
 | E7 | DC panel jack | 5.5 x 2.1 mm, 11 mm thread, with nut | 1 | $1.50 | $0.80 | $1.50 | $0.80 | 52 |
-| E8 | Power rocker | round 20 mm illuminated (KCD1 round, 3 pin, 12 V lamp) | 1 | $1.50 | $0.90 | $1.50 | $0.90 | 52 |
+| E8 | Power rocker | round 20 mm, 2 pin, unlit (in the 12 V lead to J1) | 1 | $1.50 | $0.90 | $1.50 | $0.90 | 52 |
 | E9 | START button | 16 mm stainless momentary 1NO, 12 V ring LED | 1 | $3.50 | $2.50 | $3.50 | $2.50 | 52 |
 | E10 | Speed pot + knob | 10 k linear, 16 mm, M7 bushing, 6 mm shaft + 20 mm aluminium knob | 1 | $3.50 | $2.50 | $3.50 | $2.50 | 52 |
 | E11 | Stepper motor | StepperOnline 17HS4401S (1.7 A, 40 Ncm, 40 mm) | 1 | $12.00 | $10.00 | $12.00 | $10.00 | 51 |
-| E12 | LED strip | BTF-LIGHTING WS2812B 60 LED/m, black PCB, IP30, 5 V (m) | 0.82 | $4.00 | $3.20 | $3.28 | $2.62 | 45.1 m (= 10 x 5 m reels) |
-| E13 | Prototype board | 70 x 90 mm double-sided FR4 | 1 | $0.80 | $0.40 | $0.80 | $0.40 | 52 |
+| E13 | Controller PCB | rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB through-hole assembly | 1 | $8.00 | $1.50 | $8.00 | $1.50 | 52 |
 | E14 | JST XH set | headers 2/3/3/3/3/4/4 pin + housings + pre-crimped leads | 1 | $3.00 | $2.00 | $3.00 | $2.00 | 52 |
-| E15 | Small parts set | RXEF200, 1N5822, P6KE18A, 1N5817, 220uF 35V, 470uF 16V, 3x100nF/10nF, 1k x2, 10k x2, 330R x2, 100k, 2N3904, female headers | 1 | $3.50 | $2.00 | $3.50 | $2.00 | 52 |
-| E16 | Wire + sleeving set | silicone 20/22/24/26 AWG, 6 mm braided sleeve, heat-shrink, 4.8 mm spades | 1 | $3.00 | $2.00 | $3.00 | $2.00 | 52 |
+| E15 | Board parts set | 2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, 1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md) | 1 | $3.50 | $2.00 | $3.50 | $2.00 | 52 |
+| E16 | Wire + sleeving set | silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink | 1 | $3.00 | $2.00 | $3.00 | $2.00 | 52 |
 | E17 | Cable ties | 100 mm, small | 12 | $0.02 | $0.01 | $0.24 | $0.12 | 660 |
-| | **Total purchased** | | | | | **$136.76** | **$89.65** | |
+| | **Total purchased** | | | | | **$139.78** | **$87.53** | |
 
 ### Where the screws, inserts and magnets go (counted from the CAD)
 
@@ -140,9 +138,9 @@ Filament: 3.02 kg ASA = $75 per engine at $25/kg (151 kg for 50 engines; buy 163
 |---|---|---|
 | Printed parts (filament $75 + printer time $38) | $113 | $113 |
 | Machined parts | $288 | $61 |
-| Purchased parts | $137 | $90 |
-| **Materials total** | **$538** | **$264** |
+| Purchased parts | $140 | $88 |
+| **Materials total** | **$541** | **$261** |
 | Optional machined aluminium trumpets | +$0 | +$0 |
 
-Materials for the whole order: about **$13,177** (+$0 with machined trumpets). Not included: labour (see PRODUCTION_PLAN.md), packaging, shipping, the printers themselves.
+Materials for the whole order: about **$13,071** (+$0 with machined trumpets). Not included: labour (see PRODUCTION_PLAN.md), packaging, shipping, the printers themselves.
 
