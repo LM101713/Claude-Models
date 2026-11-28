@@ -16,8 +16,8 @@ Where the numbers come from: part list and print hours from `docs/BOM.md` (gener
 
 ## 1. Printed parts (ASA, on our own printers)
 
-69 printed parts per engine, about **126 printer-hours and 3.0 kg of ASA**. For 50: about 6,300
-printer-hours and 151 kg (buy 163 x 1 kg spools).
+69 printed parts per engine, about **95 printer-hours and 2.75 kg of ASA** (after the print-time review,
+`docs/PRINT_TIME_REVIEW.md`; was 126 h). For 50: about 4,700 printer-hours and 138 kg (buy 149 x 1 kg spools).
 
 ### The moving engine (inside)
 

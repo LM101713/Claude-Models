@@ -10,7 +10,7 @@ deposit**. Anything to do with hiring, pay, taxes or contracts goes through your
 
 | Work | How much for 50 | Who |
 |---|---|---|
-| Printing | ~6,300 printer-hours | our printers (8 total), a helper tends them |
+| Printing | ~4,700 printer-hours (was 6,300, `docs/PRINT_TIME_REVIEW.md`) | our printers (8 total), a helper tends them |
 | Controller boards | 50 boards | **sent out**: JLCPCB solders them |
 | Metal parts (crankpins, shafts, rails, spacers) | ~1,100 pieces | **sent out**: CNC shop |
 | Walnut bases, brass plates, crates | 50 each | your dad's shop |

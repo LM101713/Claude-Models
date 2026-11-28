@@ -93,20 +93,23 @@ if C.VARIANT == "v8":
         ("T9b", "PLA", 0.20, 2, 0, 3, 2, 3),            # translucent boot: 2 walls, no infill (glow), brim
         ("T10", "PLA", 0.20, 4, 15, 5, 4, 5),           # header flex-test primary, 5 mm brim
         ("T", "PLA", 0.20, 3, 10, 3, 2, 0),
-        ("01_", "ASA", L["case"], 4, 25, 5, 4, 0), ("02_", "ASA", L["beam"], 4, 25, 5, 4, 0),
-        ("03_", "ASA", L["bank"], 4, 25, 5, 4, 0), ("04_", "ASA", L["plate"], 4, 25, 5, 4, 0),
+        # Print-time review 2026-11-28 (D105, docs/PRINT_TIME_REVIEW.md): the big structural parts keep
+        # 4 walls but go 25 -> 15 % infill. Fits, inserts and screw holes live in the walls; the loads
+        # in a display engine are tiny (0.28 N m jam torque at the crank, docs/STRESS_TEST.md).
+        ("01_", "ASA", L["case"], 4, 15, 5, 4, 0), ("02_", "ASA", L["beam"], 4, 15, 5, 4, 0),
+        ("03_", "ASA", L["bank"], 4, 15, 5, 4, 0), ("04_", "ASA", L["plate"], 4, 15, 5, 4, 0),
         ("05_", "ASA", L["crank"], 5, 40, 6, 5, 0), ("06_", "ASA", L["crank"], 5, 40, 6, 5, 0),
         ("07_", "ASA", L["crank"], 5, 40, 6, 5, 0), ("08_", "ASA", L["crank"], 5, 40, 6, 5, 0),
         ("09_", "ASA", L["rod"], 4, 40, 6, 5, 0),       # con-rod
         ("10_", "ASA", L["piston"], 4, 25, 6, 5, 0),    # piston
-        ("30", "ASA", L["head"], 4, 25, 5, 4, 0),       # heads (A and mirror B)
+        ("30", "ASA", L["head"], 4, 15, 5, 4, 0),       # heads (A and mirror B)
         ("31", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),   # valve cover + oil cap
         ("32_", "PETG", 0.16, 2, 0, 3, 2, 3),           # translucent boots (5th filament), brim
         ("33", "ASA", L["exhaust"], 4, 15, 5, 4, 5),    # primaries: production walls, standing, 5 mm brim
         ("34", "ASA", L["cosmetic"], 3, 20, 5, 4, 0),   # flange plates
         ("35", "ASA", L["exhaust"], 3, 10, 5, 4, 0),    # collectors
         ("36", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),   # intake lid / base / throttle body
-        ("40_", "ASA", L["base"], 4, 20, 5, 4, 0),      # pan: carries the engine on the brackets
+        ("40_", "ASA", L["base"], 4, 15, 5, 4, 0),      # pan: carries the engine on the brackets
         ("41_", "ASA", L["panel"], 3, 15, 4, 3, 0),     # floor panel
         ("42_", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),  # bellhousing
         ("43_", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),  # front cover
@@ -119,6 +122,17 @@ if C.VARIANT == "v8":
         ("P1R", "PETG", 0.12, 3, 100, 3, 3, 0),          # printed spacer ring: 0.75 mm thick, no brim (it must stay flat and round)
         ("P1_", "PETG", 0.12, 4, 100, 5, 5, 3), ("P2", "PETG", 0.16, 4, 100, 5, 5, 0),
     ]
+
+
+# Infill combination (Bambu Studio: Strength > "Infill combination"; PrusaSlicer: infill every
+# 2 layers): sparse infill printed at double height every second layer. Walls, top and bottom
+# skins stay at the full layer height, so nothing you see or measure changes. Not on the crank
+# parts, rods, pistons, prototype pins or coupons (small, fine, highly stressed).
+NO_COMBINE = ("T", "P1", "P2", "05_", "06_", "07_", "08_", "09_", "10_", "32_")
+
+
+def combine_for(name):
+    return 1 if name.startswith(NO_COMBINE) else 2
 
 
 OVERHANG_NZ = -0.74      # normals pointing down more than ~42 deg from vertical walls
@@ -147,7 +161,7 @@ def slice_part(path, name):
                "--top-solid-layers", str(top), "--bottom-solid-layers", str(bot),
                "--filament-density", str(dens), "--filament-cost", str(cost),
                "--max-volumetric-speed", str(mvs),
-               "--brim-width", str(brim), "--brim-separation", "0.1",
+               "--brim-width", str(brim), "--brim-separation", "0.1", "--infill-every-layers", str(combine_for(name)),
                "--center", "160,160", "--output", out, path]
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
         log = p.stdout + p.stderr
