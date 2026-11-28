@@ -1,5 +1,13 @@
 # Phase 4 - Electronics, wiring and firmware
 
+> **Read this first (2026-11-28).** This file grew out of the V10 design and still describes
+> its LED strips and hand-wired board in places. For the V8 as it is now built, the current
+> documents are: board `docs/PCB_GUIDE.md` + `docs/SOLDERING_GUIDE.md` (rev A) and
+> `docs/PCB_REV_B.md`; leads and first power-up `docs/WIRING_GUIDE.md`; firmware
+> `docs/FIRMWARE_INSTALL.md`; tests `docs/STRESS_TEST.md` and `docs/SIMULATION.md`.
+> The V8 has **no cylinder LED strips** (D77): faults and the burn-in result show on the START ring.
+
+
 Everything here comes from two sources of truth:
 
 * `config.py` (engine geometry, speeds, LED layout) -> `tools/gen_firmware_config.py`

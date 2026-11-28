@@ -1027,7 +1027,7 @@ void loop() {
       case Mode::Homing:
       case Mode::Service:
         if (mode == Mode::Service && parked) {
-          // inspection: cylinder 1 (front left) lit steady - its piston must be at the top
+          // inspection: cylinder 1 (front, bank B = right seen from the front) lit steady - its piston must be at the top
           stripA.clear();
           stripB.clear();
           for (int k = 0; k < geo::LEDS_PER_STRIP; k++)
