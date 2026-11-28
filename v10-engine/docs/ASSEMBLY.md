@@ -1,293 +1,230 @@
-# Assembly instructions
+# Assembly instructions (V8, production)
 
-One engine, in build order. Stage A (part preparation) is batch work done ahead
-of time; stages B to H are the final assembly of one engine, **about 1 h 50 min**
-for a trained builder with prepared parts. Every stage ends with a checkbox
-list - do not start the next stage until every box is ticked. Copy the
-checkboxes into the unit's QC record (`docs/QC_CHECKLIST.md`).
+One engine, in build order. Rewritten 2026-11-28 for the V8 (the old version was for the V10).
 
-Part numbers: printed `01`-`21`, machined `M01`-`M06`, purchased `H#` / `E#`
-(see `docs/BOM.md`). Every screw in the engine is the same **M3 x 8** socket
-head (H6) - there is no other screw size to mix up.
+**How proven each stage is:**
+- **Stages A to D** are what engine #1 has been built with (the motion test, `docs/BUILD_GUIDE.md`,
+  which has the pictures). They change only where production uses steel or metal instead of printed
+  stand-ins.
+- **Stages E to H** are written from the CAD and **have not been built yet**. Engine #1 will correct them.
+
+Times are left blank until engine #1 has been timed. Every stage ends with checkboxes: don't start
+the next stage until all of them are ticked. Copy them into the engine's QC record (`docs/QC_CHECKLIST.md`).
+
+Part numbers: printed `01`-`48`, machined `M01`-`M06`, bought `H#` / `E#` (`docs/BOM.md`). Every
+screw is the same **M3 x 8** socket head: 102 per engine.
+
+## Words used here
+
+- **Front** = the end with the long shaft and the pulleys. **Cylinder 1 is at the front.**
+- **Bank A** = left side seen from the front, cylinders **2, 4, 6, 8**. **Bank B** = right side,
+  cylinders **1, 3, 5, 7**.
+- **Flush** = level with the surface. **Snug** = tightened until it stops, then no more.
 
 ## Tools
 
 | Tool | Used for |
 |---|---|
-| Soldering iron with an M3 heat-set insert tip, set to 245 C | inserts (ASA) |
-| Bench vise with smooth aluminium soft jaws, or a small arbor press | bearings, bushings, pins, magnets |
-| 2.5 mm hex driver, **adjustable torque driver 0.1-0.6 N m** (e.g. Wiha TorqueVario-S) | all M3 screws |
+| Soldering iron with the M3 insert tip, 245 °C | inserts (ASA) |
+| Flat steel block | pressing inserts flush while they cool |
+| Vise with soft jaws, or a small arbor press | bearings, bushings, crankpins, magnets |
+| 3 mm H8 hand reamer | piston wrist-pin holes |
+| 2.5 mm hex driver, low-torque electric screwdriver or torque driver | all M3 screws |
 | 1.5 mm hex key | pulley grub screws |
-| 2.5 mm pin punch | wrist pins |
-| Digital caliper (with depth rod) | checks |
-| Multimeter | electrical checks |
-| JST XH crimp tool, wire stripper, flush cutter, heat gun | harnesses |
-| USB cable for the ESP32 board + a PC with Arduino IDE or PlatformIO | firmware |
-| Marker for magnet polarity, a "reference" magnet stuck to a tile | magnets |
-| Lint-free cloth, isopropyl alcohol | cleaning |
+| Digital caliper | checks |
+| Multimeter | wire and board checks |
+| Reference magnet stuck to a tile, marker | magnet polarity |
+| Light oil with a needle tip | rails |
+| USB cable + PC | firmware (`docs/FIRMWARE_INSTALL.md`) |
 
-## Torques and threadlocker
+## Screws, torque and threadlocker
 
-* Pre-coat the screws: brush **Vibra-TITE VC-3** (plastic-safe, removable) on the
-  threads of a tray of M3 x 8 screws and let it dry 30 min. Use pre-coated
-  screws everywhere. Do **not** use anaerobic threadlockers (Loctite 2xx): they
-  crack ASA.
-* Torques: screws into brass inserts **0.4 N m**; crankpin screws (into the
-  steel pins) **0.15 N m** (the D-flat carries the torque, the screw only holds
-  the pin in); motor screws **0.5 N m**; pulley grub screws **0.4 N m**.
-* After torquing, put a dot of paint pen across each screw head and the part
-  (torque stripe). QC checks the stripes are unbroken after burn-in.
+- **Screws into brass inserts:** snug, about **0.4 N m**. Plastic threads strip easily; brass ones don't, but the insert can spin out of the plastic if you lean on it.
+- **Crankpin screws:** **0.15 N m** into the steel pins (tapped M3). On printed test pins: turn slowly, stop when the head touches (D93).
+- **Threadlocker:** **Vibra-TITE VC-3** (dries on the thread, plastic-safe) is the production choice: coat a tray of screws, let them dry 30 min.
+  Anaerobic threadlockers (Loctite 2xx) can crack ASA: if one is used, only a tiny dot on screws going into **brass inserts**, never near
+  bare plastic, and only after a test on a spare part (insert in, screw in, wait a day, look for cracks or white marks).
+- After tightening: a paint-pen dot across each screw head and the part (torque stripe). QC checks they're unbroken after burn-in.
 
 ---
 
-## Stage A - part preparation (batch, ~45 min per engine)
+## Stage A: part preparation (batch work)
+
+Helpers can do this stage: `docs/jobs/JOB_2_PARTS_PREP.md`.
 
 ### A1 Inspect printed parts
-- [ ] Every part from `docs/PRINT_REPORT.md` is present, ASA, correct colour.
-- [ ] No warping: the crankcase, banks, heads and base halves sit flat on a
-      glass plate (no rocking, gap under a 0.1 mm feeler at most).
-- [ ] Holes and crush ribs are clean: no stringing, no elephant foot in bores
-      (trim with a deburring tool if needed, never drill a crush-rib hole).
-- [ ] Brims removed from the coil packs.
+- [ ] Every part on the plate list is there, ASA, the right colour.
+- [ ] No warping: crankcase, banks, heads, pan and stand plate sit flat on a flat surface without rocking.
+- [ ] Holes and crush ribs clean: no strings, no elephant foot in bores. Trim with a deburring tool; **never drill a crush-rib hole.**
+- [ ] Brims removed.
 
-### A2 Heat-set inserts (78 per engine)
-Iron at 245 C, insert straight, push gently until it is **0.2 mm below flush**,
-hold a flat steel block on it for 3 s while it cools.
+### A2 Heat-set inserts (74)
+Iron at 245 °C, insert straight, push gently until it is **0.2 mm below flush**, then hold the flat
+steel block on it for 3 s. Pictures of every part: `docs/img/build/40` to `46`.
 
 | Part | Inserts |
 |---|---|
-| 01 crankcase | 16 (bank ends, end plates, base) |
-| 02 valley beam | 12 |
-| 03 cylinder bank | 8 each, deck face |
-| 05 crank end web | 3 each, flange face |
-| 10 cylinder head | 5 each, outboard face (exhaust) |
-| 19 / 20 base halves | 6 joint (front half), 4 + 4 panel pillars, 4 board standoffs (rear half) |
+| 01 crankcase (bank ends, end plates, pan) | 16 |
+| 02 valley beam (banks, end plates) | 10 |
+| 03 cylinder banks (head screws) | 6 each = 12 |
+| 05 crank end webs (main shafts) | 3 each = 6 |
+| 30 / 30B heads (header flange plates) | 2 each = 4 |
+| 40 pan (floor panel bosses, bracket bosses) | 14 |
+| 41 floor panel (board standoffs) | 4 |
+| 47 / 47B bracket feet | 2 each = 8 |
 
-- [ ] All 78 inserts flush or just below, square, no plastic pushed up around them.
+- [ ] All 74 flush or just below, square, no plastic pushed up around them.
 
-### A3 Magnets (46 per engine)
-Magnets attract only one way round, so polarity matters:
-**fixed parts (heads, banks, end plates): north pole OUT. Covers: south pole OUT.**
-Check each magnet against the reference magnet before pressing it in. Press
-with the vise until flush (crush ribs hold them; no glue).
+### A3 Magnets (44)
+Magnets only attract one way round. **Fixed parts (heads, intake base, end plates): north pole out.
+Covers (valve covers, intake lid, front cover, bellhousing, accessory module): south pole out.**
+Check each one against the reference magnet before pressing it in flush.
 
-| Part | Magnets |
+| Pair | Magnets |
 |---|---|
-| 10 head (cam cover seats) | 4 each |
-| 11 cam cover | 4 each |
-| 03 bank (side panel seats) | 4 each |
-| 12 side panel | 4 each |
-| 04 end plate (end cover seats) | 3 each |
-| 18 end cover | 3 each |
-| 05 crank end web (hall magnet, rim pocket) | 1 each - polarity does not matter |
+| valve covers: 4 in each head + 4 in each cover | 16 |
+| intake lid + intake base | 8 |
+| front cover + front end plate | 6 |
+| bellhousing + rear end plate | 6 |
+| accessory module + its cover | 6 |
+| hall magnet, rim pocket of each end web (either way round, 1 drop of super glue) | 2 |
 
-- [ ] Every cover snaps onto its seat and holds; none repel.
+- [ ] Every cover snaps onto its seat and holds. None push away.
 
-### A4 Bearings and bushings
-- [ ] **Con-rods (08) x10:** press a 686ZZ (H2) into the big end, flush both
-      sides. Press a bronze bushing (H3) into the small end, centred (0.5 mm in
-      from each face) - use a 3 mm pin through the bushing as a guide.
-- [ ] **Pistons (09) x10:** press a bronze bushing into each end of the lug
-      until flush. A 3 mm rail must slide through both bushings by hand,
-      freely, without play you can feel.
-- [ ] **End plates (04) x2:** press a 608ZZ (H1) in from the **inside** face until
-      it stops on the lip; the outer ring must sit square (check with a caliper
-      depth rod at 3 points: equal within 0.05 mm).
-- [ ] Every bearing turns smoothly after pressing (no notchiness).
+### A4 Rods (8) and pistons (8)
+- [ ] **Rods 09:** a 686ZZ bearing pressed into each big end, flush on both sides; a bronze bushing in each small end, centred, with a 3 mm pin through it as a guide.
+- [ ] **Pistons 10:** each wrist-pin hole **reamed to 3.0 mm** with the H8 reamer (clockwise only, also while pulling out). A bronze bushing pressed into each end of the side lug, flush. A 3 mm rail slides through both lug bushings by hand, no play you can feel.
+- [ ] **End plates 04:** a 608ZZ pressed in from the inside face until it stops on the lip, square.
+- [ ] Every bearing turns smoothly after pressing.
 
-### A5 Rods onto pistons (x10)
-- [ ] Put the rod small end between the piston bosses, push a 3 x 20 wrist pin
-      (H4) through with the pin punch until it is **centred: 12.0 +/- 0.3 mm deep
-      on both sides** (caliper depth rod from the piston skirt surface).
-- [ ] The rod swings freely on the pin and can slide 1 mm to each side.
+### A5 Pistons onto rods
+- [ ] Rod small end between the piston bosses, 3 x 20 wrist pin through, **centred** (about 12 mm in from each side).
+- [ ] **Wrist-pin lock screws (D97):** one M3 x 8 into each of the 2 holes under the piston, until the head sits in its counterbore. They stop the pin walking out.
+- [ ] The rod swings freely on the pin.
+- [ ] Bank A pistons go on rods **2, 4, 6, 8**; bank B pistons on rods **1, 3, 5, 7**. Mark each piston with its number inside the skirt. On bank B the lug goes on the left when the rod's groove faces you.
 
-### A6 Controller board and harnesses
-Build per `docs/ELECTRONICS.md` section 4 and test it (step 6 there) before it
-goes into an engine.
-- [ ] Board passes the bench power-up test.
-- [ ] Harnesses W1-W7 made and continuity-tested.
-- [ ] Firmware flashed (12 V off, USB only); serial console shows the banner.
+### A6 Controller board and leads
+- [ ] Board soldered and passed its meter test (`docs/SOLDERING_GUIDE.md`, rev A; rev B: `docs/PCB_REV_B.md`).
+- [ ] Firmware flashed, banner shows the version (`docs/FIRMWARE_INSTALL.md`).
+- [ ] 5 leads made and meter-checked (`docs/WIRING_GUIDE.md`, `docs/jobs/JOB_3_HARNESSES.md`).
 
 ---
 
-## Stage B - crankshaft (~25 min)
+## Stage B: crankshaft
 
-The crank is built front to rear:
-`[front shaft]-[end web]-(pin 1)-[seg 54]-(pin 2)-[seg 198]-(pin 3)-[seg 198]-(pin 4)-[seg 54]-(pin 5)-[end web]-[rear shaft]`.
-The number engraved on each segment is its type. Every joint fits one way only
-(D-flats); if something does not go, it is the wrong part or turned round.
+Full pictures: `docs/BUILD_GUIDE.md` part C. Once a pin is pressed in, it's very hard to get out:
+**check the order and direction before every press.**
 
-**B1 Load each crankpin (M01) x5.** On each end in turn: slide a con-rod's 686
-bearing over the end onto the journal until it stops on the pin's shoulder,
-then an **M06 spacer ring**. Which rod goes where:
+**Order from the front:** long shaft (M02F), front end web (05), pin 1, **06-90**, pin 2, **07-180**,
+pin 3, **08-270**, pin 4, rear end web (05), short shaft (M02R). The engraved face of each segment is its **rear** face.
 
-| Pin | Journal A (front end) | Journal B (rear end) |
+**B1 Load the crankpins (M01) x4.** Each pin carries 2 rods, one each side of its middle collar, then
+an **M06 ring** (0.75 mm) on each end. Grooved side of every rod to the **front**.
+
+| Pin | Front end | Rear end |
 |---|---|---|
-| 1 | rod of cylinder 1 | rod of cylinder 6 |
-| 2 | cylinder 2 | cylinder 7 |
-| 3 | cylinder 3 | cylinder 8 |
-| 4 | cylinder 4 | cylinder 9 |
-| 5 | cylinder 5 | cylinder 10 |
+| 1 | rod 1 | rod 2 |
+| 2 | rod 3 | rod 4 |
+| 3 | rod 5 | rod 6 |
+| 4 | rod 7 | rod 8 |
 
-Mark each rod/piston with its cylinder number (paint pen on the piston's inner
-skirt). The rods' fluted face points to the front on journal A and to the rear
-on journal B.
+**B2 Sub-assemblies.** D-flat of the pin on the flat of the D-hole; press straight until the ring
+touches the face; screw from the opposite face.
+1. Front end web + pin 1's front end (screw from the insert face).
+2. 06-90 + pin 2's front end, into the engraved face.
+3. 07-180 + pin 3's front end, into the engraved face.
+4. 08-270 + pin 4's front end, into the engraved face.
 
-**B2 Segment sub-assemblies.** For each segment, press the *rear* pin (pin 2 into
-the first "54", pin 3 into the first "198", pin 4 into the second "198", pin 5
-into the second "54") into the segment's **rear** socket: end A of the pin, D-flat
-on the flat of the hole, vise with soft jaws, until the M06 ring is tight
-against the web. Screw it from the front face (channel), 0.15 N m.
+**B3 Join them.** 06-90's plain face onto pin 1's rear end, then 07-180 onto pin 2, 08-270 onto pin 3,
+the rear end web onto pin 4. Screw each joint.
 
-**B3 Chain them.** Press pin 1's end A into the front end web (05), screw from the
-flange face. Then press the first segment sub-assembly onto pin 1's end B and
-screw from that segment's rear face; repeat down the crank; finally press the
-rear end web onto pin 5's end B and screw from its flange face.
+**B4 Main shafts (M02F front, M02R rear).** Spigot into the end web, turn until the 3 holes line up
+(one way only), 3 screws each.
 
-**B4 Main shafts (M02) x2.** Spigot into the end web, 3 screws through the
-flange (the uneven pattern fits one way). The crankpin screw sits in the
-flange's access hole.
+- [ ] Segment order from the front: 06-90, 07-180, 08-270.
+- [ ] 8 crankpin screws and 6 shaft screws tight and striped.
+- [ ] Every rod turns freely and has a small gap to the part beside it.
+- [ ] Hall magnet in both end webs.
+- [ ] On two V-blocks: the crank turns with no tight spot; segments wobble less than 0.2 mm.
 
-- [ ] All 10 crankpin screws and 6 flange screws torqued and striped.
-- [ ] Segment types in the right order: 54 - 198 - 198 - 54 (engraved numbers).
-- [ ] Every rod turns freely on its pin and has visible side clearance to the webs (0.75 mm).
-- [ ] Hall magnet present in both end webs.
-- [ ] Crank on V-blocks (or two 608s): main shafts run true; it turns by hand
-      with no tight spot over a full turn.
+## Stage C: crank into the crankcase
 
-## Stage C - crank into the crankcase (~20 min)
+**C1 Hall sensor.** DRV5033 with its lead (`docs/WIRING_GUIDE.md`, plug 3) into the small pocket under
+the **rear** of the crankcase floor, **flat face up** (toward the magnet), a piece of tape to hold it. The pan should trap it in stage F (check on engine #1).
 
-This order is checked in CAD (`tools/verify_all.py`, "assembly paths"): each
-part can travel to its place without touching anything already there.
+**C2 Crank in.** Lower the crank with its rods and pistons (no end plates yet) into the open top of the crankcase.
 
-**C1 Hall sensor.** On the **rear base half (20)** top, lay the DRV5033 branded
-face **up** over the lead slot, legs bent down 2 mm from the body through the
-slot; solder W3 to the legs underneath (heat-shrink each joint). The crankcase
-pocket covers and traps it in C5.
+**C3 Valley beam.** Slide it in from the **front end**, between the two rows of rods, until flush with both ends.
+(It can't go in from above: the piston lugs are in the way.)
 
-**C2 Crank module in.** Lower the crank with its rods and pistons (no end
-plates yet) into the open top of the crankcase (01). The crank rests in the
-cavity; the pistons hang out through the two long slots.
+**C4 End plates.** One over each main shaft, bearing lip outside, spigot into the case end.
+6 screws each: into the crankcase and the beam. M04 spacer on the front shaft.
 
-**C3 Valley beam.** Slide the valley beam (02) in from the **front end** of the
-crankcase, between the two rows of rods, until it is flush with both ends.
-(Lowering it from above is not possible: the piston lugs are in the way.)
+- [ ] The crank turns freely by hand, no tight spot. A little end float now is normal (stage F removes it).
+- [ ] Hall lead not pinched.
 
-**C4 End plates.** Slide an end plate (04, bearing already pressed in, lip
-outside) over each main shaft until its spigot sits in the case end. Screw each
-plate: 4 screws into the crankcase, 2 into the beam. Fit the M04 spacer on the
-front shaft.
+## Stage D: banks, rails, heads
 
-**C5 Onto the base.** Join the base halves (19 + 20): 2 pegs, 6 screws (inside).
-Put the crankcase on the base - the hall sensor slides into the pocket under the
-case floor - and screw it down from below (4 screws through the base bosses).
+**D1 Bank A (03).** Turn the crank so no bank A piston is at the very top or bottom. Tip the case so bank A
+points straight up. Bank windows out, pegs down, rail slots toward the valley. Lower it over the 4 pistons
+(the two higher ones first). 5 screws: 3 on the valley side, 2 at the ends.
 
-- [ ] The crank turns freely by hand, no tight spot; slight end float (~0.6 mm)
-      at this stage is correct (it is removed in stage F).
-- [ ] Hall leads not pinched (look through the base opening).
+**D2 Rails (M03) x4.** Each one down its slot, through both piston-lug bushings, into the valley beam.
+It stands about **3 mm** above the top face. One drop of oil each.
 
-## Stage D - cylinder banks, rails, heads, LEDs (~25 min)
+**D3 Head A (30).** Onto the bank, rail tops into the 4 holes underneath (one way only). 6 screws.
 
-**D1 Banks (03) x2.** Turn the crank so the pistons of one bank are at
-mid-stroke. Hold the five pistons roughly upright and lower the bank straight
-down its bore axis: the lead-in chamfers find the pistons and lugs. The locator
-pegs drop into the crankcase / beam. 6 screws per bank from the deck (2 into the
-crankcase, 4 into the beam). Repeat for the other bank.
+**D4 Bank B, rails, head B (30B):** the same on the other side.
 
-**D2 Rails (M03) x10.** Drop each rail into its lug pocket from the deck, through
-both bronze bushings of the piston, into the hole in the valley beam (turn the
-crank a few degrees if it does not find the bushing). Put one drop of light oil
-(H13) on each rail. Each rail stands 3 mm proud of the deck.
+- [ ] 2 full turns by hand: all 8 pistons smooth and quiet, none touches its bore (look through the windows).
 
-- [ ] Turn the crank 2 full turns by hand: all 10 pistons run smooth and quiet,
-      no piston touches its bore (look through the windows), no ticking.
+## Stage E: outside parts (draft: not built yet)
 
-**D3 LED strips (E12).** Cut two 15-LED pieces on the cut marks. If the reel has
-factory solder joints (usually every 0.5 m = 30 LEDs), cut so that every joint falls
-at the end of a piece, never inside one. Solder the lead (W4/W5, 24 AWG silicone:
-red +5 V, black GND, green DIN) to the **DIN end** (the arrows point away from it),
-wires leaving straight off the end; one short (10 mm) piece of clear heat-shrink
-over the joints only - the lead has to turn within 3 mm of the strip end. Peel the
-backing and press each strip into the groove in a head's **underside**, LEDs facing
-out of the groove, lead end at the end that will be at the **rear** of the engine
-(bank A head: the end nearest cylinder 5; bank B head: nearest cylinder 10).
-**Centre it:** about 3.5 mm free at each end of the groove, and the middle LED of
-every group of three exactly between that cylinder's two pairs of valve recesses.
-Turn the lead into the deeper pocket at the groove end and lay it along the pocket
-to the valley side.
+- [ ] **Header flange plates (34 / 34B):** 2 screws each into the head inserts.
+- [ ] **Header primaries (33 / 33B) x8** into the exhaust ports (firm push, crush ribs), then the **collectors (35 / 35B)**.
+- [ ] **Plug boots (32) x8** into the sockets on the heads' outer faces.
+- [ ] **Valve covers (31) x2** onto the heads (magnets), **oil caps (31B)** pressed into the covers.
+- [ ] **Intake base (36B)**, **throttle body (36C)**, **intake lid (36)** (magnets).
+- [ ] **Front cover (43)**, **accessory module (45)** + **alternator body (45B)**, **damper (44)** on the front shaft.
+- [ ] **Bellhousing (42)** on the rear (magnets).
 
-**D4 Heads (10) x2.** Lower each head onto its bank: the 5 rail tops enter the
-pockets (it fits one way only - the rails are off-centre). 8 screws per head
-through the cam caps.
+## Stage F: pan, drive, stand (draft: not built yet)
 
-- [ ] LED leads leave each head at the rear, valley side, not pinched.
-- [ ] Crank still turns freely; pistons clear the heads at TDC (look in the windows).
+**F1 Motor** into its bulkhead in the pan, 4 screws, snug (0.5 N m); the slots let it slide for belt tension.
+20T pulley on the motor shaft, grub screw on the shaft's flat.
 
-## Stage E - styling parts (~15 min)
+**F2 Pan (40) onto the crankcase,** 4 screws. This traps the hall sensor.
 
-- [ ] **Exhausts (14 bank A, 15 bank B):** 5 screws each into the head inserts.
-- [ ] **Coil packs (16) x10:** press into the head-top sockets.
-- [ ] **Cam covers (11):** drop over the coil packs onto the heads (magnets).
-- [ ] **Throttle frame (17)** on the two heads' valley faces; **trumpets (13 or
-      M05) x10** through each throttle body into the head ports (firm push - crush
-      ribs). They hold the frame down.
-- [ ] **Side panels (12)** on the bank sides (magnets) - or leave them off to
-      show the moving pistons; both look finished.
+**F3 Belt** over the 20T pulley, up to the front shaft. **60T pulley** onto the front shaft over the belt:
+push it against the M04 spacer while **pulling the crank forward by its shaft** (this takes out the end float),
+tighten both grub screws on the shaft's flat.
 
-## Stage F - drive (~15 min)
+**F4 Tension:** slide the motor until the belt's long side moves **3 mm under a light finger press** (about 2 N) at the middle. Tighten.
 
-**F1** Motor (E11) behind the bulkhead in the front base half, 4 screws (0.5 N m),
-slots allow up/down. 20T pulley (H9) on the motor shaft, grub screw on the
-shaft's flat, pulley face 1 mm from the bulkhead.
+**F5 Stand:** 4 brackets (47 / 47B) to the pan (8 screws) and to the stand plate (46) (8 screws). Controls plinth (48)
+on the stand: DC jack, power switch, speed knob, START button.
 
-**F2** Belt (H10) over the 20T pulley, up through the slot in the base top.
+- [ ] Belt centred on both pulleys over a full turn, touches nothing.
+- [ ] Crank end float gone (under 0.1 mm by hand).
 
-**F3** 60T pulley (H8) onto the front main shaft over the belt: push the pulley
-against the M04 spacer while **pulling the crank forward by its shaft** (this
-takes out the end float - the front bearing is the locating bearing), tighten
-both grub screws on the shaft's flat.
+## Stage G: electronics
 
-**F4** Tension: loosen the motor screws, push the motor **down** until the belt's
-long strand deflects **3 mm under 2 N** (a 200 g weight / light finger press) at
-mid-span, tighten.
+**G1** Board on the pan floor panel's 4 standoffs (4 screws).
 
-- [ ] Belt runs centred on both pulleys over a full turn, does not touch the slot edges.
-- [ ] Crank end float gone (< 0.1 mm by hand).
+**G2** Plug in the 5 leads (`docs/WIRING_GUIDE.md`), **12 V adapter unplugged**. Motor plug: coil check first
+(pins 1-2 and 3-4 beep, 1-3 doesn't). Rev B board: body-ground wire from J8 to the knob and button bodies.
 
-## Stage G - electronics (~15 min)
+**G3** Tie every lead to an anchor within 30 mm of the board. Floor panel on, 6 captive screws.
 
-**G1** Rear panel: DC jack (E7), rocker (E8), speed pot (E10, tab in its hole),
-START button (E9). Knob on the pot.
+- [ ] Every plug latched; no wire touches the motor or the belt.
 
-**G2** Controller board on its 4 standoffs (rear half, under the top skin,
-components down, connector edge to the rear panel).
+## Stage H: first power-up, burn-in, close
 
-**G3** LED leads: down the rear of the V, into the rear end cover notch
-position, through the harness hole into the base (6 mm braided sleeve from the V
-to the base). Plug W4 -> J4 (bank A), W5 -> J5 (bank B).
+**H1** `docs/WIRING_GUIDE.md` Tests 1 to 3: inputs on USB, then 12 V, homing, direction (clockwise from the front),
+cylinder 1 at the top when it parks, START and the knob.
 
-**G4** Plug W1 (power), W2 (motor - coil check first, ELECTRONICS section 5), W3
-(hall), W6 (knob), W7 (START). Tie every harness to the anchors within 30 mm of
-the board.
+**H2** 48 h burn-in (`docs/BURN_IN.md`). The START ring steady on = passed.
 
-- [ ] Every connector latched; no wire touches the motor or the belt.
-- [ ] W2 coil resistances measured: 1-2 and 3-4 = 1.2-1.8 ohm, 1-3 open.
+**H3** QC record complete and signed (`docs/QC_CHECKLIST.md`). Serial number on the record and inside the pan.
 
-## Stage H - first power-up and close (~10 min)
-
-Follow `docs/ELECTRONICS.md` section 8 (homing, service-mode LED test, TDC
-check, rotation direction, speed range).
-
-- [ ] Homing OK, parks with piston 1 (front left) at the top.
-- [ ] LED test: all 30 LEDs, firing order correct.
-- [ ] Clockwise rotation (seen from the front).
-- [ ] 20-120 RPM smooth and quiet; START/stop soft.
-
-Close: end covers (18) front and rear (magnets), bottom panels (21, 4 screws
-each), rubber feet (H11) in the 8 rings. Write the serial number inside the rear
-base half and on the QC record. Then the unit goes to burn-in (`docs/BURN_IN.md`).
-
-**Edition plate (H14)** - fitted last, after burn-in and final QC, so it is never
-scratched in handling: the plate whose number matches the serial number; clean
-the recess on the base front with isopropyl alcohol, peel the liner, press it in
-centred (0.3 mm gap all round), firm pressure for 30 s.
+**H4** Last: the brass name plate on the walnut base, then packing (`docs/jobs/JOB_4_PACKING.md`).

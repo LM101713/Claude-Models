@@ -12,9 +12,9 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 | Check | OK |
 |---|---|
 | All printed parts present, ASA, colour batch noted: ______ | [ ] |
-| Flatness: crankcase, banks, heads, base halves rock-free on glass | [ ] |
-| No visible print defects on show faces (heads, banks, exhausts, covers, base top) | [ ] |
-| Machined parts M01 x5, M02 x2, M03 x10, M04 x1, M06 x10 present, deburred | [ ] |
+| Flatness: crankcase, banks, heads, pan, stand plate rock-free on a flat surface | [ ] |
+| No visible print or paint defects on show faces (heads, banks, headers, valve covers, intake, pan) | [ ] |
+| Machined parts M01 x4, M02F + M02R, M03 x8, M04 x1, M06 x8 present, deburred | [ ] |
 | M01 journals measure 5.988-5.996 mm (sample 1 per batch) | [ ] |
 | M06 rings 0.75 +/-0.02 thick, OD <= 7.5, burr-free (sample 1 per batch) | [ ] |
 
@@ -22,16 +22,16 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 
 | Stage | Check | OK |
 |---|---|---|
-| A2 | 78 inserts flush/just below, square | [ ] |
-| A3 | 46 magnets in, polarity right (every cover snaps on) | [ ] |
-| A4 | 12 bearings + 30 bushings in, all turn/slide freely | [ ] |
-| A5 | 10 wrist pins centred (12.0 +/- 0.3 mm both sides) | [ ] |
-| B | crank: types 54-198-198-54, 16 screws striped, turns true and free | [ ] |
+| A2 | 74 inserts flush/just below, square | [ ] |
+| A3 | 44 magnets in, polarity right (every cover snaps on) | [ ] |
+| A4 | 10 bearings + 24 bushings in, all turn/slide freely; 8 piston pin holes reamed | [ ] |
+| A5 | 8 wrist pins centred (12.0 +/- 0.3 mm both sides), 16 lock screws in | [ ] |
+| B | crank: 06-90, 07-180, 08-270 from the front; 14 screws striped; turns true (< 0.2 mm) and free | [ ] |
 | C | crank in case, beam + end plates on, turns free, hall leads free | [ ] |
 | D | banks, rails, heads on; 2 hand turns: smooth, silent, no piston touches a bore | [ ] |
-| E | exhausts, coil packs, covers, frame, trumpets fitted, all magnets hold | [ ] |
+| E | headers, boots, valve covers, oil caps, intake, front parts, bellhousing fitted; all magnets hold | [ ] |
 | F | belt centred, tension 3 mm / 2 N, end float gone | [ ] |
-| G | all 7 connectors latched, harnesses tied, motor coil check 1.2-1.8 ohm | [ ] |
+| G | all 5 plugs latched (6 on rev B), leads tied, motor coil check 1.2-1.8 ohm | [ ] |
 
 ## 3. Electrical and functional
 
@@ -39,9 +39,9 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 |---|---|---|
 | Supply current, Ready mode (adapter meter) | ______ A (< 0.25) | [ ] |
 | Supply current, 120 RPM | ______ A (< 0.6) | [ ] |
-| Homing parks with piston 1 (front left) at TDC | | [ ] |
+| Homing parks with piston 1 (front, bank B = right seen from the front) at TDC | | [ ] |
 | Rotation clockwise seen from the front | | [ ] |
-| LED test: 30 LEDs, cylinder order 1-6-5-10-2-7-3-8-4-9 | | [ ] |
+| `inputs` test: hall, knob 0-100 %, START (`docs/WIRING_GUIDE.md` Test 1) | | [ ] |
 | Knob: bottom = idle (20 RPM), top = 120 RPM, smooth in between | | [ ] |
 | START: soft start, soft stop; long press = sleep; START wakes it | | [ ] |
 | Fault test: pull W3 (hall) while running at 60 RPM -> fault 3 within 2 s; plug back, START clears | | [ ] |
@@ -63,11 +63,11 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 | Check | OK |
 |---|---|
 | Show faces cleaned (microfibre, no solvent), no fingerprints | [ ] |
-| Side panels, cam covers, end covers seated and aligned | [ ] |
+| Valve covers, intake lid, front cover, bellhousing seated and aligned | [ ] |
 | Auto-sleep left at 15 min (`status`) | [ ] |
 | Adapter + correct mains cord for the customer's country, manual, packed in foam | [ ] |
-| Serial number inside the rear base half matches this sheet | [ ] |
-| Edition plate (H14) number = serial number, centred, no bubbles or scratches | [ ] |
+| Serial number inside the pan matches this sheet | [ ] |
+| Brass name plate on the walnut base: centred, no scratches | [ ] |
 
 ```
 QC passed by ______________________   Date ________   Signature ______________
