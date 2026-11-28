@@ -101,9 +101,9 @@ E13. Controller PCB - rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers);
     qty: 1 per engine / 52 for 50
     https://www.amazon.com/s?k=rev+B+of+pcb/v8_controller+(JLCPCB
 
-E14. JST XH set - headers 2/3/3/3/3/4/4 pin + housings + pre-crimped leads
+E14. JST XH set - 5 board headers (2, 3, 3, 4, 4 pin) + housings + pre-crimped leads
     qty: 1 per engine / 52 for 50
-    https://www.amazon.com/s?k=headers+2/3/3/3/3/4/4+pin+++housings+++pre-crimped+leads
+    https://www.amazon.com/s?k=5+board+headers+(2
 
 E15. Board parts set - 2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, 1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md)
     qty: 1 per engine / 52 for 50

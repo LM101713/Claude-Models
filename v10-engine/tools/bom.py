@@ -179,7 +179,7 @@ def purchased(screws, inserts, magnets):
         ("E11", "Stepper motor", "StepperOnline 17HS4401S (1.7 A, 40 Ncm, 40 mm)", 1, 12.00, 10.00, 2),
         ("E13", "Controller PCB", "rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB "
          "through-hole assembly", 1, 8.00, 1.50, 4),
-        ("E14", "JST XH set", "headers 2/3/3/3/3/4/4 pin + housings + pre-crimped leads", 1, 3.00, 2.00, 4),
+        ("E14", "JST XH set", "5 board headers (2, 3, 3, 4, 4 pin) + housings + pre-crimped leads", 1, 3.00, 2.00, 4),
         ("E15", "Board parts set", "2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, "
          "1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md)", 1, 3.50, 2.00, 4),
         ("E16", "Wire + sleeving set", "silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink", 1,
