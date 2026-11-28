@@ -98,6 +98,8 @@ Expect about $2 to $5 for 5 boards plus shipping.
 
 ## Soldering order
 
+**Step-by-step with a picture for every step: [`SOLDERING_GUIDE.md`](SOLDERING_GUIDE.md).** The short version:
+
 Lowest parts first, so each one is held flat by the table when you flip the board:
 
 1. Resistors R1, R3, R6, R7, R8
