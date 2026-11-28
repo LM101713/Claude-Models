@@ -1197,7 +1197,7 @@ def s48_piston_pin_lock():
     s = _ins_step("48_piston_pin_lock")
     s.add("print:10_piston", "dark")
     pl = C.PISTON_PIN_LOCK
-    xs = C.WRIST_PIN["l"] / 2 + pl["float_each"] + 1.5
+    xs = C.WRIST_PIN["l"] / 2 + pl["float_each"] + C.M3_D / 2
     tip_z = -pl["seat_z"] - pl["screw_l"]                 # print frame: z = -z(piston)
     s.screw((xs, 0, tip_z), (0, 0, -1), 0.0)             # one in place
     s.screw((-xs, 0, tip_z), (0, 0, -1), 14.0)           # one on its way in

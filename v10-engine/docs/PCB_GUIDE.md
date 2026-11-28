@@ -22,7 +22,7 @@ before an order of 50.
 | Modules | ESP32-DevKitC-32E and TMC2209 plug into sockets; Pololu D24V25F5 is taped down and linked with 3 wires |
 | Wires | every off-board wire plugs into a JST XH connector |
 | Circuit | `docs/ELECTRONICS_NETLIST.csv` minus the LED outputs and level shifter (D77). Cross-checked: every other connection matches the netlist |
-| Checks | DRC: 0 errors, 0 unconnected pads (`pcb/drc_report.txt`; the 29 remaining lines are "library table not loaded" notes from the headless build) |
+| Checks | Firmware pins checked against the routed board and the whole engine run in simulation (`docs/SIMULATION.md`). DRC: 0 errors, 0 unconnected pads (`pcb/drc_report.txt`; the 29 remaining lines are "library table not loaded" notes from the headless build) |
 
 | Top | Bottom |
 |---|---|
@@ -136,4 +136,6 @@ flips it (hold START at power-on, long press; `docs/ELECTRONICS.md`).
 2. Measure: **12 V** between the 12V and GND pads at U2; **5 V** between 5V and GND.
 3. Power off. Plug in the ESP32 and the TMC2209 (EN pin at the square pad).
 4. Power on. The ESP32's red light comes on and the console (USB) shows the start-up banner.
-5. Then follow `docs/ELECTRONICS.md` section 8 (homing, rotation direction, speed range).
+5. Direction check: the crank must turn the right way and piston 1 must be at the top when it parks. If not, type `dir`
+   on the console. The firmware cannot detect a reversed motor (`docs/SIMULATION.md`).
+6. Then follow `docs/ELECTRONICS.md` section 8 (homing, rotation direction, speed range).

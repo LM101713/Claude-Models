@@ -67,7 +67,11 @@ def torsion_stress(t_nmm, d):
 # loads
 # ---------------------------------------------------------------------------------------
 def motor_torque(ma):
-    return MOTOR_HOLD_NM * (ma / 1000.0 * math.sqrt(2.0)) / MOTOR_RATED_A
+    # Holding torque is rated with 1.7 A in BOTH phases (a current vector of 1.7 x 1.41 A).
+    # Microstepping with an RMS setting of I gives a vector of I x 1.41, so the torque is
+    # T_hold x I_rms / 1.7. (The first version of this file had it 1.41x too high; the
+    # whole-engine simulation, tools/simulate_engine.py, caught it.)
+    return MOTOR_HOLD_NM * (ma / 1000.0) / MOTOR_RATED_A
 
 
 T_MOTOR = motor_torque(RUN_MA)
@@ -100,7 +104,7 @@ for mat in ("PLA", "PETG"):
     add("Crank", f"C1-{mat}", f"Printed crankpin ({mat}) twisted by a jam",
         f"shear {tau:.1f} MPa vs about {SHEAR_BETWEEN_LAYERS[mat]:.0f} MPa between layers -> safety factor **{sf:.1f}** "
         f"(it was {SHEAR_BETWEEN_LAYERS[mat] / tau600:.1f} at the old 600 mA)",
-        "WATCH" if sf >= 1.3 else "OPEN", "D99: default motor current lowered to 400 mA. Printed pins are for testing; steel pins for the real engines.")
+        verdict(sf), "D99: default motor current lowered to 400 mA. Printed pins are for testing; steel pins for the real engines.")
 sf = 0.58 * STEEL_303_YIELD / torsion_stress(T_STALL_NMM, C.PIN_DIA)
 add("Crank", "C1-steel", "Machined 303 crankpin twisted by a jam",
     f"shear {torsion_stress(T_STALL_NMM, C.PIN_DIA):.1f} MPa vs {0.58 * STEEL_303_YIELD:.0f} MPa -> safety factor **{sf:.0f}**",
@@ -174,13 +178,13 @@ add("Crank", "C5b", "Pulley grub screw on the shaft flat in a jam", f"{f_grub:.0
     "WATCH", "Fine on steel. On a printed shaft the tip digs in: check the pulley has not turned on the shaft after the first runs.")
 
 # motor current recommendation
-need_ma = max(250.0, 3 * DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A / math.sqrt(2.0) * 1000.0)
+need_ma = max(250.0, 3 * DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A * 1000.0)
 add("Crank", "C6", "Motor current vs what the engine needs",
-    f"guessed drag {DRAG_NM} N m at the crank needs about {DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A / math.sqrt(2) * 1000:.0f} mA; "
+    f"guessed drag {DRAG_NM} N m at the crank needs about {DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A * 1000:.0f} mA; "
     f"3x that = {need_ma:.0f} mA. The default is now {RUN_MA} mA.",
     "FIXED", "D99: default lowered from 600 to 400 mA, and firmware 1.1.0 has the console command `current <mA>` (saved). "
              "Measure the real drag (test T2), then set 3x. "
-             "Every 100 mA less takes 0.1 N m off every joint in a jam.")
+             "Every 100 mA less takes 0.07 N m off every joint in a jam.")
 
 # ---------------------------------------------------------------------------------------
 # pistons, rods
@@ -214,7 +218,7 @@ add("Fasteners", "F1", "M3 screws into heat-set inserts",
     f"0.4 N m on the key = about {preload:.0f} N clamp, close to an insert's pull-out in printed plastic (300-600 N)",
     "WATCH", "Tighten to snug only. Electric screwdriver: stop before the head lands, finish by hand. Production: a 0.3 N m torque driver.")
 add("Fasteners", "F2", "M3 screws self-tapping into printed parts (crankpin ends, piston locks)",
-    "a 2.5 mm pilot printed too small and seized the screw", "FIXED", f"D93: pilot {C.M3_TAP} mm. Machined pins are tapped M3.")
+    "a 2.5 mm pilot printed too small and seized the screw", "FIXED", f"D93: pilot {C.M3_SELFTAP} mm in printed parts. Machined pins are tapped M3 (tap drill {C.M3_TAP} mm).")
 p_cu = 2 * (RUN_MA / 1000.0) ** 2 * MOTOR_R_OHM
 dt_motor = p_cu * 12.0
 add("Heat", "H1", "Motor temperature in the closed pan", f"{p_cu:.1f} W of heat -> about +{dt_motor:.0f} C over room temperature",
@@ -264,7 +268,7 @@ add("Electronics", "E14", "Fault codes with the cylinder lights removed", "the c
 add("Electronics", "E15", "Driver UART pin on the BTT TMC2209 V1.3", "the board uses pin 4 (PDN / 'RX'); pin 5 ('TX') is left free", "WATCH",
     "If the first power-up shows fault 4 (driver not answering) with 12 V present, this is the first thing to check (test T6).")
 add("Electronics", "E16", "Plugging the motor in or out with the power on", "kills stepper drivers", "WATCH", "Always switch off first. It is in the build guide; add a label by J2 on rev B.")
-kt = MOTOR_HOLD_NM / (math.sqrt(2.0) * MOTOR_RATED_A)                 # N m per amp, one phase
+kt = MOTOR_HOLD_NM / (math.sqrt(2.0) * MOTOR_RATED_A)                 # N m per amp of phase-current amplitude
 w_m = rpm_max * C.DRIVE_RATIO * 2 * PI / 60.0
 i_pk = RUN_MA / 1000.0 * math.sqrt(2.0)
 v_need = math.hypot(kt * w_m + i_pk * MOTOR_R_OHM, w_m * 50 * 2.8e-3 * i_pk)
@@ -272,7 +276,8 @@ v_have = 12.0 - 0.4 - 0.4
 add("Electronics", "E18", f"Enough voltage to hold torque at top speed ({rpm_max:.0f} RPM = {rpm_max * C.DRIVE_RATIO:.0f} RPM at the motor)",
     f"the motor needs about {v_need:.1f} V, the driver has about {v_have:.1f} V -> safety factor **{v_have / v_need:.1f}**",
     verdict(v_have / v_need), "Test T10 proves it. If it loses steps at the top of the knob, lower the top speed, not raise the current.")
-add("Electronics", "E17", "Firmware vs CAD timing, firmware logic tests, compile check", "tools/check_firmware.py and tools/check_firmware_syntax.sh", "PASS", "Run after every firmware change.")
+add("Electronics", "E17", "Firmware vs CAD timing, logic tests, compile check, whole-engine simulation",
+    "tools/check_firmware.py, tools/check_firmware_syntax.sh, tools/simulate_engine.py (docs/SIMULATION.md)", "PASS", "Run after every firmware change.")
 
 # ---------------------------------------------------------------------------------------
 # report

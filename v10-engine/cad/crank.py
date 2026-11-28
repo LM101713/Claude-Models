@@ -174,7 +174,7 @@ def end_web():
 # ---------------------------------------------------------------------------
 # Machined parts (also exported as printable prototypes)
 # ---------------------------------------------------------------------------
-def split_crankpin(journal_shrink=0.0, flat_ramp=False):
+def split_crankpin(journal_shrink=0.0, flat_ramp=False, tap_d=None):
     """Split crankpin, local frame: centred on x=0, journal A (front, +X) axis
     at crank angle 0 radius R, journal B (rear) at angle SPLIT_ANGLE.
 
@@ -219,7 +219,7 @@ def split_crankpin(journal_shrink=0.0, flat_ramp=False):
         flat = move(rot_x(flat, flat_deg), 0, y, z)
         end = end.cut(flat)
         tap_lo, tap_hi = sorted((sign * (x_e1 - C.PIN_TAP_DEPTH), sign * (x_e1 + 1)))
-        end = end.cut(cyl_x(C.M3_TAP / 2, tap_lo, tap_hi, y, z))
+        end = end.cut(cyl_x((tap_d or C.M3_TAP) / 2, tap_lo, tap_hi, y, z))   # machined: tap drill; printed: self-tap pilot
         return p.fuse(end)
 
     a_side = one_side(ya, za, +1, 0.0)

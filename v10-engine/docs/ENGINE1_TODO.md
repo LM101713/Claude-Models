@@ -14,6 +14,9 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Flash firmware 1.1.0** (fault code on the START ring, motor current 400 mA, `current` command).
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it
       with super glue, flush with the free end. The plain printed shaft will crack under belt tension (D98).
+- [ ] **First power-up, direction check:** the crank must turn the same way as in the video, and piston 1 must be at
+      the top when it parks. The firmware cannot tell if a motor coil is plugged in backwards (it runs, but parks half
+      a turn off). If it is wrong: type `dir` on the console.
 - [ ] **Drag test T2** (string and coins on the hand knob), then set the motor current to 3x what it needs.
 - [ ] Run tests T1 to T10 in `docs/STRESS_TEST.md` and write the numbers down.
 

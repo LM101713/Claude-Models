@@ -309,11 +309,15 @@ void renderAll(uint8_t r, uint8_t g, uint8_t b) {
   stripB.show();
 }
 
-// N red blinks, pause, repeat
+// N blinks, pause, repeat. The pattern is timed from the moment the fault was raised and
+// begins with a dark pause, so the first group is never cut short (found in simulation:
+// timed from power-on, a fault 3 could show as "1 flash ... 3 flashes").
+uint32_t faultSinceMs = 0;
 void renderFaultCode(uint32_t now, uint8_t code) {
-  const uint32_t on = 250, off = 250, pause = 1500;
+  const uint32_t on = 250, off = 250, pause = 1500, lead = 700;
   uint32_t period = code * (on + off) + pause;
-  uint32_t t = now % period;
+  uint32_t el = now - faultSinceMs;
+  uint32_t t = el < lead ? period : (el - lead) % period;       // dark during the lead-in
   bool lit = t < code * (on + off) && (t % (on + off)) < on;
   uint8_t v = lit ? (uint8_t)(geo::LED_MAX_BRIGHTNESS / 2) : 0;
   renderAll(v, 0, 0);
@@ -356,6 +360,7 @@ void raiseFault(Fault f, const char* why) {
   motorEnable(false);
   fault = f;
   mode = Mode::Fault;
+  faultSinceMs = millis();
   synced = false;
   if (bootDone) {                  // a USB-only boot (no 12 V) is not a real fault
     settings.faults++;
@@ -552,7 +557,10 @@ void readKnob() {
   knobAtIdle = knobFilt < idleZone;
   float rpm = knobAtIdle ? geo::RPM_IDLE
                          : geo::RPM_MIN + (knobFilt - idleZone) / (1.0f - idleZone) * (geo::RPM_MAX - geo::RPM_MIN);
-  if (fabsf(rpm - knobRpm) >= KNOB_DEADBAND_RPM || (knobAtIdle && knobRpm != geo::RPM_IDLE)) knobRpm = rpm;
+  const bool atTop = knobFilt > 0.99f;                   // found in simulation: without this the deadband
+  if (atTop) rpm = geo::RPM_MAX;                         // left the top of the knob at 119.x RPM, never 120
+  if (fabsf(rpm - knobRpm) >= KNOB_DEADBAND_RPM || (knobAtIdle && knobRpm != geo::RPM_IDLE) ||
+      (atTop && knobRpm != geo::RPM_MAX)) knobRpm = rpm;
   if (fabsf(knobRpm - lastInteractionRpm) >= KNOB_INTERACTION_RPM) {
     lastInteractionRpm = knobRpm;
     lastInteractionMs = now;
@@ -917,7 +925,9 @@ void loop() {
       }
       if (press == Press::Short) startRun();
       else if (press == Press::Long) enterSleep();
-      else if (settings.autoSleepMin && now - lastInteractionMs > settings.autoSleepMin * 60000UL) enterSleep();
+      // not while a burn-in result is showing: found in simulation, after an unattended burn-in the
+      // engine went straight to sleep and the pass / fail result was never seen
+      else if (settings.autoSleepMin && !burnInDone && now - lastInteractionMs > settings.autoSleepMin * 60000UL) enterSleep();
       break;
 
     case Mode::Run:
@@ -1012,13 +1022,19 @@ void loop() {
         ringWrite(1.0f);
         break;
       case Mode::Ready:
+        // burn-in result, shown on the START ring now that there are no LED strips:
+        // passed = ring steady on, failed = the fault code; a press clears it
         if (burnInDone) {
-          if (burnInPassed) renderAll(0, geo::LED_MAX_BRIGHTNESS / 3, 0);   // steady green: passed
-          else renderFaultCode(now, fault ? fault : F_STALL);
+          if (burnInPassed) {
+            renderAll(0, geo::LED_MAX_BRIGHTNESS / 3, 0);
+            ringWrite(1.0f);
+          } else {
+            renderFaultCode(now, fault ? fault : F_STALL);
+          }
         } else {
           ledsOff();
+          ringWrite(breathe(now, 3.0f, 0.15f, 1.0f));
         }
-        ringWrite(breathe(now, 3.0f, 0.15f, 1.0f));
         break;
       case Mode::Sleep:
         ringWrite(breathe(now, 6.0f, 0.0f, 0.25f));
