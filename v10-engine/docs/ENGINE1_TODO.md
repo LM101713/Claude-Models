@@ -30,6 +30,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] P1S repair (Z tensioner arrived; Bambu support not answered yet)
 - [ ] H2C: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
+- [x] 6 x 3 mm magnets: in hand (bought 2026-11). One goes in the rear end web pocket before Test 3.
 
 ## Paperwork (Claude)
 
