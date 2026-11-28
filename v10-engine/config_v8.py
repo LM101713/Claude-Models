@@ -404,7 +404,12 @@ BOOT_STRIP = dict(w=11.0, d=2.6, n=11, first_boot_led=1)   # strip groove in the
                                 # first_boot_led (from the rear) sits under the rear boot, then every 3rd LED
 VC = dict(x_inset=8.0, y0=-31.0, y1=17.0, h=29.0, wall=3.0, r=4.0, chamfer=1.5, rim_h=5.0, rim_t=2.5,
           boss_d=6.0, boss_h=2.0, bolt_d=3.6, bolt_pitch=28.0, panel_inset=5.0, panel_depth=0.8,
-          cap_d=27.0, cap_h=7.0, cap_x=-40.0, cap_y=-8.0, cap_spigot_d=9.0)   # valve cover: crisp 1.5 mm edge, 5 mm bolt rim; separate oil cap
+          cap_d=27.0, cap_h=7.0, cap_x=-40.0, cap_y=-8.0, cap_spigot_d=9.0,   # valve cover: crisp 1.5 mm edge, 5 mm bolt rim; separate oil cap
+          # finish plan rev 2 (docs/FINISH_PLAN.md): lengthwise fins either side of a centre strip that
+          # holds the lettering panel and the oil cap. Everything is cut INTO the top, so the top face
+          # stays one flat plane (it prints face down) and the same shape mills from aluminium.
+          fins=True, strip_w=16.0, fin_groove_w=2.0, fin_pitch=4.0, fin_depth=1.8, fin_end=9.0,
+          logo_l=64.0, logo_w=14.0, logo_x=-22.0, logo_depth=0.8, logo_r=3.0, text="V8", text_size=12.0)
 VC_MAGNET_Y = -7.0              # cover magnets: 4 along this line in the head top
 INTAKE = dict(                  # ENGINE frame - low, wide single-plane plenum (STYLE_ai_04/05), two printed pieces
     sections=[(92.0, 70.0, 160.0), (100.0, 84.0, 170.0), (112.0, 112.0, 180.0), (152.0, 156.0, 188.0)],   # outer envelope (z, width y, length x)

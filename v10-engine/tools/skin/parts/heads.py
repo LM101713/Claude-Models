@@ -98,13 +98,34 @@ def valve_cover():
     U.bevel_edges(cover, vc["chamfer"], 3, lambda c, dd: abs(c.z - z1) < 0.3)          # crisp top edge
     # shell
     U.boolean(cover, U.rrect_prism("vc_inner", xm, ym, x1 - x0 - 2 * w, y1 - y0 - 2 * w, max(0.5, vc["r"] - w), z0 - 1, z1 - w))
-    # recessed top panel with two shallow cast ribs along it
     pi, pd = vc["panel_inset"], vc["panel_depth"]
-    U.boolean(cover, U.rrect_prism("vc_panel", xm, ym, x1 - x0 - 2 * pi, y1 - y0 - 2 * pi, 2.0, z1 - pd, z1 + 1))
-    for yr in (ym - 9.0, ym + 9.0):
-        rib = U.box("vc_top_rib", x0 + pi + 10, x1 - pi - 10, yr - 1.5, yr + 1.5, z1 - pd - 0.1, z1 - 0.1)
-        U.bevel_edges(rib, 0.6, 2, lambda c, dd: abs(dd.x) > 0.9 and c.z > z1 - 0.5)
-        U.boolean(cover, rib, "UNION")
+    if vc.get("fins"):
+        # lengthwise fins either side of a centre strip (cap + lettering). All cut into the top, so the
+        # top stays one plane: it is the bed face of the print and the reference face for the mill.
+        cy_strip = vc["cap_y"]
+        sw, gw, pitch, fd, fe = vc["strip_w"], vc["fin_groove_w"], vc["fin_pitch"], vc["fin_depth"], vc["fin_end"]
+        for side in (-1, 1):
+            edge_in = cy_strip + side * (sw / 2 + gw / 2)
+            edge_out = (y1 if side > 0 else y0) - side * (pi + gw / 2)
+            n = int(abs(edge_out - edge_in) // pitch) + 1
+            for k in range(n):
+                yg = edge_in + side * k * pitch
+                slot = U.rrect_prism("vc_fin_groove", xm, yg, x1 - x0 - 2 * fe, gw, gw / 2 - 0.01, z1 - fd, z1 + 1)
+                U.boolean(cover, slot)
+        # lettering panel: recessed, the letters stand back up to the top plane
+        ll, lx, ld = vc["logo_l"], vc["logo_x"], vc["logo_depth"]
+        U.boolean(cover, U.rrect_prism("vc_logo", lx, cy_strip, ll, vc["logo_w"], vc["logo_r"], z1 - ld, z1 + 1))
+        if vc.get("text"):
+            txt = U.text_mesh("vc_text", vc["text"], vc["text_size"], ld + 0.2)          # 0.1 mm overlap each way for the union
+            U.move(txt, lx, cy_strip, z1 - ld / 2 - 0.1)                                     # top flush with the top plane
+            U.boolean(cover, txt, "UNION")
+    else:
+        # recessed top panel with two shallow cast ribs along it
+        U.boolean(cover, U.rrect_prism("vc_panel", xm, ym, x1 - x0 - 2 * pi, y1 - y0 - 2 * pi, 2.0, z1 - pd, z1 + 1))
+        for yr in (ym - 9.0, ym + 9.0):
+            rib = U.box("vc_top_rib", x0 + pi + 10, x1 - pi - 10, yr - 1.5, yr + 1.5, z1 - pd - 0.1, z1 - 0.1)
+            U.bevel_edges(rib, 0.6, 2, lambda c, dd: abs(dd.x) > 0.9 and c.z > z1 - 0.5)
+            U.boolean(cover, rib, "UNION")
     # bolt rim band with recessed hex sockets
     rt, rh = vc["rim_t"], vc["rim_h"]
     rim = U.rrect_prism("vc_rim", xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, z0 + 1.0, z0 + 1.0 + rh)

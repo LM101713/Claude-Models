@@ -16,7 +16,7 @@ From the renders. These are design problems, so they're fixed in CAD before the 
 
 | # | Problem | Why it looks cheap | Fix |
 |---|---|---|---|
-| 1 | **Valve covers are plain flat boxes** | They're the biggest, most-looked-at parts, and there's no detail on them | Make them **machined aluminium** with fins or ribs and engraved lettering (section 2). The biggest single upgrade. |
+| 1 | **Valve covers are plain flat boxes** (**redesigned 2026-11-28**, D104: fins + nameplate, test print `PRINT_THIS_FIRST/NEXT_F2t_valve_cover_test_LAYER_0.20mm.3mf`) | They're the biggest, most-looked-at parts, and there's no detail on them | Make them **machined aluminium** with fins or ribs and engraved lettering (section 2). The biggest single upgrade. |
 | 2 | **No spark plug wires** | Every real V8 has 8 wires running to the plugs; without them it looks unfinished | 8 real silicone wires (7 or 8 mm look, coloured), routed in printed looms. Cheap, big effect. |
 | 3 | **Intake looks lumpy** (blobby runners, chunky lid) | Soft, undefined shapes read as "toy" | Redesign with crisper edges and clear runner shapes; turned-aluminium lid. |
 | 4 | **Headers look faceted** (flat facets on the collectors) | Real pipes are perfectly smooth | Smoother CAD export (more facets), print the pipes so the layer lines run along them, sand, metallic paint. |
