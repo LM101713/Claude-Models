@@ -1,0 +1,46 @@
+# Job 2: parts prep
+
+Turn the printed parts into ready-to-assemble parts: inserts, magnets, bushings, bearings, pistons.
+
+**You need:** insert iron with the M3 insert tip, flat steel block, vise with soft jaws, 3 mm H8 hand
+reamer, 3 x 20 pin, the reference magnet, super glue, the engine's box of printed parts, the
+hardware bags.
+
+## 1. Heat-set inserts (74 per engine)
+Pictures of every part and where its inserts go: `docs/img/build/40` to `46`.
+
+| Part | Inserts |
+|---|---|
+| crankcase | 16 |
+| valley beam | 10 |
+| cylinder banks | 6 each (12) |
+| crank end webs | 3 each (6) |
+| cylinder heads | 2 each (4) |
+| pan | 14 |
+| floor panel | 4 |
+| bracket feet | 8 |
+
+1. Iron at **245 °C**. Put the insert on the tip, line it up **straight** with the hole.
+2. Push gently, let the heat do the work, until the insert is **0.2 mm below the surface**.
+3. Pull the iron straight out. Press the **flat steel block** on it for **3 seconds**.
+
+## 2. Magnets (44 per engine)
+Magnets only attract one way, so **check each one against the reference magnet before pressing it in**.
+Fixed parts (heads, end plates, pan): **north pole out**. Covers: **south pole out**.
+The 2 hall magnets in the end web rim pockets: either way, 1 tiny drop of super glue.
+Press flush with the vise.
+
+## 3. Rods (8)
+1. Press a **686 bearing** into each big end, flush on both sides.
+2. Press a **bronze bushing** into each small end, centred, with a 3 mm pin through it as a guide.
+
+## 4. Pistons (8)
+1. **Ream** each wrist pin hole with the **3 mm reamer**: clockwise only, also clockwise while pulling out.
+2. Press a bronze bushing into each end of the side lug, flush.
+
+## Check (job done when)
+- [ ] Every insert flush or just below, square, no plastic pushed up around it.
+- [ ] Every cover snaps onto its seat and holds. None push away.
+- [ ] Every rod bearing spins smoothly.
+- [ ] A 3 x 20 pin slides into every piston by hand, **no wobble**. A 3 mm rail slides through both lug bushings.
+- [ ] Initials + date on the engine's checklist.

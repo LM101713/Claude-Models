@@ -91,7 +91,7 @@ come from ordering for 50 before 5 have worked.
 
 ## 6. What I (Claude) do next
 
-- [ ] Job sheets for the helper jobs (print tending, parts prep, harnesses, packing).
+- [x] Job sheets for the helper jobs: `docs/jobs/` (2026-11-28).
 - [ ] A finish plan: which parts become metal, the paint steps for each printed part, cost and time.
 - [ ] A time log for engine #1, so the guesses above become real numbers.
 - [ ] Rev B board files and JLCPCB assembly files, after engine #1 runs.
