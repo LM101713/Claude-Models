@@ -563,6 +563,35 @@ static int sHallScan() {
   return 0;
 }
 
+static int sInputs(bool with12v) {
+  // the `inputs` wiring check (1.1.1). USB only: magnet held at the sensor, knob at 30 %.
+  // With 12 V: START held through the test and let go after it must not start the engine.
+  W.knob = 0.3;
+  if (!with12v) { W.adapterV = 0; W.crankDeg0 = sim::HALL_AT_DEG; }
+  boot();
+  if (with12v) runUntil([]() { return mode == Mode::Ready; }, 30000);
+  else runMs(2000);
+  Mode before = mode;
+  if (with12v) W.button = true;
+  size_t from = W.serialOut.size();
+  console("inputs");
+  std::string out = W.serialOut.substr(from);
+  check("inputs: runs 20 s and finishes", out.find("inputs done") != std::string::npos, "%s", out.find("inputs done") != std::string::npos ? "done" : "no end line");
+  if (!with12v) {
+    check("inputs: sees the magnet", out.find("hall MAGNET") != std::string::npos, "magnet over the sensor");
+    size_t k = out.rfind("knob ");
+    int pct = k == std::string::npos ? -1 : atoi(out.c_str() + k + 5);
+    check("inputs: reads the knob", pct >= 25 && pct <= 34, "knob at 30 %% read as %d %%", pct);
+    check("inputs: works on USB alone", mode == Mode::Fault && fault == F_DRIVER && !W.sg.enabled, "mode %s, motor off", modeName(mode));
+  } else {
+    check("inputs: sees START", out.find("START PRESSED") != std::string::npos, "button held");
+    W.button = false;
+    runMs(3000);
+    check("inputs: a press during the test starts nothing", mode == before && !stepper->isRunning(), "mode %s after letting go", modeName(mode));
+  }
+  return 0;
+}
+
 int main(int argc, char** argv) {
   Serial.console = true;
   std::string s = argc > 1 ? argv[1] : "normal";
@@ -579,6 +608,7 @@ int main(int argc, char** argv) {
   else if (s == "slip") r = sSlip(argc > 2 ? atoi(argv[2]) : 4);
   else if (s == "current") r = sCurrent();
   else if (s == "buttons") r = sButtons();
+  else if (s == "inputs") r = sInputs(argc > 2 && std::string(argv[2]) == "12v");
   else if (s == "reversed") r = sReversed();
   else if (s == "margin") r = sMargin(atof(argv[2]), atof(argv[3]));
   else if (s == "burnin") r = sBurnIn(argc > 2 ? atof(argv[2]) : 2.0);

@@ -215,6 +215,9 @@ board "ESP32 Dev Module", upload.
 **PlatformIO:** `cd firmware && pio run -t upload` (versions pinned in
 `platformio.ini`).
 
+Step by step for the first unit (Windows, VS Code): `docs/FIRMWARE_INSTALL.md`. Leads and
+bench bring-up for the rev A board: `docs/WIRING_GUIDE.md`.
+
 Flash with the 12 V supply **off** (the ESP32 runs from USB; D3 keeps USB power
 out of the LED strips). The firmware is the same for all 50 units; per-unit
 settings (motor direction, timing trim, auto-sleep, run hours) live in the

@@ -660,7 +660,7 @@ void burnInStep(uint32_t now) {
 // serial console
 // -----------------------------------------------------------------------------
 void printStatus() {
-  Serial.printf("V10 firmware %s | mode %s | fault %d\n", FW_VERSION, modeName(mode), (int)fault);
+  Serial.printf("V%d firmware %s | mode %s | fault %d\n", geo::N_CYL, FW_VERSION, modeName(mode), (int)fault);
   Serial.printf("rpm %.1f (target %.1f, knob %.1f) | synced %s | magnet passes %lu | worst sync %.2f deg\n",
                 currentRpm(), targetRpm, knobRpm, synced ? "yes" : "no", (unsigned long)magnetPasses,
                 stepsToCrankDeg(worstSyncError));
@@ -682,6 +682,7 @@ void handleCommand(String line) {
     Serial.println("status | run <rpm> | stop | sleep | wake | home | burnin <hours> | ledtest");
     Serial.println("dir (flip motor direction) | trim <deg> | autosleep <min, 0=off> | clear | version");
     Serial.println("current <mA> (motor strength, 200-900; lower = gentler on the crank in a jam)");
+    Serial.println("inputs (20 s live view of the hall sensor, knob and START: a wiring check, works on USB alone)");
   } else if (cmd == "status") {
     printStatus();
   } else if (cmd == "version") {
@@ -710,6 +711,30 @@ void handleCommand(String line) {
   } else if (cmd == "ledtest") {
     if (stepper->isRunning()) Serial.println("stop the engine first");
     else ledTest();
+  } else if (cmd == "inputs") {
+    // Wiring check (1.1.1): needs only USB, the hall sensor, knob and START contact run on the
+    // ESP32's 3.3 V. Motor stopped, so the step counter stands still while the magnet is waved.
+    if (stepper->isRunning()) {
+      Serial.println("stop the engine first");
+      return;
+    }
+    Serial.println("inputs for 20 s: hold a magnet at the hall sensor, turn the knob, press START");
+    uint32_t t0 = millis();
+    while (millis() - t0 < 20000UL) {
+      for (int i = 0; i < 15; i++) {
+        readKnob();
+        esp_task_wdt_reset();
+        delay(20);
+      }
+      Serial.printf("hall %-6s | knob %3d %% | START %s\n", digitalRead(PIN_HALL) == LOW ? "MAGNET" : "-",
+                    (int)(knobFilt * 100.0f + 0.5f), digitalRead(PIN_BUTTON) == LOW ? "PRESSED" : "-");
+    }
+    hallTail = hallHead;                    // the waved magnet is not a crank position
+    magnetOn = false;
+    pendingOff = false;
+    btnDown = digitalRead(PIN_BUTTON) == LOW;
+    btnLongFired = true;                    // presses during the test, or one still held, start nothing
+    Serial.println("inputs done");
   } else if (cmd == "dir") {
     settings.dirInvert = !settings.dirInvert;
     saveSettings();

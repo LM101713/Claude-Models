@@ -257,6 +257,7 @@ If one beeps, there's a short: look for a solder bridge near those pads and send
 3. Unplug the power.
 
 **Both numbers right?** Then plug in the ESP32 (USB end toward the left edge) and the driver
-(EN pin in the square EN hole), and tell me. The first power-up with the engine is next.
+(EN pin in the square EN hole). Next: the firmware (`docs/FIRMWARE_INSTALL.md`), then the leads and the first
+power-up (`docs/WIRING_GUIDE.md`).
 
 **A number wrong?** Unplug and tell me which one. Nothing gets plugged in until both are right.
