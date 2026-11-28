@@ -84,6 +84,8 @@ if C.VARIANT == "v8":
         ("M2c_crankpins", "motion test: 5 printed crankpins (4 + 1 spare), reprint after a fit change", [("P1_proto_crankpin", 5)]),
         ("M1b_segment90", "motion test repair: front end web + crank segments 06-90 and 07-180", [("05_crank_end_web", 1), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1)]),
         ("M2d_crankpins4", "motion test repair: 4 printed crankpins (print in PETG)", [("P1_proto_crankpin", 4)]),
+        ("M1d_front_shaft", "printed front shaft with the centre hole for a 3 x 60 steel rod (D98) + 1 plug",
+         [("P2F_proto_main_shaft_front", 1), ("P2P_proto_shaft_plug", 1)]),
         ("M1c_crank_repair_all", "motion test repair, one plate, all PETG at 0.16: front end web, 06-90, 07-180, 4 crankpins",
          [("05_crank_end_web", 1), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1), ("P1_proto_crankpin", 4)], 0.16),
         ("M3_pistons", "motion test: 8 pistons", [("10_piston", 8)]),

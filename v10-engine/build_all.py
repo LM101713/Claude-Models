@@ -94,7 +94,7 @@ def parts_v8():
         ("P1_proto_crankpin", crank.print_pin_lying(crank.split_crankpin(C.PRINT_PIN_JOURNAL_SHRINK)), C.N_THROWS, "orange"),
         ("P1R_proto_spacer_ring", crank.print_ring(), 2 * C.N_THROWS, "orange"),
         ("P2_proto_main_shaft", crank.print_shaft(crank.proto_shaft()), 1, "orange"),
-        ("P2F_proto_main_shaft_front", crank.print_shaft(crank.proto_shaft(C.SHAFT_JOURNAL_L_FRONT)), 1, "orange"),
+        ("P2F_proto_main_shaft_front", crank.print_shaft(crank.proto_shaft(C.SHAFT_JOURNAL_L_FRONT, steel_core=True)), 1, "orange"),
         ("P2P_proto_shaft_plug", crank.proto_shaft_plug(), 2, "orange"),
         # machined / cut steel parts (STEP for the machine shop)
         ("M01_crankpin", cr["pin"], C.N_THROWS, "steel"),

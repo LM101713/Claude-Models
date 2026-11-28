@@ -11,6 +11,12 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Wrist pins:** check all 4 are still centred (about 12 mm in from each side of the
       piston). Glue-lock any that walked (D91).
 
+- [ ] **Flash firmware 1.1.0** (fault code on the START ring, motor current 400 mA, `current` command).
+- [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it
+      with super glue, flush with the free end. The plain printed shaft will crack under belt tension (D98).
+- [ ] **Drag test T2** (string and coins on the hand knob), then set the motor current to 3x what it needs.
+- [ ] Run tests T1 to T10 in `docs/STRESS_TEST.md` and write the numbers down.
+
 ## Still to do on the build
 
 - [x] Cylinder bank: 6 heat inserts in the top face (done)

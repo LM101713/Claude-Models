@@ -14,7 +14,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | 07_crank_segment_180 | ASA | 0.16 | 5 | 40% | - | 1.75 | 28 | 0.69 | - | - | - | - |
 | 08_crank_segment_270 | ASA | 0.16 | 5 | 40% | - | 1.75 | 28 | 0.70 | - | - | - | - |
 | 09_conrod | ASA | 0.12 | 4 | 40% | - | 0.17 | 3 | 0.07 | - | - | - | - |
-| 10_piston | ASA | 0.16 | 4 | 25% | - | 0.51 | 12 | 0.29 | - | - | - | Floating bridge anchors, Long bridging extrusions |
+| 10_piston | ASA | 0.16 | 4 | 25% | - | 0.56 | 12 | 0.30 | - | - | - | Floating bridge anchors, Long bridging extrusions |
 | 30B_cylinder_head_B | ASA | 0.2 | 4 | 25% | - | 9.78 | 197 | 4.92 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 30_cylinder_head_A | ASA | 0.2 | 4 | 25% | - | 9.78 | 196 | 4.91 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 31B_oil_cap | ASA | 0.2 | 3 | 15% | - | 0.14 | 2 | 0.06 | - | 60.4mm2 | - | - |
@@ -41,8 +41,8 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | 47_bracket | ASA | 0.2 | 4 | 40% | - | 0.62 | 15 | 0.37 | - | - | - | - |
 | 48_controls_plinth | ASA | 0.2 | 3 | 15% | - | 0.86 | 29 | 0.72 | - | 322.6mm2 | - | - |
 | P1R_proto_spacer_ring | PETG | 0.12 | 3 | 100% | - | 0.01 | 0 | 0.00 | - | - | - | - |
-| P1_proto_crankpin | PETG | 0.12 | 4 | 100% | 3 | 0.34 | 1 | 0.02 | - | - | - | - |
-| P2F_proto_main_shaft_front | PETG | 0.16 | 4 | 100% | - | 0.66 | 7 | 0.14 | - | - | - | - |
+| P1_proto_crankpin | PETG | 0.12 | 4 | 100% | 3 | 0.09 | 1 | 0.02 | - | - | - | - |
+| P2F_proto_main_shaft_front | PETG | 0.16 | 4 | 100% | - | 0.66 | 6 | 0.12 | - | - | 1 | - |
 | P2P_proto_shaft_plug | PETG | 0.16 | 4 | 100% | - | 0.03 | 0 | 0.01 | - | - | - | - |
 | P2_proto_main_shaft | PETG | 0.16 | 4 | 100% | - | 0.48 | 6 | 0.11 | - | - | - | - |
 | T10_header_flex | PLA | 0.2 | 2 | 10% | - | 0.92 | 13 | 0.26 | - | - | - | Low bed adhesion |

@@ -31,7 +31,7 @@
 //                    START short press -> soft stop -> READY
 //                    START long press (2 s) -> soft stop -> SLEEP
 //   SLEEP         -> motor off, LEDs off, START ring breathes; START wakes it
-//   FAULT         -> motor stopped and off, all LEDs blink a red code (below),
+//   FAULT         -> motor stopped and off, the START ring flashes a code (below),
 //                    START ring flashes; START clears the fault and re-homes
 //   SERVICE       -> hold START while switching on: LED test, homing + park
 //                    at cylinder 1 TDC for inspection; long press flips the
@@ -39,7 +39,7 @@
 //   BURN-IN       -> hold START while switching on with the knob at maximum,
 //                    or type "burnin 48" on the USB serial console
 //
-// Fault codes (number of red blinks)
+// Fault codes (number of START-ring flashes, then a pause)
 //   1  hall magnet not found while homing (sensor, magnet or wiring)
 //   2  lost steps: magnet seen more than 8 deg away from where it should be
 //   3  no rotation: no magnet for 1.4 revolutions while running (jam / belt)
@@ -98,6 +98,7 @@ struct Settings {
   uint16_t autoSleepMin = geo::AUTO_SLEEP_MIN;   // 0 = never sleep
   uint32_t runMinutes = 0;         // service-hour counter
   uint32_t faults = 0;             // lifetime fault count
+  uint16_t runMa = geo::MOTOR_RUN_MA;   // motor run current, mA RMS ("current <mA>")
 } settings;
 
 void loadSettings() {
@@ -107,6 +108,8 @@ void loadSettings() {
   settings.autoSleepMin = prefs.getUShort("sleep", geo::AUTO_SLEEP_MIN);
   settings.runMinutes = prefs.getULong("runmin", 0);
   settings.faults = prefs.getULong("faults", 0);
+  settings.runMa = prefs.getUShort("runma", geo::MOTOR_RUN_MA);
+  if (settings.runMa < 200 || settings.runMa > 900) settings.runMa = geo::MOTOR_RUN_MA;
   prefs.end();
 }
 
@@ -117,6 +120,7 @@ void saveSettings() {
   prefs.putUShort("sleep", settings.autoSleepMin);
   prefs.putULong("runmin", settings.runMinutes);
   prefs.putULong("faults", settings.faults);
+  prefs.putUShort("runma", settings.runMa);
   prefs.end();
 }
 
@@ -227,7 +231,7 @@ bool configureDriver() {
       driver.mstep_reg_select(true);
       driver.microsteps(geo::MICROSTEPS);
       driver.intpol(true);              // 256-step interpolation: silky smooth
-      driver.rms_current(geo::MOTOR_RUN_MA, geo::MOTOR_HOLD_FRACTION);
+      driver.rms_current(settings.runMa, geo::MOTOR_HOLD_FRACTION);
       driver.iholddelay(8);
       driver.TPOWERDOWN(20);
       driver.en_spreadCycle(false);     // StealthChop: silent
@@ -313,6 +317,9 @@ void renderFaultCode(uint32_t now, uint8_t code) {
   bool lit = t < code * (on + off) && (t % (on + off)) < on;
   uint8_t v = lit ? (uint8_t)(geo::LED_MAX_BRIGHTNESS / 2) : 0;
   renderAll(v, 0, 0);
+  // The engine has no LED strips since D77, so the START ring carries the code:
+  // N flashes, pause, repeat (1.1.0). Before this the ring only flickered.
+  ringWrite(lit ? 1.0f : 0.0f);
 }
 
 // one cylinder after another in firing order, then red, green, blue
@@ -666,6 +673,7 @@ void handleCommand(String line) {
   if (cmd == "help") {
     Serial.println("status | run <rpm> | stop | sleep | wake | home | burnin <hours> | ledtest");
     Serial.println("dir (flip motor direction) | trim <deg> | autosleep <min, 0=off> | clear | version");
+    Serial.println("current <mA> (motor strength, 200-900; lower = gentler on the crank in a jam)");
   } else if (cmd == "status") {
     printStatus();
   } else if (cmd == "version") {
@@ -711,6 +719,21 @@ void handleCommand(String line) {
   } else if (cmd == "clear") {
     fault = F_NONE;
     startHoming(true);
+  } else if (cmd == "current") {
+    // Motor run current. The motor's stall torque at the crank is about 1 N m per amp
+    // (0.6 N m at 600 mA); the crank's printed joints are the weakest link in a jam, so
+    // set this to roughly 3x what the engine needs to turn (docs/STRESS_TEST.md).
+    int ma = arg.toInt();
+    if (arg.length() == 0) {
+      Serial.printf("motor current %u mA\n", settings.runMa);
+    } else if (ma >= 200 && ma <= 900) {
+      settings.runMa = (uint16_t)ma;
+      saveSettings();
+      if (driverConfigured) driver.rms_current(settings.runMa, geo::MOTOR_HOLD_FRACTION);
+      Serial.printf("motor current %u mA saved\n", settings.runMa);
+    } else {
+      Serial.println("current must be 200-900 mA");
+    }
   } else {
     Serial.println("unknown command - type help");
   }
@@ -1001,8 +1024,7 @@ void loop() {
         ringWrite(breathe(now, 6.0f, 0.0f, 0.25f));
         break;
       case Mode::Fault:
-        renderFaultCode(now, fault);
-        ringWrite(((now / 120) % 2) ? 1.0f : 0.0f);
+        renderFaultCode(now, fault);      // also flashes the code on the START ring
         break;
     }
   }

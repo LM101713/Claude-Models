@@ -4,7 +4,7 @@
 #pragma once
 #include <stdint.h>
 
-#define FW_VERSION "1.0.0"
+#define FW_VERSION "1.1.0"
 
 // --- TMC2209 stepper driver (BIGTREETECH TMC2209 V1.3, UART mode) ------------
 constexpr uint8_t PIN_STEP = 26;

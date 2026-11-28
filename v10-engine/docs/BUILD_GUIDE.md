@@ -84,7 +84,7 @@ Lay every printed part out on a towel and tick them off.
 | Dowel pin 3 x 20 (= wrist pin) | 4 | through each piston and its rod |
 | Rail, 3 x 60 mm rod | 4 | one per bank A cylinder |
 | M3 heat-set insert | 35 | see part D |
-| M3 x 8 socket screw | 38 | crank (14), end plates (12), bank (5), head (6), knob (1) |
+| M3 x 8 socket screw | 38 (+8 with the new pistons) | crank (14), end plates (12), bank (5), head (6), knob (1), wrist-pin locks (2 per new piston) |
 | Super glue | 1 tube | bushings |
 | Light oil (3-in-One) | a few drops | rails |
 
@@ -202,7 +202,10 @@ If glue got into a bushing and the pin sticks: soak the small end in acetone for
    hand** (not 1/8" = 3.17, too loose), holes empty, backing the bit out every few turns.
    The pin then slides through with no force.
 4. Centre it: about 12 mm in from each side of the piston.
-4b. Lock the pin in the piston: one tiny drop of super glue (toothpick) where the pin meets
+4a. **Pistons with 2 small holes under the pin bosses (printed after 2026-11-28):** screw an
+    M3 x 8 up into each hole from the open bottom of the piston until its head sits in the
+    recess. Snug only. The two screws trap the pin; skip the glue step.
+4b. Older pistons (no screw holes): one tiny drop of super glue (toothpick) where the pin meets
     the **outer end of each piston boss**. No glue near the rod. Swing the rod while it sets;
     it must swing freely and the pin must not slide.
 5. Write the cylinder number **inside the piston skirt** with the marker: **2, 4, 6, 8**.

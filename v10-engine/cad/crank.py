@@ -279,7 +279,7 @@ def main_shaft(journal_l=None):
     return safe_clean(part)
 
 
-def proto_shaft(journal_l=None):
+def proto_shaft(journal_l=None, steel_core=False):
     """Printed stand-in for a main shaft (P2 / P2F). Same as main_shaft() except the
     spigot: it becomes a blind socket for the loose plug P2P, so the flange's seating
     face lies flat on the bed and the part prints with no supports (the integral
@@ -289,6 +289,10 @@ def proto_shaft(journal_l=None):
     # snug socket (hole compensation only, no slip allowance): the plug stays with the shaft and
     # works as its spigot, so the centring still goes through ONE slip fit (plug in the web)
     s = s.cut(cyl_x(C.hole(C.SHAFT_SPIGOT_D) / 2, -C.SHAFT_SPIGOT_L, C.PROTO_PLUG_IN_SHAFT))
+    if steel_core:
+        # 3 mm steel rod (a spare 3 x 60 rail) glued down the centre: the printed shaft stands on
+        # its flange, so belt tension bends it ACROSS its layers; the rod carries that (D98)
+        s = s.cut(cyl_x(C.hole(C.RAIL_DIA + 0.1) / 2, C.PROTO_PLUG_IN_SHAFT - 0.01, 400.0))
     return safe_clean(s)
 
 

@@ -86,7 +86,7 @@ stainless screws, ground stainless rails).
 | Bronze bushing | rod small ends + piston lugs | 3 x 5 x 4, oil-impregnated | 24 | 1,320 | proven (glued) |
 | Wrist pin | pin joining piston and rod | 3 x 20 dowel, stainless, m6 | 8 | 440 | proven (ream + lock) |
 | Heat-set insert | brass threads melted into the plastic | M3, Ruthex (for a 4.05 mm hole) | 74 | 4,070 | proven (generic inserts) |
-| Screw | the only screw size in the engine | M3 x 8 socket head, A2 stainless | 86 | 4,730 | proven |
+| Screw | the only screw size in the engine | M3 x 8 socket head, A2 stainless | 102 (86 + 16 wrist-pin locks, D97) | 5,610 | proven |
 | Magnet | holds the covers on, and the crank-position magnet | 6 x 3 mm N52 disc | 44 | 2,420 | not yet |
 | GT2 pulley 60T | big belt pulley on the crank | 60 teeth, 8 mm bore, 6 mm belt | 1 | 51 | in hand |
 | GT2 pulley 20T | small pulley on the motor | 20 teeth, 5 mm bore | 1 | 51 | fitted |
@@ -154,4 +154,5 @@ is plugging in modules and wires.
 - **Controller is the custom PCB** (D90), not a perfboard (E13).
 - **Name plate is not numbered** (your call), and it is brass on the walnut base.
 - **Crankpin has no offset journal** (straight pin, split angle 0).
-- **Insert hole is 4.05 mm** (T2, D87), and pistons get reamed and glue-locked (D91).
+- **Insert hole is 4.05 mm** (T2, D87); pistons get reamed (D91) and their pins are held by 2 lock screws each (D97).
+- **Stress test (docs/STRESS_TEST.md):** motor current 400 mA (D99); crankpin flat goes to 1.5 mm deep in revision 2.

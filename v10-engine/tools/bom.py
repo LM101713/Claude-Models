@@ -40,6 +40,7 @@ def hardware_counts_v8():
         "heads -> banks (head screws)": 2 * nb * len(C.HEAD_SCREW_Y),
         "header flange plates -> heads": 2 * 2,
         "crankpin ends (into the steel pins)": 2 * C.N_THROWS,
+        "wrist-pin locks (2 per piston, D97)": 2 * C.N_CYL if getattr(C, "PISTON_PIN_LOCK", None) else 0,
         "main shaft flanges -> end webs": 2 * len(C.SHAFT_FLANGE_BOLT_ANGLES),
         "pan skin -> crankcase": len(C.PAN_SCREWS),
         "pan floor panel (captive)": n_panel,

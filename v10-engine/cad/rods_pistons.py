@@ -77,6 +77,13 @@ def piston():
     for s_ in (-1, 1):
         lo, hi = sorted((s_ * (C.ROD_BODY_W / 2 + C.PISTON_BOSS_GAP), s_ * (rp + 0.5)))
         body = body.cut(crush_x(C.WRIST_PIN["d"], lo, hi, 0, 0, "pin_3", entry="both", phase=90.0))
+    # wrist-pin lock screws: self-tap pilot up through each boss, across the pin bore
+    pl = getattr(C, "PISTON_PIN_LOCK", None)
+    if pl:
+        xs = C.WRIST_PIN["l"] / 2 + pl["float_each"] + 1.5          # screw axis: its side touches the float gap
+        for s_ in (-1, 1):
+            body = body.cut(cyl_z(C.M3_TAP / 2, pl["seat_z"] - 0.01, pl["seat_z"] + pl["screw_l"] + 0.5, s_ * xs, 0))
+            body = body.cut(cyl_z(pl["cbore_d"] / 2, bot - 1.0, pl["seat_z"], s_ * xs, 0))
     # crown: 45 deg top chamfer, 2 cosmetic ring grooves, 4 valve reliefs
     keep = cq.Solid.makeCone(rp, rp - 1.6, 1.6, cq.Vector(0, 0, top - 0.6), cq.Vector(0, 0, 1))
     body = body.cut(cyl_z(rp + 1.0, top - 0.6, top + 1.0).cut(keep))

@@ -32,7 +32,7 @@ constexpr float RPM_HOMING = 15.0f;
 constexpr float ACCEL_RPM_S = 15.0f;
 constexpr uint32_t AUTO_IDLE_MIN = 5;
 constexpr uint32_t AUTO_SLEEP_MIN = 15;
-constexpr uint16_t MOTOR_RUN_MA = 600;
+constexpr uint16_t MOTOR_RUN_MA = 400;
 constexpr float MOTOR_HOLD_FRACTION = 0.35f;
 // the hall magnet passes the sensor this many steps after cylinder 1 firing TDC
 // (crank angle 90.0 deg: magnet in the rear end web)

@@ -155,6 +155,13 @@ PISTON_PIN_TO_CROWN = 12.0     # compression height
 PISTON_PIN_TO_SKIRT = 7.0
 PISTON_CROWN_T = 3.0
 PISTON_WALL_T = 2.0
+# Wrist-pin lock (2026-11-28, D97): one M3 x 8 on each side, screwed up from the skirt opening
+# into the boss, crossing the pin bore just outboard of the pin end. The reamed pin bore is a
+# slip fit, so without it the 20 mm pin could walk ~12 mm to the bore wall (engine #1).
+PISTON_PIN_LOCK = dict(float_each=0.3,      # axial play left between the pin end and each screw
+                       cbore_d=6.2,         # head recess (M3 socket head 5.5)
+                       seat_z=-3.5,         # head seat: 1 mm into the boss, head stays 0.5 mm inside the skirt
+                       screw_l=8.0)
 # PISTON_BOSS_GAP: see fits.py
                                # crank's axial position (CRANK_DX) + print-length tolerance of the crank
 VALVE_RELIEF_D = 14.0
@@ -337,7 +344,9 @@ HOMING_RPM = 15.0              # first turn that finds the hall magnet and parks
 CRANK_ACCEL_RPM_S = 15.0       # soft start / soft stop ramp (crank RPM per second)
 AUTO_IDLE_MIN = 5              # no interaction for this long -> drop to idle
 AUTO_SLEEP_MIN = 15            # ... and for this long -> soft stop and sleep
-MOTOR_RUN_MA = 600             # RMS run current (17HS4401 is rated 1700 mA): cool motor
+MOTOR_RUN_MA = 400            # RMS. Was 600: the stress test (docs/STRESS_TEST.md C1, C2) shows a jam at 600 mA
+                              # overloads the crank's printed joints; 400 mA is still ~8x the expected drag.
+                              # Tune per engine on the console: current <mA> (D99)
 MOTOR_HOLD_FRACTION = 0.35     # holding current while stopped
 HALL_PULSE_DEG = (2.0, 90.0)   # plausible magnet pulse width; outside -> ignored
 SYNC_CORRECT_DEG = 3.0         # hall-vs-step-count error corrected silently below this

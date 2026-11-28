@@ -1192,11 +1192,28 @@ def s47_beam_in_case():
     return s
 
 
+def s48_piston_pin_lock():
+    """Wrist-pin lock screws (D97). Piston shown as printed: crown down, open skirt up."""
+    s = _ins_step("48_piston_pin_lock")
+    s.add("print:10_piston", "dark")
+    pl = C.PISTON_PIN_LOCK
+    xs = C.WRIST_PIN["l"] / 2 + pl["float_each"] + 1.5
+    tip_z = -pl["seat_z"] - pl["screw_l"]                 # print frame: z = -z(piston)
+    s.screw((xs, 0, tip_z), (0, 0, -1), 0.0)             # one in place
+    s.screw((-xs, 0, tip_z), (0, 0, -1), 14.0)           # one on its way in
+    s.label("M3 x 8 screw, up through\nthe open bottom of the piston,\ninto the small hole under\neach pin boss", Vector((-xs, 0, tip_z + pl["screw_l"] + 14.0)))
+    s.label("In place: head sits in its\nrecess. Snug, no force", Vector((xs, 0, -pl["seat_z"] + 2.0)))
+    s.label("The wrist pin is trapped\nbetween the two screws\nand cannot slide out", Vector((0.0, 0.0, 0.0)))
+    s.label("Piston upside down:\ncrown on the table", Vector((0.0, C.PISTON_DIA / 2, -C.PISTON_PIN_TO_CROWN + 2.0)))
+    s.cam = (0.55, -1.0, 1.0)
+    return s
+
+
 STEPS = [s00_parts, s01_inserts_case, s02_inserts_bank, s03_inserts_web, s04_rod, s05_piston, s06_piston_on_rod,
          s07_pin_loading, s08_crank_exploded, s09_joint, s10_crank_done, s11_into_case, s12_beam, s13_end_plates,
          s14_bank, s15_rails, s16_head, s17_done, s18_shaft_plug, s19_bank_b, s20_all_eight,
          s30_crankcase_under, s31_beam_faces, s32_bank_under, s33_head_under, s34_segment_faces, s35_end_web_faces, s36_small_parts, s37_hardware,
-         s40_ins_case_end, s41_ins_case_top, s42_ins_beam_side, s43_ins_beam_end, s44_ins_bank, s45_ins_web, s46_ins_knob, s47_beam_in_case]
+         s40_ins_case_end, s41_ins_case_top, s42_ins_beam_side, s43_ins_beam_end, s44_ins_bank, s45_ins_web, s46_ins_knob, s47_beam_in_case, s48_piston_pin_lock]
 
 
 def main():
