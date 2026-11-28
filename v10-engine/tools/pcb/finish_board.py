@@ -3,8 +3,10 @@ pcb/v8_controller.kicad_pcb. Run by tools/pcb/build_pcb.sh."""
 import os
 import pcbnew
 
+from rev import pcb_dir
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PCB = os.path.join(ROOT, "pcb")
+PCB = pcb_dir(ROOT)
 MM = pcbnew.FromMM
 OX, OY, W, H = 100.0, 100.0, 90.0, 70.0
 

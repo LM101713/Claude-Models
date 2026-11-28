@@ -64,10 +64,10 @@ def firmware_pins():
     return {m.group(1): int(m.group(2)) for m in re.finditer(r"constexpr uint8_t (PIN_\w+) = (\d+);", src)}
 
 
-def pcb_check():
-    """Firmware pin numbers against the nets of the routed board."""
+def pcb_check(rev="A"):
+    """Firmware pin numbers against the nets of the routed board (rev A: pcb/, rev B: pcb/revB/)."""
     rows = []
-    path = os.path.join(ROOT, "pcb", "board_stats.json")
+    path = os.path.join(ROOT, "pcb", "board_stats.json") if rev == "A" else os.path.join(ROOT, "pcb", "rev" + rev, "board_stats.json")
     if not os.path.exists(path):
         return [("board data", False, "pcb/board_stats.json missing: run /usr/bin/python3 tools/pcb/board_stats.py")]
     pads = json.load(open(path))["pad_nets"]
@@ -99,6 +99,13 @@ def pcb_check():
              ("J3-1", "V3"), ("J3-2", "GND"), ("J3-3", "HALL"), ("R6-1", "V3"), ("R6-2", "HALL"), ("C4-1", "HALL"),
              ("J6-1", "V3"), ("J6-2", "KNOB"), ("J6-3", "GND"), ("J7-1", "START"), ("J7-2", "GND"), ("J7-3", "V12"), ("J7-4", "RING_K"),
              ("Q1-1", "GND"), ("Q1-2", "Q1_BASE"), ("Q1-3", "RING_K"), ("R3-1", "V3"), ("R3-2", "DRV_EN"), ("R1-1", "UART_TX"), ("R1-2", "TMC_UART")]
+    if rev == "B":      # plug-in regulator, protection parts at the three signal plugs, body ground, test pads
+        chain = [c for c in chain if c[0] not in ("U2-1", "U2-3", "J3-3", "R6-2", "C4-1", "J6-2", "J7-1")]
+        chain += [("U2-1", None), ("U2-2", "V12"), ("U2-3", "GND"), ("U2-4", "GND"), ("U2-5", "V5"),
+                  ("J3-3", "HALL_IN"), ("R6-2", "HALL_IN"), ("C4-1", "HALL_IN"), ("C4-2", "GND"), ("R10-2", "HALL_IN"), ("R10-1", "HALL"),
+                  ("J6-2", "KNOB_IN"), ("C5-1", "KNOB_IN"), ("C5-2", "GND"), ("R11-2", "KNOB_IN"), ("R11-1", "KNOB"),
+                  ("J7-1", "START_IN"), ("C6-1", "START_IN"), ("C6-2", "GND"), ("R9-1", "START_IN"), ("R9-2", "START"),
+                  ("J8-1", "GND"), ("J8-2", "GND"), ("TP-1", "V12"), ("TP-2", "V5"), ("TP-3", "V3"), ("TP-4", "GND")]
     bad = [f"{k} is on {pads.get(k)}, expected {v}" for k, v in chain if pads.get(k) != v]
     rows.append((f"power chain, connectors and support parts ({len(chain)} pads)", not bad, "all on the right nets" if not bad else "; ".join(bad)))
     return rows
@@ -180,7 +187,14 @@ def plot_trace(path, out_png, title, t0=None, t1=None, jam=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--burnin48", action="store_true")
+    ap.add_argument("--board-check", metavar="REV", help="only check the firmware pins against this board revision (A or B) and exit")
     a = ap.parse_args()
+    if a.board_check:
+        rows = pcb_check(a.board_check.upper())
+        for name, ok, detail in rows:
+            print("PASS" if ok else "FAIL", "|", name, "|", detail)
+        print(f"rev {a.board_check.upper()}: {sum(1 for r in rows if r[1])} of {len(rows)} checks pass")
+        sys.exit(0 if all(r[1] for r in rows) else 1)
     os.makedirs(IMG, exist_ok=True)
     board = pcb_check()
     with tempfile.TemporaryDirectory() as tmp:

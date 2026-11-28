@@ -19,7 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 from skin import bpyutil as U, materials as M, studio as S  # noqa: E402
 
-PCB = os.path.join(ROOT, "pcb")
+sys.path.insert(0, HERE)
+from rev import pcb_dir  # noqa: E402
+
+PCB = pcb_dir(ROOT)
 IMG = os.path.join(PCB, "img")
 LAYERS = sys.argv[-1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[-1]) else os.path.join(PCB, "layers")
 W, H = 90.0, 70.0

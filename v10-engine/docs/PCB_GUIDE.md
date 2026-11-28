@@ -10,7 +10,7 @@ before an order of 50.
 *3D preview. The parts are simple stand-in shapes of the right size and position (KiCad's
 3D part models are not installed in the build environment).*
 
-**Rev B list** (found by the stress test, `docs/STRESS_TEST.md` E10, E13, E15, E16): 1 k + 100 nF on the START line, C1 next to the driver, a plug-in footprint for the regulator (EN, VIN, GND, GND, OUT), a 'power off first' label at the motor plug. Rev A works without them.
+**Rev B list** (found by the stress test, `docs/STRESS_TEST.md` E10, E13, E15, E16): 1 k + 100 nF on the START line, C1 next to the driver, a plug-in footprint for the regulator (EN, VIN, GND, GND, OUT), a 'power off first' label at the motor plug. Rev A works without them. **The rev B draft is drawn: `docs/PCB_REV_B.md`** (not ordered; it waits for engine #1).
 
 ## What it is
 

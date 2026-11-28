@@ -32,6 +32,11 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
 - [x] 6 x 3 mm magnets: in hand (bought 2026-11). One goes in the rear end web pocket before Test 3.
 
+## Controller board rev B (after engine #1 runs)
+
+- [ ] Print `pcb/revB/revB_paper_test_1to1.pdf` at 100 % and hold the real regulator over its 5 holes (`docs/PCB_REV_B.md`).
+- [ ] Write down anything odd about rev A during soldering and the first power-up: it gets fixed in rev B.
+
 ## Paperwork (Claude)
 
 - [x] `docs/BOM.md` brought up to date (no LED strip, level shifter or perfboard; D24V25F5; unlit rocker;

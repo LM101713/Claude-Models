@@ -6,9 +6,11 @@ import sys
 
 import pcbnew
 
+from rev import pcb_dir
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-path = os.path.join(ROOT, "pcb", "v8_controller.kicad_pcb")
-rep = os.path.join(ROOT, "pcb", "drc_report.txt")
+path = os.path.join(pcb_dir(ROOT), "v8_controller.kicad_pcb")
+rep = os.path.join(pcb_dir(ROOT), "drc_report.txt")
 board = pcbnew.LoadBoard(path)
 pcbnew.WriteDRCReport(board, rep, pcbnew.EDA_UNITS_MILLIMETRES, True)
 txt = open(rep).read()

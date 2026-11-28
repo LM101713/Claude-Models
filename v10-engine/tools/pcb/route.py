@@ -15,8 +15,10 @@ import sys
 import numpy as np
 import pcbnew
 
+from rev import pcb_dir
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PCB = os.path.join(ROOT, "pcb")
+PCB = pcb_dir(ROOT)
 OX, OY, W, H = 100.0, 100.0, 90.0, 70.0
 G = 0.25                                   # grid pitch (mm)
 CLR = 0.25                                 # copper clearance (mm)

@@ -1,0 +1,201 @@
+{
+ "nets": {
+  "V3": {
+   "min_w": 0.4,
+   "length": 168.9
+  },
+  "KNOB": {
+   "min_w": 0.4,
+   "length": 74.6
+  },
+  "HALL": {
+   "min_w": 0.4,
+   "length": 66.6
+  },
+  "DRV_EN": {
+   "min_w": 0.4,
+   "length": 77.1
+  },
+  "STEP": {
+   "min_w": 0.4,
+   "length": 50.4
+  },
+  "DIR": {
+   "min_w": 0.4,
+   "length": 55.4
+  },
+  "START": {
+   "min_w": 0.4,
+   "length": 64.5
+  },
+  "GND": {
+   "min_w": 0.7,
+   "length": 288.1
+  },
+  "RING_PWM": {
+   "min_w": 0.4,
+   "length": 67.7
+  },
+  "V5_MCU": {
+   "min_w": 0.7,
+   "length": 38.4
+  },
+  "UART_TX": {
+   "min_w": 0.4,
+   "length": 19.9
+  },
+  "TMC_UART": {
+   "min_w": 0.4,
+   "length": 52.1
+  },
+  "V12": {
+   "min_w": 0.8,
+   "length": 96.3
+  },
+  "MOT_A2": {
+   "min_w": 0.6,
+   "length": 20.2
+  },
+  "MOT_A1": {
+   "min_w": 0.6,
+   "length": 18.8
+  },
+  "MOT_B1": {
+   "min_w": 0.6,
+   "length": 14.0
+  },
+  "MOT_B2": {
+   "min_w": 0.6,
+   "length": 10.5
+  },
+  "V5": {
+   "min_w": 0.7,
+   "length": 97.2
+  },
+  "12V_IN": {
+   "min_w": 0.8,
+   "length": 12.5
+  },
+  "HALL_IN": {
+   "min_w": 0.4,
+   "length": 28.2
+  },
+  "KNOB_IN": {
+   "min_w": 0.4,
+   "length": 18.7
+  },
+  "START_IN": {
+   "min_w": 0.4,
+   "length": 33.6
+  },
+  "RING_K": {
+   "min_w": 0.4,
+   "length": 10.9
+  },
+  "12V_F": {
+   "min_w": 0.8,
+   "length": 17.5
+  },
+  "Q1_BASE": {
+   "min_w": 0.4,
+   "length": 20.3
+  }
+ },
+ "c1_to_vm_mm": 7.8,
+ "pad_nets": {
+  "C1-1": "V12",
+  "C1-2": "GND",
+  "C2-1": "V5",
+  "C2-2": "GND",
+  "C3-1": "V5",
+  "C3-2": "GND",
+  "C4-1": "HALL_IN",
+  "C4-2": "GND",
+  "C5-1": "KNOB_IN",
+  "C5-2": "GND",
+  "C6-1": "START_IN",
+  "C6-2": "GND",
+  "D1-1": "V12",
+  "D1-2": "12V_F",
+  "D2-1": "V12",
+  "D2-2": "GND",
+  "D3-1": "V5_MCU",
+  "D3-2": "V5",
+  "F1-1": "12V_IN",
+  "F1-2": "12V_F",
+  "J1-1": "12V_IN",
+  "J1-2": "GND",
+  "J2-1": "MOT_A1",
+  "J2-2": "MOT_A2",
+  "J2-3": "MOT_B1",
+  "J2-4": "MOT_B2",
+  "J3-1": "V3",
+  "J3-2": "GND",
+  "J3-3": "HALL_IN",
+  "J6-1": "V3",
+  "J6-2": "KNOB_IN",
+  "J6-3": "GND",
+  "J7-1": "START_IN",
+  "J7-2": "GND",
+  "J7-3": "V12",
+  "J7-4": "RING_K",
+  "J8-1": "GND",
+  "J8-2": "GND",
+  "Q1-1": "GND",
+  "Q1-2": "Q1_BASE",
+  "Q1-3": "RING_K",
+  "R1-1": "UART_TX",
+  "R1-2": "TMC_UART",
+  "R10-1": "HALL",
+  "R10-2": "HALL_IN",
+  "R11-1": "KNOB",
+  "R11-2": "KNOB_IN",
+  "R3-1": "V3",
+  "R3-2": "DRV_EN",
+  "R6-1": "V3",
+  "R6-2": "HALL_IN",
+  "R7-1": "RING_PWM",
+  "R7-2": "Q1_BASE",
+  "R8-1": "Q1_BASE",
+  "R8-2": "GND",
+  "R9-1": "START_IN",
+  "R9-2": "START",
+  "TP-1": "V12",
+  "TP-2": "V5",
+  "TP-3": "V3",
+  "TP-4": "GND",
+  "U1-1": "V3",
+  "U1-10": "STEP",
+  "U1-11": "DIR",
+  "U1-12": "START",
+  "U1-14": "GND",
+  "U1-15": "RING_PWM",
+  "U1-19": "V5_MCU",
+  "U1-7": "KNOB",
+  "U1-8": "HALL",
+  "U1-9": "DRV_EN",
+  "U1B-20": "GND",
+  "U1B-22": "UART_TX",
+  "U1B-25": "TMC_UART",
+  "U1B-26": "GND",
+  "U2-2": "V12",
+  "U2-3": "GND",
+  "U2-4": "GND",
+  "U2-5": "V5",
+  "U3-1": "DRV_EN",
+  "U3-2": "GND",
+  "U3-3": "GND",
+  "U3-4": "TMC_UART",
+  "U3-6": "GND",
+  "U3-7": "STEP",
+  "U3-8": "DIR",
+  "U3B-10": "GND",
+  "U3B-11": "MOT_A2",
+  "U3B-12": "MOT_A1",
+  "U3B-13": "MOT_B1",
+  "U3B-14": "MOT_B2",
+  "U3B-15": "V3",
+  "U3B-16": "GND",
+  "U3B-9": "V12"
+ }
+}

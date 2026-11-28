@@ -9,8 +9,10 @@ import os
 
 import pcbnew
 
+from rev import pcb_dir
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-b = pcbnew.LoadBoard(os.path.join(ROOT, "pcb", "v8_controller.kicad_pcb"))
+b = pcbnew.LoadBoard(os.path.join(pcb_dir(ROOT), "v8_controller.kicad_pcb"))
 nets = {}
 for t in b.GetTracks():
     if t.GetClass() != "PCB_TRACK":
@@ -34,6 +36,6 @@ vm = [(x, y) for (r, _), (x, y, n) in pads.items() if r in ("U3", "U3B") and n =
 dist = round(math.dist(c1[0], vm[0]), 1) if c1 and vm else None
 out = dict(nets=nets, c1_to_vm_mm=dist,
            pad_nets={f"{r}-{k}": n for (r, k), (_, _, n) in sorted(pads.items()) if n})
-json.dump(out, open(os.path.join(ROOT, "pcb", "board_stats.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(pcb_dir(ROOT), "board_stats.json"), "w"), indent=1)
 print("nets:", {k: v for k, v in nets.items()})
 print("C1 -> TMC VM straight-line:", dist, "mm")
