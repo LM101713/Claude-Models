@@ -2,6 +2,30 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Odd Layer EL-01 EdgeLock
+
+[![EdgeLock EL-01](edgelock/renders/01_hero.png)](edgelock/)
+
+A **cable dock that clamps onto any desk, nightstand or shelf edge from 12 to 45 mm thick**, with
+no screws, tape or magnets. It holds four charging cables (Ø 3.6–6.0 mm seats), so a plug can't
+slide off the edge and fall behind the furniture.
+- **The lock:** a self-locking sliding jaw. Push it up under the desk and it stays; pulling on
+  the dock only tightens it; press its tab to release. It locks whenever friction μ ≥ 0.16.
+- **The print:** two parts on one plate, no supports, about 28 g and about 1 hour.
+- **The generator:** a parametric script (manifold3d) that also runs 22 automated checks. They
+  cover the lock / fit / release statics, an interference sweep from 10 to 46 mm, a
+  printer-variation tolerance check, a layer-by-layer overhang scan, the capture snap, the cable
+  seats, a re-read of every export and a PrusaSlicer slice check. It also renders the listing
+  images.
+
+CAD-validated only: not yet printed. The product was picked by a MakerWorld market study
+([`product-study-2026-11/RESEARCH.md`](product-study-2026-11/RESEARCH.md)).
+
+- Generator: [`edgelock/edgelock.py`](edgelock/edgelock.py) + [`edgelock/el/`](edgelock/el)
+- Print settings, use and how it works: [`edgelock/README.md`](edgelock/README.md)
+- Validation report: [`edgelock/models/EL01_validation_report.md`](edgelock/models/EL01_validation_report.md)
+- Print files: [`edgelock/models/`](edgelock/models/) · first-print test plan: [`edgelock/TEST_ON_H2C.md`](edgelock/TEST_ON_H2C.md) · listing kit: [`edgelock/MAKERWORLD_LISTING.md`](edgelock/MAKERWORLD_LISTING.md)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)

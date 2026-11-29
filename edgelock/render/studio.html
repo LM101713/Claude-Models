@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>EdgeLock Studio</title>
+<style>
+html,body{margin:0;overflow:hidden;font-family:"Inter","DejaVu Sans",sans-serif}
+canvas{display:block}
+#title{position:absolute;left:52px;top:40px;color:#16181c}
+#title .t1{font-size:40px;font-weight:800;letter-spacing:5px}
+#title .t1 b{color:#ff6a13}
+#title .t2{font-size:19px;font-weight:600;color:#5b6270;margin-top:8px;letter-spacing:1.5px}
+#title.dark{color:#fff}#title.dark .t2{color:#a6adba}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.lab{position:absolute;font-weight:700;font-size:21px;white-space:nowrap;color:#1d2026;
+     background:rgba(255,255,255,.86);padding:5px 11px;border-radius:7px;transform:translate(-50%,-50%)}
+.lab.o{color:#fff;background:#ff6a13}
+.lab.d{color:#fff;background:rgba(22,24,28,.88)}
+#foot{position:absolute;right:46px;bottom:34px;font-size:17px;font-weight:700;letter-spacing:3px;color:#8a909c}
+</style>
+<script type="importmap">
+{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="title"><div class="t1">EDGE<b>LOCK</b></div><div class="t2" id="sub"></div></div>
+<div id="foot">ODD LAYER · EL-01</div>
+<svg id="ov"></svg>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get("w") || 1600), H = +(q.get("h") || 1200);
+const dark = q.get("dark") === "1";
+document.getElementById("sub").textContent = q.get("sub") || "";
+if (q.get("title") === "0") document.getElementById("title").style.display = "none";
+if (q.get("foot") === "0") document.getElementById("foot").style.display = "none";
+if (dark) document.getElementById("title").classList.add("dark");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = +(q.get("exp") || 1.0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const bg = q.get("bg") || (dark ? "#17191d" : "#eceae6");
+scene.background = new THREE.Color(bg);
+
+// procedural wood texture (desk tops)
+function woodTex(light) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 512;
+  const g = c.getContext("2d");
+  const base = light ? [214, 186, 148] : [120, 86, 58];
+  g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 260; i++) {
+    const y = Math.random() * 512, a = 0.04 + Math.random() * 0.09, w = 1 + Math.random() * 3;
+    g.strokeStyle = `rgba(${light ? "120,84,48" : "40,24,12"},${a})`; g.lineWidth = w;
+    g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= 1024; x += 32) g.lineTo(x, y + Math.sin(x / 90 + i) * 4 + Math.sin(x / 23 + i * 3) * 1.2);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+// fine horizontal layer lines for printed parts
+function layerTex(col, pitch) {
+  const c = document.createElement("canvas"); c.width = 8; c.height = 256;
+  const g = c.getContext("2d"); g.fillStyle = col; g.fillRect(0, 0, 8, 256);
+  for (let y = 0; y < 256; y += pitch) { g.fillStyle = "rgba(0,0,0,0.10)"; g.fillRect(0, y, 8, 1); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const M = {
+  body: new THREE.MeshPhysicalMaterial({ color: "#2c2f35", roughness: 0.62, clearcoat: 0.15, clearcoatRoughness: 0.6, sheen: 0.25, sheenColor: new THREE.Color("#555a66") }),
+  jaw: new THREE.MeshPhysicalMaterial({ color: "#ff6a13", roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
+  ghost: new THREE.MeshPhysicalMaterial({ color: "#2c2f35", roughness: 0.6, transparent: true, opacity: 0.18, depthWrite: false }),
+  desk: new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: woodTex(true), roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.35 }),
+  deskdark: new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: woodTex(false), roughness: 0.5, clearcoat: 0.3 }),
+  white: new THREE.MeshPhysicalMaterial({ color: "#f2f2f0", roughness: 0.45, sheen: 0.4 }),
+  black: new THREE.MeshPhysicalMaterial({ color: "#1c1d20", roughness: 0.42 }),
+  steel: new THREE.MeshPhysicalMaterial({ color: "#c9ccd1", roughness: 0.25, metalness: 0.9 }),
+  plate: new THREE.MeshPhysicalMaterial({ color: "#3a3d44", roughness: 0.35, metalness: 0.5 }),
+  phone: new THREE.MeshPhysicalMaterial({ color: "#101114", roughness: 0.2, clearcoat: 1.0 }),
+  cutb: new THREE.MeshStandardMaterial({ color: "#8d939e", roughness: 0.8, side: THREE.DoubleSide }),
+  cutj: new THREE.MeshStandardMaterial({ color: "#ffb27f", roughness: 0.8, side: THREE.DoubleSide }),
+  cutd: new THREE.MeshStandardMaterial({ color: "#d8c29c", roughness: 0.9, side: THREE.DoubleSide }),
+  mark: new THREE.MeshBasicMaterial({ color: "#ff6a13" }),
+};
+function pick(name) {
+  let best = "";
+  for (const k of Object.keys(M)) if (name.startsWith(k) && k.length > best.length) best = k;
+  return best ? M[best] : M.body;
+}
+
+const meta = await (await fetch(q.get("meta"))).json();
+const gltf = await new GLTFLoader().loadAsync(q.get("glb"));
+const root = gltf.scene;
+root.traverse(o => {
+  if (o.isMesh) {
+    const nm = o.name || (o.parent && o.parent.name) || "";
+    o.material = pick(nm);
+    o.castShadow = !nm.startsWith("ghost"); o.receiveShadow = true;
+    o.geometry.computeVertexNormals();
+  }
+});
+scene.add(root);
+
+// ground (shadow catcher)
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: dark ? 0.45 : 0.22 }));
+gnd.position.z = meta.ground ?? -200; gnd.receiveShadow = true; scene.add(gnd);
+
+const box = new THREE.Box3().setFromObject(root);
+const ctr = new THREE.Vector3(...(meta.target || box.getCenter(new THREE.Vector3()).toArray()));
+const key = new THREE.DirectionalLight("#fff6ea", 2.6);
+const kd = meta.key || [-0.6, -1.0, 1.4];
+key.position.set(ctr.x + kd[0] * 600, ctr.y + kd[1] * 600, ctr.z + kd[2] * 600);
+key.target.position.copy(ctr); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096);
+const sc = key.shadow.camera; const S = meta.shadow || 260;
+sc.left = -S; sc.right = S; sc.top = S; sc.bottom = -S; sc.near = 10; sc.far = 3000;
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.6; key.shadow.radius = 5;
+scene.add(key, key.target);
+const fill = new THREE.DirectionalLight("#dfe8ff", 0.9); fill.position.set(ctr.x + 500, ctr.y - 200, ctr.z + 200); scene.add(fill);
+const rim = new THREE.DirectionalLight("#ffffff", 1.2); rim.position.set(ctr.x + 200, ctr.y + 600, ctr.z + 300); scene.add(rim);
+scene.add(new THREE.HemisphereLight("#ffffff", "#b9b3aa", 0.35));
+
+const cam = meta.ortho
+  ? new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 10000)
+  : new THREE.PerspectiveCamera(meta.fov || 24, W / H, 1, 10000);
+const dir = new THREE.Vector3(...(meta.dir || [1, -1.3, 0.8])).normalize();
+const dist = meta.dist || 420;
+cam.position.copy(ctr).addScaledVector(dir, dist);
+cam.up.set(0, 0, 1); cam.lookAt(ctr);
+if (meta.ortho) { cam.zoom = meta.zoom || 4; cam.updateProjectionMatrix(); }
+renderer.render(scene, cam);
+
+// labels with leader lines
+const ov = document.getElementById("ov"); ov.setAttribute("width", W); ov.setAttribute("height", H);
+for (const L of (q.get("labels") === "0" ? [] : (meta.labels || []))) {
+  const p = new THREE.Vector3(...L.at).project(cam);
+  const px = (p.x + 1) / 2 * W, py = (1 - p.y) / 2 * H;
+  const tx = px + (L.dx || 0), ty = py + (L.dy || 0);
+  const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  ln.setAttribute("x1", px); ln.setAttribute("y1", py); ln.setAttribute("x2", tx); ln.setAttribute("y2", ty);
+  ln.setAttribute("stroke", L.cls === "o" ? "#ff6a13" : "#2b2f37"); ln.setAttribute("stroke-width", 2.4);
+  ov.appendChild(ln);
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("r", 5);
+  dot.setAttribute("fill", L.cls === "o" ? "#ff6a13" : "#2b2f37"); ov.appendChild(dot);
+  const d = document.createElement("div"); d.className = "lab " + (L.cls || "");
+  d.textContent = L.text; d.style.left = tx + "px"; d.style.top = ty + "px"; document.body.appendChild(d);
+}
+document.title = "done";
+</script>
+</body>
+</html>

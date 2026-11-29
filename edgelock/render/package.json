@@ -1,0 +1,10 @@
+{
+  "name": "edgelock-render",
+  "private": true,
+  "type": "module",
+  "description": "three.js render studio for Odd Layer EL-01 EdgeLock",
+  "dependencies": {
+    "playwright-core": "1.55.0",
+    "three": "0.170.0"
+  }
+}

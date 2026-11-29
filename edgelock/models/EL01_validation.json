@@ -1,0 +1,1120 @@
+{
+ "summary": {
+  "L_jam": 31.0,
+  "L_btn": 7.125,
+  "L_tab": 13.75,
+  "h": 10.0,
+  "mu_lock_min": 0.16129032258064516,
+  "z_top_out": 2.4,
+  "z_collar_bot": -7.6,
+  "jaw_width": 28.2,
+  "seats": [
+   [
+    -18.75,
+    3.6,
+    2.7
+   ],
+   [
+    -6.25,
+    4.4,
+    3.5000000000000004
+   ],
+   [
+    6.25,
+    5.2,
+    4.3
+   ],
+   [
+    18.75,
+    6.0,
+    5.1
+   ]
+  ]
+ },
+ "checks": [
+  {
+   "name": "body: valid closed manifold",
+   "ok": true,
+   "detail": "Error.NoError, 10254 triangles, genus 0, 23103 mm^3",
+   "data": {
+    "volume": 23102.59468127418,
+    "genus": 0
+   }
+  },
+  {
+   "name": "jaw: valid closed manifold",
+   "ok": true,
+   "detail": "Error.NoError, 16582 triangles, genus 1, 8395 mm^3",
+   "data": {
+    "volume": 8395.323136208179,
+    "genus": 1
+   }
+  },
+  {
+   "name": "Sliding fit never binds (printer-variation corners)",
+   "ok": true,
+   "detail": "x clearance 0.25-0.65 mm (total), y 0.55-1.10 mm; locking tilt 1.4-3.7 deg",
+   "data": {
+    "cx": [
+     0.25,
+     0.6500000000000004
+    ],
+    "cy": [
+     0.5499999999999972,
+     1.1000000000000014
+    ],
+    "tilt": [
+     1.4320961841646465,
+     3.7189939731580446
+    ]
+   }
+  },
+  {
+   "name": "Nominal locking tilt matches the clearance",
+   "ok": true,
+   "detail": "collar touches the spine at 2.88 deg (atan(2c/h) = 2.86 deg)",
+   "data": {
+    "tilt": 2.88326146453619
+   }
+  },
+  {
+   "name": "Ridge is the only thing touching the desk underside, at every locking tilt",
+   "ok": true,
+   "detail": "0.0 deg: contact at x=-27.00, everything else >= 2.26 mm lower; 2.9 deg: contact at x=-27.09, everything else >= 2.34 mm lower; 4.2 deg: contact at x=-26.91, everything else >= 1.72 mm lower",
+   "data": {
+    "rows": [
+     [
+      0.0,
+      "-27.0",
+      "2.2580664"
+     ],
+     [
+      2.88326146453619,
+      "-27.09154",
+      "2.3362327"
+     ],
+     [
+      4.218993973158044,
+      "-26.91107",
+      "1.724336"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Desk 10-46 mm: no interference (1 mm steps, square and locked)",
+   "ok": true,
+   "detail": "74 poses checked; all clear",
+   "data": {
+    "rows": [
+     [
+      10.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      11.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      11.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      12.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      12.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      13.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      13.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      14.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      14.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      15.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      15.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      16.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      16.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      17.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      17.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      18.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      18.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      19.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      19.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      20.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      20.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      21.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      21.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      22.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      22.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      23.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      23.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      24.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      24.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      25.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      25.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      26.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      26.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      27.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      27.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      28.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      28.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      29.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      29.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      30.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      30.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      31.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      31.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      32.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      32.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      33.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      33.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      34.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      34.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      35.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      35.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      36.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      36.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      37.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      37.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      38.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      38.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      39.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      39.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      40.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      40.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      41.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      41.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      42.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      42.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      43.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      43.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      44.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      44.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      45.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      45.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      46.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      46.0,
+      2.796763620600104,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Geometric thickness range covers the 12-45 mm rating",
+   "ok": true,
+   "detail": "the jaw can reach any top from 3.25 to 46.25 mm thick",
+   "data": {
+    "lo": 3.25,
+    "hi": 46.25
+   }
+  },
+  {
+   "name": "Jaw rests on the capture bump without interference",
+   "ok": true,
+   "detail": "interference 0.000 mm^3; bump reaches y=13.00, collar wall starts at y=11.50 (nominal catch 1.50 mm)",
+   "data": {
+    "clash": 0.0
+   }
+  },
+  {
+   "name": "Assembly: sliding the jaw on only meets the bump (tongue deflects into its slot)",
+   "ok": true,
+   "detail": "max tongue deflection needed 2.00 mm vs slot 2.40 mm; 0 contacts elsewhere",
+   "data": {
+    "need": 2.0
+   }
+  },
+  {
+   "name": "Plug stop: each throat is >= 1 mm narrower than the thinnest plug for that seat",
+   "ok": true,
+   "detail": "seat 1 (3.6 mm): throat 2.7, plug >= 4.6; seat 2 (4.4 mm): throat 3.5, plug >= 5.0; seat 3 (5.2 mm): throat 4.3, plug >= 5.6; seat 4 (6.0 mm): throat 5.1, plug >= 6.2",
+   "data": {
+    "rows": [
+     [
+      0,
+      3.6,
+      2.7
+     ],
+     [
+      1,
+      4.4,
+      3.5000000000000004
+     ],
+     [
+      2,
+      5.2,
+      4.3
+     ],
+     [
+      3,
+      6.0,
+      5.1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Seat walls and floor thick enough (>= 2 mm floor, >= 4 mm between seats)",
+   "ok": true,
+   "detail": "floor 2.4 mm; narrowest rib 6.9 mm",
+   "data": {}
+  },
+  {
+   "name": "Lock holds down to mu = 0.20 and pushing slides up to mu = 0.60",
+   "ok": true,
+   "detail": "locks for mu >= 0.167 (worst ridge friction); button push slides for mu < 0.666",
+   "data": {}
+  },
+  {
+   "name": "Strength: 150 N abuse pull stays below PLA strength",
+   "ok": true,
+   "detail": "arm 27.3, spine (tongue zone) 27.8, outer wall 35.5 MPa vs 45 MPa",
+   "data": {}
+  },
+  {
+   "name": "Capture snap: tongue strain and catch",
+   "ok": true,
+   "detail": "strain 1.28 % (limit 2.5 %); catch >= 0.95 mm",
+   "data": {}
+  },
+  {
+   "name": "body: prints without supports (layer-by-layer overhang scan)",
+   "ok": true,
+   "detail": "3 unsupported patches, 53.2 mm^2 in total; the widest is 0.95 mm (limit 2.0 mm); first at z=[0.3, 9.3]",
+   "data": {
+    "comps": [
+     {
+      "z": 0.3,
+      "area": 1.07,
+      "w": 8.5,
+      "h": 0.36
+     },
+     {
+      "z": 0.3,
+      "area": 1.07,
+      "w": 8.5,
+      "h": 0.36
+     },
+     {
+      "z": 9.3,
+      "area": 51.02,
+      "w": 0.95,
+      "h": 54.0
+     }
+    ],
+    "span": 0.95
+   }
+  },
+  {
+   "name": "body: fits every Bambu plate (A1 mini 180 mm and up), flat side down",
+   "ok": true,
+   "detail": "75.3 x 54.0 x 28.0 mm",
+   "data": {
+    "size": [
+     75.29999999701977,
+     54.0,
+     28.0
+    ]
+   }
+  },
+  {
+   "name": "body: first-layer contact area",
+   "ok": true,
+   "detail": "1576 mm^2 on the plate",
+   "data": {
+    "bed": 1576.424072498702
+   }
+  },
+  {
+   "name": "jaw: prints without supports (layer-by-layer overhang scan)",
+   "ok": true,
+   "detail": "1 unsupported patches, 87.3 mm^2 in total; the widest is 9.68 mm (limit 10.0 mm - the bridge over the bore); first at z=[25.7]",
+   "data": {
+    "comps": [
+     {
+      "z": 25.7,
+      "area": 87.26,
+      "w": 9.68,
+      "h": 14.84
+     }
+    ],
+    "span": 9.68
+   }
+  },
+  {
+   "name": "jaw: fits every Bambu plate (A1 mini 180 mm and up), flat side down",
+   "ok": true,
+   "detail": "52.5 x 16.2 x 28.2 mm",
+   "data": {
+    "size": [
+     52.45000000298023,
+     16.150000005960464,
+     28.199999999999996
+    ]
+   }
+  },
+  {
+   "name": "jaw: first-layer contact area",
+   "ok": true,
+   "detail": "363 mm^2 on the plate",
+   "data": {
+    "bed": 362.50159529889487
+   }
+  },
+  {
+   "name": "Exported STL/3MF re-read from disk: watertight, volumes match",
+   "ok": true,
+   "detail": "body 23102.6 mm^3 (10254 tris), jaw 8395.3 mm^3 (16582 tris), 3MF objects ['EL01 Body', 'EL01 Jaw']",
+   "data": {}
+  },
+  {
+   "name": "PrusaSlicer, supports OFF: body clean; jaw clean with a 3 mm brim",
+   "ok": true,
+   "detail": "EL01_A_Body.stl: 20.55 g, 45m 2s, 140 layers; EL01_B_Jaw.stl: 8.02 g, 19m 58s, 141 layers. Jaw without brim: PrusaSlicer advisory ['Low bed adhesion'] (28 mm tall on 363 mm^2); with a 3 mm brim: no warnings",
+   "data": {}
+  }
+ ],
+ "mech": {
+  "geometry": {
+   "h_lock": 10.0,
+   "h_push": 9.490911245970418,
+   "ridge_from_face": 27.0,
+   "L_from_centre": 31.0,
+   "x_button": -3.125,
+   "x_tab": 17.75
+  },
+  "mu_lock_min": {
+   "no ridge friction": 0.16129032258064516,
+   "ridge friction +0.3F": 0.1665548853675633,
+   "ridge friction -0.3F": 0.15640792551924854
+  },
+  "mu_push_slide_max": {
+   "button centre": 0.6660288593663451,
+   "button far edge": 0.4745455622985209
+  },
+  "mu_pull_down_slide_max": 0.7017543859649122,
+  "mu_self_drop_max": "0.5602261",
+  "by_mu": [
+   {
+    "mu": 0.2,
+    "locks": true,
+    "lock_margin": 1.2857142857142856,
+    "push_slides": true,
+    "preload_ratio": 0.5736607142857143,
+    "preload_N": 22.946428571428573,
+    "cocked": true,
+    "release_N": 3.5529953917050703,
+    "side_hold_N": 13.767857142857144
+   },
+   {
+    "mu": 0.3,
+    "locks": true,
+    "lock_margin": 2.1315789473684212,
+    "push_slides": true,
+    "preload_ratio": 0.4991258741258741,
+    "preload_N": 19.965034965034963,
+    "cocked": true,
+    "release_N": 9.408180860235653,
+    "side_hold_N": 11.979020979020978
+   },
+   {
+    "mu": 0.45,
+    "locks": true,
+    "lock_margin": 3.796875,
+    "push_slides": true,
+    "preload_ratio": 0.433047493403694,
+    "preload_N": 17.32189973614776,
+    "cocked": true,
+    "release_N": 13.857519788918209,
+    "side_hold_N": 10.393139841688656
+   },
+   {
+    "mu": 0.6,
+    "locks": true,
+    "lock_margin": 6.230769230769231,
+    "push_slides": true,
+    "preload_ratio": 0.3930084745762712,
+    "preload_N": 15.720338983050848,
+    "cocked": true,
+    "release_N": 16.135593220338983,
+    "side_hold_N": 9.432203389830509
+   }
+  ],
+  "F_pre_typ": 19.965034965034963,
+  "stress": {
+   "preload only": {
+    "arm": 3.202282424936409,
+    "spine": 2.6374264939605845,
+    "spine_tongue_zone": 3.2597406105130817,
+    "outer_wall": 4.1660717522158555,
+    "contact_N": 61.891608391608386,
+    "contact_line_load": 2.947219447219447
+   },
+   "service lift 50 N": {
+    "arm": 11.222008988262267,
+    "spine": 9.24254013032422,
+    "spine_tongue_zone": 11.423364206018698,
+    "outer_wall": 14.599491376854514,
+    "contact_N": 216.89160839160837,
+    "contact_line_load": 10.328171828171827
+   },
+   "abuse 150 N": {
+    "arm": 27.261462114913982,
+    "spine": 22.452767403051496,
+    "spine_tongue_zone": 27.75061139702994,
+    "outer_wall": 35.466330626131835,
+    "contact_N": 526.8916083916084,
+    "contact_line_load": 25.090076590076592
+   }
+  },
+  "snap": {
+   "tongue_len": 20.5,
+   "deflection": 2.0,
+   "slot": 2.4,
+   "strain": 0.012849494348602023,
+   "catch_overlap_min": 0.9499999999999993,
+   "catch_overlap_nom": 1.5
+  },
+  "seats": [
+   {
+    "i": 0,
+    "y": -18.75,
+    "d": 3.6,
+    "throat": 2.7,
+    "cable_lo": 3.0,
+    "cable_hi": 3.8000000000000003,
+    "plug_min": 4.6,
+    "plug_stop_margin": 1.8999999999999995,
+    "snap_squeeze_pct": 20.588235294117638
+   },
+   {
+    "i": 1,
+    "y": -6.25,
+    "d": 4.4,
+    "throat": 3.5000000000000004,
+    "cable_lo": 3.8000000000000003,
+    "cable_hi": 4.6000000000000005,
+    "plug_min": 5.0,
+    "plug_stop_margin": 1.4999999999999996,
+    "snap_squeeze_pct": 16.66666666666666
+   },
+   {
+    "i": 2,
+    "y": 6.25,
+    "d": 5.2,
+    "throat": 4.3,
+    "cable_lo": 4.6,
+    "cable_hi": 5.4,
+    "plug_min": 5.6,
+    "plug_stop_margin": 1.2999999999999998,
+    "snap_squeeze_pct": 14.000000000000004
+   },
+   {
+    "i": 3,
+    "y": 18.75,
+    "d": 6.0,
+    "throat": 5.1,
+    "cable_lo": 5.3999999999999995,
+    "cable_hi": 6.2,
+    "plug_min": 6.2,
+    "plug_stop_margin": 1.1000000000000005,
+    "snap_squeeze_pct": 12.068965517241383
+   }
+  ]
+ },
+ "slicer": [
+  {
+   "file": "EL01_A_Body.stl",
+   "ok": true,
+   "log": "10 => Processing triangulated mesh\n20 => Generating perimeters\n30 => Preparing infill\n45 => Making infill\n65 => Searching support spots\n69 => Alert if supports needed\n89 => Calculating overhanging perimeters\n88 => Generating skirt and brim\n90 => Exporting G-code to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_A_Body.gcode\nSlicing result exported to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_A_Body.gcode",
+   "grams": 20.55,
+   "metres": 6.89062,
+   "time": "45m 2s",
+   "layers": 140,
+   "warnings": []
+  },
+  {
+   "file": "EL01_B_Jaw.stl",
+   "ok": true,
+   "log": "10 => Processing triangulated mesh\n20 => Generating perimeters\n30 => Preparing infill\n45 => Making infill\n65 => Searching support spots\n69 => Alert if supports needed\nprint warning: Detected print stability issues:\n\nEL01_B_Jaw.stl\nLow bed adhesion\n\nConsider enabling supports.\nAlso consider enabling brim.\n89 => Calculating overhanging perimeters\n88 => Generating skirt and brim\n90 => Exporting G-code to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_B_Jaw.gcode\nSlicing result exported to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_B_Jaw.gcode",
+   "grams": 8.02,
+   "metres": 2.6899,
+   "time": "19m 58s",
+   "layers": 141,
+   "warnings": [
+    "print warning: Detected print stability issues:",
+    "Low bed adhesion",
+    "Consider enabling supports.",
+    "Also consider enabling brim."
+   ]
+  },
+  {
+   "file": "EL01_B_Jaw.stl (3 mm brim)",
+   "ok": true,
+   "log": "10 => Processing triangulated mesh\n20 => Generating perimeters\n30 => Preparing infill\n45 => Making infill\n65 => Searching support spots\n69 => Alert if supports needed\n89 => Calculating overhanging perimeters\n88 => Generating skirt and brim\n90 => Exporting G-code to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_B_Jaw.gcode\nSlicing result exported to /home/user/Claude-Models/edgelock/render/out/gcode/EL01_B_Jaw.gcode",
+   "grams": 8.12,
+   "metres": 2.72271,
+   "time": "20m 27s",
+   "layers": 141,
+   "warnings": []
+  }
+ ],
+ "reread": {
+  "body_stl": [
+   {
+    "name": "EL01_A_Body.stl",
+    "tris": 10254,
+    "watertight": true,
+    "volume": 23102.596389635084,
+    "bounds": [
+     [
+      -37.650001525878906,
+      -27.0,
+      0.0
+     ],
+     [
+      37.650001525878906,
+      27.0,
+      28.0
+     ]
+    ]
+   }
+  ],
+  "jaw_stl": [
+   {
+    "name": "EL01_B_Jaw.stl",
+    "tris": 16582,
+    "watertight": true,
+    "volume": 8395.323443699128,
+    "bounds": [
+     [
+      -26.225000381469727,
+      -8.074999809265137,
+      0.0
+     ],
+     [
+      26.225000381469727,
+      8.074999809265137,
+      28.200000762939453
+     ]
+    ]
+   }
+  ],
+  "plate_3mf": [
+   {
+    "name": "EL01 Body",
+    "tris": 10254,
+    "watertight": true,
+    "volume": 23102.598138946243,
+    "bounds": [
+     [
+      -67.875,
+      -27.0,
+      0.0
+     ],
+     [
+      7.425,
+      27.0,
+      28.0
+     ]
+    ]
+   },
+   {
+    "name": "EL01 Jaw",
+    "tris": 16582,
+    "watertight": true,
+    "volume": 8395.3328502748,
+    "bounds": [
+     [
+      15.425,
+      -8.075,
+      0.0
+     ],
+     [
+      67.875,
+      8.075,
+      28.2
+     ]
+    ]
+   }
+  ],
+  "assembly_stl": [
+   {
+    "name": "EL01_Assembly_on_25mm_desk.stl",
+    "tris": 26836,
+    "watertight": true,
+    "volume": 31497.917445298644,
+    "bounds": [
+     [
+      -30.5,
+      -27.0,
+      -64.30000305175781
+     ],
+     [
+      21.950000762939453,
+      27.0,
+      11.0
+     ]
+    ]
+   }
+  ]
+ },
+ "range": [
+  3.25,
+  46.25
+ ],
+ "clearance": {
+  "x": [
+   0.25,
+   0.6500000000000004
+  ],
+  "y": [
+   0.5499999999999972,
+   1.1000000000000014
+  ],
+  "tilt": [
+   1.4320961841646465,
+   3.7189939731580446
+  ],
+  "tilt_nominal": 2.88326146453619
+ },
+ "jaw_cg": [
+  -4.92496919631958,
+  -0.058496613055467606,
+  -4.884748458862305
+ ],
+ "volumes": {
+  "body": 23102.59468127418,
+  "jaw": 8395.323136208179
+ },
+ "seconds": 6.155154466629028
+}
