@@ -33,7 +33,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
       before bank B.
 - [ ] P1S repair (Z tensioner arrived; Bambu support not answered yet)
 - [ ] H2C: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
-- [x] Reamer (3 mm H8), Loctite 222, sewing-machine oil arrived (2026-11-29).
+- [x] Sewing-machine oil arrived (2026-11-29). Reamer (3 mm H8) and Loctite 222 still on the way.
 - [ ] Ream: rod "T" bushing and any tight piston pin hole. Loctite 222: test on a spare printed part with an insert first (wait a day, look for cracks).
 - [x] 12 V adapter checked: +12 V, centre positive (2026-11-29). ESP32 pin strips are in the bag.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
