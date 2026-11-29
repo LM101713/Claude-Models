@@ -59,8 +59,9 @@ Helpers can do this stage: `docs/jobs/JOB_2_PARTS_PREP.md`.
 - [ ] Brims removed.
 
 ### A2 Heat-set inserts (74)
-Iron at 245 °C, insert straight, push gently until it is **0.2 mm below flush**, then hold the flat
-steel block on it for 3 s. Pictures of every part: `docs/img/build/40` to `46`.
+Iron at 245 °C, insert on the tip, let it sink until about 0.5 mm still shows, then press the flat
+steel block on it for 5 s: it ends up flush to 0.2 mm below, and square. The method in full:
+`docs/HEAT_INSERTS.md`. Pictures of every part: `docs/img/build/40` to `46`.
 
 | Part | Inserts |
 |---|---|

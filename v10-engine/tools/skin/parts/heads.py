@@ -141,7 +141,10 @@ def valve_cover():
         U.boolean(cover, U.cylinder("vc_hex", vc["bolt_d"] / 2, zb - 1.2, zb + 1, x, yb, segs=6))
     # oil cap socket (31B is a separate part); the panel ribs are cleared under the cap's footprint
     cx, cy = (X1 - 40.0 if vc["cap_x"] < 0 else X0 + 40.0), vc["cap_y"]
-    U.boolean(cover, U.cylinder("cap_seat", vc["cap_d"] / 2 + 0.5, z1 - pd + 0.01, z1 + 1.0, cx, cy))
+    # the cap stands on this floor. With the flat panel the floor was already there and the cut stayed
+    # 0.01 above it; with fins the cut MAKES the floor, so it goes to the exact height (0.01 high put
+    # the cap 0.01 mm into the cover: caught by skin_check, 2026-11-29)
+    U.boolean(cover, U.cylinder("cap_seat", vc["cap_d"] / 2 + 0.5, z1 - pd + (0.0 if vc.get("fins") else 0.01), z1 + 1.0, cx, cy))
     F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 + 1.0, cx, cy, entry="hi")
     # magnet pillars down to the head
     outer = U.rrect_prism("vc_outer", xm, ym, x1 - x0, y1 - y0, vc["r"], z0, z1)

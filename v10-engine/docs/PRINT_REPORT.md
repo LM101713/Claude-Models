@@ -6,7 +6,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | Part | Material | Layer | Walls | Infill | Brim | Time (h) | Filament (g) | Cost ($) | Long bridges | Big overhangs | Ring ceilings | Slicer warnings |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01_crankcase | ASA | 0.2 | 4 | 15% | - | 5.19 | 195 | 4.89 | - | 280.2mm2, 280.2mm2 | - | Low bed adhesion |
-| 02_valley_beam | ASA | 0.28 | 4 | 15% | - | 1.38 | 48 | 1.19 | - | - | - | - |
+| 02_valley_beam | ASA | 0.28 | 4 | 15% | - | 1.38 | 48 | 1.20 | - | - | - | - |
 | 03_cylinder_bank | ASA | 0.2 | 4 | 15% | - | 4.66 | 156 | 3.89 | - | - | 5 | - |
 | 04_end_plate | ASA | 0.28 | 4 | 15% | - | 0.97 | 31 | 0.78 | - | - | - | - |
 | 05_crank_end_web | ASA | 0.16 | 5 | 40% | - | 0.69 | 11 | 0.28 | - | - | - | - |
@@ -45,6 +45,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | P2F_proto_main_shaft_front | PETG | 0.16 | 4 | 100% | - | 0.66 | 6 | 0.12 | - | - | 1 | - |
 | P2P_proto_shaft_plug | PETG | 0.16 | 4 | 100% | - | 0.03 | 0 | 0.01 | - | - | - | - |
 | P2_proto_main_shaft | PETG | 0.16 | 4 | 100% | - | 0.48 | 6 | 0.11 | - | - | - | - |
+| P4_proto_pulley_spacer | PETG | 0.16 | 4 | 100% | - | 0.03 | 0 | 0.00 | - | - | - | - |
 | T10_header_flex | PLA | 0.2 | 2 | 10% | - | 0.92 | 13 | 0.26 | - | - | - | Low bed adhesion |
 | T11_tongue_lid | PLA | 0.2 | 2 | 10% | - | 0.13 | 3 | 0.05 | - | - | - | - |
 | T11b_tongue_base | PLA | 0.2 | 2 | 10% | - | 0.10 | 2 | 0.04 | - | - | - | Long bridging extrusions |
@@ -55,6 +56,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | T1b_test_peg | PLA | 0.2 | 2 | 10% | - | 0.07 | 0 | 0.01 | - | - | - | - |
 | T1c_peg_captive | PLA | 0.2 | 2 | 10% | - | 0.26 | 6 | 0.12 | - | - | - | - |
 | T2_insert_ladder | PLA | 0.2 | 2 | 10% | - | 0.38 | 9 | 0.19 | - | - | - | - |
+| T2c_insert_leadin | PLA | 0.2 | 2 | 10% | - | 0.38 | 9 | 0.19 | - | - | - | - |
 | T3_608_seats | PLA | 0.2 | 3 | 10% | - | 0.39 | 11 | 0.22 | - | - | - | - |
 | T3b_686_seats | PLA | 0.2 | 3 | 10% | - | 0.34 | 9 | 0.17 | - | - | - | - |
 | T4_piston_guide | PLA | 0.2 | 3 | 10% | - | 0.22 | 5 | 0.10 | - | - | - | - |

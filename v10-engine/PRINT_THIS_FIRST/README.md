@@ -1,20 +1,45 @@
-# What to print next (updated 2026-11-17)
+# What to print next (updated 2026-11-29)
 
-The coupons are printed. These are the motion-test plates, in the order to print them.
-How to build them: [`docs/BUILD_GUIDE.md`](../docs/BUILD_GUIDE.md), one picture per step.
+Every `NEXT_...` file here is rebuilt from the current design by `tools/refresh_print_files.py`,
+so none of them is out of date. **Parts you already printed stay good**: a file only matters the
+next time you print that plate. How to build: [`docs/BUILD_GUIDE.md`](../docs/BUILD_GUIDE.md).
 
-**The layer height is in each file name (`_LAYER_0.16mm`). Set it in Bambu Studio before you slice: the fits were tuned at that layer height, and a different one changes them** (M3 pistons printed at 0.20 came out with tight wrist-pin holes).
+**The layer height is in each file name (`_LAYER_0.16mm`). Set it in Bambu Studio before you slice:
+the fits were tuned at that layer height.** X-Y hole compensation 0. No supports on any plate.
 
-| File | What | Layer | Notes |
+**Brims:** only where the table says so, and always the same way: **outer brim only, the width in
+the table, 0.2 mm brim-object gap.** "None" means brim type "no brim".
+
+## Still to print for engine #1
+
+| File | What | Material | Brim |
 |---|---|---|---|
-| `NEXT_M1_crank_LAYER_0.16mm.3mf` | crank parts, 2 shafts, 3 shaft plugs, hand knob | 0.16 | Safe to print now. Shafts and plugs 100 % infill. No supports |
-| `NEXT_M2_rods_pins_rings_LAYER_0.12mm.3mf` | 8 rods, 4 crankpins, 12 spacer rings | 0.12 | Wait for the T4 result (bushings). Pins and rings 100 % infill, no brim |
-| `NEXT_M3_pistons_LAYER_0.16mm.3mf` | 8 pistons | 0.16 | Wait for the T4 and T4d results (bushings, wrist pins). No brim |
+| `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf` | front shaft with the hole for the 3 x 60 steel rod, 1 shaft plug, **2 pulley spacer rings** (1 + spare) | PETG, 4 walls, 100 % infill | none |
+| `NEXT_C2_insert_leadin_test_LAYER_0.20mm.3mf` | heat-insert test piece T2c (`docs/HEAT_INSERTS.md`), 20 min | PLA, 2 walls, 10 % | none |
+| `NEXT_F2t_valve_cover_test_LAYER_0.20mm.3mf` | new finned valve cover + oil cap, fit and look test | PLA or PETG, 3 walls, 15 % | outer brim only, 5 mm width, 0.2 mm brim-object gap |
+| `NEXT_F7_oil_pan_LAYER_0.20mm.3mf` | oil pan (holds the motor and the board) | PLA for a test fit, ASA for real; 4 walls, 15 % | none |
+| `NEXT_F8b_pan_floor_panel_LAYER_0.28mm.3mf` | pan floor panel (the board mounts on it) | same | none |
 
-Plates M4-M7 (bank, head, crankcase, valley beam, end plates, second bank) are in
-`stl/plates/`. They have heat inserts, so wait for the T2 result first.
+Print the **insert test piece before the pan**: if a step at the top of the insert holes helps, the pan
+gets it before you print it.
 
-PLA, any plain colour. X-Y hole compensation 0.
+## Already printed (files kept current in case of a reprint)
+
+| File | What | Material | Brim |
+|---|---|---|---|
+| `NEXT_M1_crank_LAYER_0.16mm.3mf` | crank webs + segments, shafts, plugs, hand knob | PLA; shafts and plugs PETG 100 % | none |
+| `NEXT_M1c_crank_repair_ALL_PETG_LAYER_0.16mm.3mf` | front end web, 06-90, 07-180, 4 crankpins lying down | PETG, 100 % on the pins | pins: outer brim only, 8 mm width, 0.2 mm brim-object gap |
+| `NEXT_M2_rods_pins_rings_LAYER_0.12mm.3mf` | 8 rods, 4 crankpins, 12 spacer rings | rods PLA; pins and rings PETG 100 % | pins: outer brim only, 3 mm width, 0.2 mm brim-object gap; rings none |
+| `NEXT_M2b_rods_LAYER_0.12mm.3mf` | 8 rods only | PLA, 4 walls, 40 % | none |
+| `NEXT_M2c_crankpins_LAYER_0.12mm.3mf` | 5 crankpins | PETG 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
+| `NEXT_M3_pistons_LAYER_0.16mm.3mf` | 8 pistons (with the lock-screw holes) | PLA, 4 walls, 25 % | none |
+| `NEXT_M4_bank_head_LAYER_0.20mm.3mf` | bank + head A | PLA, 4 walls | none |
+| `NEXT_M5_crankcase_LAYER_0.20mm.3mf` | crankcase | PLA, 4 walls | none |
+| `NEXT_M6_beam_end_plates_LAYER_0.28mm.3mf` | valley beam + 2 end plates | PLA, 4 walls | none |
+| `NEXT_M7_bank_head_B_LAYER_0.20mm.3mf` | bank + head B | PLA, 4 walls | none |
+
+The rest of the outside parts (headers, intake, covers, stand) are in `stl/plates/` (`docs/PLATES.md`).
+They wait for the motion test and the finish plan.
 
 ---
 

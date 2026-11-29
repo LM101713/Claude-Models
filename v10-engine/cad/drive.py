@@ -12,7 +12,7 @@ import cadquery as cq
 import numpy as np
 from scipy.spatial import ConvexHull
 
-from common import C, box, crush_x, cyl_x, move, polar, safe_clean
+from common import C, box, crush_x, cyl_x, cyl_z, move, polar, safe_clean
 
 GROOVE = 0.8   # visual tooth relief depth on pulley renders
 
@@ -38,6 +38,12 @@ def small_pulley():
 def spacer():
     """M04 - machined spacer ring, engine frame."""
     return cyl_x(5.75, C.BEARING_OUTER_X, C.PULLEY_HUB_X).cut(cyl_x(4.1, C.BEARING_OUTER_X - 1, C.PULLEY_HUB_X + 1))
+
+
+def print_spacer():
+    """P4 - printed stand-in for M04 on engine #1: the same ring, standing on one face, with the
+    printed slip bore the hand knob uses on the same shaft (fits.FIT shaft_8)."""
+    return cyl_z(5.75, 0, C.SPACER_T).cut(cyl_z(C.hole(C.SHAFT_D, "shaft_8") / 2, -1, C.SPACER_T + 1))
 
 
 def belt():

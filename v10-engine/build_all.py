@@ -96,6 +96,7 @@ def parts_v8():
         ("P2_proto_main_shaft", crank.print_shaft(crank.proto_shaft()), 1, "orange"),
         ("P2F_proto_main_shaft_front", crank.print_shaft(crank.proto_shaft(C.SHAFT_JOURNAL_L_FRONT, steel_core=True)), 1, "orange"),
         ("P2P_proto_shaft_plug", crank.proto_shaft_plug(), 2, "orange"),
+        ("P4_proto_pulley_spacer", drive.print_spacer(), 1, "orange"),      # printed M04 for engine #1
         # machined / cut steel parts (STEP for the machine shop)
         ("M01_crankpin", cr["pin"], C.N_THROWS, "steel"),
         ("M02R_main_shaft_rear", cr["shaft"], 1, "steel"),

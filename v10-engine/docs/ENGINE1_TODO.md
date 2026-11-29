@@ -22,6 +22,10 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Drag test T2** (string and coins on the hand knob), then set the motor current to 3x what it needs.
 - [ ] Run tests T1 to T10 in `docs/STRESS_TEST.md` and write the numbers down.
 
+- [ ] **Count your parts** against `docs/ENGINE1_PARTS_CHECK.md` (magnets: 44 needed, the first list said 20; rubber feet: 8).
+- [ ] **Print the insert test piece** `NEXT_C2_insert_leadin_test...` and try it (`docs/HEAT_INSERTS.md`), before printing the pan.
+- [ ] **Pulley spacer:** it prints with the new front shaft (same plate, 2 rings).
+
 ## Still to do on the build
 
 - [x] Cylinder bank: 6 heat inserts in the top face (done)
@@ -41,5 +45,5 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 - [x] `docs/BOM.md` brought up to date (no LED strip, level shifter or perfboard; D24V25F5; unlit rocker;
       controller PCB; brass name plate not numbered; brand bearings, Ruthex inserts; 102 screws).
-- [ ] Rebuild parts/plates so the new crankpin chamfer (D92) and the 2.65 pilot (D93) are in
-      the print files.
+- [x] Every part and plate rebuilt from the current design (2026-11-29); `tools/refresh_print_files.py`
+      keeps the `PRINT_THIS_FIRST/NEXT_...` files current from now on.

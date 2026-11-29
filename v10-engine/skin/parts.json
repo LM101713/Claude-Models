@@ -7623,7 +7623,7 @@
   "case": "01_crankcase: genus 0 tris 8798 vol 585275",
   "bank": "03_cylinder_bank: genus 15 tris 15240 vol 335508",
   "head": "30_cylinder_head: genus 6 tris 33046 vol 497534",
-  "valve_cover": "31_valve_cover: genus 1 tris 13154 vol 71056",
+  "valve_cover": "31_valve_cover: genus 1 tris 13154 vol 71052",
   "oil_cap": "31B_oil_cap: genus 0 tris 2332 vol 4044",
   "boot": "32_plug_boot: genus 0 tris 2556 vol 1790",
   "plate": "34_header_plate: genus 10 tris 10372 vol 21583",

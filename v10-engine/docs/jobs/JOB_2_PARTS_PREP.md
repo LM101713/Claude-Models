@@ -20,9 +20,11 @@ Pictures of every part and where its inserts go: `docs/img/build/40` to `46`.
 | floor panel | 4 |
 | bracket feet | 8 |
 
+The full method with the common mistakes: `docs/HEAT_INSERTS.md`.
+
 1. Iron at **245 °C**. Put the insert on the tip, line it up **straight** with the hole.
-2. Push gently, let the heat do the work, until the insert is **0.2 mm below the surface**.
-3. Pull the iron straight out. Press the **flat steel block** on it for **3 seconds**.
+2. Let the weight of the iron sink it. **Stop with about 0.5 mm still sticking out.**
+3. Pull the iron straight out. Press the **flat steel block** on it for **5 seconds**: that levels and squares it.
 
 ## 2. Magnets (44 per engine)
 Magnets only attract one way, so **check each one against the reference magnet before pressing it in**.

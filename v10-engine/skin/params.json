@@ -509,6 +509,30 @@
   "IDLE_RPM": 20.0,
   "INSERT_DEPTH": 6.5,
   "INSERT_HOLE_DIA": 4.05,
+  "INSERT_LEAD_D": 4.8,
+  "INSERT_LEAD_DEPTH": 0.0,
+  "INSERT_LEAD_LADDER": [
+   [
+    4.8,
+    0.0
+   ],
+   [
+    4.8,
+    0.6
+   ],
+   [
+    4.8,
+    1.0
+   ],
+   [
+    4.8,
+    1.5
+   ],
+   [
+    5.0,
+    1.0
+   ]
+  ],
   "INTAKE": {
    "inj_l": 7.0,
    "inj_r": 4.5,
@@ -1474,6 +1498,30 @@
   "HOLE_COMP": 0.1,
   "INSERT_DEPTH": 6.5,
   "INSERT_HOLE_DIA": 4.05,
+  "INSERT_LEAD_D": 4.8,
+  "INSERT_LEAD_DEPTH": 0.0,
+  "INSERT_LEAD_LADDER": [
+   [
+    4.8,
+    0.0
+   ],
+   [
+    4.8,
+    0.6
+   ],
+   [
+    4.8,
+    1.0
+   ],
+   [
+    4.8,
+    1.5
+   ],
+   [
+    5.0,
+    1.0
+   ]
+  ],
   "LOCATOR_DEPTH_CLEAR": 0.5,
   "LUG_POCKET_CLEAR": 0.8,
   "M3_CBORE": 6.2,

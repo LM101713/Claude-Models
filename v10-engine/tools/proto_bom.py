@@ -30,7 +30,7 @@ TEST_EXTRAS = [
      "Amazon / Bolt Depot", "https://www.amazon.com/s?k=M3+socket+head+cap+screw+assortment+A2", 0.06),
     ("GT2 belt, alternative length", "GT2-6 mm closed, 220 mm (110 T) - the slots accept it; also the SPARE belt", 2,
      "Amazon", "https://www.amazon.com/s?k=GT2+6mm+closed+belt+220mm", 2.50),
-    ("Stainless rod 3 mm", "3 mm h6 ground stainless rod, 500 mm, for the 20 guide rails (M03) + coupons", 2,
+    ("Stainless rod 3 mm", "3 mm h6 ground stainless rod, 500 mm, for the guide rails (M03) + coupons", 2,
      "McMaster / Amazon", "https://www.amazon.com/s?k=3mm+stainless+steel+rod+h6", 6.00),
     ("Pin gauges / drill shanks", "2.5-8.5 mm in 0.1 mm steps (or a cheap pin gauge set) to measure printed holes", 1,
      "Amazon", "https://www.amazon.com/s?k=pin+gauge+set+metric+minus", 35.00),

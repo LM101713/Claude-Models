@@ -121,6 +121,7 @@ if C.VARIANT == "v8":
         ("48_", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),  # plinth
         ("P1R", "PETG", 0.12, 3, 100, 3, 3, 0),          # printed spacer ring: 0.75 mm thick, no brim (it must stay flat and round)
         ("P1_", "PETG", 0.12, 4, 100, 5, 5, 3), ("P2", "PETG", 0.16, 4, 100, 5, 5, 0),
+        ("P4", "PETG", 0.16, 4, 100, 5, 5, 0),           # printed pulley spacer (M04 stand-in)
     ]
 
 
@@ -128,7 +129,7 @@ if C.VARIANT == "v8":
 # 2 layers): sparse infill printed at double height every second layer. Walls, top and bottom
 # skins stay at the full layer height, so nothing you see or measure changes. Not on the crank
 # parts, rods, pistons, prototype pins or coupons (small, fine, highly stressed).
-NO_COMBINE = ("T", "P1", "P2", "05_", "06_", "07_", "08_", "09_", "10_", "32_")
+NO_COMBINE = ("T", "P1", "P2", "P4", "05_", "06_", "07_", "08_", "09_", "10_", "32_")
 
 
 def combine_for(name):

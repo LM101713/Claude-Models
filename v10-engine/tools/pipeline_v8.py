@@ -14,6 +14,7 @@ Steps:
   check       tools/skin_check.py           mesh interference, motor travel, 15 deg sweep -> SKIN_CHECK_REPORT.md
   printcheck  tools/printcheck.py           slicer estimates + overhang / bridge check on skin + core STLs
   plates      tools/plates.py               plate 3MFs + PLATES.md
+  printfiles  tools/refresh_print_files.py  copies the plates into PRINT_THIS_FIRST/NEXT_* (never stale again)
   bom         tools/bom.py, proto_bom.py    BOM.md / PROTO_BOM.md
 Logs: logs/pipeline/<step>.log
 """
@@ -36,6 +37,7 @@ STEPS = [
     ("check", [PY, "tools/skin_check.py", "--step", "15"]),
     ("printcheck", [PY, "tools/printcheck.py"]),
     ("plates", [PY, "tools/plates.py"]),
+    ("printfiles", [PY, "tools/refresh_print_files.py"]),      # PRINT_THIS_FIRST/NEXT_* = the plates just built
     ("bom", [PY, "tools/bom.py"]),
     ("proto_bom", [PY, "tools/proto_bom.py"]),
 ]
