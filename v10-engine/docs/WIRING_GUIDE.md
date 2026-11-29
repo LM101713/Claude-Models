@@ -9,7 +9,7 @@ it in. About **1.5 hours**, soldering done **outside**.
 **Before this guide:**
 - [ ] The board passed the meter test at the end of `docs/SOLDERING_GUIDE.md` (12.0 V and 5.0 V).
 - [ ] ESP32 and driver plugged into their sockets.
-- [ ] Firmware 1.1.1 on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
+- [ ] Firmware 1.2.0 on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
 
 ---
 

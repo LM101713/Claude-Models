@@ -1,4 +1,4 @@
-# Putting the firmware on the ESP32 (version 1.1.1)
+# Putting the firmware on the ESP32 (version 1.2.0)
 
 About **10 minutes**. Same way you did it on 2026-11-19 (Windows + VS Code + PlatformIO), just
 with the new files. **No 12 V needed**: the ESP32 runs from the USB cable.
@@ -8,6 +8,11 @@ What's new since the version you flashed last time:
   command, plus the 4 bugs the simulator found.
 - **1.1.1:** the **`inputs`** command: a 20-second wiring check for the hall sensor, knob and
   START button that works on USB alone. The console now also shows what you type.
+- **1.2.0:** a code review fixed 6 things: `run 60` now really holds 60 RPM until you turn the knob
+  (the knob used to take over instantly); `trim` takes effect right away; typed commands can't
+  pull the engine out of a fault by accident; the START ring dims while the engine slows down, so
+  you see your press was noticed; the old cylinder-light code is switched off (the board has no
+  lights), which also removes a 5-second wait in service mode; `status` shows the motor current.
 
 ---
 
@@ -43,13 +48,13 @@ Use this fresh folder, not the old one from last time.
 2. Press the little **EN** button on the ESP32 (it restarts). You should see:
 
    ```
-   V8 display engine, firmware 1.1.1
+   V8 display engine, firmware 1.2.0
    FAULT 4: driver does not answer on UART (no 12 V?)
    ```
 
    **Fault 4 is correct right now**: the motor driver needs 12 V and there is none.
    (A line with `nvs_open NOT_FOUND` can show up too. Harmless, it just means no saved settings yet.)
-3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.1.1`.
+3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.2.0`.
 4. Type **`current`** and press **Enter** → it answers `motor current 400 mA`.
 
 All three right? **Firmware done.** Close the monitor (trash-can icon on the terminal) before you
@@ -95,12 +100,12 @@ Type them in the Serial Monitor, then Enter. `help` lists them too.
 | `status` | mode, speed, fault, run hours, motor direction, driver |
 | `version` | the firmware version |
 | `inputs` | 20 s live view: hall sensor (`MAGNET` / `-`), knob (0-100 %), START (`PRESSED` / `-`). Works on USB alone. |
-| `run 60` | run at 60 RPM (20 to 120) |
+| `run 60` | run at 60 RPM (20 to 120). Holds that speed until you turn the knob |
 | `stop` | stop |
 | `sleep` / `wake` | motor off / wake up and find position again |
 | `dir` | flip the motor direction (saved, restarts) |
 | `current` / `current 300` | show / set the motor strength in mA (200 to 900, saved) |
-| `trim 2.5` | move the timing by 2.5 degrees (saved) |
+| `trim 2.5` | move the timing by 2.5 degrees (saved, -45 to 45). Parked: it parks again at the new spot |
 | `autosleep 15` | sleep after 15 minutes without touching it (0 = never) |
 | `burnin 48` | start the 48-hour test run |
 | `clear` | clear a fault and find position again |

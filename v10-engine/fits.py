@@ -78,6 +78,12 @@ M3_D = 3.0              # nominal M3 thread diameter
 M3_SELFTAP = 2.65       # pilot for an M3 screw cutting its own thread in a PRINTED part (D93: 2.5 printed too small and seized)
 INSERT_HOLE_DIA = 4.05  # pilot hole for M3 x 5.7 heat-set inserts (4.6 OD type); T2 2026-11-23
 INSERT_DEPTH = 6.5      # pilot hole depth (insert length 5.7 + melt room)
+# Lead-in recess at the mouth of an insert hole: the insert (4.6 mm knurl) drops into it and
+# stands upright by itself before the iron touches it, and the melted plastic has somewhere to
+# go instead of bulging. NOT in the parts yet: coupon T2c picks the depth first (0 = no recess).
+INSERT_LEAD_D = 4.8
+INSERT_LEAD_DEPTH = 0.0
+INSERT_LEAD_LADDER = ((4.8, 0.0), (4.8, 0.6), (4.8, 1.0), (4.8, 1.5), (5.0, 1.0))   # (recess diameter, depth) on coupon T2c
 CAPTIVE_LIP_D = 2.75    # bottom-panel screw holes: 1 mm lip between thread major (3.0)
 CAPTIVE_LIP_T = 1.0     #   and minor (2.46) so the M3 screw threads through once and
                         #   then stays captive in the panel. Coupon T1 row "CAP".

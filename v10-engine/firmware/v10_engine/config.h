@@ -1,10 +1,10 @@
-// Hardware configuration of the V10 display engine controller.
+// Hardware configuration of the display engine controller (V8; the folder name is historical).
 // Pin numbers are ESP32 GPIO numbers as printed on the ESP32-DevKitC-32E.
 // See docs/ELECTRONICS.md for the wiring diagram and the full pin table.
 #pragma once
 #include <stdint.h>
 
-#define FW_VERSION "1.1.1"
+#define FW_VERSION "1.2.0"
 
 // --- TMC2209 stepper driver (BIGTREETECH TMC2209 V1.3, UART mode) ------------
 constexpr uint8_t PIN_STEP = 26;
@@ -22,9 +22,12 @@ constexpr uint8_t PIN_POT = 32;         // 10k speed knob wiper (ADC1)
 constexpr uint8_t PIN_BUTTON = 14;      // START button to GND
 constexpr uint8_t PIN_BUTTON_LED = 13;  // START ring LED, via NPN (HIGH = on), PWM
 
-// --- LED strips (via 74AHCT125 level shifter + 330R) -----------------------------
-constexpr uint8_t PIN_LED_A = 18;       // bank A (cylinders 1-5)
-constexpr uint8_t PIN_LED_B = 19;       // bank B (cylinders 6-10)
+// --- cylinder LED strips: not fitted since D77 (the controller board has no LED outputs) ---
+// With HAS_LED_STRIPS false the firmware never touches these pins and spends no time on
+// LED frames. Set it true only for a board that has the level shifter and strip connectors.
+constexpr bool HAS_LED_STRIPS = false;
+constexpr uint8_t PIN_LED_A = 18;       // bank A strip data
+constexpr uint8_t PIN_LED_B = 19;       // bank B strip data
 
 // --- ESP32 pulse counter unit that counts the STEP pulses (6 and 7 are free) ----
 constexpr uint8_t STEP_PCNT_UNIT = 7;

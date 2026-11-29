@@ -11,7 +11,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Wrist pins:** check all 4 are still centred (about 12 mm in from each side of the
       piston). Glue-lock any that walked (D91).
 
-- [ ] **Flash firmware 1.1.1** (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
+- [ ] **Flash firmware 1.2.0** (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
       `current` command, `inputs` wiring check.
 - [ ] **Wire it up** (`docs/WIRING_GUIDE.md`): 5 leads, Test 1 on USB only (`inputs`), Test 2 with 12 V and the belt off.
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it

@@ -563,6 +563,58 @@ static int sHallScan() {
   return 0;
 }
 
+static int sConsole2() {
+  // firmware 1.2.0: a typed speed holds until the knob moves; trim applies at once; the console
+  // cannot pull the engine out of a fault; the ring dims while stopping
+  W.knob = 0.5;
+  boot();
+  runUntil([]() { return mode == Mode::Ready; }, 30000);
+  console("run 40");
+  runMs(9000);
+  check("run 40: holds 40 RPM with the knob at half (was overwritten by the knob)", mode == Mode::Run && fabs(currentRpm() - 40.0) < 1.0,
+        "running at %.1f RPM, knob asks for %.0f", currentRpm(), knobRawRpm);
+  W.knob = 0.8;
+  runMs(9000);
+  check("turning the knob takes over again", consoleRpm < 0 && currentRpm() > 90.0, "now %.1f RPM", currentRpm());
+  console("trim 10");
+  runMs(8000);
+  check("trim changed by 10 deg while running: no false 'lost steps'", fault == F_NONE && synced && mode == Mode::Run,
+        "mode %s, fault %d, synced %d", modeName(mode), (int)fault, (int)synced);
+  console("stop");
+  runUntil([]() { return mode == Mode::Ready; }, 20000);
+  console("home");
+  runUntil([]() { return mode == Mode::Ready; }, 30000);
+  double e1 = tdcErrorDeg();
+  console("trim 0");
+  check("trim typed while parked: re-homes by itself", mode == Mode::Homing, "mode %s", modeName(mode));
+  runUntil([]() { return mode == Mode::Ready; }, 30000);
+  double e2 = tdcErrorDeg();
+  check("the new trim moves the park position", fabs(fabs(e1 - e2) - 10.0) < 1.0, "parked %.1f deg from TDC with trim 10, %.1f deg with trim 0", e1, e2);
+  console("trim 500");
+  check("silly trim refused", settings.trimSteps == 0, "trim still %.1f deg", stepsToCrankDeg(settings.trimSteps));
+  press(120);
+  runMs(6000);
+  press(120);
+  runMs(300);
+  check("ring dims while it slows down", mode == Mode::Stopping && W.ring > 0.2 && W.ring < 0.5, "mode %s, ring %.2f", modeName(mode), W.ring);
+  runUntil([]() { return mode == Mode::Ready; }, 20000);
+  W.hallConnected = false;
+  console("home");
+  runUntil([]() { return mode == Mode::Fault; }, 30000);
+  console("stop");
+  console("sleep");
+  console("run 50");
+  console("burnin 1");
+  runMs(500);
+  check("console cannot leave a fault except with clear", mode == Mode::Fault && fault == F_HALL && !W.sg.enabled && burnInDurationMs == 0,
+        "mode %s, fault %d, motor %s", modeName(mode), (int)fault, W.sg.enabled ? "on" : "off");
+  W.hallConnected = true;
+  console("clear");
+  bool ok = runUntil([]() { return mode == Mode::Ready; }, 30000);
+  check("clear re-homes", ok && fault == F_NONE, "mode %s", modeName(mode));
+  return 0;
+}
+
 static int sInputs(bool with12v) {
   // the `inputs` wiring check (1.1.1). USB only: magnet held at the sensor, knob at 30 %.
   // With 12 V: START held through the test and let go after it must not start the engine.
@@ -608,6 +660,7 @@ int main(int argc, char** argv) {
   else if (s == "slip") r = sSlip(argc > 2 ? atoi(argv[2]) : 4);
   else if (s == "current") r = sCurrent();
   else if (s == "buttons") r = sButtons();
+  else if (s == "console2") r = sConsole2();
   else if (s == "inputs") r = sInputs(argc > 2 && std::string(argv[2]) == "12v");
   else if (s == "reversed") r = sReversed();
   else if (s == "margin") r = sMargin(atof(argv[2]), atof(argv[3]));

@@ -153,6 +153,31 @@ def t2_insert_ladder():
     return _engrave(safe_clean(plate), "fin = horizontal", w / 2 - 6, h - 2.6, t, 2.0)
 
 
+def t2c_insert_leadin():
+    """Insert holes at INSERT_HOLE_DIA with different lead-in recesses (fits.INSERT_LEAD_LADDER):
+    which one lets the insert stand upright by itself and still holds? Vertical row + horizontal fin."""
+    t, px = C.INSERT_DEPTH + 1.5, 12.0
+    lad = C.INSERT_LEAD_LADDER
+    plate, ys, x0, w, h = _plate([("LEAD", 12.0)], px, t, "T2c", len(lad))
+    yc = ys[0]
+    plate = _engrave(plate, "LEAD", LABEL_X, yc, t, 2.4)
+    fin_t, fin_h = C.INSERT_DEPTH + 1.5, 12.0
+    plate = _fin(plate, w, h, fin_t, fin_h)
+    for i, (ld, depth) in enumerate(lad):
+        x = x0 + i * px
+        plate = plate.cut(cyl_z(C.INSERT_HOLE_DIA / 2, t - C.INSERT_DEPTH, t + 1, x, yc))
+        plate = plate.cut(cq.Solid.makeCylinder(C.INSERT_HOLE_DIA / 2, C.INSERT_DEPTH + 0.5, cq.Vector(x, h + fin_t + 0.01, 6.0),
+                                                cq.Vector(0, -1, 0)))
+        if depth > 0:
+            plate = plate.cut(cyl_z(ld / 2, t - depth, t + 1, x, yc))
+            plate = plate.cut(cq.Solid.makeCylinder(ld / 2, depth + 0.01, cq.Vector(x, h + fin_t + 0.01, 6.0), cq.Vector(0, -1, 0)))
+    plate = safe_clean(plate)
+    for i, (ld, depth) in enumerate(lad):
+        label = "none" if depth == 0 else (f"{depth:.1f}" if ld == C.INSERT_LEAD_D else f"{depth:.1f}w")
+        plate = _engrave(plate, label, x0 + i * px, yc + 4.4, t, 1.9)
+    return plate
+
+
 def _bearing_ladder(label, brg, fit, offs, px, t):
     rows = [(label, brg["od"] + 8.0)]
     plate, ys, x0, w, h = _plate(rows, px, t, "T3" if label == "608" else "T3b", len(offs), margin=brg["od"] / 2 + 4.0)
@@ -417,6 +442,7 @@ def build_all():
         "T1b_test_peg": (t1b_test_peg(), 2),
         "T1c_peg_captive": (t1c_peg_captive(), 1),
         "T2_insert_ladder": (t2_insert_ladder(), 1),
+        "T2c_insert_leadin": (t2c_insert_leadin(), 1),
         "T3_608_seats": (t3_608_seats(), 1),
         "T3b_686_seats": (t3b_686_seats(), 1),
         "T4_piston_guide": (t4_piston_guide(), 1),

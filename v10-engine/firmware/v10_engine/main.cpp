@@ -1,14 +1,15 @@
 // =============================================================================
-// V10 display engine - controller firmware
+// Display engine - controller firmware (V8; cylinder count and timing come from engine_geometry.h)
 //
 // Board:   ESP32-DevKitC-32E (ESP32-WROOM-32E)
 // Driver:  TMC2209 (UART, StealthChop) -> NEMA17 -> GT2 3:1 -> crankshaft
 // Sensors: DRV5033 hall switch under the rear crank web (one magnet, passing
 //          at a known crank angle - see engine_geometry.h), 10k speed knob,
 //          START button with ring LED
-// LEDs:    two WS2812B strips (one per bank, 3 LEDs over every bore)
+// LEDs:    none on the V8 (D77). The cylinder-strip code is kept behind
+//          HAS_LED_STRIPS (config.h) and does nothing while that is false.
 //
-// How the LEDs stay in time with the pistons
+// How the firmware knows the crank angle
 //   The ESP32's pulse-counter hardware counts every STEP pulse the driver gets
 //   and wraps at one 4-stroke cycle (2 crank revolutions). That count IS the
 //   crank angle. The hall magnet re-checks it once per revolution: small
@@ -33,9 +34,8 @@
 //   SLEEP         -> motor off, LEDs off, START ring breathes; START wakes it
 //   FAULT         -> motor stopped and off, the START ring flashes a code (below),
 //                    START ring flashes; START clears the fault and re-homes
-//   SERVICE       -> hold START while switching on: LED test, homing + park
-//                    at cylinder 1 TDC for inspection; long press flips the
-//                    motor direction (saved)
+//   SERVICE       -> hold START while switching on: homing + park at cylinder 1
+//                    TDC for inspection; long press flips the motor direction (saved)
 //   BURN-IN       -> hold START while switching on with the knob at maximum,
 //                    or type "burnin 48" on the USB serial console
 //
@@ -277,6 +277,7 @@ float currentRpm() {
 // LEDs
 // -----------------------------------------------------------------------------
 void ledsOff() {
+  if (!HAS_LED_STRIPS) return;
   stripA.clear();
   stripB.clear();
   stripA.show();
@@ -292,6 +293,7 @@ void setCylinderPixels(Adafruit_NeoPixel& s, const uint8_t* cyl, const uint8_t* 
 }
 
 void renderFiring(float brightness) {
+  if (!HAS_LED_STRIPS) return;
   float b = brightness * geo::LED_MAX_BRIGHTNESS / 255.0f;
   uint32_t phase = cycleAhead(tdc, cycleCount());
   setCylinderPixels(stripA, geo::LED_CYL_A, geo::LED_POS_A, phase, b);
@@ -301,6 +303,7 @@ void renderFiring(float brightness) {
 }
 
 void renderAll(uint8_t r, uint8_t g, uint8_t b) {
+  if (!HAS_LED_STRIPS) return;
   for (int k = 0; k < geo::LEDS_PER_STRIP; k++) {
     stripA.setPixelColor(k, r, g, b);
     stripB.setPixelColor(k, r, g, b);
@@ -313,6 +316,10 @@ void renderAll(uint8_t r, uint8_t g, uint8_t b) {
 // begins with a dark pause, so the first group is never cut short (found in simulation:
 // timed from power-on, a fault 3 could show as "1 flash ... 3 flashes").
 uint32_t faultSinceMs = 0;
+Fault burnInFault = F_NONE;       // the fault that ended a burn-in (shown until START is pressed)
+float consoleRpm = -1.0f;         // "run <rpm>": hold this speed until the knob is turned (-1 = knob in charge)
+float consoleKnobRef = 0.0f;      // where the knob stood when the command came
+float knobRawRpm = 0.0f;          // what the knob alone asks for
 void renderFaultCode(uint32_t now, uint8_t code) {
   const uint32_t on = 250, off = 250, pause = 1500, lead = 700;
   uint32_t period = code * (on + off) + pause;
@@ -328,6 +335,7 @@ void renderFaultCode(uint32_t now, uint8_t code) {
 
 // one cylinder after another in firing order, then red, green, blue
 void ledTest() {
+  if (!HAS_LED_STRIPS) return;
   ledsOff();
   for (int i = 0; i < geo::N_CYL; i++) {
     int cyl = geo::FIRING_ORDER[i];
@@ -362,6 +370,7 @@ void raiseFault(Fault f, const char* why) {
   mode = Mode::Fault;
   faultSinceMs = millis();
   synced = false;
+  consoleRpm = -1.0f;
   if (bootDone) {                  // a USB-only boot (no 12 V) is not a real fault
     settings.faults++;
     saveSettings();
@@ -370,6 +379,7 @@ void raiseFault(Fault f, const char* why) {
   if (burnInDurationMs) {
     burnInDone = true;
     burnInPassed = false;
+    burnInFault = f;
     burnInDurationMs = 0;
     Serial.printf("BURN-IN FAILED: fault %d after %lu min, %lu magnet passes\n", (int)f,
                   (unsigned long)((millis() - burnInStartMs) / 60000UL), (unsigned long)magnetPasses);
@@ -384,6 +394,7 @@ void startHoming(bool park) {
     raiseFault(F_DRIVER, "driver does not answer on UART (no 12 V?)");
     return;
   }
+  if (!stepper->isRunning()) stepper->setCurrentPosition(0);   // e.g. after a fault stop: rebase the 32-bit position
   synced = false;
   magnetOn = false;
   pendingOff = false;
@@ -414,12 +425,14 @@ void startRun() {
 }
 
 void startStop(Mode then) {
+  consoleRpm = -1.0f;
   afterStop = then;
   mode = Mode::Stopping;
   stepper->stopMove();
 }
 
 void enterSleep() {
+  consoleRpm = -1.0f;
   motorEnable(false);
   synced = false;              // the crank may be turned by hand while the motor is off
   mode = Mode::Sleep;
@@ -559,6 +572,19 @@ void readKnob() {
                          : geo::RPM_MIN + (knobFilt - idleZone) / (1.0f - idleZone) * (geo::RPM_MAX - geo::RPM_MIN);
   const bool atTop = knobFilt > 0.99f;                   // found in simulation: without this the deadband
   if (atTop) rpm = geo::RPM_MAX;                         // left the top of the knob at 119.x RPM, never 120
+  knobRawRpm = rpm;
+  if (consoleRpm >= 0.0f) {
+    // 1.2.0: a speed typed on the console used to be overwritten by the knob 20 ms later.
+    // It now holds until someone turns the knob by more than the interaction threshold.
+    if (fabsf(rpm - consoleKnobRef) >= KNOB_INTERACTION_RPM) {
+      consoleRpm = -1.0f;
+      lastInteractionMs = now;
+    } else {
+      knobRpm = consoleRpm;
+      knobAtIdle = false;
+      return;
+    }
+  }
   if (fabsf(rpm - knobRpm) >= KNOB_DEADBAND_RPM || (knobAtIdle && knobRpm != geo::RPM_IDLE) ||
       (atTop && knobRpm != geo::RPM_MAX)) knobRpm = rpm;
   if (fabsf(knobRpm - lastInteractionRpm) >= KNOB_INTERACTION_RPM) {
@@ -611,6 +637,12 @@ float burnInRpm(uint32_t msIntoHour, bool& stopped) {
 }
 
 void startBurnIn(float hours) {
+  if (mode == Mode::Fault) {      // 1.2.0: started in a fault it sat in BURN-IN forever, doing nothing
+    Serial.println("clear the fault first (press START or type clear)");
+    return;
+  }
+  consoleRpm = -1.0f;
+  burnInFault = F_NONE;
   burnInDurationMs = (uint32_t)(hours * 3600000.0f);
   burnInStartMs = millis();
   burnInLastLogMs = 0;
@@ -621,6 +653,7 @@ void startBurnIn(float hours) {
   Serial.printf("BURN-IN start: %.1f h\n", hours);
   Serial.println("min,rpm,magnet_passes,worst_sync_deg,drv_status,faults,min_free_heap,state");
   if (!synced) startHoming(false);
+  if (mode == Mode::Fault) return;               // homing could not start (driver): the fault stands
   mode = Mode::BurnIn;
 }
 
@@ -667,8 +700,8 @@ void printStatus() {
   Serial.printf("run hours %.1f | lifetime faults %lu | dir %s | trim %.2f deg | auto-sleep %u min\n",
                 settings.runMinutes / 60.0f, (unsigned long)settings.faults, settings.dirInvert ? "inverted" : "normal",
                 stepsToCrankDeg(settings.trimSteps), settings.autoSleepMin);
-  Serial.printf("driver %s | DRV_STATUS 0x%08lX\n", driverConfigured ? "ok" : "not configured",
-                (unsigned long)lastDrvStatus);
+  Serial.printf("driver %s | DRV_STATUS 0x%08lX | motor current %u mA\n", driverConfigured ? "ok" : "not configured",
+                (unsigned long)lastDrvStatus, settings.runMa);
 }
 
 void handleCommand(String line) {
@@ -679,7 +712,7 @@ void handleCommand(String line) {
   String arg = sp < 0 ? String() : line.substring(sp + 1);
   cmd.toLowerCase();
   if (cmd == "help") {
-    Serial.println("status | run <rpm> | stop | sleep | wake | home | burnin <hours> | ledtest");
+    Serial.println("status | run <rpm> (holds until the knob is turned) | stop | sleep | wake | home | burnin <hours>");
     Serial.println("dir (flip motor direction) | trim <deg> | autosleep <min, 0=off> | clear | version");
     Serial.println("current <mA> (motor strength, 200-900; lower = gentler on the crank in a jam)");
     Serial.println("inputs (20 s live view of the hall sensor, knob and START: a wiring check, works on USB alone)");
@@ -689,19 +722,34 @@ void handleCommand(String line) {
     Serial.println(FW_VERSION);
   } else if (cmd == "run") {
     float r = arg.toFloat();
-    if (r >= geo::RPM_MIN && r <= geo::RPM_MAX) {
+    if (r < geo::RPM_MIN || r > geo::RPM_MAX) {
+      Serial.printf("rpm must be %.0f-%.0f\n", geo::RPM_MIN, geo::RPM_MAX);
+    } else if (mode == Mode::Ready || mode == Mode::Sleep || mode == Mode::Run || mode == Mode::Idle) {
+      consoleRpm = r;                       // holds until the knob is turned
+      consoleKnobRef = knobRawRpm;
       knobRpm = r;
+      knobAtIdle = false;
       lastInteractionRpm = r;
+      lastInteractionMs = millis();
+      burnInDone = false;
       if (mode == Mode::Ready || mode == Mode::Sleep) startRun();
       else motorSetRpm(r);
+      Serial.printf("running at %.0f RPM until the knob is turned\n", r);
     } else {
-      Serial.printf("rpm must be %.0f-%.0f\n", geo::RPM_MIN, geo::RPM_MAX);
+      Serial.printf("not now (mode %s)%s\n", modeName(mode), mode == Mode::Fault ? ": type clear first" : "");
     }
   } else if (cmd == "stop") {
-    burnInDurationMs = 0;
-    startStop(Mode::Ready);
+    // 1.2.0: only stops something that runs. It used to pull the engine out of FAULT or SLEEP too.
+    if (mode == Mode::Run || mode == Mode::Idle || mode == Mode::BurnIn) {
+      burnInDurationMs = 0;
+      startStop(Mode::Ready);
+    } else {
+      Serial.printf("nothing to stop (mode %s)\n", modeName(mode));
+    }
   } else if (cmd == "sleep") {
-    startStop(Mode::Sleep);
+    if (mode == Mode::Run || mode == Mode::Idle) startStop(Mode::Sleep);
+    else if (mode == Mode::Ready) enterSleep();
+    else Serial.printf("not now (mode %s)\n", modeName(mode));
   } else if (cmd == "wake" || cmd == "home") {
     fault = F_NONE;
     startHoming(true);
@@ -709,7 +757,8 @@ void handleCommand(String line) {
     float h = arg.toFloat();
     startBurnIn(h > 0 ? h : 48.0f);
   } else if (cmd == "ledtest") {
-    if (stepper->isRunning()) Serial.println("stop the engine first");
+    if (!HAS_LED_STRIPS) Serial.println("this engine has no cylinder lights (use: inputs)");
+    else if (stepper->isRunning()) Serial.println("stop the engine first");
     else ledTest();
   } else if (cmd == "inputs") {
     // Wiring check (1.1.1): needs only USB, the hall sensor, knob and START contact run on the
@@ -742,11 +791,31 @@ void handleCommand(String line) {
     delay(200);
     ESP.restart();
   } else if (cmd == "trim") {
-    settings.trimSteps = (int16_t)crankDegToSteps(arg.toFloat());
-    saveSettings();
-    Serial.printf("trim %.2f deg saved\n", stepsToCrankDeg(settings.trimSteps));
+    float d = arg.toFloat();
+    if (arg.length() == 0) {
+      Serial.printf("trim %.2f deg\n", stepsToCrankDeg(settings.trimSteps));
+    } else if (d < -45.0f || d > 45.0f) {
+      Serial.println("trim must be -45 to 45 deg");
+    } else {
+      settings.trimSteps = (int16_t)crankDegToSteps(d);
+      saveSettings();
+      Serial.printf("trim %.2f deg saved\n", stepsToCrankDeg(settings.trimSteps));
+      // 1.2.0: apply it now. Before, a parked engine stayed where it was, and a running one
+      // could raise 'lost steps' at the next magnet pass if the change was more than 8 deg.
+      if (mode == Mode::Ready) {
+        startHoming(true);                  // park again at the corrected top position
+      } else if (mode == Mode::Run || mode == Mode::Idle) {
+        synced = false;                     // take the timing afresh from the next magnet pass
+        stepsSinceMagnet = 0;
+      }
+    }
   } else if (cmd == "autosleep") {
-    settings.autoSleepMin = (uint16_t)arg.toInt();
+    long m = arg.toInt();
+    if (arg.length() == 0 || m < 0 || m > 1440) {
+      Serial.printf("auto-sleep %u min (0 = never; set 0 to 1440)\n", settings.autoSleepMin);
+      return;
+    }
+    settings.autoSleepMin = (uint16_t)m;
     saveSettings();
     Serial.printf("auto-sleep %u min saved\n", settings.autoSleepMin);
   } else if (cmd == "clear") {
@@ -805,8 +874,10 @@ void setup() {
   analogSetPinAttenuation(PIN_POT, ADC_11db);
   ringInit();
   ringWrite(0.0f);
-  stripA.begin();
-  stripB.begin();
+  if (HAS_LED_STRIPS) {
+    stripA.begin();
+    stripB.begin();
+  }
   ledsOff();
   loadSettings();
   Serial.printf("\nV%d display engine, firmware %s\n", geo::N_CYL, FW_VERSION);
@@ -867,7 +938,7 @@ void setup() {
       startBurnIn(48.0f);
     } else {
       mode = Mode::Service;
-      Serial.println("SERVICE MODE: LED test, then homing to cylinder 1 TDC");
+      Serial.println("SERVICE MODE: homing to cylinder 1 TDC (hold START 2 s once parked = flip direction)");
       ledTest();
       startHoming(true);
       mode = Mode::Service;
@@ -1026,7 +1097,9 @@ void loop() {
       case Mode::BurnIn:
       case Mode::Homing:
       case Mode::Service:
-        if (mode == Mode::Service && parked) {
+        if (!HAS_LED_STRIPS) {
+          // nothing to draw
+        } else if (mode == Mode::Service && parked) {
           // inspection: cylinder 1 (front, bank B = right seen from the front) lit steady - its piston must be at the top
           stripA.clear();
           stripB.clear();
@@ -1039,7 +1112,10 @@ void loop() {
         } else {
           ledsOff();
         }
-        ringWrite(mode == Mode::Homing || (mode == Mode::BurnIn && !synced) ? breathe(now, 0.6f, 0.0f, 1.0f) : 1.0f);
+        // Stopping: the ring dims at once, so a press is seen to have registered during the
+        // soft stop (up to 8 s from full speed)
+        ringWrite(mode == Mode::Homing || (mode == Mode::BurnIn && !synced) ? breathe(now, 0.6f, 0.0f, 1.0f)
+                  : mode == Mode::Stopping ? 0.35f : 1.0f);
         break;
       case Mode::Idle:
         if (synced) renderFiring(IDLE_BRIGHTNESS);
@@ -1054,7 +1130,7 @@ void loop() {
             renderAll(0, geo::LED_MAX_BRIGHTNESS / 3, 0);
             ringWrite(1.0f);
           } else {
-            renderFaultCode(now, fault ? fault : F_STALL);
+            renderFaultCode(now, burnInFault ? burnInFault : (fault ? fault : F_STALL));
           }
         } else {
           ledsOff();

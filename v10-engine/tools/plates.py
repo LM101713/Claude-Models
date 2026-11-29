@@ -74,6 +74,8 @@ if C.VARIANT == "v8":
             ("T6_end_plate_seat", 1), ("T7_crank_vblock", 2), ("T8_belt_feeler", 1), ("T9_boot_glow", 1),
             ("T9b_boot", 2), ("T10_header_flex", 1),
             ("T11_tongue_lid", 1), ("T11b_tongue_base", 1), ("T11c_tb_socket", 1), ("T11d_tb_pin", 1)]),
+        ("C2_insert_leadin", "heat-insert lead-in test T2c: 5 holes, with and without a recess that holds the insert upright (PLA)",
+         [("T2c_insert_leadin", 1)]),
         ("M1_crank", "motion test: crank webs + 3 segments, printed shafts + 3 plugs (2 + 1 spare), hand knob", [
             ("05_crank_end_web", 2), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1), ("08_crank_segment_270", 1),
             ("P2_proto_main_shaft", 1), ("P2F_proto_main_shaft_front", 1), ("P2P_proto_shaft_plug", 3),
