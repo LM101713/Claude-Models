@@ -71,6 +71,8 @@ upload again or unplug.
 | No COM port at all / "no device found" | Try a different USB cable: some cables only charge and carry no data. Still nothing? Install the **"CP210x Universal Windows Driver"** from Silicon Labs, unplug and plug back in. |
 | Red error text while building, before `Connecting` | Take a photo of the **first** red line and send it to me. |
 | Monitor shows rubbish characters like `�x�` | The speed is wrong. It should say `115200` in the monitor; the `platformio.ini` sets this, so check you opened the `firmware` folder and not a different one. |
+| `Could not install package ... Adafruit NeoPixel` with `No such file or directory` | The folder path is too long for Windows (happened 2026-11-29). Copy the `firmware` folder to **`C:\fw`**, delete the `.pio` folder inside it, and upload from there. |
+| `pio` is not recognized | Use its full address: `C:\Users\<you>\.platformio\penv\Scripts\pio.exe run -t upload` (the VS Code terminal knows `pio`; a plain PowerShell window doesn't). |
 | The banner says `firmware 1.0` or an old number | You uploaded the old folder. Open the new one from step 1. |
 
 ### Plan B: Arduino IDE
