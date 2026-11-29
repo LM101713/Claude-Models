@@ -11,7 +11,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Wrist pins:** check all 4 are still centred (about 12 mm in from each side of the
       piston). Glue-lock any that walked (D91).
 
-- [ ] **Flash firmware 1.2.0** (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
+- [x] **Flash firmware 1.2.0** (done 2026-11-29: real ESP32 build OK, banner + fault 4 as expected) (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
       `current` command, `inputs` wiring check.
 - [ ] **Wire it up** (`docs/WIRING_GUIDE.md`): 5 leads, Test 1 on USB only (`inputs`), Test 2 with 12 V and the belt off.
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it
@@ -33,6 +33,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
       before bank B.
 - [ ] P1S repair (Z tensioner arrived; Bambu support not answered yet)
 - [ ] H2C: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
+- [x] 12 V adapter checked: +12 V, centre positive (2026-11-29). ESP32 pin strips are in the bag.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
 - [x] 6 x 3 mm magnets: in hand (bought 2026-11). One goes in the rear end web pocket before Test 3.
 
