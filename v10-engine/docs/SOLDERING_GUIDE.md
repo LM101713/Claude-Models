@@ -6,6 +6,16 @@ hole that decides which way round the part goes.
 
 ![The whole board](img/solder/00_map.png)
 
+> **Learned on the power lead (2026-11-29):**
+> - **Your solder is lead-free (Sn99.3 / Cu0.7): iron at 725 °F**, not 650. Hold the iron on the pad
+>   and leg **3 seconds** before feeding solder, keep the iron there while the solder goes in, then
+>   solder away, iron away, hold still. A **flux pen** makes it much easier if you get one.
+> - **Keep the iron tip shiny**: wipe and melt a bit of fresh solder onto it before every few joints.
+> - **The 5 white plugs (step 7) must be the STRAIGHT kind**: pins going straight down, not bent 90°.
+>   In the Elechawk box both kinds are in the top row; pick ones whose pins point straight out the bottom.
+> - **Regulator wires (step 9) without wire strippers:** use 3 **cut-off resistor legs** from step 1 as
+>   the wires, with a piece of heat-shrink slid over each (no stripping needed).
+
 ---
 
 ## Before you start
