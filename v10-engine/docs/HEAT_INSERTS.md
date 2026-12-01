@@ -26,19 +26,19 @@ It's almost always straight one way and leaning the other.
 
 ## The insert guide (J3): keeps every insert straight
 
-**File:** `PRINT_THIS_FIRST/NEXT_J3_insert_guide_PETG.stl` (86 x 16 x 12 mm, about 25 minutes).
-**PETG** (the hot tip touches it), flat side down, 0.20 mm, no supports.
-Brim: Outer brim only, 3 mm width, 0.2 mm brim-object gap.
+**File:** `PRINT_THIS_FIRST/NEXT_C3_bench_helpers_LAYER_0.20mm.3mf` (the 2 small pieces, **A** and **B**,
+about 4 minutes each). PETG is best (the hot tip touches it), PLA works. Print as placed (flat tab
+on the plate), no supports. Brim: none needed (if they come loose: Outer brim only, 3 mm width,
+0.2 mm brim-object gap).
 
-A bar with a hollow tower at each end. **A** = snug hole, **B** = a bit looser (use B if the insert
-won't drop into A).
+A short tower with a handle. **A** = snug hole, **B** = a bit looser (use B if the insert won't drop into A).
 
-1. Stand the tower **right over the insert hole** in the part.
-2. Drop the insert into the tower. It sits on the hole, held upright.
-3. Put the iron tip into the tower, onto the insert. Let it sink by itself (3 to 5 s), holding the bar.
-4. Iron out, guide off, flat steel block on for 5 s (step 5 above).
-
-The tower needs a flat spot about 16 mm across around the hole.
+1. Stand the tower **over the insert hole**, handle up. It needs a flat spot about 12 mm across.
+2. Drop the insert into the tower. It stands on the hole, held upright.
+3. Iron tip into the tower, onto the insert. Hold the handle and let it sink by itself (3 to 5 s).
+4. Watch through the **window** in the side: **stop when the top of the insert reaches the bottom
+   edge of the window.** Iron out, guide off.
+5. Flat steel block on the insert for 5 s (step 5 above).
 
 ## Test piece T2c: holes that hold the insert upright by themselves
 
