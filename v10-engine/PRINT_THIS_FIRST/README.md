@@ -14,6 +14,7 @@ the table, 0.2 mm brim-object gap.** "None" means brim type "no brim".
 
 | File | What | Material | Brim |
 |---|---|---|---|
+| `NEXT_C3_solder_jigs_LAYER_0.20mm.3mf` | **soldering helpers**: board flip frame + leg bender (`docs/img/jigs/solder_jigs.png`, how to use: `docs/SOLDERING_GUIDE.md`). About 3 h | PLA or PETG, 3 walls, 15 % | none |
 | `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf` | front shaft with the hole for the 3 x 60 steel rod, 1 shaft plug, **2 pulley spacer rings** (1 + spare) | PETG, 4 walls, 100 % infill | none |
 | `NEXT_C2_insert_leadin_test_LAYER_0.20mm.3mf` | heat-insert test piece T2c (`docs/HEAT_INSERTS.md`), 20 min | PLA, 2 walls, 10 % | none |
 | `NEXT_F2t_valve_cover_test_LAYER_0.20mm.3mf` | new finned valve cover + oil cap, fit and look test | PLA or PETG, 3 walls, 15 % | outer brim only, 5 mm width, 0.2 mm brim-object gap |

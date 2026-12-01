@@ -13,6 +13,12 @@ hole that decides which way round the part goes.
 > - **Keep the iron tip shiny**: wipe and melt a bit of fresh solder onto it before every few joints.
 > - **The 5 white plugs (step 7) must be the STRAIGHT kind**: pins going straight down, not bent 90°.
 >   In the Elechawk box both kinds are in the top row; pick ones whose pins point straight out the bottom.
+> - **Printed helpers** (`PRINT_THIS_FIRST/NEXT_C3_solder_jigs_LAYER_0.20mm.3mf`):
+>   **flip frame**: screw the board onto its 4 round pillars with 4 M3 x 8 screws (they cut their own thread;
+>   snug, no more). Ring on the table: put the parts in from the top. Tape over them, then turn the frame
+>   over so it stands on its 4 tall posts: the solder side faces up, steady. **Leg bender**: lay a resistor
+>   across the step marked "R 10.16" (small diodes "D 10.16", the big diode D1 "D1 15.24"), press both
+>   legs down over the edges: they come out at exactly the hole spacing.
 > - **Regulator wires (step 9) without wire strippers:** use 3 **cut-off resistor legs** from step 1 as
 >   the wires, with a piece of heat-shrink slid over each (no stripping needed).
 
