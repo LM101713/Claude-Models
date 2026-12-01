@@ -36,6 +36,8 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] H2C: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
 - [x] Sewing-machine oil arrived (2026-11-29). Reamer (3 mm H8) and Loctite 222 still on the way.
 - [ ] Ream: rod "T" bushing and any tight piston pin hole. Loctite 222: test on a spare printed part with an insert first (wait a day, look for cracks).
+- [x] Controller board #1 (rev A) = PRACTICE board: 1K in R8 (should be 100K), R7 hole filled. Do not use in an engine. Real build on board #2 (2026-12-01).
+- [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.
 - [x] Power lead made (2026-11-29): DC jack + 2-pin XH plug, reads +12.13 V at the plug (red = +). Joints still bare: tape them.
 - [ ] For the other 4 leads: wire strippers (20-30 AWG), a no-clean flux pen, and ideally 63/37 rosin-core solder (the lead-free Sn99.3Cu0.7 needs 725 F and wets poorly).
 - [x] 12 V adapter checked: +12 V, centre positive (2026-11-29). ESP32 pin strips are in the bag.
