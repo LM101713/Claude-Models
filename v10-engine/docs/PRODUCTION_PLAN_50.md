@@ -95,4 +95,8 @@ come from ordering for 50 before 5 have worked.
 - [ ] A finish plan: which parts become metal, the paint steps for each printed part, cost and time.
 - [ ] A time log for engine #1, so the guesses above become real numbers.
 - [ ] Rev B board files and JLCPCB assembly files, after engine #1 runs.
+- [ ] **Over-the-air (OTA) firmware updates** (D108), before the engines ship: a WiFi service mode
+      (WiFi off normally), password-protected upload from the laptop, automatic fallback to the
+      old firmware if an update fails. USB stays the main way while we build engine #1.
+      Ask Scott: is there WiFi where the engines will sit, and could he share it for an update?
 - [ ] Update this plan once Scott answers his questions.
