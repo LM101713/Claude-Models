@@ -24,6 +24,22 @@ still off but a screw goes in and the two parts sit flat together, it's fine: th
 **Check your eye two ways:** look at the iron from the front, then from the side, before it sinks.
 It's almost always straight one way and leaning the other.
 
+## The insert guide (J3): keeps every insert straight
+
+**File:** `PRINT_THIS_FIRST/NEXT_J3_insert_guide_PETG.stl` (86 x 16 x 12 mm, about 25 minutes).
+**PETG** (the hot tip touches it), flat side down, 0.20 mm, no supports.
+Brim: Outer brim only, 3 mm width, 0.2 mm brim-object gap.
+
+A bar with a hollow tower at each end. **A** = snug hole, **B** = a bit looser (use B if the insert
+won't drop into A).
+
+1. Stand the tower **right over the insert hole** in the part.
+2. Drop the insert into the tower. It sits on the hole, held upright.
+3. Put the iron tip into the tower, onto the insert. Let it sink by itself (3 to 5 s), holding the bar.
+4. Iron out, guide off, flat steel block on for 5 s (step 5 above).
+
+The tower needs a flat spot about 16 mm across around the hole.
+
 ## Test piece T2c: holes that hold the insert upright by themselves
 
 On your first insert test you found that the insert "won't stand" in a tight hole. This test piece
