@@ -38,6 +38,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] Ream: rod "T" bushing and any tight piston pin hole. Loctite 222: test on a spare printed part with an insert first (wait a day, look for cracks).
 - [x] Controller board #1 (rev A) = PRACTICE board: 1K in R8 (should be 100K), R7 hole filled. Do not use in an engine. Real build on board #2 (2026-12-01).
 - [ ] Board #2 progress (2026-12-01): DONE R1, R3, R6, R7, R8, D1, D2, D3 (bevel tip, 725 F). Trim leftover resistor legs; check the 2 top-left joints for a bridge. C2 minus hole got filled: melt it and push the leg through at step 8. NEXT: C3 + C5 ("104"), C4 ("103"), then Q1, F1, sockets, headers, C1/C2, regulator, meter test.
+- [x] Crankpins reprinted (M2e, D110): journal 6.0 mm, rod bearing slides on by hand and spins (2026-12-02).
 - [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.
 - [x] Power lead made (2026-11-29): DC jack + 2-pin XH plug, reads +12.13 V at the plug (red = +). Joints still bare: tape them.
 - [ ] For the other 4 leads: wire strippers (20-30 AWG), a no-clean flux pen, and ideally 63/37 rosin-core solder (the lead-free Sn99.3Cu0.7 needs 725 F and wets poorly).
