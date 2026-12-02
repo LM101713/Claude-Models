@@ -203,7 +203,8 @@ def split_crankpin(journal_shrink=0.0, flat_ramp=False, tap_d=None):
         # journal + spacer-ring seat, one diameter (printed pins: a little under, so the 686
         # slides on by hand; the ring clamps its inner ring against the shoulder)
         p = p.fuse(seg(rp - journal_shrink / 2, x_j0 - 0.01, x_e0 + 0.01))
-        end = seg(rp, x_e0 - 0.01, x_e1)
+        # printed pins: the end gets the same shrink, so the 686 slides over it (2026-12-02, D111)
+        end = seg(rp - journal_shrink / 2, x_e0 - 0.01, x_e1)
         # D-flat, facing radially away from the crank axis
         lo, hi = sorted((sign * x_e0, sign * (x_e1 + 1)))
         flat = box(lo, hi, -5, 5, rp - C.PIN_DFLAT, rp + 5)
