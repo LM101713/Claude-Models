@@ -39,7 +39,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [x] Controller board #1 (rev A) = PRACTICE board: 1K in R8 (should be 100K), R7 hole filled. Do not use in an engine. Real build on board #2 (2026-12-01).
 - [ ] Board #2 progress (2026-12-01): DONE R1, R3, R6, R7, R8, D1, D2, D3 (bevel tip, 725 F). Trim leftover resistor legs; check the 2 top-left joints for a bridge. C2 minus hole got filled: melt it and push the leg through at step 8. NEXT: C3 + C5 ("104"), C4 ("103"), then Q1, F1, sockets, headers, C1/C2, regulator, meter test.
 - [x] Crankpins reprinted (M2e, D110): journal 6.0 mm, rod bearing slides on by hand and spins (2026-12-02).
-- [ ] Board #2 (2026-12-03): C3, C4, C5, F1 (X16 200 PTC) done; legs trimmed. F1 leans over J1: stand it up. Q1 2N3904 NOT FOUND yet (find or order). NEXT: Q1, the 5 plugs, C1/C2, regulator, sockets.
+- [ ] Board #2 (2026-12-03): C3, C4, C5, F1 (X16 200 PTC) done; legs trimmed. F1 leans over J1: stand it up. Later same day: Q1 (2N3904, found) and C1 (220uF 50V) done. C2 470uF 25V NOT FOUND yet (find or order). NEXT: the 5 plugs, C2, regulator, sockets.
 - [ ] Crank (2026-12-02): M2f pins (ends shrunk, D111) are loose in the D-holes: glue (CA) for the test crank. Fix the D-end fit before the next pin print. 08-270 is PLA: reprint in PETG before the motor drives it.
 - [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.
 - [x] Power lead made (2026-11-29): DC jack + 2-pin XH plug, reads +12.13 V at the plug (red = +). Joints still bare: tape them.
