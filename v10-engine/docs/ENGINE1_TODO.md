@@ -45,7 +45,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
       3. Reprint 08-270 in PETG (`NEXT_M1f_segment270...`); other crank pieces only if their D-hole fails the gauge finger.
       4. Rebuild with rings and all 8 screws, no glue. Throw away the old pins and loose rings.
 - [ ] After the gauge result: Claude sets `fits.PRINT_PIN_D` to that size and logs it.
-- [ ] Idea for the 50 (not done, needs a test): turn the 8 loose M06 rings into a 0.75 mm raised land on each crank-piece face (a groove around it on the bed face), so there is nothing loose to lose at assembly.
+- [ ] For the 50 (drawn, switched OFF, needs a test; D118): 5 of the 8 loose M06 rings become a 0.75 mm raised land on the crank piece (`RING_LAND`). The 3 faces that print on the bed keep their ring. Test pucks and the test steps: `docs/RING_LAND.md`. Print them after engine #1 turns.
 - [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.
 - [x] Power lead made (2026-11-29): DC jack + 2-pin XH plug, reads +12.13 V at the plug (red = +). Joints still bare: tape them.
 - [ ] For the other 4 leads: wire strippers (20-30 AWG), a no-clean flux pen, and ideally 63/37 rosin-core solder (the lead-free Sn99.3Cu0.7 needs 725 F and wets poorly).

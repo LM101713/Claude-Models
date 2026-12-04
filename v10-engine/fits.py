@@ -90,6 +90,10 @@ PRINT_PIN_LEAD = 0.30              # 45 deg lead-in on both end faces (bearing a
 PRINT_PIN_TAP_DEPTH = 13.0         # self-tap pilot from each end: takes M3 x 8 to M3 x 16 (3 mm solid left in the middle)
 M3_SELFTAP_LYING = 2.70            # pilot printed as a HORIZONTAL hole (its roof sags; 2.65 was stiff and one screw seized)
 RING_CARD_TAB = (0.7, 0.4)         # ring card: width, thickness of the break-off tab that holds each printed ring
+# Ring lands (config RING_LAND, off by default; D118): on the faces of the crank pieces that
+# print facing UP, the loose M06 ring is replaced by a raised land moulded onto the face.
+RING_LAND_FLARE = 0.75             # the land widens by this much (per side) from its tip to the face: a 45 deg cone, no thin wall
+RING_LAND_STACK_TOL = 0.08         # worst print error assumed for one land's height (first layer + layer rounding), for the float check
 M3_TAP = 2.5            # tap drill for the M3 threads in the MACHINED crankpin ends (drawing M01)
 M3_D = 3.0              # nominal M3 thread diameter
 M3_SELFTAP = 2.65       # pilot for an M3 screw cutting its own thread in a PRINTED part (D93: 2.5 printed too small and seized)

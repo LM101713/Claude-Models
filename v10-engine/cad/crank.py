@@ -27,6 +27,7 @@ from scipy.spatial import ConvexHull
 from common import C, box, bridge_step, crush_d_x, crush_z, cyl_x, move, polar, rot_x, rot_z, safe_clean
 
 R = C.CRANK_R
+RING_LAND = getattr(C, "RING_LAND", False)   # V8 option, decision D118
 
 
 # ---------------------------------------------------------------------------
@@ -107,6 +108,29 @@ def _pin_socket(pin_deg, face_x, direction, channel_to_x):
     return cut
 
 
+def ring_land(x_face, y, z, out_dir):
+    """Raised land that stands in for a loose M06 ring (config RING_LAND, decision D118).
+    Returns (solid to add, cutter for its bore). The land rises PIN_SHOULDER_L out of the face
+    at x_face towards out_dir (+1 / -1 along X): a 45 deg cone, PIN_SHOULDER_D across at the tip
+    (it may only touch the bearing's inner ring) and RING_LAND_FLARE wider per side at the face,
+    so no thin wall stands alone. Its bore is round and a slip fit on the pin: the D-socket
+    starts at the face below it, exactly where it starts without the land."""
+    h = C.PIN_SHOULDER_L
+    r_tip = C.PIN_SHOULDER_D / 2
+    land = cq.Solid.makeCone(r_tip + C.RING_LAND_FLARE, r_tip, h, cq.Vector(x_face, y, z), cq.Vector(out_dir, 0, 0))
+    lo, hi = sorted((x_face - out_dir * 0.01, x_face + out_dir * (h + 0.01)))
+    bore = cyl_x(C.hole(C.PIN_DIA, "spigot") / 2, lo, hi, y, z)
+    return land, bore
+
+
+def ring_at(k, tag):
+    """Does crankpin k (0 = front) still carry a loose ring at its front ('a') / rear ('b') end?
+    With RING_LAND the front end of every pin and the rear end of the last pin meet a land."""
+    if not RING_LAND:
+        return True
+    return tag == "b" and k < C.N_THROWS - 1
+
+
 # ---------------------------------------------------------------------------
 # Printed parts
 # ---------------------------------------------------------------------------
@@ -139,8 +163,14 @@ def segment(delta_deg):
 
     # sockets: front pin (angle 0) with screw channel out of the rear face,
     # rear pin (angle delta) with screw channel out of the front face
+    bore = None
+    if RING_LAND:      # rear face = the top face on the printer: land for the next pin's front end
+        land, bore = ring_land(-L, *polar(R, delta_deg), -1)
+        part = part.fuse(land)
     part = part.cut(_pin_socket(0.0, 0.0, -1, -L))
     part = part.cut(_pin_socket(delta_deg, -L, +1, 0.0))
+    if bore is not None:
+        part = part.cut(bore)
     # engraved type number on the rear face (top face when printing) so the
     # two segment types cannot be mixed up at assembly
     idx = min(range(len(C.SEGMENT_TYPES)), key=lambda i: abs(C.SEGMENT_TYPES[i] - delta_deg))
@@ -156,7 +186,13 @@ def end_web():
     going +X), flange face at x=END_WEB_T (main shaft bolts on here)."""
     t = C.END_WEB_T
     part = web_prism(0.0, 0.0, t)
+    bore = None
+    if RING_LAND:      # throw face = the top face on the printer
+        land, bore = ring_land(0.0, *polar(R, 0.0), -1)
+        part = part.fuse(land)
     part = part.cut(_pin_socket(0.0, 0.0, +1, t))
+    if bore is not None:
+        part = part.cut(bore)
     # main shaft spigot and 3 heat-set inserts
     part = part.cut(cyl_x(C.hole(C.SHAFT_SPIGOT_D, "spigot") / 2, t - C.SHAFT_SPIGOT_L - 0.5, t + 1))
     for a in C.SHAFT_FLANGE_BOLT_ANGLES:
@@ -169,6 +205,57 @@ def end_web():
                          t / 2, 0, "magnet_6", entry="hi")
         part = part.cut(rot_x(pocket, C.HALL_MAGNET_WEB_ANGLE))   # built at angle 0, turned into place
     return safe_clean(part)
+
+
+# ---------------------------------------------------------------------------
+# Ring-land test coupons T14 (decision D118; built by tools/jigs/ring_land_coupon.py)
+# ---------------------------------------------------------------------------
+T14_R = 11.5              # puck radius: room for a 686 (13 mm) with its outer ring free
+T14B_R = 13.5            # bed-face experiment: puck radius (3 mm rim on the bed outside the groove)
+T14B_GROOVE_R = 10.5      # ... and its radius at the bed (rod big end 9.5 + 1)
+T14B_TIP_RELIEF = 0.1     # ... land tip pulled in by this much against first-layer squish
+T14_ENGRAVE = 0.5         # label depth
+T14_LABEL_IN = 3.0        # label centre in from the edge of puck A
+T14B_LABEL_IN = 4.0       # ... and of puck B (its groove is wider)
+T14_EPS = 0.02            # cutter overlap so the groove's inner wall cuts cleanly
+
+
+def ring_land_coupon():
+    """T14-A: the middle of an end web's throw face with the real crankpin socket and the
+    ring land on top, exactly as RING_LAND builds it. Same height as the end web (so the land
+    ends on the same print layer) and printed the same way up. Print frame, on the bed."""
+    t = C.END_WEB_T
+    y, z = polar(R, 0.0)
+    land, bore = ring_land(0.0, y, z, -1)
+    puck = cyl_x(T14_R, 0.0, t, y, z).fuse(land).cut(_pin_socket(0.0, 0.0, +1, t)).cut(bore)
+    puck = move(puck, 0.0, -y, -z).rotate((0, 0, 0), (0, 1, 0), 90)      # throw face up
+    puck = puck.translate(cq.Vector(0, 0, -puck.BoundingBox().zmin))
+    # the label sits on the web face, not on the land: measure down from the land's tip
+    lab = (cq.Workplane("XY").workplane(offset=t - T14_ENGRAVE).center(0, -(T14_R - T14_LABEL_IN))
+           .text("A", 3.4, 0.6, halign="center", valign="center", kind="bold"))
+    return safe_clean(puck.cut(lab.val()))
+
+
+def ring_groove_coupon():
+    """T14-B (experiment for the 3 bed faces, NOT in the engine): the socket opens on the bed.
+    The face is moved out to the bearing plane, so the land's tip IS the first layer, and a
+    tent-shaped groove round it (both walls at 45 deg, meeting in a ridge: nothing to bridge)
+    clears the bearing's outer ring and the rod's big end. A real crank face like this also needs
+    the rod's shank thinned: the rod sweeps the whole face. Print frame, on the bed, socket down."""
+    t = C.END_WEB_T
+    y, z = polar(R, 0.0)
+    puck = cyl_x(T14B_R, -t, 0.0, y, z).cut(_pin_socket(0.0, 0.0, -1, -t))
+    r_tip = C.PIN_SHOULDER_D / 2 - T14B_TIP_RELIEF
+    r_mid = (r_tip + T14B_GROOVE_R) / 2
+    d = T14B_GROOVE_R - r_mid
+    outer = cq.Solid.makeCone(T14B_GROOVE_R, r_mid, d, cq.Vector(0.01, y, z), cq.Vector(-1, 0, 0))
+    inner = cq.Solid.makeCone(r_tip, r_mid, d + T14_EPS, cq.Vector(T14_EPS, y, z), cq.Vector(-1, 0, 0))
+    puck = puck.cut(outer.cut(inner))
+    puck = move(puck, 0.0, -y, -z).rotate((0, 0, 0), (0, 1, 0), 90)      # socket face (x = 0) down
+    puck = puck.translate(cq.Vector(0, 0, -puck.BoundingBox().zmin))
+    lab = (cq.Workplane("XY").workplane(offset=t - T14_ENGRAVE).center(0, -(T14B_R - T14B_LABEL_IN))
+           .text("B", 3.4, 0.6, halign="center", valign="center", kind="bold"))
+    return safe_clean(puck.cut(lab.val()))
 
 
 # ---------------------------------------------------------------------------
@@ -316,6 +403,8 @@ def placed_parts(parts, phi=0.0):
         pin = rot_x(parts["pin"], C.THROW_PIN_A[k] + phi)
         out.append((f"crankpin_{k+1}", move(pin, C.THROW_X[k])))
         for tag, ring in zip("ab", parts["rings"]):
+            if not ring_at(k, tag):
+                continue                    # RING_LAND: a land on the crank piece does this ring's job
             out.append((f"crankpin_ring_{k+1}{tag}", move(rot_x(ring, C.THROW_PIN_A[k] + phi), C.THROW_X[k])))
     for k in range(C.N_THROWS - 1):
         d = C.SEGMENT_DELTA[k]

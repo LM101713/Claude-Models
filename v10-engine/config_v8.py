@@ -32,6 +32,7 @@ import math
 # 1. TOLERANCES, CLEARANCES AND FITS live in fits.py (ONE file, nothing else
 #    holds a clearance). Re-exported here so every part reads C.<NAME>.
 # ---------------------------------------------------------------------------
+import os as _os
 from fits import *  # noqa: F401,F403  (HOLE_COMP, CLEARANCE, FIT, CRUSH*, M3_*, INSERT_*, ...)
 
 # ---------------------------------------------------------------------------
@@ -107,6 +108,16 @@ PIN_TAP_DEPTH = 6.0            # M3 tapped depth in each pin end
 # PIN_SOCKET_CLEAR: see fits.py
 ROD_BODY_W = BEARING_686["w"]  # con-rod thickness = bearing width
 
+# RING_LAND (option for the 50 engines, NOT tested, off for engine #1; decision D118):
+# every loose M06 ring whose crank-piece face prints facing UP becomes a raised land on that
+# face: the throw face of both end webs and the rear face of the 3 segments (5 of the 8 rings).
+# The 3 segment FRONT faces lie on the print bed: a land there would be the only thing touching
+# the bed, with the whole face hanging 0.75 mm in the air (a rod sweeps the whole face, so a
+# groove around the land cannot give the clearance). Those 3 keep their ring.
+# Nothing else moves: the land's tip is exactly where the ring's bearing-side face was.
+# To try it without editing this file: set the environment variable V8_RING_LAND=1.
+RING_LAND = _os.environ.get("V8_RING_LAND", "") == "1"      # default OFF
+RING_COUNT = (N_THROWS - 1) if RING_LAND else 2 * N_THROWS   # loose M06 rings per engine
 THROW_INNER = 2 * (PIN_SHOULDER_L + BEARING_686["w"] + PIN_SHOULDER_L) + PIN_FLYWEB_T
 ROD_X_OFFSET = PIN_FLYWEB_T / 2 + PIN_SHOULDER_L + BEARING_686["w"] / 2  # rod A at +, rod B at -
 BANK_OFFSET = 2 * ROD_X_OFFSET        # bank B (odd cylinders) sits this much forward of bank A
@@ -588,6 +599,13 @@ def piston_travel(crank_deg, c):
 # ---------------------------------------------------------------------------
 def self_check(verbose=True):
     problems = []
+    # ring lands: only the bearing's inner ring may be touched, and the print error of the
+    # lands must not use up the crank's end float
+    if PIN_SHOULDER_D > BEARING_686_INNER_SHOULDER:
+        problems.append("ring / ring-land tip is wider than the 686 inner-ring shoulder")
+    n_lands = N_THROWS + 1
+    if n_lands * RING_LAND_STACK_TOL >= AXIAL_FLOAT:
+        problems.append(f"{n_lands} ring lands at +/-{RING_LAND_STACK_TOL} mm can use up the {AXIAL_FLOAT} mm end float")
     # the firing order must be achievable with this crank: every cylinder
     # fires at one of its own two TDCs (the cam decides which - here the LEDs)
     if sorted(FIRING_ORDER) != list(range(1, N_CYL + 1)):

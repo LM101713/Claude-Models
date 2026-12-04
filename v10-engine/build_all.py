@@ -92,7 +92,7 @@ def parts_v8():
         *[(n, shp, q, "white") for n, (shp, q) in coupons.build_all().items()],
         # printable stand-ins so the mechanism can be tested before the CNC parts arrive
         ("P1_proto_crankpin", crank.proto_crankpin(), C.N_THROWS, "orange"),               # D113: lying pin v3, size from gauge T13
-        ("P1R_proto_spacer_ring", crank.print_ring(), 2 * C.N_THROWS, "orange"),
+        ("P1R_proto_spacer_ring", crank.print_ring(), C.RING_COUNT, "orange"),
         ("P2_proto_main_shaft", crank.print_shaft(crank.proto_shaft()), 1, "orange"),
         ("P2F_proto_main_shaft_front", crank.print_shaft(crank.proto_shaft(C.SHAFT_JOURNAL_L_FRONT, steel_core=True)), 1, "orange"),
         ("P2P_proto_shaft_plug", crank.proto_shaft_plug(), 2, "orange"),
@@ -103,7 +103,7 @@ def parts_v8():
         ("M02F_main_shaft_front", cr["shaft_front"], 1, "steel"),
         ("M03_guide_rail", mp["rail"], C.N_CYL, "steel"),
         ("M04_pulley_spacer", drive.spacer(), 1, "steel"),
-        ("M06_bearing_spacer_ring", cr["ring"], 2 * C.N_THROWS, "steel"),
+        ("M06_bearing_spacer_ring", cr["ring"], C.RING_COUNT, "steel"),
     ]
 
 

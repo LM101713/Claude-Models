@@ -16,6 +16,7 @@ Steps:
   plates      tools/plates.py               plate 3MFs + PLATES.md
   printfiles  tools/refresh_print_files.py  copies the plates into PRINT_THIS_FIRST/NEXT_* (never stale again)
   pinkit      tools/jigs/crankpin_kit.py    gauge T13 + one crankpin plate per ladder size (D113, D114)
+  ringland    tools/check_ring_land.py      the ring-land option (switched off) checked with it on (D118)
   bom         tools/bom.py, proto_bom.py    BOM.md / PROTO_BOM.md
 Logs: logs/pipeline/<step>.log
 """
@@ -40,6 +41,7 @@ STEPS = [
     ("plates", [PY, "tools/plates.py"]),
     ("printfiles", [PY, "tools/refresh_print_files.py"]),      # PRINT_THIS_FIRST/NEXT_* = the plates just built
     ("pinkit", [PY, "tools/jigs/crankpin_kit.py"]),             # gauge T13 + one crankpin plate per ladder size (D113)
+    ("ringland", [PY, "tools/check_ring_land.py"]),            # RING_LAND option (off) still builds and fits (D118)
     ("bom", [PY, "tools/bom.py"]),
     ("proto_bom", [PY, "tools/proto_bom.py"]),
 ]
