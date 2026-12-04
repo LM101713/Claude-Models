@@ -27,11 +27,19 @@ common.py: flat = d_nom / 2 - flat_depth + 0.05 + C.HOLE_COMP / 2
 common.py: for a in (flat_dir_deg + 180.0 - 55.0, flat_dir_deg + 180.0 + 55.0):
 crank.py: (xm, C.JOURNAL_R - 1.5)]).close()
 crank.py: cw = _sector_prism(pin_deg + 180.0, C.WEB_CW_SPAN, C.WEB_CW_R, x0, x1)
+crank.py: finger = _pin_bar(d, hub_r - 1.0, reach, lead=(False, True))
+crank.py: finger = finger.fuse(_pin_collar(hub_r - 1.0, hub_r + 2 * sl))
+crank.py: keep = cq.Solid.makeCone(r - C.PRINT_PIN_LEAD, r + 20.0 - C.PRINT_PIN_LEAD, 20.0,
+crank.py: lab = (cq.Workplane("XY").workplane(offset=hub_h - 0.7).center(hub_r - 5.5, 0)
 crank.py: label = (cq.Workplane("ZY").workplane(offset=L - 0.6)
+crank.py: length = per * pitch + 2.0
 crank.py: part = part.cut(cyl_x(C.hole(C.SHAFT_SPIGOT_D, "spigot") / 2, t - C.SHAFT_SPIGOT_L - 0.5, t + 1))
+crank.py: pitch, gap = 2 * ro + 2.0, 1.2
 crank.py: pocket = crush_z(C.MAGNET["d"], C.WEB_CW_R - C.MAGNET["h"] - C.MAGNET_DEPTH_CLEAR, C.WEB_CW_R + 0.5,
+crank.py: wedge = (cq.Workplane("YZ").workplane(offset=x0 - 0.5).polyline(tri).close().extrude(x1 - x0 + 1.0).val())
 crank.py: wire = face.outerWire().offset2D(-3.0, "arc")[0].offset2D(3.0, "arc")[0]
 crank.py: x_flat0 = x + C.BEARING_608["w"] + 1.0
+crank.py: y0, y1 = sorted((sgn * (sw / 2 - 0.2), sgn * (sw / 2 + gap + 0.25)))
 drive.py: body = cyl_x(p["od"] / 2, p["hub_len"], p["width"] - 1.0)
 drive.py: cover = cover.cut(crush_x(C.MAGNET["d"], x0 - 0.5, x0 + C.MAGNET["h"] + C.MAGNET_DEPTH_CLEAR, y, z, "magnet_6", entry="lo"))
 drive.py: flanges = cyl_x(fl, p["hub_len"], p["hub_len"] + 1.0).fuse(cyl_x(fl, p["width"] - 1.0, p["width"]))

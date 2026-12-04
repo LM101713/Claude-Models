@@ -80,16 +80,14 @@ if C.VARIANT == "v8":
             ("05_crank_end_web", 2), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1), ("08_crank_segment_270", 1),
             ("P2_proto_main_shaft", 1), ("P2F_proto_main_shaft_front", 1), ("P2P_proto_shaft_plug", 3),
             ("T12_crank_knob", 1)]),
-        ("M2_rods_pins", "motion test: 8 con-rods, 4 printed crankpins, 12 printed spacer rings (8 + 4 spare)",
-         [("09_conrod", 8), ("P1_proto_crankpin", 4), ("P1R_proto_spacer_ring", 12)]),
-        ("M2b_rods", "motion test: 8 con-rods only (reprint after a fit change)", [("09_conrod", 8)]),
-        ("M2c_crankpins", "motion test: 5 printed crankpins (4 + 1 spare), reprint after a fit change", [("P1_proto_crankpin", 5)]),
-        ("M1b_segment90", "motion test repair: front end web + crank segments 06-90 and 07-180", [("05_crank_end_web", 1), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1)]),
-        ("M2d_crankpins4", "motion test repair: 4 printed crankpins (print in PETG)", [("P1_proto_crankpin", 4)]),
+        ("M2_rods", "motion test: 8 con-rods (crankpins + rings: gauge T13, then the pin file that fits, tools/jigs/crankpin_kit.py)",
+         [("09_conrod", 8)]),
         ("M1d_front_shaft", "printed front shaft with the centre hole for a 3 x 60 steel rod (D98) + 1 plug",
          [("P2F_proto_main_shaft_front", 1), ("P2P_proto_shaft_plug", 1), ("P4_proto_pulley_spacer", 2)]),
-        ("M1c_crank_repair_all", "motion test repair, one plate, all PETG at 0.16: front end web, 06-90, 07-180, 4 crankpins",
-         [("05_crank_end_web", 1), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1), ("P1_proto_crankpin", 4)], 0.16),
+        ("M1c_crank_repair_all", "crank rebuild, PETG at 0.16: front end web, 06-90, 07-180 (only the pieces with glue left in a D-hole)",
+         [("05_crank_end_web", 1), ("06_crank_segment_90", 1), ("07_crank_segment_180", 1)], 0.16),
+        ("M1f_segment270", "crank rebuild, PETG at 0.16: segment 08-270 (engine #1's is PLA and too tight for a full-size pin)",
+         [("08_crank_segment_270", 1)], 0.16),
         ("M3_pistons", "motion test: 8 pistons", [("10_piston", 8)]),
         ("M4_bank_head", "motion test: one bank + head A", [("03_cylinder_bank", 1), ("30_cylinder_head_A", 1)]),
         ("M5_crankcase", "motion test: crankcase", [("01_crankcase", 1)]),
@@ -182,8 +180,6 @@ def main():
             e = meshes[n].bounds[1] - meshes[n].bounds[0]
             for k in range(q):
                 items.append((f"{n}#{k + 1}", float(e[0]), float(e[1])))
-        global GAP
-        GAP = 22.0 if pname.startswith("M1c") else 8.0      # tall thin pins: room for an 8 mm brim each
         placed = pack(items)
         scene = trimesh.Scene()
         hours = grams = 0.0

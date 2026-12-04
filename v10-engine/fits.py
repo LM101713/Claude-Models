@@ -72,7 +72,24 @@ MAGNET_DEPTH_CLEAR = 0.3       # magnet pocket deeper than the magnet (pocket bo
 #   lower INSERT_HOLE_DIA by 0.1; plastic bulges / insert sits proud -> raise.
 M3_CLEAR = 3.4          # through hole for an M3 screw shank (+ HOLE_COMP)
 M3_CBORE = 6.2          # counterbore for the 5.5 mm head (+ HOLE_COMP)
-PRINT_PIN_JOURNAL_SHRINK = 0.42   # printed crankpin journal 5.58 drawn: PETG lying down printed 6.30 at 5.94 drawn (2026-12-02), so +0.36 -> comes out ~5.94; 686 slides on by hand
+PRINT_PIN_JOURNAL_SHRINK = 0.06   # STANDING printed pin only (D94, superseded by the lying pin below; kept for the V10 path)
+# Printed crankpin P1, version 3 (D113): prints lying on a full-length flat. ONE diameter for the
+# journals and the ends, chosen with gauge T13 (the largest finger a 686 slides onto by hand):
+# a lying cylinder prints 0.05-0.15 over its drawn size on the flanks (layer steps), and the 686
+# has to pass over the end, so journal and end can never be bigger than the bearing bore.
+# The socket grip comes from the FLAT instead: it sits PRINT_PIN_FLAT from the axis, level with
+# the socket's own flat (PIN_DIA / 2 - PIN_DFLAT + 0.05 + HOLE_COMP / 2), so the pin sits centred
+# on the two crush ribs (machined pin: 0.10 lower, and a full 6.00 across).
+PRINT_PIN_D = 5.85                 # drawn diameter of journals + ends; set from gauge T13
+PRINT_PIN_LADDER = (5.75, 5.80, 5.85, 5.90, 5.95)   # gauge fingers / pin plates "1".."5"
+PRINT_PIN_FLAT = 2.60              # bed flat (= D-flat) below the pin axis
+PRINT_PIN_TOP = 2.88               # top flat above the axis: total height 5.48 = a whole layer at 0.12 and 0.16, never over the bore
+PRINT_PIN_EDGE = 0.15              # bed edges start this far inside the round and rise at 45 deg to meet it: the first
+                                   # layers (squish, brim burrs, the >45 deg overhang that droops) stay inside the bearing bore
+PRINT_PIN_LEAD = 0.30              # 45 deg lead-in on both end faces (bearing and socket start square)
+PRINT_PIN_TAP_DEPTH = 13.0         # self-tap pilot from each end: takes M3 x 8 to M3 x 16 (3 mm solid left in the middle)
+M3_SELFTAP_LYING = 2.70            # pilot printed as a HORIZONTAL hole (its roof sags; 2.65 was stiff and one screw seized)
+RING_CARD_TAB = (0.7, 0.4)         # ring card: width, thickness of the break-off tab that holds each printed ring
 M3_TAP = 2.5            # tap drill for the M3 threads in the MACHINED crankpin ends (drawing M01)
 M3_D = 3.0              # nominal M3 thread diameter
 M3_SELFTAP = 2.65       # pilot for an M3 screw cutting its own thread in a PRINTED part (D93: 2.5 printed too small and seized)

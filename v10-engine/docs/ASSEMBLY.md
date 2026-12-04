@@ -119,6 +119,9 @@ Full pictures: `docs/BUILD_GUIDE.md` part C. Once a pin is pressed in, it's very
 **Order from the front:** long shaft (M02F), front end web (05), pin 1, **06-90**, pin 2, **07-180**,
 pin 3, **08-270**, pin 4, rear end web (05), short shaft (M02R). The engraved face of each segment is its **rear** face.
 
+> **Engine #1 (printed pins P1, printed rings on a card):** follow `docs/CRANK_REBUILD.md`. Same order as below,
+> but the pin size comes from gauge T13 and the joints are pressed by hand, then screwed. No glue.
+
 **B1 Load the crankpins (M01) x4.** Each pin carries 2 rods, one each side of its middle collar, then
 an **M06 ring** (0.75 mm) on each end. Grooved side of every rod to the **front**.
 

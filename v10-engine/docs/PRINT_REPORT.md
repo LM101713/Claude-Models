@@ -41,7 +41,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | 47_bracket | ASA | 0.2 | 4 | 40% | - | 0.49 | 14 | 0.36 | - | - | - | - |
 | 48_controls_plinth | ASA | 0.2 | 3 | 15% | - | 0.81 | 29 | 0.72 | - | 322.6mm2 | - | - |
 | P1R_proto_spacer_ring | PETG | 0.12 | 3 | 100% | - | 0.01 | 0 | 0.00 | - | - | - | - |
-| P1_proto_crankpin | PETG | 0.12 | 4 | 100% | 3 | 0.09 | 1 | 0.02 | - | - | - | - |
+| P1_proto_crankpin | PETG | 0.16 | 4 | 100% | 3 | 0.06 | 1 | 0.02 | - | - | - | - |
 | P2F_proto_main_shaft_front | PETG | 0.16 | 4 | 100% | - | 0.66 | 6 | 0.12 | - | - | 1 | - |
 | P2P_proto_shaft_plug | PETG | 0.16 | 4 | 100% | - | 0.03 | 0 | 0.01 | - | - | - | - |
 | P2_proto_main_shaft | PETG | 0.16 | 4 | 100% | - | 0.48 | 6 | 0.11 | - | - | - | - |

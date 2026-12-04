@@ -1,4 +1,4 @@
-# What to print next (updated 2026-11-29)
+# What to print next (updated 2026-12-04)
 
 Every `NEXT_...` file here is rebuilt from the current design by `tools/refresh_print_files.py`,
 so none of them is out of date. **Parts you already printed stay good**: a file only matters the
@@ -14,6 +14,10 @@ the table, 0.2 mm brim-object gap.** "None" means brim type "no brim".
 
 | File | What | Material | Brim |
 |---|---|---|---|
+| `NEXT_M2h_1_pin_gauge_PETG_LAYER_0.16mm.3mf` | **FIRST: crankpin gauge** (5 numbered fingers). Try a rod on each: `docs/CRANK_REBUILD.md`. 17 min | PETG, 4 walls, 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
+| `NEXT_M2h_2_crankpins_SIZE_1...5_PETG_LAYER_0.16mm.3mf` | **4 crankpins (version 3) + a card of 12 rings.** Print ONLY the file with your gauge number, same printer and roll as the gauge. 20 min | PETG, 4 walls, 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
+| `NEXT_M1f_segment270_PETG_LAYER_0.16mm.3mf` | crank piece 08-270 in PETG (the PLA one is too tight for the new pins). 1 h 45 | PETG, 5 walls, 40 % | none |
+| `NEXT_M1c_crank_webs_PETG_LAYER_0.16mm.3mf` | one end web, 06-90, 07-180: **only** the pieces whose D-hole fails the gauge finger (delete the rest in Bambu Studio) | PETG, 5 walls, 40 % | none |
 | `NEXT_C3_bench_helpers_LAYER_0.20mm.3mf` | **bench helpers**: 2 board-holder stands + heat-insert guides A and B (`docs/img/jigs/solder_jigs.png`; how to use: `docs/SOLDERING_GUIDE.md`, `docs/HEAT_INSERTS.md`). About 1 h | PETG (or PLA), 3 walls, 15 % | none |
 | `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf` | front shaft with the hole for the 3 x 60 steel rod, 1 shaft plug, **2 pulley spacer rings** (1 + spare) | PETG, 4 walls, 100 % infill | none |
 | `NEXT_C2_insert_leadin_test_LAYER_0.20mm.3mf` | heat-insert test piece T2c (`docs/HEAT_INSERTS.md`), 20 min | PLA, 2 walls, 10 % | none |
@@ -29,10 +33,7 @@ gets it before you print it.
 | File | What | Material | Brim |
 |---|---|---|---|
 | `NEXT_M1_crank_LAYER_0.16mm.3mf` | crank webs + segments, shafts, plugs, hand knob | PLA; shafts and plugs PETG 100 % | none |
-| `NEXT_M1c_crank_repair_ALL_PETG_LAYER_0.16mm.3mf` | front end web, 06-90, 07-180, 4 crankpins lying down | PETG, 100 % on the pins | pins: outer brim only, 8 mm width, 0.2 mm brim-object gap |
-| `NEXT_M2_rods_pins_rings_LAYER_0.12mm.3mf` | 8 rods, 4 crankpins, 12 spacer rings | rods PLA; pins and rings PETG 100 % | pins: outer brim only, 3 mm width, 0.2 mm brim-object gap; rings none |
-| `NEXT_M2b_rods_LAYER_0.12mm.3mf` | 8 rods only | PLA, 4 walls, 40 % | none |
-| `NEXT_M2c_crankpins_LAYER_0.12mm.3mf` | 5 crankpins | PETG 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
+| `NEXT_M2_rods_LAYER_0.12mm.3mf` | 8 rods | PLA, 4 walls, 40 % | none |
 | `NEXT_M3_pistons_LAYER_0.16mm.3mf` | 8 pistons (with the lock-screw holes) | PLA, 4 walls, 25 % | none |
 | `NEXT_M4_bank_head_LAYER_0.20mm.3mf` | bank + head A | PLA, 4 walls | none |
 | `NEXT_M5_crankcase_LAYER_0.20mm.3mf` | crankcase | PLA, 4 walls | none |
@@ -88,7 +89,7 @@ Then change these pieces only (right-click the piece, Add settings):
 
 **One extra piece:** test T5 needs one printed crankpin,
 `single_coupon_stls/P1_proto_crankpin_for_T5.stl`. Print it separately in
-**PETG**, 0.12 mm layers, 4 walls, 100 % infill. If you have no PETG, PLA
+**PETG**, 0.16 mm layers, 4 walls, 100 % infill (lying down, as it comes). If you have no PETG, PLA
 works for the test.
 
 ## After printing

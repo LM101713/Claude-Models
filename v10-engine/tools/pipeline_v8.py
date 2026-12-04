@@ -38,6 +38,7 @@ STEPS = [
     ("printcheck", [PY, "tools/printcheck.py"]),
     ("plates", [PY, "tools/plates.py"]),
     ("printfiles", [PY, "tools/refresh_print_files.py"]),      # PRINT_THIS_FIRST/NEXT_* = the plates just built
+    ("pinkit", [PY, "tools/jigs/crankpin_kit.py"]),             # gauge T13 + one crankpin plate per ladder size (D113)
     ("bom", [PY, "tools/bom.py"]),
     ("proto_bom", [PY, "tools/proto_bom.py"]),
 ]

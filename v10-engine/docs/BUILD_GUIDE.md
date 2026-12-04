@@ -61,10 +61,10 @@ Lay every printed part out on a towel and tick them off.
 | 04 end plate | 2 | M6 | close the crankcase ends; each holds a big 608 bearing |
 | 05 end web | 2 | M1 | the two ends of the crank |
 | 06-90, 07-180, 08-270 | 1 each | M1 | the three middle pieces of the crank |
-| 09 con-rod | 8 | M2b | connect the crank to the pistons |
+| 09 con-rod | 8 | M2 | connect the crank to the pistons |
 | 10 piston | 4 (8 printed) | M3 | slide up and down in the bores |
-| P1 crankpin | 4 | M2 | the short pins the rods turn on |
-| P1R spacer ring | 8 | M2 | thin rings, one beside each rod |
+| P1 crankpin | 4 | M2h (gauge first: `docs/CRANK_REBUILD.md`) | the short pins the rods turn on |
+| P1R spacer ring | 8 | M2h (on a card with the pins) | thin rings, one beside each rod |
 | P2F front shaft (long) | 1 | M1 | the crank's front shaft |
 | P2 rear shaft (short) | 1 | M1 | the crank's rear shaft |
 | P2P plug | 2 | M1 | centres each shaft on its end web |

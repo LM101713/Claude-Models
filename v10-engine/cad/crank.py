@@ -203,8 +203,7 @@ def split_crankpin(journal_shrink=0.0, flat_ramp=False, tap_d=None):
         # journal + spacer-ring seat, one diameter (printed pins: a little under, so the 686
         # slides on by hand; the ring clamps its inner ring against the shoulder)
         p = p.fuse(seg(rp - journal_shrink / 2, x_j0 - 0.01, x_e0 + 0.01))
-        # printed pins: the end gets the same shrink, so the 686 slides over it (2026-12-02, D111)
-        end = seg(rp - journal_shrink / 2, x_e0 - 0.01, x_e1)
+        end = seg(rp, x_e0 - 0.01, x_e1)
         # D-flat, facing radially away from the crank axis
         lo, hi = sorted((sign * x_e0, sign * (x_e1 + 1)))
         flat = box(lo, hi, -5, 5, rp - C.PIN_DFLAT, rp + 5)
@@ -382,6 +381,131 @@ def print_pin_lying(s):
     cut_z = axis_z + C.PIN_DIA / 2 - C.PIN_DFLAT         # the D-flat plane
     s = s.cut(box(bb.xmin - 1, bb.xmax + 1, bb.ymin - 1, bb.ymax + 1, cut_z, bb.zmax + 1))
     return s.rotate((0, 0, 0), (1, 0, 0), 180)          # flat face down
+
+
+# ---------------------------------------------------------------------------
+# Printed crankpin, version 3 (D113): built directly in its print position
+# ---------------------------------------------------------------------------
+def _bed_relief(shape, r, x0, x1):
+    """Cut the two bed edges of a lying round (radius r, axis at z = PRINT_PIN_FLAT) back to a
+    45 deg facet that starts PRINT_PIN_EDGE inside the flat's edge."""
+    zc = C.PRINT_PIN_FLAT
+    y0 = math.sqrt(r * r - zc * zc) - C.PRINT_PIN_EDGE
+    for sgn in (-1, 1):
+        tri = [(sgn * y0, -0.01), (sgn * (y0 + 10.0), -0.01), (sgn * (y0 + 10.0), 10.0)]
+        wedge = (cq.Workplane("YZ").workplane(offset=x0 - 0.5).polyline(tri).close().extrude(x1 - x0 + 1.0).val())
+        shape = shape.cut(wedge)
+    return shape
+
+
+def _pin_bar(d, x0, x1, top=True, lead=(True, True)):
+    """Lying round bar along X (axis at z = PRINT_PIN_FLAT): bed flat with relieved edges,
+    45 deg lead-in on the end faces, optional top flat."""
+    zc = C.PRINT_PIN_FLAT
+    r = d / 2
+    bar = cyl_x(r, x0, x1, 0, zc)
+    for on, xf, sgn in ((lead[0], x0, 1), (lead[1], x1, -1)):
+        if on:        # keep-in cone = a 45 deg chamfer on that end face
+            keep = cq.Solid.makeCone(r - C.PRINT_PIN_LEAD, r + 20.0 - C.PRINT_PIN_LEAD, 20.0,
+                                     cq.Vector(xf, 0, zc), cq.Vector(sgn, 0, 0))
+            bar = bar.intersect(keep.fuse(cyl_x(r + 1, *sorted((xf + sgn * C.PRINT_PIN_LEAD, xf + sgn * 60.0)), 0, zc)))
+    bar = bar.cut(box(x0 - 1, x1 + 1, -d, d, -d, 0))
+    bar = _bed_relief(bar, r, x0, x1)
+    if top:
+        bar = bar.cut(box(x0 - 1, x1 + 1, -d, d, zc + C.PRINT_PIN_TOP, zc + d))
+    return bar
+
+
+def _pin_collar(x0, x1):
+    """The crankpin's middle collar, lying: bed flat, 45 deg relief on its bed edges (round sides
+    and both faces), so nothing near the bed holds a bearing off the collar face."""
+    zc = C.PRINT_PIN_FLAT
+    rs = C.PIN_SHOULDER_D / 2
+    col = cyl_x(rs, x0, x1, 0, zc).cut(box(x0 - 1, x1 + 1, -9, 9, -9, 0))
+    col = _bed_relief(col, rs, x0, x1)
+    e = C.PRINT_PIN_EDGE
+    for xf, sgn in ((x0, 1), (x1, -1)):
+        tri = [(xf + sgn * e, -0.01), (xf - sgn * 10.0, -0.01), (xf - sgn * 10.0, 10.0 + e)]
+        col = col.cut(cq.Workplane("XZ").workplane(offset=-9).polyline(tri).close().extrude(18).val())
+    return col
+
+
+def proto_crankpin(d=None):
+    """Printed stand-in for the straight crankpin M01 (P1), lying on the bed as built.
+
+    What changed against the D96-D111 pins, and why:
+    * journals AND ends are one drawn diameter d (gauge T13 picks it): the 686 passes over the
+      end, so the end can never be fatter than the journal;
+    * the ends are full size again and their flat sits level with the socket flat, so the two
+      socket ribs clamp them (the 5.58 mm ends of D111 fell through the ribs: loose joints);
+    * every bed edge is cut back 0.3 mm: first-layer squish and brim burrs can't reach the bore;
+    * a top flat at a whole-layer height: the last layer can't print above the round;
+    * the pilot runs 13 mm deep, so a longer screw (M3 x 12 / 16) can cross the socket mouth as
+      a steel core; an M3 x 8 still works and can no longer bottom out."""
+    assert C.PIN_FLYWEB_T == 0 and C.SPLIT_ANGLE == 0, "lying printed pin: straight (V8) crankpin only"
+    d = C.PRINT_PIN_D if d is None else d
+    zc = C.PRINT_PIN_FLAT
+    half = C.PIN_LEN / 2
+    sl = C.PIN_SHOULDER_L
+    pin = _pin_bar(d, -half, half)
+    pin = pin.fuse(_pin_collar(-sl, sl))
+    r = C.M3_SELFTAP_LYING / 2
+    for sgn in (-1, 1):
+        lo, hi = sorted((sgn * (half - C.PRINT_PIN_TAP_DEPTH), sgn * (half + 1)))
+        pin = pin.cut(cyl_x(r, lo, hi, 0, zc))
+        pin = pin.cut(cq.Solid.makeCone(r + 0.4, r, 0.4, cq.Vector(sgn * (half + 0.001), 0, zc), cq.Vector(-sgn, 0, 0)))
+    return safe_clean(pin)
+
+
+def proto_pin_gauge():
+    """Gauge T13: a star of short crankpin fingers, one per PRINT_PIN_LADDER size, numbered
+    1 (thinnest) up. Each finger = collar + journal + D-end, printed lying exactly like the pin.
+    Try a rod's 686 on each finger and each finger's end in a crank socket; the star shape
+    keeps the other fingers out of the way of the rod and of the web face."""
+    zc = C.PRINT_PIN_FLAT
+    sl, bw = C.PIN_SHOULDER_L, C.BEARING_686["w"]
+    hub_r = 14.0
+    reach = hub_r + 2 * sl + bw + sl + C.PIN_END_LEN     # collar, journal, ring seat, end
+    n = len(C.PRINT_PIN_LADDER)
+    hub_h = zc + C.PRINT_PIN_TOP
+    star = cq.Workplane("XY").circle(hub_r).extrude(hub_h).val()
+    for i, d in enumerate(C.PRINT_PIN_LADDER):
+        ang = 360.0 * i / n
+        finger = _pin_bar(d, hub_r - 1.0, reach, lead=(False, True))
+        finger = finger.fuse(_pin_collar(hub_r - 1.0, hub_r + 2 * sl))
+        star = star.fuse(finger.rotate((0, 0, 0), (0, 0, 1), ang))
+    star = safe_clean(star)
+    for i in range(n):
+        ang = 360.0 * i / n
+        lab = (cq.Workplane("XY").workplane(offset=hub_h - 0.7).center(hub_r - 5.5, 0)
+               .transformed(rotate=(0, 0, -90)).text(str(i + 1), 6.0, 0.8, kind="bold").val())
+        star = star.cut(lab.rotate((0, 0, 0), (0, 0, 1), ang))
+    return star
+
+
+def proto_ring_card(n=12):
+    """Printed rings P1R on a card: each ring hangs on a thin break-off tab, so they can't get
+    lost before they are needed (engine #1 lost most of its loose rings). Flat on the bed."""
+    t = C.PIN_SHOULDER_L
+    ro = C.PIN_SHOULDER_D / 2
+    ri = C.hole(C.PIN_DIA, "spigot") / 2
+    tw, tt = C.RING_CARD_TAB
+    pitch, gap = 2 * ro + 2.0, 1.2
+    per = (n + 1) // 2
+    sw = 7.0
+    length = per * pitch + 2.0
+    card = cq.Workplane("XY").box(length, sw, 1.0, centered=(False, True, False)).val()
+    card = card.cut(cq.Workplane("XY").workplane(offset=0.5).center(length / 2, 0)
+                    .text("RINGS  snap off", 3.4, 0.6, kind="bold").val())
+    for k in range(n):
+        x = 1.0 + pitch / 2 + (k // 2) * pitch
+        sgn = 1 if k % 2 == 0 else -1
+        yc = sgn * (sw / 2 + gap + ro)
+        ring = (cq.Workplane("XY").center(x, yc).circle(ro).circle(ri).extrude(t).val())
+        y0, y1 = sorted((sgn * (sw / 2 - 0.2), sgn * (sw / 2 + gap + 0.25)))
+        tab = box(x - tw / 2, x + tw / 2, y0, y1, 0, tt)
+        card = card.fuse(ring).fuse(tab)
+    return safe_clean(card)
 
 
 def print_shaft(s):

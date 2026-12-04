@@ -79,7 +79,7 @@ SETTINGS = [
     ("19_", "ASA", L["base"], 4, 25, 5, 4, 0),       # base halves: carry the engine
     ("20_", "ASA", L["base"], 4, 25, 5, 4, 0),
     ("21_", "ASA", L["panel"], 3, 15, 4, 3, 0),      # base panels (underneath, never seen)
-    ("P1_", "PETG", 0.12, 4, 100, 5, 5, 3),
+    ("P1_", "PETG", 0.16, 4, 100, 5, 5, 3),          # lying pin v3 (D113): whole-layer top flat at 0.16 and 0.12
     ("P2_", "PETG", 0.16, 4, 100, 5, 5, 0),
     ("", "ASA", 0.20, 4, 25, 5, 4, 0),
 ]
@@ -120,7 +120,8 @@ if C.VARIANT == "v8":
         ("47", "ASA", L["base"], 4, 40, 5, 4, 0),       # brackets: carry the engine
         ("48_", "ASA", L["cosmetic"], 3, 15, 5, 4, 0),  # plinth
         ("P1R", "PETG", 0.12, 3, 100, 3, 3, 0),          # printed spacer ring: 0.75 mm thick, no brim (it must stay flat and round)
-        ("P1_", "PETG", 0.12, 4, 100, 5, 5, 3), ("P2", "PETG", 0.16, 4, 100, 5, 5, 0),
+        ("P1_", "PETG", 0.16, 4, 100, 5, 5, 3),          # lying pin v3 (D113): whole-layer top flat at 0.16 and 0.12
+        ("P2", "PETG", 0.16, 4, 100, 5, 5, 0),
         ("P4", "PETG", 0.16, 4, 100, 5, 5, 0),           # printed pulley spacer (M04 stand-in)
     ]
 
