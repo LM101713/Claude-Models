@@ -5,18 +5,22 @@
 The option is off by default, so the normal pipeline never builds it. This script switches
 it on for itself only (environment variable V8_RING_LAND=1), builds the crank in memory and
 checks, without writing any part file:
-  1. which loose M06 rings are left (3 of 8) and that the count used by the BOM agrees;
+  1. which loose M06 rings are left (3 of 8; 0 with --pocket) and that the BOM counts agree;
   2. every land fills exactly the space its ring had, and the kept rings are still free;
   3. a land touches only the 686's inner ring, at the same plane the ring did;
   4. nothing on a web face reaches into the path of a rod (a rod sweeps the whole face);
   5. the crank's end float still covers the print error of the 5 lands (layer rounding).
-Exit code 0 = all passed.
+With no argument it runs twice: lands only (RING_LAND), then lands + pressed-in rings in the
+bed faces (RING_POCKET, --pocket). Exit code 0 = all passed.
 """
 import math
 import os
 import sys
 
 os.environ["V8_RING_LAND"] = "1"
+POCKET = "--pocket" in sys.argv
+if POCKET:
+    os.environ["V8_RING_POCKET"] = "1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "cad"))
@@ -53,8 +57,8 @@ def printed_top(z):
 
 
 def main():
-    assert C.RING_LAND and crank.RING_LAND
-    print("Ring-land option, switched on for this check only")
+    assert C.RING_LAND and crank.RING_LAND and C.RING_POCKET == POCKET
+    print("Ring-land option" + (" + ring pockets" if POCKET else "") + ", switched on for this check only")
     parts = crank.build_all()
     placed = dict(crank.placed_parts(parts))
     pieces = {n: s for n, s in placed.items() if n.startswith(("segment_", "end_web_"))}
@@ -63,9 +67,14 @@ def main():
         body = s if body is None else body.fuse(s)
 
     # 1. rings left
-    kept = sorted(n for n in placed if n.startswith("crankpin_ring_"))
-    check("loose rings left", kept == [f"crankpin_ring_{k}b" for k in (1, 2, 3)], ", ".join(kept))
-    check("ring count for the parts list", C.RING_COUNT == len(kept) == C.N_THROWS - 1, str(C.RING_COUNT))
+    rings = sorted(n for n in placed if n.startswith("crankpin_ring_"))
+    check("rings left", rings == [f"crankpin_ring_{k}b" for k in (1, 2, 3)], ", ".join(rings)
+          + (" (pressed into the segments)" if POCKET else " (loose)"))
+    if POCKET:
+        check("ring counts for the parts list", C.RING_COUNT == 0 and C.RING_PRESSED_COUNT == len(rings),
+              f"loose {C.RING_COUNT}, pressed {C.RING_PRESSED_COUNT}")
+    else:
+        check("ring count for the parts list", C.RING_COUNT == len(rings) == C.N_THROWS - 1, str(C.RING_COUNT))
 
     ring_a, ring_b = parts["rings"]
     sl, bw = C.PIN_SHOULDER_L, C.BEARING_686["w"]
@@ -77,7 +86,14 @@ def main():
             name = f"ring {k + 1}{tag}"
             r = move(rot_x(ring, ang), x0)
             inside = vol(r, body) / r.Volume()
-            if crank.ring_at(k, tag):
+            if crank.ring_at(k, tag) and POCKET:
+                pr = move(rot_x(parts["ring_b_pressed"], ang), x0)
+                proud = vol(pr, r) / r.Volume()
+                grip = vol(pr, body)
+                check(f"{name} pressed in: stands exactly where the loose ring was", abs(proud - 1.0) < 0.001,
+                      f"{proud * 100:.1f} % of the loose ring's space")
+                check(f"{name} pressed in: only the 3 ribs touch it", 0.001 < grip < 1.0, f"{grip:.3f} mm3 of rib squeeze")
+            elif crank.ring_at(k, tag):
                 check(f"{name} kept and free", inside < 0.001, f"{inside * 100:.1f} % inside a crank piece")
             else:
                 # 2. the land fills the ring's space (its bore is a slip fit, a little wider than the steel ring's)
@@ -110,6 +126,16 @@ def main():
     check("every land tip within the allowance", all(abs(e) <= C.RING_LAND_STACK_TOL + 1e-9 for e in errs),
           f"allowance +/-{C.RING_LAND_STACK_TOL} mm each")
     worst = n_lands * C.RING_LAND_STACK_TOL
+    if POCKET:
+        # pocket floor = a ceiling on the printer: the printed cavity holds every layer whose middle is below it
+        L1, Lh, d = FIRST_LAYER, C.LAYER["crank"], C.RING_POCKET_DEPTH
+        tops_ = [L1 + i * Lh for i in range(40)]
+        floor = max(t for t in tops_ if (t - (Lh if t > L1 else L1) / 2) < d)
+        err = d - floor           # + = pocket shallower = ring stands further out = crank longer
+        total += (C.N_THROWS - 1) * err
+        worst += (C.N_THROWS - 1) * C.RING_POCKET_TOL
+        print(f"      segment pocket (x3): floor drawn {d:.2f} mm above the bed, prints at {floor:.2f} ({err:+.2f})")
+        check("every pocket floor within its allowance", abs(err) <= C.RING_POCKET_TOL, f"+/-{C.RING_POCKET_TOL} mm")
     check("end float covers the worst case", worst < C.AXIAL_FLOAT,
           f"expected crank length change {total:+.2f} mm; worst case +{worst:.2f} mm leaves "
           f"{C.AXIAL_FLOAT - worst:.2f} of the {C.AXIAL_FLOAT} mm float")
@@ -121,4 +147,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    if len(sys.argv) == 1:            # no argument: also check the pocket version, in a fresh process
+        import subprocess
+        print()
+        code |= subprocess.call([sys.executable, os.path.abspath(__file__), "--pocket"])
+    sys.exit(code)

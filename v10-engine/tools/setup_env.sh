@@ -17,3 +17,6 @@ $PY -m pip install -q "bpy==5.2.3" || $PY -m pip install -q bpy     # Blender as
 $PY -c "import cadquery, trimesh, shapely, networkx, cairosvg, bpy; print('python side ok, bpy', bpy.app.version_string)"
 /usr/bin/python3 -c "import pcbnew; print('KiCad', pcbnew.Version())"
 prusa-slicer --help > /dev/null && echo "slicer ok"
+# Real ESP32 build of the firmware (2026-12-04: Flash 69.5 %): needs the hosts
+# api.registry.platformio.org and dl.registry.platformio.org allowed in the network settings.
+$PY -m pip install -q platformio && echo "platformio ok: cd firmware && pio run"

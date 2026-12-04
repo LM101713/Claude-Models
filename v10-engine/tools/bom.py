@@ -137,7 +137,11 @@ MACHINED = [
     ("M03 guide rail 3 x 57 mm (drawing M03)", C.N_CYL, "cut from 3 mm h6 ground stainless rod, ends chamfered", 0.8, 0.5),
     ("M04 pulley spacer (drawing M04)", 1, "303 stainless, parted off", 8.0, 1.5),
     ("M06 bearing spacer ring 6 x 7.5 x 0.75 (drawing M06)", C.RING_COUNT, "303 stainless, parted off, deburred", 3.0, 0.4),
+    # RING_POCKET (off by default, D119): the same ring 2.23 thick, pressed into the 3 segments at the bench
+    ("M06P pressed bearing ring 6 x 7.5 x 2.23 (drawing M06, thickness 2.23 +0 / -0.02)", getattr(C, "RING_PRESSED_COUNT", 0),
+     "303 stainless, parted off, deburred, outside edge chamfered 0.2", 3.0, 0.4),
 ]
+MACHINED = [m for m in MACHINED if m[1] > 0]      # a ring option that is switched off orders nothing
 OPTIONAL = [
     *([("M05 intake trumpet, machined aluminium (drawing M05) - optional upgrade for the printed 13", 10,
      "6061-T6, turned, clear anodised", 25.0, 5.0)] if C.VARIANT == "v10" else []),

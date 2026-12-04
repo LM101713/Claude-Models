@@ -53,7 +53,7 @@ def parts_v8():
     cr, mp, bl, st, bs, fr, sd = L["crank"], L["rp"], L["block"], L["style"], L["base"], L["front"], L["stand"]
     segs = [(f"{6 + i:02d}_crank_segment_{t:.0f}", crank.print_segment(cr["segA" if i == 0 else ("segB" if i == 1 else f"seg{i}")]),
              sum(1 for d in C.SEGMENT_DELTA if abs(d - t) < 1e-6), "crank") for i, t in enumerate(C.SEGMENT_TYPES)]
-    return [
+    out = [
         ("01_crankcase", bl["case"], 1, "case"),
         ("02_valley_beam", block.print_beam(bl["beam"]), 1, "case"),
         ("03_cylinder_bank", block.print_bank(bl["bank"]), 2, "block"),
@@ -104,7 +104,9 @@ def parts_v8():
         ("M03_guide_rail", mp["rail"], C.N_CYL, "steel"),
         ("M04_pulley_spacer", drive.spacer(), 1, "steel"),
         ("M06_bearing_spacer_ring", cr["ring"], C.RING_COUNT, "steel"),
+        *([("M06P_pressed_bearing_ring", cr["ring_pressed"], C.RING_PRESSED_COUNT, "steel")] if C.RING_PRESSED_COUNT else []),
     ]
+    return [p for p in out if p[2] > 0]      # a ring switched off by the RING_* options is not built
 
 
 def parts_v10():

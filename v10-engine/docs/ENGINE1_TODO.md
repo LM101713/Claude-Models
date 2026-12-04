@@ -11,7 +11,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 - [x] **Flash firmware 1.2.0** (done 2026-11-29: real ESP32 build OK, banner + fault 4 as expected) (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
       `current` command, `inputs` wiring check.
-- [ ] **Firmware 1.3.0 (WiFi updates, D117)**: not built for a real ESP32 yet. When it goes on: USB upload first, then work through "To check on the first real ESP32" in `docs/FIRMWARE_INSTALL.md` (size, update page, trial and rollback), and set each engine's `otapass`.
+- [ ] **Firmware 1.3.0 (WiFi updates, D117)**: builds for the ESP32 (69.5 % of the slot), not uploaded yet. When it goes on: USB upload first, then work through "To check on the first real ESP32" in `docs/FIRMWARE_INSTALL.md` (size, update page, trial and rollback), and set each engine's `otapass`.
 - [ ] **Wire it up** (`docs/WIRING_GUIDE.md`): 5 leads, Test 1 on USB only (`inputs`), Test 2 with 12 V and the belt off.
 - [x] End web heat inserts (PETG, 475 F) done 2026-11-29.
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it
@@ -45,7 +45,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
       3. Reprint 08-270 in PETG (`NEXT_M1f_segment270...`); other crank pieces only if their D-hole fails the gauge finger.
       4. Rebuild with rings and all 8 screws, no glue. Throw away the old pins and loose rings.
 - [ ] After the gauge result: Claude sets `fits.PRINT_PIN_D` to that size and logs it.
-- [ ] For the 50 (drawn, switched OFF, needs a test; D118): 5 of the 8 loose M06 rings become a 0.75 mm raised land on the crank piece (`RING_LAND`). The 3 faces that print on the bed keep their ring. Test pucks and the test steps: `docs/RING_LAND.md`. Print them after engine #1 turns.
+- [ ] For the 50 (drawn, switched OFF, needs a test; D118, D119): no loose M06 rings. 5 become a 0.75 mm raised land on the crank piece (`RING_LAND`), the other 3 a thicker steel ring pressed into a pocket in the segment at the bench (`RING_POCKET`). Test pucks and the test steps: `docs/RING_LAND.md`. Print them after engine #1 turns.
 - [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.
 - [x] Power lead made (2026-11-29): DC jack + 2-pin XH plug, reads +12.13 V at the plug (red = +). Joints still bare: tape them.
 - [ ] For the other 4 leads: wire strippers (20-30 AWG), a no-clean flux pen, and ideally 63/37 rosin-core solder (the lead-free Sn99.3Cu0.7 needs 725 F and wets poorly).

@@ -24,10 +24,11 @@ import cadquery as cq
 import numpy as np
 from scipy.spatial import ConvexHull
 
-from common import C, box, bridge_step, crush_d_x, crush_z, cyl_x, move, polar, rot_x, rot_z, safe_clean
+from common import C, box, bridge_step, crush_d_x, crush_x, crush_z, cyl_x, move, polar, rot_x, rot_z, safe_clean
 
 R = C.CRANK_R
 RING_LAND = getattr(C, "RING_LAND", False)   # V8 option, decision D118
+RING_POCKET = getattr(C, "RING_POCKET", False)   # V8 option, decision D119 (only with RING_LAND)
 
 
 # ---------------------------------------------------------------------------
@@ -131,6 +132,22 @@ def ring_at(k, tag):
     return tag == "b" and k < C.N_THROWS - 1
 
 
+def ring_pocket(x_face, y, z):
+    """RING_POCKET (decision D119): crush-rib pocket for the pressed-in ring M06P, cut into a
+    face that prints on the bed (the part lies at x < x_face). 3 small ribs hold the steel ring
+    while the crank is put together; once built, the ring is clamped between the pocket floor and
+    the bearing like the loose ring was."""
+    return crush_x(C.PIN_SHOULDER_D, x_face - C.RING_POCKET_DEPTH, x_face + 0.01, y, z, "ring_75", entry="hi")
+
+
+def pressed_ring():
+    """M06P: the thicker ring for RING_POCKET, local frame like spacer_ring (axis X, the bearing
+    side at x = 0, the pocket side towards -x)."""
+    t = C.PIN_SHOULDER_L + C.RING_POCKET_DEPTH
+    return cyl_x(C.PIN_SHOULDER_D / 2, -C.RING_POCKET_DEPTH, C.PIN_SHOULDER_L).cut(
+        cyl_x(C.PIN_DIA / 2 + C.RING_ID_CLEAR, -t, 2 * t))
+
+
 # ---------------------------------------------------------------------------
 # Printed parts
 # ---------------------------------------------------------------------------
@@ -171,6 +188,8 @@ def segment(delta_deg):
     part = part.cut(_pin_socket(delta_deg, -L, +1, 0.0))
     if bore is not None:
         part = part.cut(bore)
+    if RING_POCKET:      # front face = the bed face: pocket for the pressed-in ring M06P
+        part = part.cut(ring_pocket(0.0, *polar(R, 0.0)))
     # engraved type number on the rear face (top face when printing) so the
     # two segment types cannot be mixed up at assembly
     idx = min(range(len(C.SEGMENT_TYPES)), key=lambda i: abs(C.SEGMENT_TYPES[i] - delta_deg))
@@ -211,13 +230,8 @@ def end_web():
 # Ring-land test coupons T14 (decision D118; built by tools/jigs/ring_land_coupon.py)
 # ---------------------------------------------------------------------------
 T14_R = 11.5              # puck radius: room for a 686 (13 mm) with its outer ring free
-T14B_R = 13.5            # bed-face experiment: puck radius (3 mm rim on the bed outside the groove)
-T14B_GROOVE_R = 10.5      # ... and its radius at the bed (rod big end 9.5 + 1)
-T14B_TIP_RELIEF = 0.1     # ... land tip pulled in by this much against first-layer squish
 T14_ENGRAVE = 0.5         # label depth
-T14_LABEL_IN = 3.0        # label centre in from the edge of puck A
-T14B_LABEL_IN = 4.0       # ... and of puck B (its groove is wider)
-T14_EPS = 0.02            # cutter overlap so the groove's inner wall cuts cleanly
+T14_LABEL_IN = 3.0        # label centre in from the puck's edge
 
 
 def ring_land_coupon():
@@ -236,26 +250,25 @@ def ring_land_coupon():
     return safe_clean(puck.cut(lab.val()))
 
 
-def ring_groove_coupon():
-    """T14-B (experiment for the 3 bed faces, NOT in the engine): the socket opens on the bed.
-    The face is moved out to the bearing plane, so the land's tip IS the first layer, and a
-    tent-shaped groove round it (both walls at 45 deg, meeting in a ridge: nothing to bridge)
-    clears the bearing's outer ring and the rod's big end. A real crank face like this also needs
-    the rod's shank thinned: the rod sweeps the whole face. Print frame, on the bed, socket down."""
+def ring_pocket_coupon():
+    """T14-B: the middle of a segment's FRONT face (it prints on the bed) with the real crankpin
+    socket and the RING_POCKET pocket for the pressed-in ring M06P (decision D119). Printed the
+    same way up as the segment. Print frame, on the bed, pocket down."""
     t = C.END_WEB_T
     y, z = polar(R, 0.0)
-    puck = cyl_x(T14B_R, -t, 0.0, y, z).cut(_pin_socket(0.0, 0.0, -1, -t))
-    r_tip = C.PIN_SHOULDER_D / 2 - T14B_TIP_RELIEF
-    r_mid = (r_tip + T14B_GROOVE_R) / 2
-    d = T14B_GROOVE_R - r_mid
-    outer = cq.Solid.makeCone(T14B_GROOVE_R, r_mid, d, cq.Vector(0.01, y, z), cq.Vector(-1, 0, 0))
-    inner = cq.Solid.makeCone(r_tip, r_mid, d + T14_EPS, cq.Vector(T14_EPS, y, z), cq.Vector(-1, 0, 0))
-    puck = puck.cut(outer.cut(inner))
-    puck = move(puck, 0.0, -y, -z).rotate((0, 0, 0), (0, 1, 0), 90)      # socket face (x = 0) down
+    puck = cyl_x(T14_R, -t, 0.0, y, z).cut(_pin_socket(0.0, 0.0, -1, -t)).cut(ring_pocket(0.0, y, z))
+    puck = move(puck, 0.0, -y, -z).rotate((0, 0, 0), (0, 1, 0), 90)      # bed face (x = 0) down
     puck = puck.translate(cq.Vector(0, 0, -puck.BoundingBox().zmin))
-    lab = (cq.Workplane("XY").workplane(offset=t - T14_ENGRAVE).center(0, -(T14B_R - T14B_LABEL_IN))
+    lab = (cq.Workplane("XY").workplane(offset=t - T14_ENGRAVE).center(0, -(T14_R - T14_LABEL_IN))
            .text("B", 3.4, 0.6, halign="center", valign="center", kind="bold"))
     return safe_clean(puck.cut(lab.val()))
+
+
+def print_pressed_ring():
+    """Printed stand-in for M06P (shape test of puck B only; the real ring is steel). Lies flat."""
+    ring = cyl_x(C.PIN_SHOULDER_D / 2, 0, C.PIN_SHOULDER_L + C.RING_POCKET_DEPTH).cut(
+        cyl_x(C.hole(C.PIN_DIA, "spigot") / 2, -1, 1 + C.PIN_SHOULDER_L + C.RING_POCKET_DEPTH))
+    return ring.rotate((0, 0, 0), (0, 1, 0), -90)
 
 
 # ---------------------------------------------------------------------------
@@ -331,13 +344,14 @@ def print_ring():
     return ring.rotate((0, 0, 0), (0, 1, 0), -90)
 
 
-def pin_rings():
-    """The two spacer rings of one crankpin, in the pin's local frame."""
+def pin_rings(ring=None):
+    """The two spacer rings of one crankpin, in the pin's local frame (ring: shape to use for
+    both, default the M06 ring; its bearing-side face is at local x = 0 for ring 'a')."""
     sl, bw = C.PIN_SHOULDER_L, C.BEARING_686["w"]
     x_j1 = C.PIN_FLYWEB_T / 2 + sl + bw
     ya, za = polar(R, 0.0)
     yb, zb = polar(R, C.SPLIT_ANGLE)
-    ring = spacer_ring()
+    ring = spacer_ring() if ring is None else ring
     return move(ring, x_j1, ya, za), move(ring, -x_j1 - sl, yb, zb)
 
 
@@ -405,6 +419,8 @@ def placed_parts(parts, phi=0.0):
         for tag, ring in zip("ab", parts["rings"]):
             if not ring_at(k, tag):
                 continue                    # RING_LAND: a land on the crank piece does this ring's job
+            if RING_POCKET and tag == "b":
+                ring = parts["ring_b_pressed"]   # pressed into the segment behind (RING_POCKET)
             out.append((f"crankpin_ring_{k+1}{tag}", move(rot_x(ring, C.THROW_PIN_A[k] + phi), C.THROW_X[k])))
     for k in range(C.N_THROWS - 1):
         d = C.SEGMENT_DELTA[k]
@@ -433,6 +449,7 @@ def build_all():
         "end": end_web(),
         "pin": split_crankpin(),
         "rings": pin_rings(),
+        **({"ring_pressed": pressed_ring(), "ring_b_pressed": pin_rings(pressed_ring())[1]} if RING_POCKET else {}),
         "ring": spacer_ring(),
         "shaft": main_shaft(),
         **({"shaft_front": main_shaft(C.SHAFT_JOURNAL_L_FRONT)} if hasattr(C, "SHAFT_JOURNAL_L_FRONT") else {}),

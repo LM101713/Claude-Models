@@ -392,15 +392,46 @@ def finalize(obj, tol=1e-4):
     return True, msg
 
 
+def _stl_triangles(data):
+    """The triangles of a binary STL as a sorted array (order-free, normals ignored)."""
+    import numpy as np
+    n = int(np.frombuffer(data, "<u4", 1, 80)[0])
+    rec = np.frombuffer(data, np.dtype([("n", "<f4", 3), ("v", "<f4", 9), ("a", "<u2")]), n, 84)
+    tri = rec["v"].reshape(n, 3, 3)
+    # start every triangle at its smallest corner (keeps its winding), then sort the triangles
+    first = np.array([min(range(3), key=lambda i: tuple(t[i])) for t in tri])
+    tri = np.stack([np.roll(t, -f, axis=0) for t, f in zip(tri, first)]) if n else tri
+    flat = tri.reshape(n, 9)
+    return flat[np.lexsort(flat.T[::-1])]
+
+
 def export_stl(obj, path, do_finalize=True):
+    """Export obj to path. Blender writes the same mesh in a different triangle order from run
+    to run; when the triangles are exactly the old file's, the old file is kept (2026-12-04), so
+    only a real shape change shows up as a changed file."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if do_finalize:
         ok, msg = finalize(obj)
         if not ok:
             print("WARNING", msg)
+    old = None
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            old = f.read()
     _activate(obj)
     with bpy.context.temp_override(selected_objects=[obj], active_object=obj):
         bpy.ops.wm.stl_export(filepath=path, export_selected_objects=True, apply_modifiers=True, global_scale=1.0, ascii_format=False)
+    if old is not None:
+        with open(path, "rb") as f:
+            new = f.read()
+        if new != old:
+            try:
+                import numpy as np
+                if np.array_equal(_stl_triangles(old), _stl_triangles(new)):
+                    with open(path, "wb") as f:
+                        f.write(old)
+            except Exception:       # unreadable old file: keep the new one
+                pass
     return path
 
 

@@ -20,6 +20,8 @@ import trimesh
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "cad"))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from det3mf import write_3mf  # noqa: E402
 import config as C  # noqa: E402
 import crank  # noqa: E402
 
@@ -41,8 +43,7 @@ def _mesh(shape, name):
 
 def _write(scene, name):
     path = os.path.join(OUT, name + ".3mf")
-    with open(path, "wb") as f:
-        f.write(scene.export(file_type="3mf"))
+    write_3mf(scene, path)
     return path
 
 

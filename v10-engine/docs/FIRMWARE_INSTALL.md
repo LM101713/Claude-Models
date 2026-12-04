@@ -16,8 +16,9 @@ What's new since the version you flashed last time:
 - **1.3.0:** **firmware updates over WiFi** (see "Update over WiFi" below). WiFi is off unless you
   start update mode. Everything else works as in 1.2.0.
 
-**Not yet tried on a real ESP32:** 1.3.0 passes the simulator and the PC checks, but I could not
-build it for the ESP32 here. If the upload stops with red error text, send me the first red line.
+**Built, not yet uploaded:** 1.3.0 passes the simulator and the PC checks, and it builds for the
+ESP32 with no warnings (2026-12-04: Flash 69.5 %, RAM 16.5 %). It has not run on a real ESP32 yet.
+If the upload stops with red error text, send me the first red line.
 
 ---
 
@@ -141,7 +142,7 @@ after 10 minutes. Either way WiFi goes off and the engine restarts.
 | Typing `update` answers `no update password yet` | Set one first: `otapass <8 or more characters>`. Holding START for 10 s on such an engine just starts it normally. |
 | The page says **Update FAILED** | The file was not a good `firmware.bin` (wrong file, or damaged on the way). **Nothing was changed.** Try again with the right file. |
 | The upload stops half way (WiFi dropped) | Nothing was changed. Join the engine's WiFi again and start over. |
-| The new firmware crashes or keeps restarting | If that happens in its first 15 seconds, the ESP32 goes back to the **old** firmware by itself at the next restart. (To be checked on a real ESP32: see below.) |
+| The new firmware crashes or keeps restarting | If that happens in its first 15 seconds, the ESP32 goes back to the **old** firmware by itself at the next restart. (Switched on in the build; still to be seen on a real ESP32: see below.) |
 | The engine works but the new firmware is wrong | Update again with a good file, by WiFi or by USB. A USB upload always works and always wins. |
 | You forgot the update password | USB cable, Serial Monitor, set a new one with `otapass`. |
 | No `V8-ENGINE-xxxx` network shows up | Is the ring on with 2 blinks-off? If it breathes or flashes a number, it is not in update mode: start again from step 1. |
@@ -156,15 +157,16 @@ Serial Monitor prints. If it can't join within 15 seconds it makes its own netwo
 
 ### To check on the first real ESP32 (I could only simulate these)
 
-- [ ] 1.3.0 builds and uploads by USB (`SUCCESS`), `version` says 1.3.0.
-- [ ] The build output's `Flash:` line is under 100 % (WiFi makes the firmware much bigger; each of
-      the 2 firmware slots holds 1.25 MB). Send me that line.
+- [x] 1.3.0 builds (checked 2026-12-04: `SUCCESS`, `Flash: 69.5 %` of the 1.25 MB slot, so there is
+      room for updates to grow).
+- [ ] 1.3.0 uploads by USB (`SUCCESS`) and `version` says 1.3.0.
 - [ ] `update` → the network `V8-ENGINE-xxxx` appears, the page opens, a wrong password is refused.
 - [ ] A real update goes through, and `status` right after the restart shows `(new, on trial)`,
       then `new firmware confirmed: it stays` about 15 seconds later.
-- [ ] Going back to the old firmware after a crash: this relies on the ESP32's start-up program
-      having "rollback" switched on, which I could not confirm here. If `status` never shows
-      `on trial` after an update, tell me: updates still work, but that safety net is not there.
+- [ ] Going back to the old firmware after a crash. Checked in the build (2026-12-04): "rollback" is
+      switched on in the ESP32's start-up program and in the firmware, and the firmware's
+      "confirm me later" switch is really in the file. Still to see on a real ESP32: `status` shows
+      `on trial` after an update. If it never does, tell me.
 
 ---
 

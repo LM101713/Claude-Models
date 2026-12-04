@@ -117,7 +117,13 @@ ROD_BODY_W = BEARING_686["w"]  # con-rod thickness = bearing width
 # Nothing else moves: the land's tip is exactly where the ring's bearing-side face was.
 # To try it without editing this file: set the environment variable V8_RING_LAND=1.
 RING_LAND = _os.environ.get("V8_RING_LAND", "") == "1"      # default OFF
-RING_COUNT = (N_THROWS - 1) if RING_LAND else 2 * N_THROWS   # loose M06 rings per engine
+# RING_POCKET (needs RING_LAND, also OFF; decision D119): the last 3 rings, on the faces that print
+# on the bed, become a thicker steel ring M06P (6 x 7.5 x 2.23) pressed into a 1.48 mm pocket in the
+# face at the bench, before the crank is built. It stands 0.75 proud, exactly like the loose ring,
+# and it cannot fall out or get lost while the crank goes together. Zero loose rings.
+RING_POCKET = RING_LAND and _os.environ.get("V8_RING_POCKET", "") == "1"   # default OFF
+RING_COUNT = 0 if RING_POCKET else ((N_THROWS - 1) if RING_LAND else 2 * N_THROWS)   # loose M06 rings per engine
+RING_PRESSED_COUNT = (N_THROWS - 1) if RING_POCKET else 0                          # M06P rings pressed into segments
 THROW_INNER = 2 * (PIN_SHOULDER_L + BEARING_686["w"] + PIN_SHOULDER_L) + PIN_FLYWEB_T
 ROD_X_OFFSET = PIN_FLYWEB_T / 2 + PIN_SHOULDER_L + BEARING_686["w"] / 2  # rod A at +, rod B at -
 BANK_OFFSET = 2 * ROD_X_OFFSET        # bank B (odd cylinders) sits this much forward of bank A
@@ -604,8 +610,11 @@ def self_check(verbose=True):
     if PIN_SHOULDER_D > BEARING_686_INNER_SHOULDER:
         problems.append("ring / ring-land tip is wider than the 686 inner-ring shoulder")
     n_lands = N_THROWS + 1
-    if n_lands * RING_LAND_STACK_TOL >= AXIAL_FLOAT:
-        problems.append(f"{n_lands} ring lands at +/-{RING_LAND_STACK_TOL} mm can use up the {AXIAL_FLOAT} mm end float")
+    n_pockets = N_THROWS - 1
+    if RING_POCKET and RING_POCKET_DEPTH >= PIN_END_LEN / 4:
+        problems.append("ring pocket takes more than a quarter of the crankpin socket's grip length")
+    if n_lands * RING_LAND_STACK_TOL + n_pockets * RING_POCKET_TOL >= AXIAL_FLOAT:
+        problems.append(f"{n_lands} ring lands and {n_pockets} ring pockets can use up the {AXIAL_FLOAT} mm end float")
     # the firing order must be achievable with this crank: every cylinder
     # fires at one of its own two TDCs (the cam decides which - here the LEDs)
     if sorted(FIRING_ORDER) != list(range(1, N_CYL + 1)):

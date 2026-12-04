@@ -61,7 +61,8 @@ CRUSH = {
     "trumpet_14":  (6, 0.25),   # intake trumpet spigot into the head port
     "coil_10":     (4, 0.25),   # coil-pack shaft into its socket in the head top
     "rail_3":      (3, 0.05),   # guide-rail ends (valley beam + head): snug and centred
-    "boot_9":      (3, 0.25),   # V8 spark-plug boot shaft into its head socket (printed in printed)
+    "boot_9":      (3, 0.25),
+    "ring_75":     (3, 0.15),   # RING_POCKET: steel M06P ring pressed into the bed face of a crank segment (UNTESTED, coupon T14 C)   # V8 spark-plug boot shaft into its head socket (printed in printed)
 }
 MAGNET_DEPTH_CLEAR = 0.3       # magnet pocket deeper than the magnet (pocket bottoms never hold it proud)
 
@@ -93,6 +94,9 @@ RING_CARD_TAB = (0.7, 0.4)         # ring card: width, thickness of the break-of
 # Ring lands (config RING_LAND, off by default; D118): on the faces of the crank pieces that
 # print facing UP, the loose M06 ring is replaced by a raised land moulded onto the face.
 RING_LAND_FLARE = 0.75             # the land widens by this much (per side) from its tip to the face: a 45 deg cone, no thin wall
+RING_POCKET_DEPTH = 1.48           # RING_POCKET: the pressed-in ring M06P sits this deep in the bed face (ring = 0.75 + this = 2.23 thick).
+                                   # 1.48 = 0.20 first layer + 8 x 0.16: on a layer line, so the printed pocket floor is where it is drawn
+RING_POCKET_TOL = 0.03             # ... worst error assumed for that floor (it is a 0.4 mm wide overhang ring: almost no droop)
 RING_LAND_STACK_TOL = 0.08         # worst print error assumed for one land's height (first layer + layer rounding), for the float check
 M3_TAP = 2.5            # tap drill for the M3 threads in the MACHINED crankpin ends (drawing M01)
 M3_D = 3.0              # nominal M3 thread diameter

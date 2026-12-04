@@ -15,9 +15,13 @@
          PRINT_THIS_FIRST/NEXT_C3_bench_helpers_LAYER_0.20mm.3mf (2 x J1 + A + B)
 """
 import os
+import sys
 
 import cadquery as cq
 import trimesh
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+from det3mf import write_3mf  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STL = os.path.join(ROOT, "stl")
@@ -100,7 +104,7 @@ def main():
         m.apply_translation((x, 10.0, 0))
         scene.add_geometry(m, node_name=name)
         x += m.bounds[1][0] - m.bounds[0][0] + 8.0
-    scene.export(OUT_3MF)
+    write_3mf(scene, OUT_3MF)
     print("plate width", round(x, 1), "->", OUT_3MF)
 
 

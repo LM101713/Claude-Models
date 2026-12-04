@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
+from det3mf import write_3mf  # noqa: E402
 import config as C  # noqa: E402
 import printcheck  # noqa: E402
 
@@ -211,10 +212,10 @@ def main():
             for b in placed[i + 1:]:
                 sep = a[1] + a[3] <= b[1] or b[1] + b[3] <= a[1] or a[2] + a[4] <= b[2] or b[2] + b[4] <= a[2]
                 assert sep, (pname, a[0], b[0])
-        with open(os.path.join(OUT_3MF, pname + ".3mf"), "wb") as f:
-            f.write(scene.export(file_type="3mf"))
+        write_3mf(scene, os.path.join(OUT_3MF, pname + ".3mf"))      # same parts = same bytes
         dual_ok = all(a[1] + a[3] <= DUAL[0] - MARGIN and a[2] + a[4] <= DUAL[1] - MARGIN for a in placed)
-        rows.append((pname, desc, mats.pop(), layers.pop(), ", ".join(f"{q} x {n}" for n, q in parts), hours, grams, dual_ok))
+        rows.append((pname, desc, " + ".join(sorted(mats)), layers.pop(),   # every material on the plate (was one, picked at random)
+                     ", ".join(f"{q} x {n}" for n, q in parts), hours, grams, dual_ok))
         print(f"{pname:22s} {len(placed):3d} parts  {hours:5.1f} h  {grams:6.0f} g  {'' if dual_ok else 'single-nozzle mode only'}")
 
     L = ["# Build plates (one engine)", "",
