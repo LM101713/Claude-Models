@@ -20,6 +20,38 @@ hole that decides which way round the part goes.
 > - **Regulator wires (step 9) without wire strippers:** use 3 **cut-off resistor legs** from step 1 as
 >   the wires, with a piece of heat-shrink slid over each (no stripping needed).
 
+> **Learned on board #2 (2026-12-01 to 12-04):**
+> - **Use the bevel (slanted) tip, not the needle tip.** The needle tip went black and solder balled
+>   up on it; with the bevel tip it melts at once.
+> - **White plugs (step 7): the wall with the 2 slots goes toward the plug's printed name**
+>   (HALL, KNOB, START, MOTOR). On **12V IN** the name is below the plug, so there the slots face
+>   **away from the name, toward the middle of the board**, the same way as its 3 neighbours.
+>   All 5 plugs end up facing the same way. (A rev B board prints SLOTS on the right side.)
+> - **Can't hold the plug, the iron and the solder at once?** Melt a blob of solder onto the tip
+>   first, hold the plug in with a finger on the plastic, touch the blob to one pin. Then do the
+>   other pins the normal way and come back to the first one.
+> - **Solder got into an empty hole?** Leave it. When that part's turn comes, melt the hole from
+>   one side and push the leg through from the other.
+> - **A wrong part soldered in** (a 1k where the 100k goes): don't fight it, that board becomes
+>   the practice board. Read the colour bands before every resistor.
+
+---
+
+## If your board says "rev B"
+
+Rev B is the next board (not ordered yet). It is soldered the same way, with these differences:
+
+| Rev A | Rev B |
+|---|---|
+| You look every value up in this guide | **The value is printed where the part goes**: 1k, 10k, 100k, 104, 103, 2N3904, 220uF 50V, 470uF 25V, RXEF200 2A |
+| Diodes: band on the square pad (K) | Same, and the board says **BAND** at that end |
+| Transistor: match the D-shaped drawing | Same, and the board says **FLAT** on the flat side |
+| White plugs: match the outline's notches | A **thick white line and the word SLOTS** on the side where the plug's 2 slots go |
+| The fuse sits close to the 12V IN plug | The fuse has its own space, drawn at its real size |
+| Regulator on foam tape with 3 wire links | The regulator **plugs in**: 5 pins, match EN, VIN, GND, GND, OUT (step 9 is just 5 joints) |
+| 5 resistors, 3 small capacitors, 5 plugs | **3 more 1k resistors** (R9, R10, R11), **1 more 104** (C6), **1 more 2-pin plug** (BODY GND) |
+| Meter test on the part legs | **Test holes** marked 12V, 5V, 3V3, GND for the meter tips |
+
 ---
 
 ## Before you start
@@ -141,6 +173,11 @@ Turn it so its shape **matches the white drawing**: **round side toward the top 
 flat face toward the white plugs at the bottom.** Leave about 3 mm of leg above the board.
 Don't push it all the way down.
 
+**The 3 holes are wider apart than the 3 legs. That is on purpose** (more room between the joints).
+Before you put it in: hold it flat side toward you and **bend the 2 outer legs outward a little,
+just below the body. The middle leg stays straight.** Now the legs line up with the holes.
+It stops by itself a few millimetres above the board: that is the right height.
+
 ---
 
 ## STEP 5: the fuse
@@ -148,6 +185,14 @@ Don't push it all the way down.
 ![Step 5](img/solder/05_fuse.png)
 
 **F1**, the resettable fuse marked **200** (2 A). It goes **either way round**.
+
+- In a fuse kit, read the number on the part itself: **200** (for example "X16 200"). Kits get mixed
+  up in shipping, and the box also holds 050, 100, 300, 500...
+- **Don't** take the capacitor marked "200" from the capacitor kit: that is a different part.
+- **Stand it up straight** before you solder. On a rev A board it sits right next to the 12V IN plug:
+  if it leans that way, the plug can't go in. (Rev B gives it more room.)
+- The kit fuses are rated 16 V. That is fine for engine #1 on 12 V. The 50 engines get the **RXEF200**
+  (72 V) from the parts list.
 
 ---
 

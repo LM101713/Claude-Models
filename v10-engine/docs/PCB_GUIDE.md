@@ -82,7 +82,7 @@ Expect about $2 to $5 for 5 boards plus shipping.
 | J2 | JST XH 4-pin | motor |
 | J3, J6 | JST XH 3-pin | hall sensor, speed knob |
 | J7 | JST XH 4-pin | START button and its ring light |
-| F1 | 2 A resettable fuse | 5 mm leg spacing |
+| F1 | 2 A resettable fuse, **rated 30 V or more** (RXEF200 = 72 V; not a 16 V type) | 5 mm leg spacing |
 | D1 | 1N5822 | band = cathode, at the square pad marked K |
 | D2 | P6KE18A | band at K |
 | D3 | 1N5817 | band at K |

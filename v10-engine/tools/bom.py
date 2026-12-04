@@ -136,7 +136,7 @@ MACHINED = [
     ("M02 main shaft (drawing M02)" + (" - rear M02R + longer front M02F" if C.VARIANT == "v8" else ""), 2, "303 stainless, turned, 3-hole flange, flat", 35.0, 8.0),
     ("M03 guide rail 3 x 57 mm (drawing M03)", C.N_CYL, "cut from 3 mm h6 ground stainless rod, ends chamfered", 0.8, 0.5),
     ("M04 pulley spacer (drawing M04)", 1, "303 stainless, parted off", 8.0, 1.5),
-    ("M06 bearing spacer ring 6 x 7.5 x 0.75 (drawing M06)", 2 * C.N_THROWS, "303 stainless, parted off, deburred", 3.0, 0.4),
+    ("M06 bearing spacer ring 6 x 7.5 x 0.75 (drawing M06)", C.RING_COUNT, "303 stainless, parted off, deburred", 3.0, 0.4),
 ]
 OPTIONAL = [
     *([("M05 intake trumpet, machined aluminium (drawing M05) - optional upgrade for the printed 13", 10,
@@ -180,7 +180,8 @@ def purchased(screws, inserts, magnets):
         ("E13", "Controller PCB", "rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB "
          "through-hole assembly", 1, 8.00, 1.50, 4),
         ("E14", "JST XH set", "5 board headers (2, 3, 3, 4, 4 pin) + housings + pre-crimped leads", 1, 3.00, 2.00, 4),
-        ("E15", "Board parts set", "2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, "
+        ("E15", "Board parts set", "RXEF200 resettable fuse (2 A hold; 72 V; any 2 A PPTC rated 30 V or more will do; NOT a 16 V type), "
+         "1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, "
          "1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md)", 1, 3.50, 2.00, 4),
         ("E16", "Wire + sleeving set", "silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink", 1,
          3.00, 2.00, 4),
@@ -291,7 +292,10 @@ def main():
          "Search links: pick a listing that matches the exact spec. Quantities: ONE engine / 50 engines (with spares).",
          ""]
     for pid, item, spec, q, c1, c50, spare in buy:
-        term = spec.split(",")[0].replace(" ", "+")
+        term = spec.split(",")[0]
+        if pid == "E15":
+            term = term.split(" (")[0]        # search for the part, not for the note in brackets
+        term = term.replace(" ", "+")
         n50 = q * UNITS * (1 + spare / 100.0)
         S.append(f"{pid}. {item} - {spec}")
         S.append(f"    qty: {q:g} per engine / {n50:.0f} for 50")

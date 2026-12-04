@@ -87,7 +87,7 @@ Filament: 2.75 kg ASA = $69 per engine at $25/kg (138 kg for 50 engines; buy 149
 | E11 | Stepper motor | StepperOnline 17HS4401S (1.7 A, 40 Ncm, 40 mm) | 1 | $12.00 | $10.00 | $12.00 | $10.00 | 51 |
 | E13 | Controller PCB | rev B of pcb/v8_controller (JLCPCB, 90 x 70 mm, 2 layers); x50: ordered with JLCPCB through-hole assembly | 1 | $8.00 | $1.50 | $8.00 | $1.50 | 52 |
 | E14 | JST XH set | 5 board headers (2, 3, 3, 4, 4 pin) + housings + pre-crimped leads | 1 | $3.00 | $2.00 | $3.00 | $2.00 | 52 |
-| E15 | Board parts set | 2 A PPTC fuse, 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, 1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md) | 1 | $3.50 | $2.00 | $3.50 | $2.00 | 52 |
+| E15 | Board parts set | RXEF200 resettable fuse (2 A hold; 72 V; any 2 A PPTC rated 30 V or more will do; NOT a 16 V type), 1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, 1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md) | 1 | $3.50 | $2.00 | $3.50 | $2.00 | 52 |
 | E16 | Wire + sleeving set | silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink | 1 | $3.00 | $2.00 | $3.00 | $2.00 | 52 |
 | E17 | Cable ties | 100 mm, small | 12 | $0.02 | $0.01 | $0.24 | $0.12 | 660 |
 | | **Total purchased** | | | | | **$139.78** | **$87.53** | |

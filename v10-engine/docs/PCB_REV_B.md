@@ -25,13 +25,22 @@ change**. A rev B board drops in where a rev A board was.
 | 5 | **Test pads** marked 12V, 5V, 3V3, GND. The meter probe tips sit in the holes. | The power check takes 10 seconds, every board, with the modules plugged in. |
 | 6 | **Every part's value is printed where the part goes** (1k, 10k, 104, 1N5822...). | No more looking up "R3 = 10k" in a table. A helper can build it from the board alone. |
 | 7 | **"MOTOR PLUG / 12V OFF FIRST"** printed by the motor plug. | Plugging the motor in with the power on kills the driver. (E16.) |
+| 8 | **The fuse F1 has room.** It is drawn at the size of the real part (RXEF200: 9.4 x 3.0 mm, legs 5.1 mm apart) and moved 3 mm to the left: 4.3 mm of free board to the 12V IN plug. | On board #2 the fuse leaned over the plug's place and had to be bent upright. The old outline was for a smaller part. |
+| 9 | **Each white plug shows which way round it goes**: a thick white line on the side where the plug's 2 slots go, and the word **SLOTS** next to it. Both stay visible with the plug soldered in. | On board #2 this had to be asked for every plug. Turned the wrong way, a plug swaps its wires (on 12V IN: plus and minus). |
+| 10 | **C2 has bigger holes** (1.0 mm, were 0.8; pads 1.9 mm, 1.6 mm apart). C1 already had 1.0 mm holes and 3.0 mm between its pads. The nearest other part's pad is 5.6 mm from C2 and 5.9 mm from C1. | C2's minus hole caught a drop of solder on board #2. A bigger hole is easier to clear and to push the leg through. |
+| 11 | **More printed on the board:** the cans say **220uF 50V** and **470uF 25V**, the transistor says **2N3904** and **FLAT** on its flat side, every diode says **BAND** at the end where the stripe goes, the fuse says **RXEF200 2A**. All text is at least 0.8 mm high. | The same questions came up on board #2. |
+
+**Parts list:** the fuse must be the **RXEF200** (2 A, 72 V) or another 2 A resettable fuse rated
+**30 V or more**. The hobby-kit fuse used on board #2 ("X16 200") is only rated 16 V: enough for
+engine #1 on a 12 V adapter, too little margin for a product.
 
 **Extra parts per board vs rev A:** 3 x 1 k resistor, 1 x 100 nF capacitor, 1 x 2-pin JST plug, a
 5-pin strip of header pins for the regulator. All of them are in the kits you already have.
 
 ## Checks done on the design (computer only)
 
-- Routed with our own router: every connection made, **0 design-rule errors, 0 unconnected pads**.
+- Routed with our own router: every connection made, **0 design-rule errors, 0 unconnected pads**,
+  no silkscreen warnings (re-run 2026-12-04 after changes 8 to 11).
 - Firmware pins against the board's wiring: **30 of 30 checks pass**
   (`python3.13 tools/simulate_engine.py --board-check B`).
 - The hall pull-up and filter are electrically where rev A has them, so the timing is the same.
@@ -43,6 +52,8 @@ None of this is a test of a real board.
 - [ ] **Engine #1 runs on rev A** and tests T1 to T10 are done. Any fix goes into rev B.
       Especially T6: if the driver doesn't answer on rev A (fault 4 with 12 V on), the driver's
       data pin changes on rev B.
+- [ ] **Fuse and plug check on the same paper:** lay the real fuse and a white plug on their outlines.
+      The fuse must sit inside its box with clear paper between it and the 12V IN plug.
 - [ ] **Regulator fit check on paper:** print `pcb/revB/revB_paper_test_1to1.pdf` at **100 % /
       "actual size"** (the board outline must measure 90 mm wide). Hold the real regulator over
       the 5 holes so its labels match EN, VIN, GND, GND, OUT. Tell me: do the pins line up with

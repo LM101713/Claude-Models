@@ -27,6 +27,12 @@ B = REV == "B"
 #   - the regulator plugs in: 5 pads EN / VIN / GND / GND / OUT at 2.54 mm
 #   - test pads 12V / 5V / 3V3 / GND for the meter
 #   - part values printed on the board, '12 V off first' at the motor plug
+# Added 2026-12-04 from hand-soldering board #2 (docs/PCB_REV_B.md, D116):
+#   - F1 is drawn at the size of the real fuse (RXEF200: 9.4 x 3.0 mm, 5.1 mm pitch) and sits
+#     4.3 mm clear of the J1 plug (the 7.5 mm outline put a leaning fuse over the plug)
+#   - every XH plug: a thick line on the wall with the 2 slots, and the word SLOTS beside it
+#   - C2: 1.0 mm holes (were 0.8), so a hole that caught solder can be cleared with the leg
+#   - values with their voltage on the cans, 2N3904 + FLAT at Q1, BAND at every diode
 FP = "/usr/share/kicad/footprints"
 MM = pcbnew.FromMM
 W, H = 90.0, 70.0
@@ -65,7 +71,7 @@ def lib_fp(lib, name, ref, value, x, y, rot=0.0, pads=None):
     return f
 
 
-def header_fp(ref, value, pins, x0, y0, dx, dy, drill=1.0, size=1.7, silk=None):
+def header_fp(ref, value, pins, x0, y0, dx, dy, drill=1.0, size=1.7, silk=None, square1=True):
     """Custom through-hole header: pins = [(number, net or None)], placed from
     (x0, y0) stepping (dx, dy). Square pad 1."""
     f = pcbnew.FOOTPRINT(board)
@@ -79,7 +85,7 @@ def header_fp(ref, value, pins, x0, y0, dx, dy, drill=1.0, size=1.7, silk=None):
         pad = pcbnew.PAD(f)
         pad.SetNumber(str(num))
         pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-        pad.SetShape(pcbnew.PAD_SHAPE_RECT if i == 0 else pcbnew.PAD_SHAPE_CIRCLE)
+        pad.SetShape(pcbnew.PAD_SHAPE_RECT if i == 0 and square1 else pcbnew.PAD_SHAPE_CIRCLE)
         pad.SetSize(pcbnew.VECTOR2I(MM(size), MM(size)))
         pad.SetDrillSize(pcbnew.VECTOR2I(MM(drill), MM(drill)))
         pad.SetLayerSet(pad.PTHMask())
@@ -97,7 +103,7 @@ def silk_text(text, x, y, size=1.0, layer=pcbnew.F_SilkS, rot=0.0):
     t.SetPosition(P(x, y))
     t.SetLayer(layer)
     t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
-    t.SetTextThickness(MM(size * 0.15))
+    t.SetTextThickness(MM(max(0.12, size * 0.15)) if B else MM(size * 0.15))      # rev B: never thinner than a board house prints
     if rot:
         t.SetTextAngleDegrees(rot)
     board.Add(t)
@@ -112,6 +118,36 @@ def silk_rect(x0, y0, x1, y1, layer=pcbnew.F_SilkS):
         s.SetLayer(layer)
         s.SetWidth(MM(0.15))
         board.Add(s)
+
+
+def silk_line(x0, y0, x1, y1, width=0.15, layer=pcbnew.F_SilkS):
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    s.SetStart(P(x0, y0))
+    s.SetEnd(P(x1, y1))
+    s.SetLayer(layer)
+    s.SetWidth(MM(width))
+    board.Add(s)
+
+
+XH_WALL = 2.45           # XH header: pin row to the outside of the wall with the 2 slots
+XH_END = 2.45            # first / last pin to the end of the housing
+
+
+def xh_slot_mark(x0, y0, n, vertical=False):
+    """Rev B: show which way round an XH header goes: a thick line just outside the wall that
+    has the 2 slots, and the word SLOTS beside it. Both stay visible with the header in, so
+    the same mark works for placing it and for checking it afterwards."""
+    if not B:
+        return
+    span = 2.5 * (n - 1)
+    bar, txt = XH_WALL + 0.7, XH_WALL + 1.65
+    if vertical:             # J2 (turned 90 deg): pins run up the board, the slots face left
+        silk_line(x0 - bar, y0 + XH_END, x0 - bar, y0 - span + 0.4, 0.5)     # stops short of the TMC2209 outline
+        silk_text("SLOTS", x0 - txt, y0 - span / 2 + 1.0, 0.8, rot=90)
+    else:
+        silk_line(x0 - XH_END, y0 - bar, x0 + span + XH_END, y0 - bar, 0.5)
+        silk_text("SLOTS", x0 + span / 2, y0 - txt, 0.8)
 
 
 def value_text(fp, text, dy=0.0, size=0.8):
@@ -212,24 +248,46 @@ LY = 68.4 if B else 58.5               # rev B: connector labels below the plugs
 for ref, x, y, txt in (("J1", 75.25, 68.3, "12V IN + -"), ("J3", 11.5, LY, "HALL 3V G S"), ("J6", 24.5, LY, "KNOB 3V W G"),
                        ("J7", 38.75, LY, "START S G 12V LED")):
     silk_text(txt, x, y, 0.9)
-silk_text("MOTOR A1 A2 B1 B2", 80.5, 28.0 + 3.75, 0.9, rot=90)
 if B:
+    silk_text("MOTOR A1 A2 B1 B2", 79.0, 33.6, 0.8, rot=90)
+else:
+    silk_text("MOTOR A1 A2 B1 B2", 80.5, 28.0 + 3.75, 0.9, rot=90)
+for x0, y0, n in ((74.0, 63.0, 2), (9.0, 63.0, 3), (22.0, 63.0, 3), (35.0, 63.0, 4)):
+    xh_slot_mark(x0, y0, n)
+xh_slot_mark(84.5, 28.0, 4, vertical=True)
+if B:
+    xh_slot_mark(49.0, 63.0, 2)
     lib_fp(JST, "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", "J8", "BODY GND", 49.0, 63.0, 0, {"1": "GND", "2": "GND"})
     silk_text("BODY GND", 50.25, LY, 0.9)
-    silk_text("MOTOR PLUG", 75.2, 24.2, 0.85)
-    silk_text("12V OFF FIRST", 75.2, 26.2, 0.85)
+    silk_text("MOTOR PLUG", 74.0, 23.5, 0.8)
+    silk_text("12V OFF FIRST", 74.0, 25.3, 0.8)
     # test pads for the meter (probe tip sits in the hole)
     header_fp("TP", "test pads", [(1, "V12"), (2, "V5"), (3, "V3"), (4, "GND")], 86.0, 50.5, 0.0, 2.54, drill=1.0, size=2.0)
     for i, nm in enumerate(["12V", "5V", "3V3", "GND"]):
         silk_text(nm, 82.6, 50.5 + 2.54 * i, 0.9)
 
 # ---------------------------------------------------------------- power input chain
-lib_fp("Capacitor_THT", "C_Disc_D7.5mm_W5.0mm_P5.00mm", "F1", "PPTC 2A", 63.0, 63.0, 0, {"1": "12V_IN", "2": "12V_F"})
+if B:
+    # RXEF200 (2 A hold, 72 V): body up to 9.4 x 3.0 mm, leads 0.81 mm at 5.1 mm. Drawn at that
+    # size and moved left: 4.3 mm of clear board to the J1 housing, 3.9 mm to J8.
+    F1X, F1Y, F1P = 60.0, 63.0, 5.1               # pad 1 (12V_IN) is the right-hand one, next to J1
+    header_fp("F1", "RXEF200 2A", [(1, "12V_IN"), (2, "12V_F")], F1X + F1P, F1Y, -F1P, 0.0, drill=1.1, size=2.1, square1=False)
+    silk_rect(F1X + F1P / 2 - 4.8, F1Y - 1.7, F1X + F1P / 2 + 4.8, F1Y + 1.7)
+    silk_text("2A", F1X + F1P / 2, F1Y, 0.8)
+    silk_text("F1 RXEF200", F1X + F1P / 2, F1Y + 2.75, 0.8)
+else:
+    lib_fp("Capacitor_THT", "C_Disc_D7.5mm_W5.0mm_P5.00mm", "F1", "PPTC 2A", 63.0, 63.0, 0, {"1": "12V_IN", "2": "12V_F"})
 lib_fp("Diode_THT", "D_DO-201AD_P15.24mm_Horizontal", "D1", "1N5822", 70.0, 57.0, 180, {"2": "12V_F", "1": "V12"})
 lib_fp("Diode_THT", "D_DO-15_P10.16mm_Horizontal", "D2", "P6KE18A", 48.0, 48.0, 0, {"1": "V12", "2": "GND"})
 C1X, C1Y = (62.0, 26.5) if B else (81.0, 53.5)      # rev B: 7.8 mm from the driver's VM pin (E13)
 lib_fp("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm", "C1", "220uF 50V+", C1X, C1Y, 0, {"1": "V12", "2": "GND"})
-lib_fp("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C2", "470uF 25V+", 81.25, 43.0, 0, {"1": "V5", "2": "GND"})
+c2 = lib_fp("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C2", "470uF 25V+", 81.25, 43.0, 0, {"1": "V5", "2": "GND"})
+if B:
+    # 1.0 mm holes like C1 (0.8 in the library part): a hole that caught stray solder on board #2
+    # had to be cleared by melting it and pushing the leg through. Pads 1.9: 1.6 mm between them.
+    for pad in c2.Pads():
+        pad.SetDrillSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+        pad.SetSize(pcbnew.VECTOR2I(MM(1.9), MM(1.9)))
 lib_fp("Capacitor_THT", "C_Disc_D5.0mm_W2.5mm_P5.00mm", "C3", "100nF", 3.5, 41.5, 0, {"1": "V5", "2": "GND"})
 lib_fp("Diode_THT", "D_DO-41_SOD81_P10.16mm_Horizontal", "D3", "1N5817", 16.0, 41.5, 0, {"2": "V5", "1": "V5_MCU"})
 
@@ -252,23 +310,32 @@ if B:
                D1="1N5822", D2="P6KE18A", D3="1N5817", F1="2A", C1="220uF", C2="470uF")
     for f in list(board.GetFootprints()):
         v = VAL.get(f.GetReference())
-        if v and f.GetReference() not in ("C1", "C2", "D1", "D2", "D3"):
+        if v and f.GetReference() not in ("C1", "C2", "D1", "D2", "D3", "F1"):
             value_text(f, v)
-    silk_text("220uF", 74.6, 30.3, 0.8)          # the cans and diodes have their own drawing: value beside it
-    silk_text("470uF", 83.0, 47.9, 0.8)
-    silk_text("1N5817", 21.1, 44.0, 0.8)
-    silk_text("P6KE18A", 53.1, 51.0, 0.8)
-    silk_text("1N5822", 63.4, 53.6, 0.8)
+    silk_text("220uF 50V", 74.4, 30.3, 0.8)      # the cans and diodes have their own drawing: value beside it
+    silk_text("470uF 25V", 83.0, 47.9, 0.8)
+    # diodes: the value, and BAND at the end where the stripe on the part goes (the K pad)
+    silk_text("BAND", 18.3, 44.0, 0.8)
+    silk_text("1N5817", 23.4, 44.0, 0.8)
+    silk_text("BAND", 50.0, 51.0, 0.8)
+    silk_text("P6KE18A", 54.7, 51.0, 0.8)
+    silk_text("BAND", 67.3, 53.6, 0.8)
+    silk_text("1N5822", 61.5, 53.6, 0.8)
+    # transistor: its value, and FLAT inside the outline on the side its flat face goes
+    silk_text("2N3904", 48.04, 52.4, 0.8)
+    silk_text("FLAT", 48.04, 57.27, 0.8)
     silk_text("V8 display engine controller  rev B  DRAFT", 30.0, 3.6, 1.0)
 else:
     silk_text("V8 display engine controller  rev A  2026-11", 45.0, 68.3, 1.0)
 for f in board.GetFootprints():                 # the connector labels above replace their references
     if f.GetReference() in ("J1", "J3", "J6", "J7", "J8") or (B and f.GetReference() == "J2"):
         f.Reference().SetVisible(False)
-    if f.GetReference() == "F1":
+    if f.GetReference() == "F1" and not B:
         f.Reference().SetPosition(P(65.5, 67.3))
+    if f.GetReference() == "Q1" and B:
+        f.Reference().SetPosition(P(43.6, 52.4))
     if f.GetReference() == "C1":
-        f.Reference().SetPosition(P(71.0, 30.3) if B else P(83.5, 59.6))
+        f.Reference().SetPosition(P(69.3, 30.3) if B else P(83.5, 59.6))
     if f.GetReference() == "D1":
         f.Reference().SetPosition(P(62.4, 57.0))
 

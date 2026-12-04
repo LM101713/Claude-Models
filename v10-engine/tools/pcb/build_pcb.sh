@@ -25,5 +25,8 @@ kicad-cli pcb export drill --format excellon --excellon-separate-th -o "$P/gerbe
 Z="v8_controller_gerbers_JLCPCB.zip"; [ "$PCB_REV" = "A" ] || Z="v8_controller_rev${PCB_REV}_gerbers_JLCPCB.zip"
 (cd "$P/gerbers" && rm -f "../$Z" && zip -q "../$Z" *)
 kicad-cli pcb export step --subst-models -f -o "$P/v8_controller.step" "$P/v8_controller.kicad_pcb" > /dev/null
+if [ "$PCB_REV" != "A" ]; then   # 1:1 paper test: silkscreen + pad holes + outline, print at 100 % (docs/PCB_REV_B.md)
+  kicad-cli pcb export pdf -l F.SilkS,F.Mask,Edge.Cuts --black-and-white -o "$P/rev${PCB_REV}_paper_test_1to1.pdf" "$P/v8_controller.kicad_pcb" > /dev/null
+fi
 tools/pcb/render_pcb.sh
 echo "PCB build OK (rev $PCB_REV in $P)"
