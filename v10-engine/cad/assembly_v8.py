@@ -179,8 +179,8 @@ def sweep(step=15.0, verbose=True):
         pairs = [(a, b) for a in mov for b in sta]
         pairs += [(mov[i], mov[j]) for i in range(len(mov)) for j in range(i + 1, len(mov))]
         for (n1, s1), (n2, s2) in pairs:
-            if n1.startswith("main_shaft") and n2.startswith(("pulley", "belt")):
-                continue
+            if n1.startswith("main_shaft") and n2.startswith(("pulley", "belt", "damper")):
+                continue          # these turn with the shaft (damper press fit: static check)
             crank_parts = ("crankpin", "segment", "end_web", "main_shaft")
             if n1.startswith(crank_parts) and n2.startswith(crank_parts):
                 continue
@@ -213,7 +213,7 @@ def clearances(step=30.0, near=4.0):
                 continue
             if k1 == "rod" and k2 == "crankpin":
                 continue
-            if k1 == "main_shaft" and k2 == "end_plate":
+            if k1 == "main_shaft" and k2 in ("end_plate", "damper"):
                 continue
             d = s1.distance(s2)
             key = tuple(sorted((k1, k2)))

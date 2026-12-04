@@ -144,7 +144,7 @@ Blender, the moving core in CadQuery (decision D55). One command runs the whole 
 order and stops at the first failure, with a log per step in `logs/pipeline/`:
 
 ```bash
-pip install -r requirements.txt bpy manifold3d rtree pillow   # CadQuery + Blender-as-a-module
+tools/setup_env.sh                   # fresh machine: slicer, KiCad, offscreen OpenGL, Python packages, Blender module
 python tools/pipeline_v8.py          # lint, firmware, params, core meshes, skin build/export/check,
                                      # mesh interference + rotation, print check, plates, BOMs (~30 min)
 python tools/pipeline_v8.py --quick  # same without the slicer pass and the rotation sweep (~8 min)

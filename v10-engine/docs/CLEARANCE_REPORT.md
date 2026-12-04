@@ -14,17 +14,18 @@ Every pair of part kinds that comes within 4 mm. The smallest gaps are by design
 
 | Parts | Smallest gap (mm) | At crank angle | Where |
 |---|---|---|---|
-| rod / segment | 0.75 | 0 deg | segment_23 vs rod_3 |
-| crankpin / rod | 0.75 | 0 deg | crankpin_3 vs rod_3 |
+| rod / segment | 0.75 | 0 deg | segment_23 vs rod_4 |
 | end_web / rod | 0.75 | 0 deg | end_web_front vs rod_1 |
-| bank / piston | 0.80 | 135 deg | piston_7 vs bank_B |
-| piston / rail | 0.87 | 255 deg | piston_10 vs rail_10 |
-| head / piston | 1.00 | 0 deg | piston_7 vs head_B |
-| crankcase / rod | 1.95 | 0 deg | rod_3 vs crankcase |
-| piston / valley_beam | 2.00 | 180 deg | piston_1 vs valley_beam |
-| crankcase / piston | 2.00 | 180 deg | piston_1 vs crankcase |
-| end_cover / main_shaft | 2.70 | 0 deg | main_shaft_front vs end_cover_front |
-| rod / valley_beam | 2.92 | 285 deg | rod_4 vs valley_beam |
-| rod / rod | 3.00 | 0 deg | rod_1 vs rod_6 |
+| bank / piston | 0.80 | 315 deg | piston_4 vs bank_A |
+| bellhousing / main_shaft | 0.80 | 0 deg | main_shaft_rear vs bellhousing |
+| piston / rail | 0.99 | 30 deg | piston_1 vs rail_1 |
+| head / piston | 1.00 | 0 deg | piston_1 vs head_B |
+| front_cover / main_shaft | 1.50 | 255 deg | main_shaft_front vs front_cover |
+| rod / rod | 1.50 | 0 deg | rod_1 vs rod_2 |
+| crankcase / rod | 1.97 | 15 deg | rod_8 vs crankcase |
+| piston / valley_beam | 2.00 | 0 deg | piston_4 vs valley_beam |
+| crankcase / piston | 2.00 | 0 deg | piston_4 vs crankcase |
+| crankpin / rod | 2.72 | 150 deg | crankpin_2 vs rod_4 |
+| rod / valley_beam | 2.95 | 15 deg | rod_5 vs valley_beam |
 
-Run time 4114 s.
+Run time 3404 s.

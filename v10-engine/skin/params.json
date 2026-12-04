@@ -667,6 +667,7 @@
   "M3_HEAD_D": 5.5,
   "M3_HEAD_H": 3.0,
   "M3_SELFTAP": 2.65,
+  "M3_SELFTAP_LYING": 2.7,
   "M3_TAP": 2.5,
   "MAGNET": {
    "d": 6.0,
@@ -907,7 +908,20 @@
    "name": "Bambu Lab H2C",
    "z": 325.0
   },
+  "PRINT_PIN_D": 5.85,
+  "PRINT_PIN_EDGE": 0.15,
+  "PRINT_PIN_FLAT": 2.6,
   "PRINT_PIN_JOURNAL_SHRINK": 0.06,
+  "PRINT_PIN_LADDER": [
+   5.75,
+   5.8,
+   5.85,
+   5.9,
+   5.95
+  ],
+  "PRINT_PIN_LEAD": 0.3,
+  "PRINT_PIN_TAP_DEPTH": 13.0,
+  "PRINT_PIN_TOP": 2.88,
   "PROTO_PLUG_IN_SHAFT": 1.6,
   "PULLEY_BIG": {
    "bore": 8.0,
@@ -937,6 +951,10 @@
   "RAIL_POCKET_EXTRA": 0.5,
   "RAIL_TOP": 91.0,
   "RAIL_W": 24.0,
+  "RING_CARD_TAB": [
+   0.7,
+   0.4
+  ],
   "RING_ID_CLEAR": 0.03,
   "ROD_BIG_END_OD": 19.0,
   "ROD_BIG_END_WALL": 3.0,
@@ -1528,6 +1546,7 @@
   "M3_CLEAR": 3.4,
   "M3_D": 3.0,
   "M3_SELFTAP": 2.65,
+  "M3_SELFTAP_LYING": 2.7,
   "M3_TAP": 2.5,
   "MAGNET_DEPTH_CLEAR": 0.3,
   "MOTOR_BOSS_SLOT_CLEAR": 0.5,
@@ -1537,8 +1556,25 @@
   "PISTON_BOSS_GAP": 1.0,
   "PISTON_RADIAL_CLEARANCE": 0.8,
   "PLATE_CLEAR": 0.3,
+  "PRINT_PIN_D": 5.85,
+  "PRINT_PIN_EDGE": 0.15,
+  "PRINT_PIN_FLAT": 2.6,
   "PRINT_PIN_JOURNAL_SHRINK": 0.06,
+  "PRINT_PIN_LADDER": [
+   5.75,
+   5.8,
+   5.85,
+   5.9,
+   5.95
+  ],
+  "PRINT_PIN_LEAD": 0.3,
+  "PRINT_PIN_TAP_DEPTH": 13.0,
+  "PRINT_PIN_TOP": 2.88,
   "RAIL_POCKET_EXTRA": 0.5,
+  "RING_CARD_TAB": [
+   0.7,
+   0.4
+  ],
   "RING_ID_CLEAR": 0.03,
   "RUNNER_POCKET_CLEAR": 0.5,
   "TRUMPET_FRAME_HOLE_CLEAR": 1.0

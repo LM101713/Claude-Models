@@ -1,6 +1,6 @@
 """Full interference / clearance verification of the assembled engine.
 
-    python tools/verify_all.py            # everything (~15 min on 4 cores)
+    python tools/verify_all.py            # everything (about 1 hour on 4 cores)
     python tools/verify_all.py --quick    # static + drive checks only
 
 1. config.py self-check
@@ -50,7 +50,9 @@ def _sweep_angles(angles):
         pairs = [(a, b) for a in mov for b in sta]
         pairs += [(mov[i], mov[j]) for i in range(len(mov)) for j in range(i + 1, len(mov))]
         for (n1, s1), (n2, s2) in pairs:
-            if n1.startswith("main_shaft") and n2.startswith(("pulley", "belt")):
+            # pulley, belt and damper turn WITH the shaft (the damper is drawn at crank angle 0
+            # only; its press fit on the shaft flat is in the static check, with its rib allowance)
+            if n1.startswith("main_shaft") and n2.startswith(("pulley", "belt", "damper")):
                 continue
             crank = ("crankpin", "segment", "end_web", "main_shaft")
             if n1.startswith(crank) and n2.startswith(crank):
@@ -90,7 +92,7 @@ def _clear_angles(angles):
             if assembly._same_joint(n1, n2) or not assembly._bb_overlap(s1, s2, NEAR):
                 continue
             if (k1, k2) in (("rod", "crankpin"), ("main_shaft", "end_plate"), ("main_shaft", "pulley"),
-                            ("main_shaft", "spacer"), ("main_shaft", "belt")):
+                            ("main_shaft", "spacer"), ("main_shaft", "belt"), ("main_shaft", "damper")):
                 continue          # joined through a bearing / clamped
             d = s1.distance(s2)
             key = tuple(sorted((k1, k2)))

@@ -11,3 +11,5 @@ manifold3d
 rtree
 pillow
 networkx
+cairosvg          # tools/pcb/render_pcb.py (board pictures)
+lxml              # trimesh 3MF export (tools/plates.py)

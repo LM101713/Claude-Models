@@ -15,6 +15,7 @@ Steps:
   printcheck  tools/printcheck.py           slicer estimates + overhang / bridge check on skin + core STLs
   plates      tools/plates.py               plate 3MFs + PLATES.md
   printfiles  tools/refresh_print_files.py  copies the plates into PRINT_THIS_FIRST/NEXT_* (never stale again)
+  pinkit      tools/jigs/crankpin_kit.py    gauge T13 + one crankpin plate per ladder size (D113, D114)
   bom         tools/bom.py, proto_bom.py    BOM.md / PROTO_BOM.md
 Logs: logs/pipeline/<step>.log
 """
