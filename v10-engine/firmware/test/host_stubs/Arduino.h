@@ -20,6 +20,7 @@ using std::min; using std::max;
 #define IRAM_ATTR
 #define SERIAL_8N1 0
 #define ADC_11db 3
+#define PROGMEM
 #define ESP_ARDUINO_VERSION_MAJOR 2
 struct String {
   std::string s;

@@ -4,7 +4,7 @@
 #pragma once
 #include <stdint.h>
 
-#define FW_VERSION "1.2.0"
+#define FW_VERSION "1.3.0"
 
 // --- TMC2209 stepper driver (BIGTREETECH TMC2209 V1.3, UART mode) ------------
 constexpr uint8_t PIN_STEP = 26;
@@ -19,6 +19,9 @@ constexpr uint32_t TMC_BAUD = 115200;
 // --- sensors and controls ------------------------------------------------------
 constexpr uint8_t PIN_HALL = 33;        // DRV5033 (open drain, 10k pull-up): LOW = magnet
 constexpr uint8_t PIN_POT = 32;         // 10k speed knob wiper (ADC1)
+// The ESP32's second converter (ADC2: GPIO 0, 2, 4, 12-15, 25-27) stops working while WiFi is
+// on. The knob is the only analog input and must stay on ADC1 (GPIO 32-39).
+static_assert(PIN_POT >= 32 && PIN_POT <= 39, "the knob must be on an ADC1 pin (GPIO 32-39)");
 constexpr uint8_t PIN_BUTTON = 14;      // START button to GND
 constexpr uint8_t PIN_BUTTON_LED = 13;  // START ring LED, via NPN (HIGH = on), PWM
 
@@ -38,6 +41,15 @@ constexpr uint32_t DRIVER_POLL_MS = 500;      // TMC2209 status check
 constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;
 constexpr uint32_t LONG_PRESS_MS = 2000;
 constexpr uint32_t SERVICE_HOLD_MS = 3000;    // hold START this long at power-on -> service mode
+
+// --- firmware update over WiFi (wifi_update.h). WiFi is off unless update mode is started ---
+constexpr uint32_t UPDATE_HOLD_MS = 10000;    // hold START this long at power-on -> update mode
+constexpr uint32_t UPDATE_JOIN_MS = 15000;    // give a saved network this long, then make our own
+constexpr uint32_t UPDATE_TIMEOUT_MS = 10UL * 60UL * 1000UL;   // nothing happening: WiFi off, restart
+constexpr uint32_t UPDATE_TRIAL_MS = 15000;   // a new firmware must run this long before it is kept
+constexpr uint32_t UPDATE_MIN_BYTES = 200000; // anything smaller is not this firmware (it is about 900 kB)
+#define UPDATE_USER "v8"                      // user name of the upload page
+#define UPDATE_HOSTNAME "v8-engine"           // http://v8-engine.local when it has joined a network
 constexpr float KNOB_DEADBAND_RPM = 1.0f;     // ignore knob noise below this
 constexpr float KNOB_INTERACTION_RPM = 3.0f;  // a knob move bigger than this counts as "someone is here"
 constexpr float IDLE_BRIGHTNESS = 0.55f;      // LED dimming in idle mode

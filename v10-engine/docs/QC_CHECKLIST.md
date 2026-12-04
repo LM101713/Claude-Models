@@ -44,6 +44,8 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 | `inputs` test: hall, knob 0-100 %, START (`docs/WIRING_GUIDE.md` Test 1) | | [ ] |
 | Knob: bottom = idle (20 RPM), top = 120 RPM, smooth in between | | [ ] |
 | START: soft start, soft stop; long press = sleep; START wakes it | | [ ] |
+| Update password set (`otapass`, 8+ characters, different on every engine) and written here: ________________ | | [ ] |
+| Update mode: START held 10 s at power-on -> ring on with 2 blinks-off, network `V8-ENGINE-xxxx` visible; START leaves it | | [ ] |
 | Fault test: pull W3 (hall) while running at 60 RPM -> fault 3 within 2 s; plug back, START clears | | [ ] |
 | Noise at 120 RPM, 30 cm | ______ dBA (target < 40) | [ ] |
 

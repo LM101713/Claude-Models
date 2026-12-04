@@ -11,6 +11,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 - [x] **Flash firmware 1.2.0** (done 2026-11-29: real ESP32 build OK, banner + fault 4 as expected) (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
       `current` command, `inputs` wiring check.
+- [ ] **Firmware 1.3.0 (WiFi updates, D117)**: not built for a real ESP32 yet. When it goes on: USB upload first, then work through "To check on the first real ESP32" in `docs/FIRMWARE_INSTALL.md` (size, update page, trial and rollback), and set each engine's `otapass`.
 - [ ] **Wire it up** (`docs/WIRING_GUIDE.md`): 5 leads, Test 1 on USB only (`inputs`), Test 2 with 12 V and the belt off.
 - [x] End web heat inserts (PETG, 475 F) done 2026-11-29.
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it

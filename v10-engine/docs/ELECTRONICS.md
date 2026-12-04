@@ -263,6 +263,12 @@ timing trim, default 0), `autosleep <min>` (0 = never), `clear`, `version`.
 `status` also shows the run-hour counter and the lifetime fault count, which the
 maintenance schedule uses.
 
+From firmware 1.3.0: `update` (WiFi on for a firmware upload from a browser; the motor is off),
+`exit`, `otapass <password>` (the update password), `wifi`, `wifi name`, `wifi key`, `wifi clear`.
+**WiFi is off in every other mode.** How to use it: `docs/FIRMWARE_INSTALL.md`, "Update over WiFi".
+The knob is the only analog input and sits on GPIO 32 (ADC1), which keeps working with WiFi on;
+the pins that share the ESP32's second converter (13, 14, 25, 26, 27) are used as digital pins only.
+
 ### How the LEDs stay exactly in time
 
 The ESP32's pulse counter counts every STEP pulse and wraps every 19,200 steps

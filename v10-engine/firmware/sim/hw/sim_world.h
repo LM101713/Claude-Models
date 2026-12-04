@@ -30,6 +30,7 @@ struct World {
   double crankDeg0 = 200.0;            // crank angle at power-on
   double knob = 0.5;                   // 0..1
   bool button = false;
+  uint64_t buttonUntilUs = 0;          // if set: the held button lets go by itself at this time (power-on gestures)
   double hallBop = 6.9, hallBrp = 3.2; // DRV5033AJ operate / release, mT
   double magnetB0 = 27.0;              // field at the sensor when the magnet is straight above, mT
   // --- driver (set by the firmware over UART) ----------------------------------------
@@ -57,6 +58,24 @@ struct World {
   uint64_t lastWdtUs = 0; double maxWdtGapS = 0; bool wdtOn = false;
   // --- NVS ----------------------------------------------------------------------------------------
   std::map<std::string, long> nvs;
+  std::map<std::string, std::string> nvsStr;
+  // --- restart, WiFi and firmware slots (update mode, wifi_update.h) -------------------------------
+  int restarts = 0;                    // ESP.restart() calls
+  int wifiMode = 0;                    // 0 off, 1 station, 2 access point
+  bool wifiEverOn = false;             // the radio was switched on at least once
+  std::string apName, apKey;           // the engine's own network (while it exists)
+  std::string staSsid, staKey;         // what the firmware tries to join
+  uint64_t staBeginUs = 0;
+  std::string routerSsid, routerKey;   // a network that exists in the room ("" = none)
+  bool mdnsOn = false;
+  bool webOn = false;
+  struct Http { bool post; std::string uri, user, pass, body; bool breakOff; };
+  std::vector<Http> httpQueue;         // requests a browser sends
+  int httpLastCode = 0; std::string httpLastBody;
+  bool updRunning = false, updErr = false, updSlotSwitched = false;
+  uint32_t updBytes = 0; uint8_t updFirst = 0; bool updGood = false;
+  int otaState = 0;                    // running firmware: 0 = normal, 1 = new and on trial
+  bool otaConfirmed = false;           // the firmware marked itself as good
   // --- trace ------------------------------------------------------------------------------------------
   FILE* trace = nullptr;
 };

@@ -5,10 +5,12 @@
 // tools/run_firmware_tests.py builds and runs this automatically.
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 #include <algorithm>
 
 #include "engine_logic.h"
+#include "update_logic.h"
 
 using namespace v10;
 
@@ -186,6 +188,40 @@ static void testUnits() {
   CHECK(geo::STEPS_PER_CYCLE <= 32767, "the ESP32 pulse counter is 16 bit");
 }
 
+// 8. WiFi update helpers: what counts as a password, and the START ring in update mode
+static void testUpdateLogic() {
+  CHECK(!upd::passwordOk(""), "empty update password accepted");
+  CHECK(!upd::passwordOk("1234567"), "7-character update password accepted (WPA2 needs 8)");
+  CHECK(upd::passwordOk("12345678"), "8-character update password refused");
+  CHECK(!upd::passwordOk("has a space"), "update password with a space accepted");
+  char longPw[80];
+  memset(longPw, 'a', 64);
+  longPw[64] = 0;
+  CHECK(!upd::passwordOk(longPw), "64-character update password accepted (WPA2 allows 63)");
+  longPw[63] = 0;
+  CHECK(upd::passwordOk(longPw), "63-character update password refused");
+  CHECK(!upd::ssidOk("") && upd::ssidOk("a") && upd::ssidOk("Workshop WiFi"), "network name rule");
+  CHECK(upd::keyOk("") && !upd::keyOk("short") && upd::keyOk("longenough"), "network key rule");
+  // ring: mostly ON with 1 (joined) or 2 (own network) short dips every 2 s. A fault code is
+  // mostly DARK, so the two cannot be mixed up.
+  for (upd::Net net : {upd::Net::Station, upd::Net::AccessPoint}) {
+    int lit = 0, dips = 0;
+    bool was = true;
+    for (uint32_t t = 0; t < 2000; t++) {
+      bool on = upd::ringLevel(net, false, t) > 0.5f;
+      lit += on;
+      if (!on && was) dips++;
+      was = on;
+    }
+    CHECK(dips == (net == upd::Net::AccessPoint ? 2 : 1), "update ring: %d dips in 2 s", dips);
+    CHECK(lit > 1600, "update ring lit only %d ms of 2000", lit);
+  }
+  int changes = 0;
+  for (uint32_t t = 1; t < 1000; t++)
+    changes += (upd::ringLevel(upd::Net::Station, true, t) > 0.5f) != (upd::ringLevel(upd::Net::Station, true, t - 1) > 0.5f);
+  CHECK(changes >= 10, "ring should flicker during an upload (%d changes per second)", changes);
+}
+
 int main() {
   testFiringOrder();
   testLedMap();
@@ -194,6 +230,7 @@ int main() {
   testSync();
   testSimulatedRun();
   testUnits();
+  testUpdateLogic();
   if (failures) {
     std::printf("%d check(s) FAILED\n", failures);
     return 1;

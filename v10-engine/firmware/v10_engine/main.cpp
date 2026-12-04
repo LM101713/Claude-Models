@@ -38,6 +38,9 @@
 //                    TDC for inspection; long press flips the motor direction (saved)
 //   BURN-IN       -> hold START while switching on with the knob at maximum,
 //                    or type "burnin 48" on the USB serial console
+//   UPDATE        -> hold START for 10 s while switching on, or type "update": motor off,
+//                    WiFi on, a new firmware can be uploaded from a browser (wifi_update.h).
+//                    START, "exit" or 10 quiet minutes leave it. WiFi is off in every other mode.
 //
 // Fault codes (number of START-ring flashes, then a pause)
 //   1  hall magnet not found while homing (sensor, magnet or wiring)
@@ -58,6 +61,7 @@
 #include "config.h"
 #include "engine_geometry.h"
 #include "engine_logic.h"
+#include "wifi_update.h"
 
 using namespace v10;
 
@@ -71,7 +75,7 @@ Adafruit_NeoPixel stripA(geo::LEDS_PER_STRIP, PIN_LED_A, NEO_GRB + NEO_KHZ800);
 Adafruit_NeoPixel stripB(geo::LEDS_PER_STRIP, PIN_LED_B, NEO_GRB + NEO_KHZ800);
 Preferences prefs;
 
-enum class Mode : uint8_t { Homing, Ready, Run, Idle, Stopping, Sleep, Fault, Service, BurnIn };
+enum class Mode : uint8_t { Homing, Ready, Run, Idle, Stopping, Sleep, Fault, Service, BurnIn, Update };
 enum Fault : uint8_t { F_NONE = 0, F_HALL = 1, F_SYNC = 2, F_STALL = 3, F_DRIVER = 4, F_POWER = 5 };
 
 const char* modeName(Mode m) {
@@ -85,6 +89,7 @@ const char* modeName(Mode m) {
     case Mode::Fault: return "FAULT";
     case Mode::Service: return "SERVICE";
     case Mode::BurnIn: return "BURN-IN";
+    case Mode::Update: return "UPDATE";
   }
   return "?";
 }
@@ -150,6 +155,7 @@ uint32_t lastInteractionMs = 0;
 float targetRpm = 0.0f;
 
 bool bootDone = false;             // setup() finished
+uint32_t loopSinceMs = 0;          // when loop() first ran (a new firmware's trial is timed from here)
 uint32_t runAccumMs = 0;           // running time not yet added to settings.runMinutes
 uint32_t lastNvsSaveMs = 0;
 
@@ -529,7 +535,7 @@ uint32_t lastDrvStatus = 0;
 void pollDriver(uint32_t now) {
   if (now - lastDriverPollMs < DRIVER_POLL_MS) return;
   lastDriverPollMs = now;
-  if (mode == Mode::Sleep || mode == Mode::Fault || !driverConfigured) return;
+  if (mode == Mode::Sleep || mode == Mode::Fault || mode == Mode::Update || !driverConfigured) return;
   uint32_t st = driver.DRV_STATUS();
   uint8_t gs = driver.GSTAT();
   if (st == 0xFFFFFFFF || (st == 0 && gs == 0 && driver.test_connection() != 0)) {
@@ -690,6 +696,36 @@ void burnInStep(uint32_t now) {
 }
 
 // -----------------------------------------------------------------------------
+// update mode (firmware over WiFi, wifi_update.h)
+// -----------------------------------------------------------------------------
+void startUpdateMode() {
+  if (stepper && stepper->isRunning()) {
+    Serial.println("stop the engine first");
+    return;
+  }
+  const char* why = "";
+  if (!upd::begin(why)) {
+    Serial.println(why);
+    return;
+  }
+  if (stepper) motorEnable(false);     // the motor stays off for as long as WiFi is on
+  synced = false;
+  parked = false;
+  parking = false;
+  consoleRpm = -1.0f;
+  burnInDurationMs = 0;
+  mode = Mode::Update;
+  Serial.println("press START or type exit to leave (it also leaves by itself after 10 quiet minutes)");
+}
+
+void leaveUpdateMode(const char* why) {
+  upd::end();
+  Serial.printf("%s - WiFi off, restarting\n", why);
+  delay(200);
+  ESP.restart();
+}
+
+// -----------------------------------------------------------------------------
 // serial console
 // -----------------------------------------------------------------------------
 void printStatus() {
@@ -702,6 +738,9 @@ void printStatus() {
                 stepsToCrankDeg(settings.trimSteps), settings.autoSleepMin);
   Serial.printf("driver %s | DRV_STATUS 0x%08lX | motor current %u mA\n", driverConfigured ? "ok" : "not configured",
                 (unsigned long)lastDrvStatus, settings.runMa);
+  Serial.printf("WiFi %s | update password %s | saved network %s%s | firmware slot %s%s\n", upd::radioOn() ? "ON (update mode)" : "off",
+                upd::st.pass[0] ? "set" : "NOT set", upd::st.ssid[0] ? upd::st.ssid : "none", upd::st.ssid[0] ? "" : " (makes its own)",
+                upd::slotName(), upd::st.onTrial ? " (new, on trial)" : "");
 }
 
 void handleCommand(String line) {
@@ -711,11 +750,17 @@ void handleCommand(String line) {
   String cmd = sp < 0 ? line : line.substring(0, sp);
   String arg = sp < 0 ? String() : line.substring(sp + 1);
   cmd.toLowerCase();
+  if (mode == Mode::Update && cmd != "help" && cmd != "status" && cmd != "version" && cmd != "exit" && cmd != "wifi") {
+    Serial.println("update mode: only status, wifi and exit work here (press START or type exit to leave)");
+    return;
+  }
   if (cmd == "help") {
     Serial.println("status | run <rpm> (holds until the knob is turned) | stop | sleep | wake | home | burnin <hours>");
     Serial.println("dir (flip motor direction) | trim <deg> | autosleep <min, 0=off> | clear | version");
     Serial.println("current <mA> (motor strength, 200-900; lower = gentler on the crank in a jam)");
     Serial.println("inputs (20 s live view of the hall sensor, knob and START: a wiring check, works on USB alone)");
+    Serial.println("update (WiFi on for a firmware upload; exit leaves) | otapass <8+ characters> (update password)");
+    Serial.println("wifi (what is saved) | wifi name <network> | wifi key <its password> | wifi clear");
   } else if (cmd == "status") {
     printStatus();
   } else if (cmd == "version") {
@@ -821,6 +866,60 @@ void handleCommand(String line) {
   } else if (cmd == "clear") {
     fault = F_NONE;
     startHoming(true);
+  } else if (cmd == "update") {
+    startUpdateMode();
+  } else if (cmd == "exit") {
+    if (mode == Mode::Update) leaveUpdateMode("update mode left");
+    else Serial.println("not in update mode");
+  } else if (cmd == "otapass") {
+    // the update password is never printed back, only whether one is set
+    if (arg.length() == 0) {
+      Serial.printf("update password %s\n", upd::st.pass[0] ? "is set" : "NOT set");
+    } else if (!upd::passwordOk(arg.c_str())) {
+      Serial.println("the update password must be 8 to 63 characters, no spaces");
+    } else {
+      strncpy(upd::st.pass, arg.c_str(), sizeof upd::st.pass - 1);
+      upd::st.pass[sizeof upd::st.pass - 1] = 0;
+      upd::save();
+      Serial.println("update password saved");
+    }
+  } else if (cmd == "wifi") {
+    int sp2 = arg.indexOf(' ');
+    String sub = sp2 < 0 ? arg : arg.substring(0, sp2);
+    String val = sp2 < 0 ? String() : arg.substring(sp2 + 1);
+    sub.toLowerCase();
+    if (sub.length() == 0) {
+      Serial.printf("WiFi %s | saved network: %s | its key: %s | update password: %s\n", upd::radioOn() ? "ON (update mode)" : "off",
+                    upd::st.ssid[0] ? upd::st.ssid : "none (update mode makes the engine's own network)",
+                    upd::st.key[0] ? "set" : "none", upd::st.pass[0] ? "set" : "NOT set");
+    } else if (mode == Mode::Update) {
+      Serial.println("leave update mode first (exit)");
+    } else if (sub == "name") {
+      if (!upd::ssidOk(val.c_str())) {
+        Serial.println("the network name must be 1 to 32 characters");
+      } else {
+        strncpy(upd::st.ssid, val.c_str(), sizeof upd::st.ssid - 1);
+        upd::st.ssid[sizeof upd::st.ssid - 1] = 0;
+        upd::save();
+        Serial.printf("network name \"%s\" saved\n", upd::st.ssid);
+      }
+    } else if (sub == "key") {
+      if (!upd::keyOk(val.c_str())) {
+        Serial.println("the network key must be 8 to 63 characters (or nothing for an open network)");
+      } else {
+        strncpy(upd::st.key, val.c_str(), sizeof upd::st.key - 1);
+        upd::st.key[sizeof upd::st.key - 1] = 0;
+        upd::save();
+        Serial.println("network key saved");
+      }
+    } else if (sub == "clear") {
+      upd::st.ssid[0] = 0;
+      upd::st.key[0] = 0;
+      upd::save();
+      Serial.println("saved network forgotten: update mode makes the engine's own network");
+    } else {
+      Serial.println("wifi | wifi name <network> | wifi key <its password> | wifi clear");
+    }
   } else if (cmd == "current") {
     // Motor run current. The motor's stall torque at the crank is about 1 N m per amp
     // (0.6 N m at 600 mA); the crank's printed joints are the weakest link in a jam, so
@@ -848,7 +947,7 @@ void readSerial() {
     if (c == '\n' || c == '\r') {
       handleCommand(buf);
       buf = "";
-    } else if (buf.length() < 64) {
+    } else if (buf.length() < 100) {          // long enough for "wifi key " + a 63-character key
       buf += c;
     }
   }
@@ -880,6 +979,7 @@ void setup() {
   }
   ledsOff();
   loadSettings();
+  upd::load();                           // names and passwords only: the radio stays off
   Serial.printf("\nV%d display engine, firmware %s\n", geo::N_CYL, FW_VERSION);
 
   // stepper: hardware step generation + a hardware counter on the STEP pin
@@ -907,8 +1007,8 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(PIN_HALL), onHallEdge, CHANGE);
   setupWatchdog();
 
-  // power-on gestures: hold START -> service mode; hold START with the knob
-  // at maximum -> 48 h burn-in
+  // power-on gestures: hold START 3 s -> service mode; with the knob at maximum -> 48 h
+  // burn-in; keep holding for 10 s (the ring flickers faster, then stays on) -> update mode
   uint32_t t0 = millis();
   bool held = digitalRead(PIN_BUTTON) == LOW;
   while (held && millis() - t0 < SERVICE_HOLD_MS) {
@@ -917,6 +1017,23 @@ void setup() {
     esp_task_wdt_reset();
     delay(10);
   }
+  bool wantUpdate = false;
+  if (held) {                          // past the service threshold: still holding?
+    bool still = true;
+    while (still && millis() - t0 < UPDATE_HOLD_MS) {
+      ringWrite(((millis() / 60) % 2) ? 1.0f : 0.0f);
+      still = digitalRead(PIN_BUTTON) == LOW;
+      esp_task_wdt_reset();
+      delay(10);
+    }
+    wantUpdate = still;
+    if (wantUpdate) ringWrite(1.0f);   // steady: let go now
+    while (digitalRead(PIN_BUTTON) == LOW) {   // wait for release
+      esp_task_wdt_reset();
+      delay(10);
+    }
+    btnDown = false;
+  }
   ringWrite(0.0f);
   for (int i = 0; i < 20; i++) {       // settle the knob filter
     readKnob();
@@ -924,16 +1041,17 @@ void setup() {
   }
   lastInteractionMs = millis();
 
+  if (wantUpdate) {                    // works on USB power alone: asked before the driver check
+    startUpdateMode();
+    if (mode == Mode::Update) return;
+    wantUpdate = false;                // no update password set: carry on as a normal start
+    held = false;
+  }
   if (!drvOk) {
     raiseFault(F_DRIVER, "driver does not answer on UART (no 12 V?)");
     return;
   }
   if (held) {
-    while (digitalRead(PIN_BUTTON) == LOW) {   // wait for release
-      esp_task_wdt_reset();
-      delay(10);
-    }
-    btnDown = false;
     if (knobFilt > 0.95f) {
       startBurnIn(48.0f);
     } else {
@@ -952,9 +1070,11 @@ void setup() {
 // loop
 // -----------------------------------------------------------------------------
 void loop() {
+  uint32_t now = millis();
+  if (!bootDone) loopSinceMs = now;
   bootDone = true;
   esp_task_wdt_reset();
-  uint32_t now = millis();
+  upd::confirmIfHealthy(now - loopSinceMs);   // a new firmware keeps itself only after it has run a while
   readSerial();
   readKnob();
   processHall();
@@ -1075,6 +1195,26 @@ void loop() {
       }
       break;
 
+    case Mode::Update:
+      if (upd::handle()) {                       // an upload finished and was checked
+        upd::end();
+        delay(100);
+        ESP.restart();
+        return;
+      }
+      if (press != Press::None) {
+        leaveUpdateMode("START pressed");
+        return;
+      }
+      // millis() again, not `now`: an upload is served inside upd::handle() and moves
+      // lastActivityMs past the time this loop pass started (found in simulation: the
+      // unsigned difference wrapped and update mode timed out right after any upload)
+      if (!upd::st.uploading && millis() - upd::st.lastActivityMs > UPDATE_TIMEOUT_MS) {
+        leaveUpdateMode("10 minutes with nothing happening");
+        return;
+      }
+      break;
+
     case Mode::BurnIn:
       if (burnInDone) break;
       if (press == Press::Short) {
@@ -1142,6 +1282,10 @@ void loop() {
         break;
       case Mode::Fault:
         renderFaultCode(now, fault);      // also flashes the code on the START ring
+        break;
+      case Mode::Update:
+        ledsOff();
+        ringWrite(upd::ringLevel(upd::st.net, upd::st.uploading, now));
         break;
     }
   }

@@ -198,9 +198,15 @@ void advanceUs(uint64_t us) {
 
 HardwareSerial Serial, Serial2;
 EspClass ESP;
+#include <WiFi.h>
+#include <ESPmDNS.h>
+#include <Update.h>
+WiFiClass WiFi;
+MDNSResponder MDNS;
+UpdateClass Update;
 int digitalRead(uint8_t pin) {
   if (pin == SIM_PIN_HALL) return sim::W.hallLevel;
-  if (pin == SIM_PIN_BUTTON) return sim::W.button ? LOW : HIGH;
+  if (pin == SIM_PIN_BUTTON) return sim::W.button && (!sim::W.buttonUntilUs || sim::W.us < sim::W.buttonUntilUs) ? LOW : HIGH;
   return HIGH;
 }
 uint32_t analogReadMilliVolts(uint8_t pin) {
@@ -239,6 +245,7 @@ static void event(const char* fmt, ...) {
 static Mode lastMode = Mode::Homing;
 static void runMs(uint32_t ms) {
   for (uint32_t i = 0; i < ms; i++) {
+    if (W.restarts && mode == Mode::Update) { sim::advanceUs(1000); continue; }   // the ESP32 is restarting: its loop no longer runs
     loop();
     if (mode != lastMode) { event("mode %s -> %s", modeName(lastMode), modeName(mode)); lastMode = mode; }
     sim::advanceUs(1000);
@@ -644,6 +651,166 @@ static int sInputs(bool with12v) {
   return 0;
 }
 
+// ---- firmware update over WiFi (1.3.0) ------------------------------------------------------
+static std::string firmwareFile(size_t n, bool good) {
+  std::string f(n, 'x');
+  f[0] = (char)0xE9;                                         // ESP32 image magic byte
+  if (good) f.replace(n - 7, 7, "GOODIMG");                  // stands in for a correct check sum
+  return f;
+}
+static void http(bool post, const char* uri, const char* user, const char* pass, const std::string& body = "", bool breakOff = false) {
+  W.httpQueue.push_back({post, uri, user, pass, body, breakOff});
+  runMs(60);
+}
+static int ringDips(uint32_t ms, double* onFrac) {           // dips of the mostly-on update ring
+  int dips = 0, on = 0; bool was = true;
+  for (uint32_t i = 0; i < ms; i++) { runMs(1); bool lit = W.ring > 0.5; if (!lit && was) dips++; was = lit; on += lit; }
+  if (onFrac) *onFrac = (double)on / ms;
+  return dips;
+}
+
+static int sUpdate() {
+  // the whole update path on the engine's own network, with the engine on 12 V
+  W.knob = 0.5;
+  boot();
+  runUntil([]() { return mode == Mode::Ready; }, 30000);
+  console("update");
+  check("update refused while no update password is set", mode == Mode::Ready && !W.wifiEverOn, "mode %s, WiFi %s", modeName(mode), W.wifiEverOn ? "ON" : "off");
+  console("otapass short");
+  check("a 5-character password is refused", upd::st.pass[0] == 0, "nothing saved");
+  console("otapass engine-1234");
+  check("update password saved (in NVS, not in the code)", W.nvsStr["pass"] == "engine-1234", "saved");
+  size_t from = W.serialOut.size();
+  console("status"); console("wifi"); console("otapass");
+  check("the password is never printed back", W.serialOut.substr(from).find("engine-1234") == std::string::npos, "status, wifi and otapass only say it is set");
+  press(120);
+  runMs(6000);
+  console("update");
+  check("update refused while the engine runs", mode == Mode::Run && !W.wifiEverOn, "mode %s, WiFi %s", modeName(mode), W.wifiEverOn ? "ON" : "off");
+  press(120);
+  runUntil([]() { return mode == Mode::Ready; }, 20000);
+  check("WiFi is off in normal use", !W.wifiEverOn && W.wifiMode == 0, "radio never switched on through homing, a run and a stop");
+  console("update");
+  check("update mode: the engine makes its own network", mode == Mode::Update && W.wifiMode == 2 && W.apName.rfind("V8-ENGINE-", 0) == 0 && W.apKey == "engine-1234" && W.webOn,
+        "mode %s, network \"%s\", protected with the update password", modeName(mode), W.apName.c_str());
+  check("update mode: motor off", !W.sg.enabled && !stepper->isRunning(), "driver outputs %s", W.sg.enabled ? "ON" : "off");
+  double onFrac = 0; int dips = ringDips(4000, &onFrac);
+  check("update mode: ring mostly on with 2 short dips every 2 s (cannot be mistaken for a fault code)", dips == 4 && onFrac > 0.8,
+        "%d dips in 4 s, lit %.0f %% of the time", dips, onFrac * 100);
+  http(false, "/", "", "");
+  check("upload page: no password, no page", W.httpLastCode == 401, "answer %d", W.httpLastCode);
+  http(false, "/", "v8", "wrong-password");
+  check("upload page: wrong password refused", W.httpLastCode == 401, "answer %d", W.httpLastCode);
+  http(false, "/", "v8", "engine-1234");
+  check("upload page: right password shows the page", W.httpLastCode == 200 && W.httpLastBody.find("firmware.bin") != std::string::npos, "answer %d", W.httpLastCode);
+  http(true, "/update", "v8", "wrong-password", firmwareFile(900000, true));
+  check("upload with a wrong password: nothing is written", W.httpLastCode == 401 && W.updBytes == 0 && !W.updSlotSwitched && W.restarts == 0,
+        "answer %d, %u bytes written", W.httpLastCode, W.updBytes);
+  http(true, "/update", "v8", "engine-1234", std::string(300000, 'x'));
+  check("a file that is not a firmware is refused", W.httpLastBody.find("FAILED") != std::string::npos && !W.updSlotSwitched && W.restarts == 0 && mode == Mode::Update,
+        "page says FAILED, the old firmware stays");
+  http(true, "/update", "v8", "engine-1234", firmwareFile(900000, false));
+  check("a firmware with a wrong check sum is refused", W.httpLastBody.find("FAILED") != std::string::npos && !W.updSlotSwitched && W.restarts == 0,
+        "page says FAILED, the old firmware stays");
+  http(true, "/update", "v8", "engine-1234", firmwareFile(900000, true), true);
+  check("an upload that breaks off half way changes nothing", !W.updSlotSwitched && W.restarts == 0 && mode == Mode::Update, "still the old firmware, still in update mode");
+  console("run 60"); console("home"); console("clear"); console("burnin 1");
+  runMs(500);
+  check("nothing can start the motor in update mode", mode == Mode::Update && !W.sg.enabled && !stepper->isRunning(), "mode %s, motor off", modeName(mode));
+  W.maxWdtGapS = 0;
+  double t0 = W.us / 1e6;
+  http(true, "/update", "v8", "engine-1234", firmwareFile(900000, true));
+  check("a good firmware is accepted", W.httpLastCode == 200 && W.updSlotSwitched && W.updBytes == 900000, "%u bytes written and checked in %.0f s", W.updBytes, W.us / 1e6 - t0);
+  check("the watchdog is fed during the upload", W.maxWdtGapS < 2.0, "longest gap %.2f s (limit 5 s) while the upload blocked the main loop for %.0f s", W.maxWdtGapS, W.us / 1e6 - t0);
+  runMs(1500);
+  check("then it restarts by itself with WiFi off", W.restarts == 1 && W.wifiMode == 0 && !W.webOn, "restarts %d, WiFi %s", W.restarts, W.wifiMode ? "ON" : "off");
+  return 0;
+}
+
+static int sUpdateTrial(bool usbOnly) {
+  // first start of a freshly uploaded firmware: it must run 15 s before it keeps itself
+  W.otaState = 1;
+  if (usbOnly) W.adapterV = 0;
+  boot();
+  runMs(10000);
+  size_t from = W.serialOut.size();
+  console("status");
+  check("new firmware is on trial for the first 15 s", W.otaState == 1 && !W.otaConfirmed && W.serialOut.substr(from).find("on trial") != std::string::npos,
+        "10 s after start: not confirmed yet (a crash or reset now brings the old firmware back)");
+  runMs(6000);
+  check("after 15 s without a crash it keeps itself", W.otaConfirmed && W.otaState == 0, "confirmed%s", usbOnly ? " (on USB power alone, in fault 4)" : "");
+  check("WiFi stays off on a normal start", !W.wifiEverOn, "radio never switched on");
+  return 0;
+}
+
+static int sUpdateButton(bool withPassword) {
+  // no PC: START held for 10 s while switching on
+  if (withPassword) W.nvsStr["pass"] = "engine-1234";
+  W.button = true;
+  W.buttonUntilUs = 11500000ULL;
+  boot();
+  runMs(500);
+  if (withPassword) {
+    check("START held 10 s at power-on: update mode", mode == Mode::Update && W.wifiMode == 2 && !W.sg.enabled, "mode %s, own network \"%s\", motor off", modeName(mode), W.apName.c_str());
+    W.button = false; W.buttonUntilUs = 0;
+    runMs(2000);
+    press(120);
+    runMs(500);
+    check("START leaves update mode: WiFi off, restart", W.restarts == 1 && W.wifiMode == 0, "restarts %d, WiFi %s", W.restarts, W.wifiMode ? "ON" : "off");
+  } else {
+    bool ok = runUntil([]() { return mode == Mode::Ready; }, 30000);
+    check("START held 10 s with no update password: a normal start, WiFi stays off", ok && !W.wifiEverOn, "mode %s, WiFi %s", modeName(mode), W.wifiEverOn ? "ON" : "off");
+  }
+  return 0;
+}
+
+static int sUpdateService() {
+  // the older power-on gesture must still work: START held 3 to 10 s = service mode
+  W.knob = 0.5;
+  W.button = true;
+  W.buttonUntilUs = 5000000ULL;
+  boot();
+  check("START held 5 s at power-on: still service mode", mode == Mode::Service && !W.wifiEverOn, "mode %s, WiFi %s", modeName(mode), W.wifiEverOn ? "ON" : "off");
+  W.button = false; W.buttonUntilUs = 0;
+  bool ok = runUntil([]() { return parked; }, 30000);
+  check("service mode parks at cylinder 1 TDC", ok && fabs(tdcErrorDeg()) < 3.0, "%.2f deg from TDC", tdcErrorDeg());
+  return 0;
+}
+
+static int sUpdateJoin(bool routerThere) {
+  // a saved network: join it; if it is not there, fall back to the engine's own network
+  W.adapterV = 0;                                            // works on USB power alone
+  boot();
+  runMs(1000);
+  console("otapass engine-1234");
+  console("wifi name Workshop WiFi");
+  console("wifi key workshop-key-1");
+  check("network name and key saved", W.nvsStr["ssid"] == "Workshop WiFi" && W.nvsStr["key"] == "workshop-key-1", "name with a space kept as typed");
+  if (routerThere) { W.routerSsid = "Workshop WiFi"; W.routerKey = "workshop-key-1"; }
+  console("update");
+  check("update mode starts from fault 4 (USB power only)", mode == Mode::Update, "mode %s", modeName(mode));
+  runMs(5000);
+  if (routerThere) {
+    check("joins the saved network", upd::st.net == upd::Net::Station && W.wifiMode == 1 && W.webOn && W.mdnsOn, "joined, upload page on, http://v8-engine.local announced");
+    double onFrac = 0; int dips = ringDips(4000, &onFrac);
+    check("ring: 1 dip every 2 s on a joined network", dips == 2 && onFrac > 0.85, "%d dips in 4 s", dips);
+    http(false, "/", "v8", "engine-1234");
+    check("upload page works on the joined network", W.httpLastCode == 200, "answer %d", W.httpLastCode);
+    console("exit");
+    runMs(500);
+    check("exit: WiFi off, restart", W.restarts == 1 && W.wifiMode == 0 && !W.mdnsOn, "restarts %d", W.restarts);
+  } else {
+    check("still trying after 5 s", upd::st.net == upd::Net::Joining, "ring flickers while it tries");
+    runMs(12000);
+    check("network not there: falls back to its own network after 15 s", upd::st.net == upd::Net::AccessPoint && W.wifiMode == 2 && W.webOn, "own network \"%s\"", W.apName.c_str());
+    console("wifi clear");
+    check("wifi commands are refused inside update mode", W.nvsStr["ssid"] == "Workshop WiFi", "leave update mode first");
+    runMs(10UL * 60UL * 1000UL + 2000UL);
+    check("10 quiet minutes: WiFi off, restart", W.restarts == 1 && W.wifiMode == 0, "restarts %d, WiFi %s", W.restarts, W.wifiMode ? "ON" : "off");
+  }
+  return 0;
+}
+
 int main(int argc, char** argv) {
   Serial.console = true;
   std::string s = argc > 1 ? argv[1] : "normal";
@@ -666,7 +833,14 @@ int main(int argc, char** argv) {
   else if (s == "margin") r = sMargin(atof(argv[2]), atof(argv[3]));
   else if (s == "burnin") r = sBurnIn(argc > 2 ? atof(argv[2]) : 2.0);
   else if (s == "hall") r = sHallScan();
+  else if (s == "update") r = sUpdate();
+  else if (s == "updtrial") r = sUpdateTrial(argc > 2 && std::string(argv[2]) == "usb");
+  else if (s == "updbutton") r = sUpdateButton(!(argc > 2 && std::string(argv[2]) == "nopass"));
+  else if (s == "updservice") r = sUpdateService();
+  else if (s == "updjoin") r = sUpdateJoin(!(argc > 2 && std::string(argv[2]) == "absent"));
   else { fprintf(stderr, "unknown scenario %s\n", s.c_str()); return 2; }
+  if (s != "margin" && s != "hall" && s.rfind("upd", 0) != 0)
+    check("WiFi stayed off", !W.wifiEverOn && W.wifiMode == 0, "the radio was never switched on in this scenario");
   if (getenv("SIM_SERIAL")) printf("---- serial console ----\n%s", W.serialOut.c_str());
   return r ? r : (nFail ? 1 : 0);
 }

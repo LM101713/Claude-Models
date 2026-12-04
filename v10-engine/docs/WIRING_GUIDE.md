@@ -9,7 +9,7 @@ it in. About **1.5 hours**, soldering done **outside**.
 **Before this guide:**
 - [ ] The board passed the meter test at the end of `docs/SOLDERING_GUIDE.md` (12.0 V and 5.0 V).
 - [ ] ESP32 and driver plugged into their sockets.
-- [ ] Firmware 1.2.0 on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
+- [ ] Firmware 1.2.0 or newer on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
 
 ---
 
@@ -209,6 +209,8 @@ Then:
 | **3** flashes | jammed: something stopped the crank. The motor switched off |
 | **4** flashes | the driver doesn't answer (no 12 V, or the driver not seated) |
 | **5** flashes | power problem (the 12 V dipped or the driver reset) |
+| **on, with 1 or 2 short blinks-off** every 2 seconds | update mode: WiFi is on, the motor is off (`docs/FIRMWARE_INSTALL.md`). Press START to leave |
+| flickering fast | an update is going in (or it is joining a WiFi network): don't switch off |
 
 After a fault, fix the cause, then **press START**: it clears, finds the magnet again and waits.
 The Serial Monitor always says the fault in words too (`FAULT 3: ...`).

@@ -21,6 +21,7 @@ using std::min; using std::max;
 #define ARDUINO_ISR_ATTR
 #define SERIAL_8N1 0
 #define ADC_11db 3
+#define PROGMEM
 #define ESP_ARDUINO_VERSION_MAJOR 2
 #include "config_pins.h"
 
@@ -52,7 +53,7 @@ struct HardwareSerial {
   void println() { if (console) sim::W.serialOut += "\n"; }
 };
 extern HardwareSerial Serial, Serial2;
-struct EspClass { void restart() {} uint32_t getMinFreeHeap() { return 200000; } };
+struct EspClass { void restart() { sim::W.restarts++; } uint32_t getMinFreeHeap() { return 200000; } };
 extern EspClass ESP;
 inline unsigned long millis() { return (unsigned long)(sim::W.us / 1000ULL); }
 inline void delay(unsigned long ms) { sim::advanceUs((uint64_t)ms * 1000ULL); }

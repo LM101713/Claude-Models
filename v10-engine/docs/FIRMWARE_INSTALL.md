@@ -1,4 +1,4 @@
-# Putting the firmware on the ESP32 (version 1.2.0)
+# Putting the firmware on the ESP32 (version 1.3.0)
 
 About **10 minutes**. Same way you did it on 2026-11-19 (Windows + VS Code + PlatformIO), just
 with the new files. **No 12 V needed**: the ESP32 runs from the USB cable.
@@ -13,6 +13,11 @@ What's new since the version you flashed last time:
   pull the engine out of a fault by accident; the START ring dims while the engine slows down, so
   you see your press was noticed; the old cylinder-light code is switched off (the board has no
   lights), which also removes a 5-second wait in service mode; `status` shows the motor current.
+- **1.3.0:** **firmware updates over WiFi** (see "Update over WiFi" below). WiFi is off unless you
+  start update mode. Everything else works as in 1.2.0.
+
+**Not yet tried on a real ESP32:** 1.3.0 passes the simulator and the PC checks, but I could not
+build it for the ESP32 here. If the upload stops with red error text, send me the first red line.
 
 ---
 
@@ -48,13 +53,13 @@ Use this fresh folder, not the old one from last time.
 2. Press the little **EN** button on the ESP32 (it restarts). You should see:
 
    ```
-   V8 display engine, firmware 1.2.0
+   V8 display engine, firmware 1.3.0
    FAULT 4: driver does not answer on UART (no 12 V?)
    ```
 
    **Fault 4 is correct right now**: the motor driver needs 12 V and there is none.
    (A line with `nvs_open NOT_FOUND` can show up too. Harmless, it just means no saved settings yet.)
-3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.2.0`.
+3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.3.0`.
 4. Type **`current`** and press **Enter** → it answers `motor current 400 mA`.
 
 All three right? **Firmware done.** Close the monitor (trash-can icon on the terminal) before you
@@ -85,6 +90,84 @@ Only if PlatformIO won't work at all:
 
 ---
 
+## Update over WiFi (from 1.3.0 on)
+
+Once an engine has firmware 1.3.0 or newer, the next firmware can go in **without the USB cable**:
+from a phone or laptop, through a web page the engine makes itself. Good for an engine that is
+already built, or already at Scott's.
+
+**WiFi is switched off in normal use.** It only comes on in update mode, and in update mode the
+motor is off.
+
+### Once per engine: set its update password (needs the USB cable)
+
+1. Serial Monitor open (plug icon). Type **`otapass`** and a password of **8 or more characters,
+   no spaces**, for example `otapass blue-engine-07`, and press Enter. It answers `update password saved`.
+2. **Write the password on that engine's QC sheet.** It is never shown again.
+
+Use a different password for every engine.
+
+### Make the new firmware file
+
+1. In VS Code, open the new `firmware` folder and click the **✓ tick** in the blue bottom bar ("Build").
+   Wait for the green **SUCCESS**.
+2. The file is **`firmware.bin`**, in the folder `firmware\.pio\build\esp32dev`. Copy it to the phone
+   or laptop you will use.
+
+### Do the update
+
+1. **Start update mode**, one of two ways:
+   - **No PC:** switch the engine off. **Hold START and switch it on. Keep holding for 10 seconds.**
+     The ring flashes, then flickers faster, then **stays on: let go.**
+   - **With the USB cable:** type **`update`** in the Serial Monitor (the engine must be stopped).
+2. The START ring is now **on, with 2 short blinks-off every 2 seconds**. That means update mode.
+3. On the phone or laptop, open the WiFi list and join **`V8-ENGINE-xxxx`** (4 letters or numbers at
+   the end). The WiFi key is **the update password**. (The phone may say "no internet". That's right:
+   stay connected.)
+4. Open a browser and go to **`http://192.168.4.1`**
+5. It asks for a name and a password: name **`v8`**, password **the update password**.
+6. Tap **Choose file**, pick **`firmware.bin`**, tap **Update**. Wait about 1 minute. The ring flickers
+   while the file goes in. **Don't switch the engine off.**
+7. The page says **Update received**. The engine restarts by itself and finds its position.
+8. **Leave it on for 1 minute.** The new firmware is "on trial" for the first 15 seconds.
+
+**To leave update mode without updating:** press START (or type `exit`). It also leaves by itself
+after 10 minutes. Either way WiFi goes off and the engine restarts.
+
+### If something goes wrong
+
+| What you see | What it means / what to do |
+|---|---|
+| Typing `update` answers `no update password yet` | Set one first: `otapass <8 or more characters>`. Holding START for 10 s on such an engine just starts it normally. |
+| The page says **Update FAILED** | The file was not a good `firmware.bin` (wrong file, or damaged on the way). **Nothing was changed.** Try again with the right file. |
+| The upload stops half way (WiFi dropped) | Nothing was changed. Join the engine's WiFi again and start over. |
+| The new firmware crashes or keeps restarting | If that happens in its first 15 seconds, the ESP32 goes back to the **old** firmware by itself at the next restart. (To be checked on a real ESP32: see below.) |
+| The engine works but the new firmware is wrong | Update again with a good file, by WiFi or by USB. A USB upload always works and always wins. |
+| You forgot the update password | USB cable, Serial Monitor, set a new one with `otapass`. |
+| No `V8-ENGINE-xxxx` network shows up | Is the ring on with 2 blinks-off? If it breathes or flashes a number, it is not in update mode: start again from step 1. |
+
+### Joining your own WiFi instead (optional)
+
+If you'd rather not switch the phone to the engine's network: `wifi name <your network>` and
+`wifi key <its password>` (USB cable). In update mode the engine then joins that network (ring: 1
+blink-off every 2 seconds) and the page is at **`http://v8-engine.local`** or at the address the
+Serial Monitor prints. If it can't join within 15 seconds it makes its own network after all.
+`wifi clear` forgets the saved network.
+
+### To check on the first real ESP32 (I could only simulate these)
+
+- [ ] 1.3.0 builds and uploads by USB (`SUCCESS`), `version` says 1.3.0.
+- [ ] The build output's `Flash:` line is under 100 % (WiFi makes the firmware much bigger; each of
+      the 2 firmware slots holds 1.25 MB). Send me that line.
+- [ ] `update` → the network `V8-ENGINE-xxxx` appears, the page opens, a wrong password is refused.
+- [ ] A real update goes through, and `status` right after the restart shows `(new, on trial)`,
+      then `new firmware confirmed: it stays` about 15 seconds later.
+- [ ] Going back to the old firmware after a crash: this relies on the ESP32's start-up program
+      having "rollback" switched on, which I could not confirm here. If `status` never shows
+      `on trial` after an update, tell me: updates still work, but that safety net is not there.
+
+---
+
 ## Things to know
 
 - Your settings (motor direction, current, timing trim, run hours) are stored inside the ESP32 and
@@ -111,3 +194,7 @@ Type them in the Serial Monitor, then Enter. `help` lists them too.
 | `autosleep 15` | sleep after 15 minutes without touching it (0 = never) |
 | `burnin 48` | start the 48-hour test run |
 | `clear` | clear a fault and find position again |
+| `otapass blue-engine-07` | set the update password (8 or more characters, no spaces). `otapass` alone says whether one is set |
+| `update` | update mode: motor off, WiFi on, upload page at `http://192.168.4.1`. The engine must be stopped |
+| `exit` | leave update mode (WiFi off, restart) |
+| `wifi` | what is saved (never shows a password). `wifi name ...`, `wifi key ...`, `wifi clear`: an own network to join, optional |

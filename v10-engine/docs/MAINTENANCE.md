@@ -59,6 +59,7 @@ bearings (608ZZ, 686ZZ). Spares from the maker.
 | **4** flashes | motor driver problem | Switch off for a minute, switch on. If it repeats: contact the maker. |
 | **5** flashes | the power dipped | Check the adapter and its plug; use the supplied adapter. |
 | nothing at all | no power | Is the adapter plugged into the wall and the jack? Is the switch on? |
+| on, with short blinks-off | update mode (the maker's software update; the motor is off) | Press START once. The engine restarts normally. |
 | ticking noise | a rail needs oil, or a cover isn't pushed home | Oil the rails (above); press the covers home. |
 
 After any fault, pressing START clears it: the engine finds its position again and waits.
