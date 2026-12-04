@@ -54,6 +54,9 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 ## Controller board rev B (after engine #1 runs)
 
+- [ ] Board #2's fuse F1 is a 16 V kit part (X16 200). Fine on 12 V for engine #1; the 50 get the 72 V RXEF200 from the BOM.
+- [ ] Checked 2026-12-04 against the board file: all 5 XH headers on board #2 face the right way (slotted wall = the side with the notches in the outline).
+
 - [ ] Print `pcb/revB/revB_paper_test_1to1.pdf` at 100 % and hold the real regulator over its 5 holes (`docs/PCB_REV_B.md`).
 - [ ] Write down anything odd about rev A during soldering and the first power-up: it gets fixed in rev B.
 
