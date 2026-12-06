@@ -44,6 +44,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
       2. Print `NEXT_M2h_2_crankpins_SIZE_<n>...` (4 pins + ring card, 20 min).
       3. Reprint 08-270 in PETG (`NEXT_M1f_segment270...`); other crank pieces only if their D-hole fails the gauge finger.
       4. Rebuild with rings and all 8 screws, no glue. Throw away the old pins and loose rings.
+- [ ] Gauge 1-5 on the H2S (2026-12-06): the 686 falls off every finger. Print gauge 6-10 (`NEXT_M2h_1b_pin_gauge_6_to_10...`), same roll.
 - [ ] After the gauge result: Claude sets `fits.PRINT_PIN_D` to that size and logs it.
 - [ ] For the 50 (drawn, switched OFF, needs a test; D118, D119): no loose M06 rings. 5 become a 0.75 mm raised land on the crank piece (`RING_LAND`), the other 3 a thicker steel ring pressed into a pocket in the segment at the bench (`RING_POCKET`). Test pucks and the test steps: `docs/RING_LAND.md`. Print them after engine #1 turns.
 - [ ] Soldering supplies: tip tinner paste, a chisel tip for the Yihua 926 (900M-T-2.4D), flux pen. The conical tip had gone black; re-tinned 2026-12-01.

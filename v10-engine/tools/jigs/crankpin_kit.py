@@ -56,7 +56,14 @@ def main():
     g.apply_translation((100, 100, 0))
     sc.add_geometry(g, node_name="T13_pin_gauge")
     print("wrote", _write(sc, f"NEXT_M2h_1_pin_gauge_PETG_LAYER_{LAYER}"))
-    for i, d in enumerate(C.PRINT_PIN_LADDER):
+    # second gauge one step up (fingers 6-10), for a printer that makes the pins small (2026-12-06)
+    big = _mesh(crank.proto_pin_gauge(C.PRINT_PIN_LADDER_BIG, first=6), "T13b_pin_gauge_big")
+    sc = trimesh.Scene()
+    g = big.copy()
+    g.apply_translation((100, 100, 0))
+    sc.add_geometry(g, node_name="T13b_pin_gauge_big")
+    print("wrote", _write(sc, f"NEXT_M2h_1b_pin_gauge_6_to_10_PETG_LAYER_{LAYER}"))
+    for i, d in enumerate(tuple(C.PRINT_PIN_LADDER) + tuple(C.PRINT_PIN_LADDER_BIG)):
         pin = _mesh(crank.proto_crankpin(d), f"P1_proto_crankpin_size_{i + 1}")
         sc = trimesh.Scene()
         for k in range(C.N_THROWS):

@@ -563,7 +563,7 @@ def proto_crankpin(d=None):
     return safe_clean(pin)
 
 
-def proto_pin_gauge():
+def proto_pin_gauge(ladder=None, first=1):
     """Gauge T13: a star of short crankpin fingers, one per PRINT_PIN_LADDER size, numbered
     1 (thinnest) up. Each finger = collar + journal + D-end, printed lying exactly like the pin.
     Try a rod's 686 on each finger and each finger's end in a crank socket; the star shape
@@ -572,10 +572,11 @@ def proto_pin_gauge():
     sl, bw = C.PIN_SHOULDER_L, C.BEARING_686["w"]
     hub_r = 14.0
     reach = hub_r + 2 * sl + bw + sl + C.PIN_END_LEN     # collar, journal, ring seat, end
-    n = len(C.PRINT_PIN_LADDER)
+    ladder = C.PRINT_PIN_LADDER if ladder is None else ladder
+    n = len(ladder)
     hub_h = zc + C.PRINT_PIN_TOP
     star = cq.Workplane("XY").circle(hub_r).extrude(hub_h).val()
-    for i, d in enumerate(C.PRINT_PIN_LADDER):
+    for i, d in enumerate(ladder):
         ang = 360.0 * i / n
         finger = _pin_bar(d, hub_r - 1.0, reach, lead=(False, True))
         finger = finger.fuse(_pin_collar(hub_r - 1.0, hub_r + 2 * sl))
@@ -584,7 +585,7 @@ def proto_pin_gauge():
     for i in range(n):
         ang = 360.0 * i / n
         lab = (cq.Workplane("XY").workplane(offset=hub_h - 0.7).center(hub_r - 5.5, 0)
-               .transformed(rotate=(0, 0, -90)).text(str(i + 1), 6.0, 0.8, kind="bold").val())
+               .transformed(rotate=(0, 0, -90)).text(str(i + first), 6.0 if i + first < 10 else 4.6, 0.8, kind="bold").val())
         star = star.cut(lab.rotate((0, 0, 0), (0, 0, 1), ang))
     return star
 

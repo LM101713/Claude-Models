@@ -83,6 +83,8 @@ PRINT_PIN_JOURNAL_SHRINK = 0.06   # STANDING printed pin only (D94, superseded b
 # on the two crush ribs (machined pin: 0.10 lower, and a full 6.00 across).
 PRINT_PIN_D = 5.85                 # drawn diameter of journals + ends; set from gauge T13
 PRINT_PIN_LADDER = (5.75, 5.80, 5.85, 5.90, 5.95)   # gauge fingers / pin plates "1".."5"
+PRINT_PIN_LADDER_BIG = (6.00, 6.05, 6.10, 6.15, 6.20)   # gauge T13b / pin plates "6".."10": the H2S prints the lying pin
+                                                        # small, a 686 fell off even finger 5 (2026-12-06)
 PRINT_PIN_FLAT = 2.60              # bed flat (= D-flat) below the pin axis
 PRINT_PIN_TOP = 2.88               # top flat above the axis: total height 5.48 = a whole layer at 0.12 and 0.16, never over the bore
 PRINT_PIN_EDGE = 0.15              # bed edges start this far inside the round and rise at 45 deg to meet it: the first
