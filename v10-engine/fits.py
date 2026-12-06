@@ -81,7 +81,7 @@ PRINT_PIN_JOURNAL_SHRINK = 0.06   # STANDING printed pin only (D94, superseded b
 # The socket grip comes from the FLAT instead: it sits PRINT_PIN_FLAT from the axis, level with
 # the socket's own flat (PIN_DIA / 2 - PIN_DFLAT + 0.05 + HOLE_COMP / 2), so the pin sits centred
 # on the two crush ribs (machined pin: 0.10 lower, and a full 6.00 across).
-PRINT_PIN_D = 5.85                 # drawn diameter of journals + ends; set from gauge T13
+PRINT_PIN_D = 5.95                 # drawn diameter of journals + ends; set from gauge T13 / T13b (2026-12-06, H2S: 5.95 slides, 6.00 tight; D122)
 PRINT_PIN_LADDER = (5.75, 5.80, 5.85, 5.90, 5.95)   # gauge fingers / pin plates "1".."5"
 PRINT_PIN_LADDER_BIG = (6.00, 6.05, 6.10, 6.15, 6.20)   # gauge T13b / pin plates "6".."10": the H2S prints the lying pin
                                                         # small, a 686 fell off even finger 5 (2026-12-06)
