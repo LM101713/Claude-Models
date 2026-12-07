@@ -26,6 +26,9 @@ Both right? Go on. A number wrong? Stop and tell Claude.
 
 1. **ESP32** into its sockets: antenna toward the driver sockets. Push it all the way down.
 2. **Driver (TMC2209)** into its sockets: **EN pin in the square hole** ("EN pin here").
+   **Its pins not soldered on yet?** Same trick as the ESP32: 2 strips of 8 pins, long ends down into
+   the board's sockets, driver on top, solder on top of the driver. **Send Claude a photo of the
+   driver's top and bottom first** (which side faces up matters).
 3. **Motor plug** into MOTOR. Motor lying free, **no belt**, nothing on its shaft.
 4. Power lead into 12V IN. **No USB** this time.
 
