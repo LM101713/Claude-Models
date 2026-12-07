@@ -110,6 +110,28 @@ hands after** (kit solder usually has lead in it).
 
 Wipe the tip on the sponge every few joints. A shiny tip melts solder much faster.
 
+### Getting solder OUT of a hole (desoldering pump)
+
+Learned on board #2 (2026-12-06): pushing the plunger down while the tip is on the solder only
+**blows air**. The button is what sucks.
+
+1. **Load it first, away from the board:** push the plunger down until it **clicks and locks**.
+2. **Heat** the hole (tiny dot of fresh solder on the tip) until it's **shiny and melted**.
+3. **Pump tip right on the melted solder.**
+4. **Press the button.** The plunger shoots up and sucks the solder in.
+5. Look through the hole against the light. Still blocked? Load it again and repeat (2-3 tries is normal).
+
+Empty the pump now and then (solder bits come out of the back).
+
+### Test a diode BEFORE soldering it (10 seconds)
+
+Meter on the **diode** setting (triangle with a line, below 200 Ω on the Klein MM320).
+**Red** on the end **without** the band, **black** on the **band** end: a good 1N5822 or 1N5817
+reads about **0.2 to 0.4**. Swap the probes: **1** or **OL**. Anything else: use another one.
+(Board #2's first D1 tested dead after soldering: 12 V on one side, nothing through. Don't hold
+the iron on a diode leg for more than 3 to 4 seconds, and bend its legs 2-3 mm away from the body,
+never right at it.)
+
 ---
 
 ## STEP 1: the 5 resistors
