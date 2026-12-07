@@ -37,7 +37,7 @@ Both right? Go on. A number wrong? Stop and tell Claude.
 
 | What happens | Means |
 |---|---|
-| Turns slowly and smoothly for a few seconds, then stops | **It works!** (It stops because there's no hall sensor yet. That's correct.) |
+| Turns slowly and smoothly for about 6 seconds (about 4 turns), then stops | **It works!** (It stops because there's no hall sensor yet. That's correct.) |
 | Buzzes or shakes, doesn't turn | Motor wires in the wrong order: unplug, send a photo of the motor plug |
 | Nothing | Unplug, tell Claude |
 | Smoke, smell, something hot | **Adapter out of the wall right away** |
