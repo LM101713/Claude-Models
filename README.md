@@ -2,6 +2,12 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Autonomous Exploration Rover (in design)
+
+A real autonomous indoor/outdoor exploration rover, designed milestone by milestone as a reusable
+robotics platform. Milestone 0 (architecture proposal, first-pass sizing) is in
+[`rover/`](rover/). Nothing has been built yet.
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)
