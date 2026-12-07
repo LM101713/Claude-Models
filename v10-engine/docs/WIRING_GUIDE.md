@@ -69,6 +69,8 @@ Look at the **free end** of the motor cable (the end that doesn't go into the mo
 **Check with the meter (beep setting)**, with the lead plugged into nothing: pins **1 + 2 beep**,
 pins **3 + 4 beep**, pins **1 + 3 do NOT beep**. That's the same coil test you did before.
 
+**Step-by-step pictures for building the plugs and the joints: `docs/MAKING_LEADS.md`.**
+
 ## Plug 3: J3, the hall sensor
 
 ![J3](img/wiring/03_hall.png)

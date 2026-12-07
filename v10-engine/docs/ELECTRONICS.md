@@ -172,11 +172,12 @@ Every harness, wire colour, gauge and cut length is listed in
   measure: J2-1 to J2-2 and J2-3 to J2-4 about 1.5 ohm each, J2-1 to J2-3 open.
   A wrong pairing makes the motor buzz without turning - nothing breaks.
   Never plug or unplug the motor with the power on (it can kill the driver).
-* **Hall sensor (W3):** solder the three wires to the sensor leads 2 mm from the
-  body, heat-shrink each joint. The sensor lies **branded face up** in the
-  pocket under the crankcase floor; its leads bend down through the slot in the
-  base top, which also traps the body. Fit it before the crankcase goes onto
-  the base.
+* **Hall sensor (W3), V8:** keep the sensor's legs **full length** and solder the three wires at
+  the **leg ends**, heat-shrink on each joint, the first 8 mm of each leg (from the body) left bare. The sensor lies
+  **flat face up** in the pocket under the **rear** of the crankcase floor; its legs bend down through
+  a 4 x 2 mm slot through the 4 mm pan skin, so the joints must sit below the slot (corrected 2026-12-07: the
+  old "2 mm from the body" was for the V10 base and would not pass the V8 slot). Steps:
+  `docs/MAKING_LEADS.md`.
 * **LED strips (W4, W5):** cut 15 LEDs (on the cut marks; no factory solder
   joint inside a piece). Solder the lead to the **DIN** end (arrows on the
   strip point away from it), wires straight off the end, short heat-shrink

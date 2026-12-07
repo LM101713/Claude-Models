@@ -1,6 +1,7 @@
 # Engine #1: things to come back to
 
 Checked off by hand as they get done. Claude keeps this list up to date.
+**The short version, in build order with every print: `docs/ENGINE1_WHATS_LEFT.md`.**
 
 ## Before the MOTOR drives the engine (hand-turning is fine without these)
 

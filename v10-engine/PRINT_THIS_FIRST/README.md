@@ -5,7 +5,8 @@ so none of them is out of date. **Parts you already printed stay good**: a file 
 next time you print that plate. How to build: [`docs/BUILD_GUIDE.md`](../docs/BUILD_GUIDE.md).
 
 **The layer height is in each file name (`_LAYER_0.16mm`). Set it in Bambu Studio before you slice:
-the fits were tuned at that layer height.** X-Y hole compensation 0. No supports on any plate.
+the fits were tuned at that layer height.** X-Y hole compensation 0. No supports on any plate in this folder. (Exception, later: the intake
+base `F6` and the accessory module in `F9`, in `stl/plates/`, need supports on their hidden undersides, D58.)
 
 **Brims:** only where the table says so, and always the same way: **outer brim only, the width in
 the table, 0.2 mm brim-object gap.** "None" means brim type "no brim".

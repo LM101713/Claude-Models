@@ -1,5 +1,7 @@
 # Next time you're home: get the motor to spin
 
+(Everything else that's left for engine #1, in order: `docs/ENGINE1_WHATS_LEFT.md`.)
+
 Short version. One step at a time. Ask Claude if anything looks different.
 
 ## 1. New D1 (outside, iron at 725 °F, adapter OUT of the wall)
@@ -51,6 +53,6 @@ Both right? Go on. A number wrong? Stop and tell Claude.
 
 ## 5. After that (another day is fine)
 
-- The 3 leads: **knob** (easiest), **START**, **hall sensor** (`docs/WIRING_GUIDE.md` plugs 3-5).
+- The 3 leads: **knob** (easiest), **START**, **hall sensor**: step pictures in `docs/MAKING_LEADS.md`.
 - Then Test 1 (`inputs`) and the crank.
 - C2: try the square hole again with the pump, the right way.
