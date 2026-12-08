@@ -1,4 +1,4 @@
 .cache/
 __pycache__/
-# 45 MB; same geometry as the 3MF. Regenerate with src/build.py if you need it.
-print/OL001_TrackCar_200x150.stl
+# ~45 MB each; same geometry as the 3MFs. Regenerate with src/build.py if you need them.
+print/OL001_TrackCar_*.stl

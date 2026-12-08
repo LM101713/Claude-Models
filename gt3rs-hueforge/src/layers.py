@@ -11,10 +11,10 @@ import cv2
 from skimage.morphology import area_opening, area_closing
 
 LAYER = 0.08            # mm
-FIRST = 0.16            # mm, first layer
-N_BLACK = 6             # first layer + 5 -> black base top at 0.56 mm
-N_GRAY = 8              # 0.64 .. 1.20 mm
-N_WHITE = 16            # 1.28 .. 2.48 mm
+FIRST = 0.20            # mm, first layer (Bambu Studio default)
+N_BLACK = 5             # first layer + 4 -> black base top at 0.52 mm
+N_GRAY = 8              # 0.60 .. 1.16 mm
+N_WHITE = 16            # 1.24 .. 2.44 mm
 K_MAX = N_GRAY + N_WHITE
 BASE_TOP = FIRST + (N_BLACK - 1) * LAYER
 
@@ -128,3 +128,13 @@ def swap_table():
     w0 = g0 + N_GRAY
     rows.append(("White", w0, w0 + N_WHITE - 1, BASE_TOP + N_GRAY * LAYER, BASE_TOP + K_MAX * LAYER))
     return rows
+
+
+SWAP_COLORS = {"Grey": "#8C8C8C", "White": "#F2F2F2"}
+
+
+def bambu_swaps():
+    """[(print_z, filament_number, colour)] for the grey and white swaps (filaments 2 and 3)."""
+    g_z = BASE_TOP + LAYER
+    w_z = BASE_TOP + (N_GRAY + 1) * LAYER
+    return [(round(g_z, 2), 2, SWAP_COLORS["Grey"]), (round(w_z, 2), 3, SWAP_COLORS["White"])]

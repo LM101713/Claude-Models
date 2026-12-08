@@ -84,34 +84,47 @@ def export(art, alpha):
     }
     ramp = LY.simulate_ramp()
 
-    # 6. Print mesh.
-    print("building mesh")
-    solid = MS.build_mesh(k, px)
-    v, t = MS.arrays(solid)
-    bb = (v.min(0).round(3).tolist(), v.max(0).round(3).tolist())
-    MS.write_3mf(P / "OL001_TrackCar_200x150.3mf", solid, "OL001_TrackCar_200x150",
-                 "Odd Layer OL-001 Track Car HueForge")
-    MS.write_stl(P / "OL001_TrackCar_200x150.stl", solid)
-    reread = verify_files([P / "OL001_TrackCar_200x150.stl", P / "OL001_TrackCar_200x150.3mf"])
+    # 6. Print meshes: full size and a smaller size that fits every Bambu printer (A1 mini too).
     import extras as EX
+    obj = {"layer_height": f"{LY.LAYER:.2f}", "sparse_infill_density": "100%"}
+    sizes = {}
+    for (W, H) in ((200, 150), (180, 135)):
+        tag = f"{W}x{H}"
+        pmm = W / k.shape[1]
+        print("building mesh", tag)
+        solid = MS.build_mesh(k, pmm)
+        v, t = MS.arrays(solid)
+        f3 = P / f"OL001_TrackCar_{tag}.3mf"
+        fs = P / f"OL001_TrackCar_{tag}.stl"
+        fb = P / f"OL001_TrackCar_{tag}_BambuProject.3mf"
+        MS.write_3mf(f3, solid, f"OL001_TrackCar_{tag}", "Odd Layer OL-001 Track Car HueForge")
+        MS.write_stl(fs, solid)
+        MS.write_bambu_project(fb, solid, f"OL001_TrackCar_{tag}", "Odd Layer OL-001 Track Car HueForge",
+                               LY.bambu_swaps(), obj)
+        sizes[tag] = {
+            "pixel_mm": round(pmm, 4), "triangles": int(len(t)),
+            "bbox_mm": (v.min(0).round(3).tolist(), v.max(0).round(3).tolist()),
+            "watertight_manifold": solid.status() == mf_ok(),
+            "volume_cm3": round(solid.volume() / 1000, 2), "bodies": len(solid.decompose()),
+            "exported_files_reread": verify_files([fs, f3, fb]),
+        }
     sw = EX.calibration_swatch()
     MS.write_3mf(P / "OL001_calibration_swatch_84x26.3mf", sw, "OL001_calibration_swatch",
                  "Odd Layer OL-001 TD calibration swatch")
     MS.write_stl(P / "OL001_calibration_swatch_84x26.stl", sw, "OL-001 TD swatch")
+    MS.write_bambu_project(P / "OL001_calibration_swatch_84x26_BambuProject.3mf", sw,
+                           "OL001_calibration_swatch", "Odd Layer OL-001 TD calibration swatch",
+                           LY.bambu_swaps(), obj)
     rel = EX.relief_preview(k, px)
     save_gray(PR / "OL001_preview_relief.png", rel)
     report = {
-        "size_mm": [PRINT_W_MM, PRINT_H_MM], "pixel_mm": px,
+        "sizes": sizes, "bambu_swaps_print_z": LY.bambu_swaps(),
         "layer_mm": LY.LAYER, "first_layer_mm": LY.FIRST,
         "swap_table": [dict(filament=r[0], first_layer=r[1], last_layer=r[2],
                             z_from=round(r[3], 2), z_to=round(r[4], 2)) for r in LY.swap_table()],
         "td_used": LY.TD, "preview_colours_srgb": LY.COLOR,
         "simulated_ramp_srgb": [round(float(x), 3) for x in ramp],
         "cleanup": stats, "zones": zstats,
-        "mesh": {"triangles": int(len(t)), "vertices": int(len(v)), "bbox_mm": bb,
-                 "watertight_manifold": solid.status() == mf_ok(),
-                 "volume_cm3": round(solid.volume() / 1000, 2), "bodies": len(solid.decompose())},
-        "exported_files_reread": reread,
         "swatch_mesh": {"bodies": len(sw.decompose()), "bbox_mm": [list(map(float, sw.bounding_box()[:3])),
                                                                    list(map(float, sw.bounding_box()[3:]))]},
     }

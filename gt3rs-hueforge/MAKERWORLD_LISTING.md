@@ -30,10 +30,11 @@ Odd Layer's first HueForge. It was designed for the printer from the start, not 
 **Filaments (designed for):** Bambu Lab PLA Basic Black, Gray, White. Other brands work. Print
 the included 84 × 26 mm calibration swatch first and compare it with the preview.
 
-**Swaps:** layers 1–6 black → **layer 7 (0.64 mm) grey** → **layer 15 (1.28 mm) white**.
+**Swaps:** layers 1–5 black → **layer 6 (0.60 mm) grey** → **layer 14 (1.24 mm) white**.
 
-**Settings:** 0.08 mm layers, 0.16 mm first layer, 100 % infill, no supports, textured PEI.
-Approx. 25 g of filament (about 21 g black, 4 g grey, under 1 g white).
+**Settings:** 0.08 mm layers, 0.20 mm first layer, 100 % infill, no supports, textured PEI.
+Approx. 24 g of filament (about 19 g black, 4 g grey, under 1 g white). A 180 × 135 mm version
+fits every Bambu printer, the A1 mini included.
 
 **Included:** print-ready 3MF (and STL), the calibration swatch, the HueForge input image and depth
 map (200 × 150 mm at 0.1 mm/px) for anyone who wants to re-tune it in HueForge.
@@ -53,7 +54,7 @@ Art › Wall art (2D)
    Until then, do not use a render as the cover without saying it is a render.
 2. `preview/OL001_preview_relief.png`: relief-lit simulated print (label it "Simulated preview").
 3. `preview/OL001_preview_3color_zones.png`: "Only 3 colours: black, grey, white".
-4. A slicer screenshot of the layer slider at layer 7 and 15 (the two swaps).
+4. A slicer screenshot of the layer slider at layers 6 and 14 (the two swaps).
 5. Calibration swatch photo.
 
 ## Pre-publish checklist

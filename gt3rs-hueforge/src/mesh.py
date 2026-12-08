@@ -107,7 +107,7 @@ def write_3mf(path, m, name, title, center=(128.0, 128.0)):
     """Plain 3MF core file (geometry only, centred on a 256 mm bed)."""
     v, t = arrays(m)
     off = np.array([center[0] - v[:, 0].max() / 2, center[1] - v[:, 1].max() / 2, 0])
-    vs = "\n".join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}"/>' for x, y, z in v + off)
+    vs = "\n".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in v + off)
     ts = "\n".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in t)
     model = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -130,3 +130,74 @@ def write_3mf(path, m, name, title, center=(128.0, 128.0)):
         z.writestr("[Content_Types].xml", ct)
         z.writestr("_rels/.rels", rels)
         z.writestr("3D/3dmodel.model", model)
+
+
+def write_bambu_project(path, m, name, title, swaps, object_settings, center=(128.0, 128.0)):
+    """3MF laid out like a Bambu Studio project, so the filament swaps open with the model.
+
+    swaps: [(print_z_mm, filament_number, "#RRGGBB"), ...] -> Metadata/custom_gcode_per_layer.xml
+           (type 2 = tool/filament change at the layer printed at print_z).
+    object_settings: per-object overrides, e.g. {"layer_height": "0.08"}.
+    Global settings (printer, filament presets, first-layer height) are NOT included: the
+    project opens with whatever printer and filaments are selected in Bambu Studio.
+    Written from the published project layout; not opened in Bambu Studio by this build."""
+    v, t = arrays(m)
+    lo, hi = v.min(0), v.max(0)
+    v = v - np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0.0])
+    tr = f"1 0 0 0 1 0 0 0 1 {center[0]:.4f} {center[1]:.4f} 0"
+    vs = "\n".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in v)
+    ts = "\n".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in t)
+    model = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<model unit="millimeter" xml:lang="en-US" '
+        'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+        'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">\n'
+        '<metadata name="Application">BambuStudio-02.00.00.00</metadata>\n'
+        '<metadata name="BambuStudio:3mfVersion">1</metadata>\n'
+        f'<metadata name="Title">{title}</metadata>\n<metadata name="Designer">Odd Layer</metadata>\n'
+        f'<resources><object id="1" name="{name}" type="model"><mesh><vertices>\n{vs}\n</vertices>'
+        f'<triangles>\n{ts}\n</triangles></mesh></object></resources>\n'
+        f'<build><item objectid="1" transform="{tr}" printable="1"/></build></model>\n')
+    obj_meta = "".join(f'    <metadata key="{k}" value="{val}"/>\n' for k, val in object_settings.items())
+    settings = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n'
+        '  <object id="1">\n'
+        f'    <metadata key="name" value="{name}"/>\n'
+        '    <metadata key="extruder" value="1"/>\n'
+        f'{obj_meta}'
+        '    <part id="1" subtype="normal_part">\n'
+        f'      <metadata key="name" value="{name}"/>\n'
+        '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+        '      <metadata key="extruder" value="1"/>\n'
+        '    </part>\n  </object>\n'
+        '  <plate>\n    <metadata key="plater_id" value="1"/>\n'
+        '    <metadata key="plater_name" value=""/>\n    <metadata key="locked" value="false"/>\n'
+        '    <model_instance>\n      <metadata key="object_id" value="1"/>\n'
+        '      <metadata key="instance_id" value="0"/>\n'
+        '      <metadata key="identify_id" value="101"/>\n    </model_instance>\n  </plate>\n'
+        '  <assemble>\n'
+        f'   <assemble_item object_id="1" instance_id="0" transform="{tr}" offset="0 0 0"/>\n'
+        '  </assemble>\n</config>\n')
+    layers = "".join(
+        f'<layer top_z="{z:.2f}" type="2" extruder="{e}" color="{c}" extra="" gcode="tool_change"/>\n'
+        for z, e, c in swaps)
+    gcodes = ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n'
+              '<plate_info id="1"/>\n' + layers + '<mode value="MultiAsSingle"/>\n</plate>\n'
+              '</custom_gcodes_per_layer>\n')
+    ct = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
+          '<Default Extension="png" ContentType="image/png"/>'
+          '<Default Extension="gcode" ContentType="text/x.gcode"/>'
+          '</Types>')
+    rels = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Target="/3D/3dmodel.model" Id="rel-1" '
+            'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr("[Content_Types].xml", ct)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("3D/3dmodel.model", model)
+        z.writestr("Metadata/model_settings.config", settings)
+        z.writestr("Metadata/custom_gcode_per_layer.xml", gcodes)

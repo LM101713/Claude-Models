@@ -6,12 +6,13 @@
 
 [![OL-001 overview](gt3rs-hueforge/preview/OL001_overview_sheet.png)](gt3rs-hueforge/)
 
-A **200 × 150 mm three-colour HueForge wall-art print** (black, grey, white) of a rear-winged
+A **200 × 150 mm (or 180 × 135 mm) three-colour HueForge wall-art print** (black, grey, white) of a rear-winged
 911 GT3 RS-style track car on a wet circuit at dusk, from the front three-quarter angle. The car
 was cut from a reference image, de-branded (no crest, no decal) and re-toned so that grey carries
 the body and white carries only the highlights. It sits on a new procedural background that
 stays dark. A Python pipeline produces the final artwork, a linear depth map, three-colour and
-simulated-print previews, a watertight terraced 3MF/STL (no supports, two swaps, 0.08 mm layers)
+simulated-print previews, watertight terraced 3MFs (plus Bambu Studio projects with both swaps set;
+no supports, 0.08 mm layers)
 and a TD calibration swatch. Designed in software only: not yet printed. The TD values are
 community-reported, not measured.
 

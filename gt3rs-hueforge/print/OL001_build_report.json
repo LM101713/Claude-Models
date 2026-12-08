@@ -1,32 +1,149 @@
 {
-  "size_mm": [
-    200.0,
-    150.0
+  "sizes": {
+    "200x150": {
+      "pixel_mm": 0.1,
+      "triangles": 890792,
+      "bbox_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          200.0,
+          150.0,
+          2.36
+        ]
+      ],
+      "watertight_manifold": true,
+      "volume_cm3": 18.99,
+      "bodies": 1,
+      "exported_files_reread": {
+        "OL001_TrackCar_200x150.stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            200.0,
+            150.0,
+            2.36
+          ]
+        },
+        "OL001_TrackCar_200x150.3mf": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            200.0,
+            150.0,
+            2.36
+          ]
+        },
+        "OL001_TrackCar_200x150_BambuProject.3mf": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            200.0,
+            150.0,
+            2.36
+          ]
+        }
+      }
+    },
+    "180x135": {
+      "pixel_mm": 0.09,
+      "triangles": 899392,
+      "bbox_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          180.0,
+          135.0,
+          2.36
+        ]
+      ],
+      "watertight_manifold": true,
+      "volume_cm3": 15.38,
+      "bodies": 1,
+      "exported_files_reread": {
+        "OL001_TrackCar_180x135.stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            180.0,
+            135.0,
+            2.36
+          ]
+        },
+        "OL001_TrackCar_180x135.3mf": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            180.0,
+            135.0,
+            2.36
+          ]
+        },
+        "OL001_TrackCar_180x135_BambuProject.3mf": {
+          "watertight": true,
+          "winding_consistent": true,
+          "non_manifold_edges": 0,
+          "bodies": 1,
+          "extents_mm": [
+            180.0,
+            135.0,
+            2.36
+          ]
+        }
+      }
+    }
+  },
+  "bambu_swaps_print_z": [
+    [
+      0.6,
+      2,
+      "#8C8C8C"
+    ],
+    [
+      1.24,
+      3,
+      "#F2F2F2"
+    ]
   ],
-  "pixel_mm": 0.1,
   "layer_mm": 0.08,
-  "first_layer_mm": 0.16,
+  "first_layer_mm": 0.2,
   "swap_table": [
     {
       "filament": "Black",
       "first_layer": 1,
-      "last_layer": 6,
+      "last_layer": 5,
       "z_from": 0.0,
-      "z_to": 0.56
+      "z_to": 0.52
     },
     {
       "filament": "Grey",
-      "first_layer": 7,
-      "last_layer": 14,
-      "z_from": 0.56,
-      "z_to": 1.2
+      "first_layer": 6,
+      "last_layer": 13,
+      "z_from": 0.52,
+      "z_to": 1.16
     },
     {
       "filament": "White",
-      "first_layer": 15,
-      "last_layer": 30,
-      "z_from": 1.2,
-      "z_to": 2.48
+      "first_layer": 14,
+      "last_layer": 29,
+      "z_from": 1.16,
+      "z_to": 2.44
     }
   ],
   "td_used": {
@@ -89,49 +206,6 @@
       "white": 0.2
     }
   },
-  "mesh": {
-    "triangles": 890790,
-    "vertices": 445397,
-    "bbox_mm": [
-      [
-        0.0,
-        0.0,
-        0.0
-      ],
-      [
-        200.0,
-        150.0,
-        2.4
-      ]
-    ],
-    "watertight_manifold": true,
-    "volume_cm3": 20.19,
-    "bodies": 1
-  },
-  "exported_files_reread": {
-    "OL001_TrackCar_200x150.stl": {
-      "watertight": true,
-      "winding_consistent": true,
-      "non_manifold_edges": 0,
-      "bodies": 1,
-      "extents_mm": [
-        200.0,
-        150.0,
-        2.4
-      ]
-    },
-    "OL001_TrackCar_200x150.3mf": {
-      "watertight": true,
-      "winding_consistent": true,
-      "non_manifold_edges": 0,
-      "bodies": 1,
-      "extents_mm": [
-        200.0,
-        150.0,
-        2.4
-      ]
-    }
-  },
   "swatch_mesh": {
     "bodies": 1,
     "bbox_mm": [
@@ -143,7 +217,7 @@
       [
         84.0,
         26.0,
-        2.48
+        2.44
       ]
     ]
   }
