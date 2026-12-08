@@ -11,7 +11,7 @@ One list, in the order the engine comes together. Three stages:
 |---|---|
 | **H2S** | the main printer: everything big, and the **crankpins** (they must match the gauge, which was printed on the H2S) |
 | **A1 mini** | small parts only, **PLA or PETG only** (it's open: no ASA). Bed 180 x 180, max 180 tall |
-| **H2C** | ❓ same jobs as the H2S **once your layer check came out clean** (pad + cube). Not sure yet? Use the H2S |
+| **H2C** | ✅ working again (2026-12-08: an ASA print came out well). Same jobs as the H2S |
 | **P1S** | broken: nothing until it's fixed |
 
 Every brim below is written the same way: **outer brim only, width, 0.2 mm brim-object gap**, or **no brim**.

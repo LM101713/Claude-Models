@@ -33,7 +33,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] Rod marked "T": bushing too tight for the pin (maybe glue inside). Clean out or reprint
       before bank B.
 - [ ] P1S repair (Z tensioner arrived; Bambu support not answered yet)
-- [ ] H2C: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
+- [x] H2C working again (2026-12-08: an ASA order printed well overnight). Old note: every print clumps on the nozzle in layer 1-2 (right nozzle, SUNLU PETG HF and earlier PLA); the same file prints fine on the H2S. Check: nozzle type/size in the slicer vs the installed hotend, clean the nozzle fully, the error / HMS code; then Bambu support.
 - [x] Sewing-machine oil arrived (2026-11-29). Reamer (3 mm H8) and Loctite 222 still on the way.
 - [ ] Ream: rod "T" bushing and any tight piston pin hole. Loctite 222: test on a spare printed part with an insert first (wait a day, look for cracks).
 - [x] Controller board #1 (rev A) = PRACTICE board: 1K in R8 (should be 100K), R7 hole filled. Do not use in an engine. Real build on board #2 (2026-12-01).
