@@ -1,0 +1,143 @@
+"""OL-001 track-car HueForge build. Usage: python3 build.py <reference image> [--art-only]"""
+import sys, pathlib
+import numpy as np
+import cv2
+from common import save_gray
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache"
+
+
+def car_layer(ref):
+    CACHE.mkdir(exist_ok=True)
+    f = CACHE / "car_layer.npz"
+    src = pathlib.Path(__file__).with_name("car.py")
+    if f.exists() and f.stat().st_mtime > src.stat().st_mtime:
+        d = np.load(f)
+        return d["lum"], d["alpha"]
+    from car import build_car
+    lum, a, _, _ = build_car(ref)
+    np.savez_compressed(f, lum=lum, alpha=a)
+    return lum, a
+
+
+def main():
+    ref = sys.argv[1]
+    lum, a = car_layer(ref)
+    from scene import compose
+    art, alpha = compose(lum, a)
+    (ROOT / ".cache").mkdir(exist_ok=True)
+    np.save(CACHE / "art.npy", art)
+    np.save(CACHE / "alpha.npy", alpha)
+    save_gray(CACHE / "art_preview.png", cv2.resize(art, (1600, 1200), interpolation=cv2.INTER_AREA))
+    print("art", art.shape, "car mean", float(art[alpha > 0.5].mean()))
+    if "--art-only" not in sys.argv:
+        export(art, alpha)
+
+
+def export(art, alpha):
+    import json
+    import layers as LY
+    import mesh as MS
+    from common import PRINT_W_MM, PRINT_H_MM
+    A, P, PR = ROOT / "art", ROOT / "print", ROOT / "preview"
+    for d in (A, P, PR):
+        d.mkdir(exist_ok=True)
+
+    # 1. Final artwork (continuous tone) and HueForge input at 0.1 mm / px.
+    master = cv2.resize(art, (4000, 3000), interpolation=cv2.INTER_CUBIC)
+    save_gray(A / "OL001_TrackCar_artwork_4000x3000.png", master)
+    px = 0.1
+    w, h = int(PRINT_W_MM / px), int(PRINT_H_MM / px)
+    hf = cv2.resize(art, (w, h), interpolation=cv2.INTER_AREA)
+    save_gray(A / "OL001_TrackCar_hueforge_input_2000x1500.png", hf)
+    a_hf = cv2.resize(alpha, (w, h), interpolation=cv2.INTER_AREA)
+
+    # 2. Layer map, printability clean-up.
+    k_raw = LY.art_to_layers(hf)
+    k, stats = LY.printability_cleanup(k_raw, px)
+
+    # 3. Depth map: grey level = height, linear from the top of the black base (0) to max (255).
+    save_gray(A / "OL001_TrackCar_depthmap_2000x1500.png", k / LY.K_MAX)
+    save_gray(A / "OL001_TrackCar_depthmap_2000x1500_16bit.png", k / LY.K_MAX, bits=16)
+
+    # 4. Previews.
+    sim = LY.preview_sim(k)
+    zones = LY.preview_zones(k)
+    save_gray(PR / "OL001_preview_simulated_print.png", sim)
+    save_gray(PR / "OL001_preview_3color_zones.png", zones)
+    np.save(CACHE / "k.npy", k)
+
+    # 5. Statistics for the printability report.
+    car = a_hf > 0.5
+    def frac(mask, sel):
+        return round(100 * float(mask[sel].mean()), 1)
+    zstats = {
+        "whole_image_pct": {"black": frac(k == 0, np.ones_like(car)),
+                            "grey": frac((k >= 1) & (k <= LY.N_GRAY), np.ones_like(car)),
+                            "white": frac(k > LY.N_GRAY, np.ones_like(car))},
+        "car_pct": {"black": frac(k == 0, car), "grey": frac((k >= 1) & (k <= LY.N_GRAY), car),
+                    "white": frac(k > LY.N_GRAY, car)},
+        "background_pct": {"black": frac(k == 0, ~car),
+                           "grey": frac((k >= 1) & (k <= LY.N_GRAY), ~car),
+                           "white": frac(k > LY.N_GRAY, ~car)},
+    }
+    ramp = LY.simulate_ramp()
+
+    # 6. Print mesh.
+    print("building mesh")
+    solid = MS.build_mesh(k, px)
+    v, t = MS.arrays(solid)
+    bb = (v.min(0).round(3).tolist(), v.max(0).round(3).tolist())
+    MS.write_3mf(P / "OL001_TrackCar_200x150.3mf", solid, "OL001_TrackCar_200x150",
+                 "Odd Layer OL-001 Track Car HueForge")
+    MS.write_stl(P / "OL001_TrackCar_200x150.stl", solid)
+    reread = verify_files([P / "OL001_TrackCar_200x150.stl", P / "OL001_TrackCar_200x150.3mf"])
+    import extras as EX
+    sw = EX.calibration_swatch()
+    MS.write_3mf(P / "OL001_calibration_swatch_84x26.3mf", sw, "OL001_calibration_swatch",
+                 "Odd Layer OL-001 TD calibration swatch")
+    MS.write_stl(P / "OL001_calibration_swatch_84x26.stl", sw, "OL-001 TD swatch")
+    rel = EX.relief_preview(k, px)
+    save_gray(PR / "OL001_preview_relief.png", rel)
+    report = {
+        "size_mm": [PRINT_W_MM, PRINT_H_MM], "pixel_mm": px,
+        "layer_mm": LY.LAYER, "first_layer_mm": LY.FIRST,
+        "swap_table": [dict(filament=r[0], first_layer=r[1], last_layer=r[2],
+                            z_from=round(r[3], 2), z_to=round(r[4], 2)) for r in LY.swap_table()],
+        "td_used": LY.TD, "preview_colours_srgb": LY.COLOR,
+        "simulated_ramp_srgb": [round(float(x), 3) for x in ramp],
+        "cleanup": stats, "zones": zstats,
+        "mesh": {"triangles": int(len(t)), "vertices": int(len(v)), "bbox_mm": bb,
+                 "watertight_manifold": solid.status() == mf_ok(),
+                 "volume_cm3": round(solid.volume() / 1000, 2), "bodies": len(solid.decompose())},
+        "exported_files_reread": reread,
+        "swatch_mesh": {"bodies": len(sw.decompose()), "bbox_mm": [list(map(float, sw.bounding_box()[:3])),
+                                                                   list(map(float, sw.bounding_box()[3:]))]},
+    }
+    (P / "OL001_build_report.json").write_text(json.dumps(report, indent=2))
+    print(json.dumps(report, indent=1))
+
+
+def verify_files(paths):
+    """Re-read exported files the way a slicer would (vertices merged by position)."""
+    import trimesh
+    out = {}
+    for p in paths:
+        m = trimesh.load(p, force="mesh")
+        _, c = np.unique(m.edges_sorted, axis=0, return_counts=True)
+        out[p.name] = {"watertight": bool(m.is_watertight),
+                       "winding_consistent": bool(m.is_winding_consistent),
+                       "non_manifold_edges": int((c != 2).sum()),
+                       "bodies": len(m.split(only_watertight=False)),
+                       "extents_mm": [round(float(x), 3) for x in m.extents]}
+    return out
+
+
+def mf_ok():
+    import manifold3d as mf
+    return mf.Error.NoError
+
+
+if __name__ == "__main__":
+    main()

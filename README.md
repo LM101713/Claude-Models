@@ -2,6 +2,24 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Odd Layer OL-001 Track Car HueForge
+
+[![OL-001 overview](gt3rs-hueforge/preview/OL001_overview_sheet.png)](gt3rs-hueforge/)
+
+A **200 × 150 mm three-colour HueForge wall-art print** (black, grey, white) of a rear-winged
+911 GT3 RS-style track car on a wet circuit at dusk, from the front three-quarter angle. The car
+was cut from a reference image, de-branded (no crest, no decal) and re-toned so that grey carries
+the body and white carries only the highlights. It sits on a new procedural background that
+stays dark. A Python pipeline produces the final artwork, a linear depth map, three-colour and
+simulated-print previews, a watertight terraced 3MF/STL (no supports, two swaps, 0.08 mm layers)
+and a TD calibration swatch. Designed in software only: not yet printed. The TD values are
+community-reported, not measured.
+
+- Pipeline: [`gt3rs-hueforge/src/`](gt3rs-hueforge/src)
+- Swap table, Bambu Studio settings, HueForge import, calibration, printability: [`gt3rs-hueforge/README.md`](gt3rs-hueforge/README.md)
+- MakerWorld listing draft: [`gt3rs-hueforge/MAKERWORLD_LISTING.md`](gt3rs-hueforge/MAKERWORLD_LISTING.md)
+- Print files: [`gt3rs-hueforge/print/`](gt3rs-hueforge/print/)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)
