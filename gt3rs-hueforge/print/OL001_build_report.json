@@ -69,13 +69,13 @@
   "cleanup": {
     "area_threshold_px": 25,
     "line_kernel_px": 3,
-    "pixels_changed_pct": 2.17,
+    "pixels_changed_pct": 2.16,
     "mean_abs_layer_change_where_changed": 2.5
   },
   "zones": {
     "whole_image_pct": {
-      "black": 59.5,
-      "grey": 36.8,
+      "black": 59.6,
+      "grey": 36.7,
       "white": 3.7
     },
     "car_pct": {
@@ -90,8 +90,8 @@
     }
   },
   "mesh": {
-    "triangles": 896406,
-    "vertices": 448205,
+    "triangles": 890790,
+    "vertices": 445397,
     "bbox_mm": [
       [
         0.0,
@@ -105,7 +105,7 @@
       ]
     ],
     "watertight_manifold": true,
-    "volume_cm3": 20.2,
+    "volume_cm3": 20.19,
     "bodies": 1
   },
   "exported_files_reread": {
