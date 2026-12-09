@@ -42,14 +42,42 @@
           ]
         },
         "OL001_TrackCar_200x150_BambuProject.3mf": {
-          "watertight": true,
-          "winding_consistent": true,
-          "non_manifold_edges": 0,
-          "bodies": 1,
-          "extents_mm": [
-            200.0,
-            150.0,
-            2.36
+          "parts": [
+            {
+              "object": "1",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                0.0,
+                0.52
+              ],
+              "volume_mm3": 15600.0
+            },
+            {
+              "object": "2",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                0.52,
+                1.16
+              ],
+              "volume_mm3": 2996.9
+            },
+            {
+              "object": "3",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                1.16,
+                2.36
+              ],
+              "volume_mm3": 392.2
+            }
+          ],
+          "part_filaments": [
+            "1",
+            "2",
+            "3"
           ]
         }
       }
@@ -96,14 +124,42 @@
           ]
         },
         "OL001_TrackCar_180x135_BambuProject.3mf": {
-          "watertight": true,
-          "winding_consistent": true,
-          "non_manifold_edges": 0,
-          "bodies": 1,
-          "extents_mm": [
-            180.0,
-            135.0,
-            2.36
+          "parts": [
+            {
+              "object": "1",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                0.0,
+                0.52
+              ],
+              "volume_mm3": 12636.0
+            },
+            {
+              "object": "2",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                0.52,
+                1.16
+              ],
+              "volume_mm3": 2426.2
+            },
+            {
+              "object": "3",
+              "watertight": true,
+              "non_manifold_edges": 0,
+              "z_range_mm": [
+                1.16,
+                2.36
+              ],
+              "volume_mm3": 315.7
+            }
+          ],
+          "part_filaments": [
+            "1",
+            "2",
+            "3"
           ]
         }
       }

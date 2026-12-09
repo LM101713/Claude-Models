@@ -99,8 +99,8 @@ def export(art, alpha):
         fb = P / f"OL001_TrackCar_{tag}_BambuProject.3mf"
         MS.write_3mf(f3, solid, f"OL001_TrackCar_{tag}", "Odd Layer OL-001 Track Car HueForge")
         MS.write_stl(fs, solid)
-        MS.write_bambu_project(fb, solid, f"OL001_TrackCar_{tag}", "Odd Layer OL-001 Track Car HueForge",
-                               LY.bambu_swaps(), obj)
+        MS.write_bambu_parts(fb, colour_parts(solid), f"OL001_TrackCar_{tag}",
+                             "Odd Layer OL-001 Track Car HueForge", obj)
         sizes[tag] = {
             "pixel_mm": round(pmm, 4), "triangles": int(len(t)),
             "bbox_mm": (v.min(0).round(3).tolist(), v.max(0).round(3).tolist()),
@@ -112,9 +112,8 @@ def export(art, alpha):
     MS.write_3mf(P / "OL001_calibration_swatch_84x26.3mf", sw, "OL001_calibration_swatch",
                  "Odd Layer OL-001 TD calibration swatch")
     MS.write_stl(P / "OL001_calibration_swatch_84x26.stl", sw, "OL-001 TD swatch")
-    MS.write_bambu_project(P / "OL001_calibration_swatch_84x26_BambuProject.3mf", sw,
-                           "OL001_calibration_swatch", "Odd Layer OL-001 TD calibration swatch",
-                           LY.bambu_swaps(), obj)
+    MS.write_bambu_parts(P / "OL001_calibration_swatch_84x26_BambuProject.3mf", colour_parts(sw),
+                         "OL001_calibration_swatch", "Odd Layer OL-001 TD calibration swatch", obj)
     rel = EX.relief_preview(k, px)
     save_gray(PR / "OL001_preview_relief.png", rel)
     report = {
@@ -132,11 +131,22 @@ def export(art, alpha):
     print(json.dumps(report, indent=1))
 
 
+def colour_parts(solid):
+    """Black / grey / white slabs of the solid, on filaments 1 / 2 / 3."""
+    import layers as LY, mesh as MS
+    cuts = (LY.BASE_TOP, LY.BASE_TOP + LY.N_GRAY * LY.LAYER)
+    b, g, w = MS.split_by_height(solid, cuts)
+    return [(b, 1, "1 Black"), (g, 2, "2 Grey"), (w, 3, "3 White")]
+
+
 def verify_files(paths):
     """Re-read exported files the way a slicer would (vertices merged by position)."""
     import trimesh
     out = {}
     for p in paths:
+        if p.name.endswith("_BambuProject.3mf"):
+            out[p.name] = verify_project(p)
+            continue
         m = trimesh.load(p, force="mesh")
         _, c = np.unique(m.edges_sorted, axis=0, return_counts=True)
         out[p.name] = {"watertight": bool(m.is_watertight),
@@ -145,6 +155,28 @@ def verify_files(paths):
                        "bodies": len(m.split(only_watertight=False)),
                        "extents_mm": [round(float(x), 3) for x in m.extents]}
     return out
+
+
+def verify_project(p):
+    """Parse every part of a multi-part project 3MF and check each one is a closed solid."""
+    import trimesh, zipfile, xml.etree.ElementTree as ET
+    ns = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
+    z = zipfile.ZipFile(p)
+    root = ET.fromstring(z.read("3D/Objects/object_1.model"))
+    cfg = z.read("Metadata/model_settings.config").decode()
+    parts = []
+    for o in root.iter(ns + "object"):
+        v = np.array([[float(e.get(a)) for a in "xyz"] for e in o.iter(ns + "vertex")])
+        t = np.array([[int(e.get(a)) for a in ("v1", "v2", "v3")] for e in o.iter(ns + "triangle")])
+        m = trimesh.Trimesh(v, t)
+        _, c = np.unique(m.edges_sorted, axis=0, return_counts=True)
+        parts.append({"object": o.get("id"), "watertight": bool(m.is_watertight),
+                      "non_manifold_edges": int((c != 2).sum()),
+                      "z_range_mm": [round(float(v[:, 2].min()), 3), round(float(v[:, 2].max()), 3)],
+                      "volume_mm3": round(float(m.volume), 1)})
+    return {"parts": parts, "part_filaments": [l.split('value="')[1].split('"')[0]
+                                               for l in cfg.splitlines()[1:]
+                                               if 'key="extruder"' in l][1:]}
 
 
 def mf_ok():

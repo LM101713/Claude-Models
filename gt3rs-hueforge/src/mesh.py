@@ -201,3 +201,100 @@ def write_bambu_project(path, m, name, title, swaps, object_settings, center=(12
         z.writestr("3D/3dmodel.model", model)
         z.writestr("Metadata/model_settings.config", settings)
         z.writestr("Metadata/custom_gcode_per_layer.xml", gcodes)
+
+
+def split_by_height(m, cuts):
+    """Cut a solid into stacked slabs at the given heights (mm). Returns one Manifold per slab."""
+    lo = m.bounding_box()
+    out, z0 = [], -1.0
+    for z1 in list(cuts) + [lo[5] + 1.0]:
+        box = mf.Manifold.cube([lo[3] - lo[0] + 2, lo[4] - lo[1] + 2, z1 - z0]).translate(
+            [lo[0] - 1, lo[1] - 1, z0])
+        out.append(m ^ box)
+        z0 = z1
+    return out
+
+
+def _uuid(n):
+    return f"{n:08x}-71cb-4c03-9d28-80fed5dfa1dc"
+
+
+def write_bambu_parts(path, parts, name, title, object_settings, center=(128.0, 128.0)):
+    """Bambu Studio project 3MF with ONE object made of stacked parts, each on its own filament.
+
+    parts: [(Manifold, filament_number, part_name), ...]. Because the parts are horizontal slabs,
+    each layer belongs to exactly one part, so the colour changes happen at the slab boundaries
+    without any per-layer colour-change list. Layout follows what Bambu Studio itself writes
+    (production-extension components in 3D/Objects/object_1.model). Not opened in Bambu Studio
+    by this build."""
+    meshes = [arrays(p) for p, _, _ in parts]
+    allv = np.vstack([v for v, _ in meshes])
+    lo, hi = allv.min(0), allv.max(0)
+    off = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0.0])
+    ns = ('xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+          'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
+          'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p"')
+    objs = []
+    for i, (v, t) in enumerate(meshes, start=1):
+        v = v - off
+        vs = "\n".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in v)
+        ts = "\n".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in t)
+        objs.append(f'<object id="{i}" p:UUID="{_uuid(0x10000 * i)}" type="model"><mesh>'
+                    f'<vertices>\n{vs}\n</vertices><triangles>\n{ts}\n</triangles></mesh></object>')
+    sub = (f'<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" {ns}>\n'
+           '<metadata name="BambuStudio:3mfVersion">1</metadata>\n<resources>\n'
+           + "\n".join(objs) + '\n</resources>\n<build/>\n</model>\n')
+    oid = len(parts) + 1
+    comps = "".join(
+        f'<component p:path="/3D/Objects/object_1.model" objectid="{i}" p:UUID="{_uuid(0x10000 * i + 1)}" '
+        'transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n' for i in range(1, len(parts) + 1))
+    tr = f"1 0 0 0 1 0 0 0 1 {center[0]:.4f} {center[1]:.4f} 0"
+    model = (
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" {ns}>\n'
+        '<metadata name="Application">BambuStudio-02.00.00.00</metadata>\n'
+        '<metadata name="BambuStudio:3mfVersion">1</metadata>\n'
+        f'<metadata name="Title">{title}</metadata>\n<metadata name="Designer">Odd Layer</metadata>\n'
+        f'<resources>\n<object id="{oid}" p:UUID="{_uuid(oid)}" type="model">\n<components>\n{comps}'
+        '</components>\n</object>\n</resources>\n'
+        f'<build p:UUID="{_uuid(0xbbbb)}">\n<item objectid="{oid}" p:UUID="{_uuid(0xcccc)}" '
+        f'transform="{tr}" printable="1"/>\n</build>\n</model>\n')
+    obj_meta = "".join(f'    <metadata key="{k}" value="{val}"/>\n' for k, val in object_settings.items())
+    part_xml = "".join(
+        f'    <part id="{i}" subtype="normal_part">\n'
+        f'      <metadata key="name" value="{pname}"/>\n'
+        '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+        f'      <metadata key="extruder" value="{fil}"/>\n'
+        '    </part>\n' for i, (_, fil, pname) in enumerate(parts, start=1))
+    settings = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n'
+        f'  <object id="{oid}">\n'
+        f'    <metadata key="name" value="{name}"/>\n'
+        '    <metadata key="extruder" value="1"/>\n'
+        f'{obj_meta}{part_xml}'
+        '  </object>\n'
+        '  <plate>\n    <metadata key="plater_id" value="1"/>\n'
+        '    <metadata key="plater_name" value=""/>\n    <metadata key="locked" value="false"/>\n'
+        f'    <model_instance>\n      <metadata key="object_id" value="{oid}"/>\n'
+        '      <metadata key="instance_id" value="0"/>\n'
+        '      <metadata key="identify_id" value="101"/>\n    </model_instance>\n  </plate>\n'
+        '  <assemble>\n'
+        f'   <assemble_item object_id="{oid}" instance_id="0" transform="{tr}" offset="0 0 0"/>\n'
+        '  </assemble>\n</config>\n')
+    ct = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
+          '<Default Extension="png" ContentType="image/png"/>'
+          '<Default Extension="gcode" ContentType="text/x.gcode"/>'
+          '</Types>')
+    rel = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+           '<Relationship Target="{t}" Id="rel-1" '
+           'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr("[Content_Types].xml", ct)
+        z.writestr("_rels/.rels", rel.replace("{t}", "/3D/3dmodel.model"))
+        z.writestr("3D/3dmodel.model", model)
+        z.writestr("3D/_rels/3dmodel.model.rels", rel.replace("{t}", "/3D/Objects/object_1.model"))
+        z.writestr("3D/Objects/object_1.model", sub)
+        z.writestr("Metadata/model_settings.config", settings)
