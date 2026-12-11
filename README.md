@@ -2,6 +2,18 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Sketch to Solid (CAD learning game)
+
+A browser game that teaches parametric CAD one work order at a time. Each lesson gives you a
+part to build: sketch rectangles, circles and polygons on the Top, Front or Right plane, then
+extrude, cut, revolve, drill holes (with counterbores), fillet and pattern features until your
+part matches the target. A live raymarched viewport shows the real boolean result, a Compare
+view paints extra material red and missing material orange, and stars reward an exact match
+within a par feature count. Eleven lessons run from a plain block to a printable phone stand,
+then a free-build sandbox shows volume and PLA weight. Everything is one self-contained file.
+
+- Play: open [`sketch-to-solid/index.html`](sketch-to-solid/index.html) in a browser (needs WebGL 2)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)
