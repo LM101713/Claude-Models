@@ -10,6 +10,11 @@ orbit. Every part on screen is labelled in plain language.
 
 **Watch:** [`film/rocket_explainer.mp4`](film/rocket_explainer.mp4) (1920×1080, 24 fps, no audio).
 
+| | |
+|---|---|
+| ![Layout](stills/02_layout.jpg) | ![Engine cutaway](stills/04_engine.jpg) |
+| ![Assembly](stills/05_build.jpg) | ![Second stage and fairing separation](stills/06_flight.jpg) |
+
 ## What it covers
 
 | # | Chapter | Time | What you learn |
