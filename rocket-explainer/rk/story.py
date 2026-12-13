@@ -437,10 +437,22 @@ def _flight_props(fm):
         p1.append(c)
     out['plume1'] = p1
     z2 = vehicle.Z['gimbal2'] - 3.57
-    p2 = [plume('PLUME2_outer', [(1.12, z2), (2.6, z2 - 5), (4.6, z2 - 16), (5.4, z2 - 24), (0, z2 - 30)],
-                (0.86, 0.89, 1.0, 0.045), fm.s2),
-          plume('PLUME2_mid', [(1.10, z2), (1.9, z2 - 4), (2.8, z2 - 12), (0, z2 - 18)],
-                (0.92, 0.92, 1.0, 0.08), fm.s2),
+    def spindle(r0, rmax, length, peak, n=28):
+        # smooth profile: widens from the nozzle lip, then closes in a rounded tail
+        pts = []
+        for i in range(n + 1):
+            s = i / n
+            if s <= peak:
+                u = s / peak
+                r = r0 + (rmax - r0) * (u * u * (3 - 2 * u)) ** 0.8
+            else:
+                u = (s - peak) / (1 - peak)
+                r = rmax * max(0.0, 1 - u * u) ** 0.5
+            pts.append((r, z2 - s * length))
+        pts[-1] = (0.0, z2 - length)
+        return pts
+    p2 = [plume('PLUME2_outer', spindle(1.12, 3.6, 21, 0.55), (0.86, 0.89, 1.0, 0.035), fm.s2),
+          plume('PLUME2_mid', spindle(1.10, 2.1, 13, 0.45), (0.92, 0.92, 1.0, 0.07), fm.s2),
           plume('PLUME2_core', [(0.95, z2), (0.85, z2 - 2.5), (0.5, z2 - 6), (0, z2 - 9)],
                 (1.0, 0.93, 0.82, 0.30), fm.s2),
           plume('PLUME2_throat', [(0.13, z2 + 1.95), (0.45, z2 + 1.0), (0.85, z2), (0, z2 - 1.0)],
