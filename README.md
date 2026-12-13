@@ -77,6 +77,20 @@ printed.
 - Validation report: [`drydock/models/DD001_validation_report.md`](drydock/models/DD001_validation_report.md)
 - Print files: [`drydock/models/`](drydock/models/)
 
+## How a Rocket Is Built (animated explainer)
+
+[![How a Rocket Is Built](rocket-explainer/stills/03_descent.jpg)](rocket-explainer/)
+
+A 4 min 40 s **cutaway explainer film**, made in Blender, of a two-stage kerosene / liquid-oxygen
+rocket. It cuts the vehicle open and labels every tank, line and bottle from the nose down to
+the engines. It runs propellant through a gas-generator engine and takes the engine apart,
+then shows the rocket being built in ten steps and flies it to orbit. The film is generated
+entirely in Python: procedural models, animated Boolean cutaways, geometry-nodes propellant
+flow, and a PIL label compositor.
+
+- Film: [`rocket-explainer/film/rocket_explainer.mp4`](rocket-explainer/film/rocket_explainer.mp4)
+- Chapters, how it is made, how to re-render: [`rocket-explainer/README.md`](rocket-explainer/README.md)
+
 ## Cutaway Turbofan
 
 [![Cutaway Turbofan](cutaway-turbofan/renders/02_flow.png)](cutaway-turbofan/)
