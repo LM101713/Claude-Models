@@ -27,7 +27,7 @@ def cvd_length(corners, c, B):
     return float(np.linalg.norm(G.P(B["KN_" + c], cr.cvd_out) - cr.cvd_in))
 
 
-def suspension_table(corners, travels=(-5.0, -2.5, 0.0, 2.5, 5.0)):
+def suspension_table(corners, travels=(-K.DROOP, -K.DROOP / 2, 0.0, K.BUMP / 2, K.BUMP)):
     rows = []
     for t in travels:
         B, info = kin.pose(corners, travel={c: t for c in kin.CORNERS})
@@ -45,7 +45,7 @@ def suspension_table(corners, travels=(-5.0, -2.5, 0.0, 2.5, 5.0)):
     return rows
 
 
-def steering_table(corners, deltas=(0.0, 5.0, 10.0, 15.0, 20.0)):
+def steering_table(corners, deltas=(0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0)):
     """Left turns (FL inside). Ackermann % against the kingpin track and wheelbase."""
     kp_track = 2 * (K.YW + K.KP_Y)
     rows = []
@@ -65,7 +65,7 @@ def steering_table(corners, deltas=(0.0, 5.0, 10.0, 15.0, 20.0)):
     return rows, dict(right_inside=info_r["FR"]["delta"], right_outside=info_r["FL"]["delta"], right_servo=info_r["psi"])
 
 
-def bump_steer(corners, travels=(-5.0, -2.5, 0.0, 2.5, 5.0)):
+def bump_steer(corners, travels=(-K.DROOP, -K.DROOP / 2, 0.0, K.BUMP / 2, K.BUMP)):
     out = []
     for t in travels:
         _, info = kin.pose(corners, travel={"FL": t, "FR": t})
@@ -94,13 +94,14 @@ def mph(kv, pinion, volts=K.VOLT_3S, load=K.LOAD_FACTOR):
 
 
 def gear_table(kvs=(3900, 4300)):
+    from . import sim
     rows = []
     for n in range(K.PINION_T[0], K.PINION_T[1] + 1):
         cd32 = K.centre_distance(n, K.GEAR_MOD)
         cd08 = K.centre_distance(n, 0.8)
         rows.append(dict(pinion=n, fdr=K.SPUR_T / n * K.DIFF_RATIO, cd32=cd32, cd08=cd08,
                          in32=K.SLOT_CD[0] <= cd32 <= K.SLOT_CD[1], in08=K.SLOT_CD[0] <= cd08 <= K.SLOT_CD[1],
-                         mph={kv: mph(kv, n) for kv in kvs}))
+                         mph={kv: sim.steady(kv, n)["mph"] for kv in kvs}))
     return rows
 
 
@@ -142,9 +143,8 @@ def nut_totals(car):
     for f in car.fast:
         if f.nut == "thread":
             continue
-        n[(f.size, "captive" if f.nut == "captive" else "nylock")] += 1
-    ball = sum(1 for h in car.hw if h.bom == "ballstud")
-    n[("M3", "ball stud")] += ball
+        n[(f.size, f.nut)] += 1
+    n[("M3", "insert")] += sum(1 for h in car.hw if h.bom == "insert")       # ball studs screw into inserts too
     return n
 
 

@@ -1,4 +1,5 @@
-"""Module 3: diff gearbox housings (front long-nose, rear short-nose) and the slotted 3650 motor mount.
+"""Module 3: diff gearbox housings (front long-nose, rear short-nose), the slotted 3650 motor mount
+(printed, plus a carrier + 3 mm aluminium plate option) and the removable spur / pinion dust cover.
 
 Everything is modelled in the gearbox-local frame (origin at the diff centre, +x toward the car
 centre, z up) and mapped to the world by kin.gb_to_world(). The housing is split at the shaft
@@ -103,7 +104,7 @@ def gb_lower(front):
     body.append(G.box(18.0, nose_end, -kw, kw, z0, -0.5 * K.NOSE_R))
     # lower-arm hinge lugs (blocks down to the base: no overhang)
     for s in (1, -1):
-        prof = G.hull2(G.circ(s * K.Y_LI, Z_LI_L, 5.0), G.rect(min(s * 18, s * 24), max(s * 18, s * 24), z0, Z_LI_L + 3))
+        prof = G.hull2(G.circ(s * K.Y_LI, Z_LI_L, K.INSERT_EYE_R), G.rect(min(s * 18, s * 24), max(s * 18, s * 24), z0, Z_LI_L + 3))
         prof = prof + G.rect(min(s * 18, s * (K.Y_LI + 5)), max(s * 18, s * (K.Y_LI + 5)), z0, Z_LI_L)
         for xa, xb in ((K.LA_BLOCK + K.LUG_GAP, K.LA_BLOCK + K.LUG_GAP + K.LUG_W),
                        (-K.LA_BLOCK - K.LUG_GAP - K.LUG_W, -K.LA_BLOCK - K.LUG_GAP)):
@@ -115,8 +116,10 @@ def gb_lower(front):
     for s in (1, -1):
         y0, y1 = (K.Y_LI - 5 - 0.2, 40) if s > 0 else (-40, -K.Y_LI + 5 + 0.2)
         cuts.append(G.box(-xr, xr, y0, y1, z0 - 1, Z_LI_L + 5.8))
-    for s in (1, -1):                       # hinge pin holes
+    for s in (1, -1):                       # hinge pin holes; heat-set insert in the far (-x) lug
         cuts.append(G.cylx(-30, 30, s * K.Y_LI, Z_LI_L, F3["hole"] / 2, 32))
+        xl = K.LA_BLOCK + K.LUG_GAP
+        cuts.append(G.cylx(-xl - K.LUG_W - 0.01, -xl + 0.01, s * K.Y_LI, Z_LI_L, K.INSERT_HOLE / 2, 32))
         for sx in (1, -1):                  # spot faces: pin head and nylock sit outside the lugs
             x0 = K.LA_BLOCK + K.LUG_GAP + K.LUG_W
             cuts.append(G.cylx(min(sx * x0, sx * (x0 + 12)), max(sx * x0, sx * (x0 + 12)), s * K.Y_LI, Z_LI_L, SPOT_R, 48))
@@ -132,7 +135,7 @@ def gb_cap(front):
     body.append(G.cylx(18.0, nose_end, 0, 0, K.NOSE_R) ^ G.box(17, nose_end + 1, -20, 20, 0, 20))
     # upper-arm hinge lugs with a 37-degree web down to the split face (prints without support)
     for s in (1, -1):
-        prof = G.hull2(G.circ(s * K.Y_UI, zu, 5.0), G.rect(min(s * 18, s * 26), max(s * 18, s * 26), 0, 2))
+        prof = G.hull2(G.circ(s * K.Y_UI, zu, K.INSERT_EYE_R), G.rect(min(s * 18, s * 26), max(s * 18, s * 26), 0, 2))
         for xa, xb in ((K.UA_BLOCK + K.LUG_GAP, K.UA_BLOCK + K.LUG_GAP + K.LUG_W),
                        (-K.UA_BLOCK - K.LUG_GAP - K.LUG_W, -K.UA_BLOCK - K.LUG_GAP)):
             body.append(G.xf(prof.extrude(xb - xa), G.T(xa, 0, 0) @ G._yz_to_xy()))
@@ -140,12 +143,14 @@ def gb_cap(front):
     cuts = _cuts(front, cap=True)
     for s in (1, -1):
         cuts.append(G.cylx(-30, 30, s * K.Y_UI, zu, F3["hole"] / 2, 32))
+        xl = K.UA_BLOCK + K.LUG_GAP
+        cuts.append(G.cylx(xl - 0.01, xl + K.LUG_W + 0.01, s * K.Y_UI, zu, K.INSERT_HOLE / 2, 32))   # inboard lug
     if front:                               # steering clearance: bellcrank, tie-rod end and ball stud swing here at full lock
         for s in (1, -1):
-            cuts.append(G.box(18.5, K.GB_X[1] + 1, min(s * 20.0, s * (K.GB_Y + 1)), max(s * 20.0, s * (K.GB_Y + 1)), -0.01, zt + 1))
+            cuts.append(G.box(14.0, K.GB_X[1] + 1, min(s * 19.0, s * (K.GB_Y + 1)), max(s * 19.0, s * (K.GB_Y + 1)), -0.01, zt + 1))
     for cx, cy in K.GB_COLS:                # spot face above the inner-column pads: the nylock clears the cap wall
         if cx > 0:
-            cuts.append(G.cylz(K.CAP_PAD_T, K.CAP_PAD_T + 8, cx, cy, SPOT_R, 48))
+            cuts.append(G.cylz(K.CAP_PAD_T, K.GB_ZTOP + 1, cx, cy, SPOT_R, 48))     # deck standoff stands here
     return G.diff(m, cuts)
 
 
@@ -161,52 +166,128 @@ def gb_holes(front, cap):
     for s in (1, -1):
         for sx in (1, -1):
             x0 = xs[0] if sx > 0 else -xs[1]
-            hs.append(Hole("M3", (x0, s * y, z), (1, 0, 0), K.LUG_W, "arm hinge pin"))
+            ins = (sx > 0) if cap else (sx < 0)        # upper hinge: insert inboard; lower hinge: insert outboard
+            hs.append(Hole("INS" if ins else "M3", (x0, s * y, z), (1, 0, 0), K.LUG_W,
+                           "arm hinge insert" if ins else "arm hinge pin"))
     return hs
 
 
 # ------------------------------------------------------------------ motor mount (rear, local frame)
-X0, XT = K.MOTOR_PLATE_X0, K.MOTOR_PLATE_X0 + K.MOTOR_PLATE_T
-PLATE_Y = (-13.0, 52.0)
-PLATE_Z = (K.GB_ZBOT, 19.6)          # 4 mm above the upper slot counterbore
+# Layout along the shaft (local x): spur 30.5-36.5 | pinion teeth 29.5-37.5 | pinion set-screw boss 37.5-42.5 |
+# web 43-48 | motor. The 15 mm motor shaft caps the web at 5 mm, so the mount is stiffened instead by a
+# 5 mm deep frame on the pinion side (everywhere except the corridor the screw heads and pinion boss move
+# in): a 10 mm deep section. The motor screws need no counterbore: their heads sit beside the boss.
+XF_, X0, XT = K.MOTOR_FRAME_X0, K.MOTOR_PLATE_X0, K.MOTOR_PLATE_X0 + K.MOTOR_PLATE_T
+PLATE_Y = (-13.0, 54.0)
+PLATE_Z = (K.GB_ZBOT, 22.0)
 FLANGE_Y0 = -37.0
-FLANGE_Z = (K.GB_ZBOT, K.GB_ZBOT + 6.0)
-MM_BOLTS = [(33.0, 44.0), (33.0, -32.0), (40.2, -24.5)]       # >= 3 mm walls; chassis counterbores >= 3 mm apart     # (x, y) local, vertical
+FLANGE_Z = (K.GB_ZBOT, K.GB_ZBOT + 8.0)
+MM_BOLTS = [(33.0, 47.0), (33.0, -32.0), (40.2, -24.5)]       # >= 3 mm walls; chassis counterbores >= 3 mm apart     # (x, y) local, vertical
 MOTOR_SCREW_DZ = K.MOTOR_HOLE_PCD / 2
+CORRIDOR_R = MOTOR_SCREW_DZ + F3["head_d"] / 2 + 0.6           # 15.85: screw heads + pinion boss travel
+TAB_Y = 7.0                                                    # upper-deck tab half width
+TAB_Z1 = K.DECK_Z0 - K.Z_AX                                    # tab top = deck underside (local z)
+TAB_BOSS_X0, TAB_BOSS_Z0 = 34.6, 26.0                          # boss toward the gearbox, above the spur cover
+TAB_HOLE_X = 39.8                                              # deck screw / insert axis: 3.2 mm walls both ways
+ALU_SCREWS = [(-8.0, 14.0), (14.0, -16.5), (47.0, -16.5)]      # (y, z): M3 countersunk, alu plate -> inserts in the frame
+COVER_FOOT_T = 2.5
 
 
-def motor_mount():
+def _plate_cs():
+    return G.rrect(PLATE_Y[0], PLATE_Y[1], PLATE_Z[0], PLATE_Z[1], 4.0) + G.rect(FLANGE_Y0, PLATE_Y[1], FLANGE_Z[0], FLANGE_Z[1])
+
+
+def _yz(cs, x0, x1):
+    return G.xf(cs.extrude(x1 - x0), G.T(x0, 0, 0) @ G._yz_to_xy())
+
+
+def motor_mount(alu=False):
+    """alu=False: all-printed mount. alu=True: carrier for the optional 3 mm aluminium plate (web 2 mm)."""
     cd0, cd1 = K.SLOT_CD
-    yz = G.rrect(PLATE_Y[0], PLATE_Y[1], PLATE_Z[0], PLATE_Z[1], 4.0) + G.rect(FLANGE_Y0, PLATE_Y[1], FLANGE_Z[0], FLANGE_Z[1])
-    plate = G.xf(yz.extrude(XT - X0), G.T(X0, 0, 0) @ G._yz_to_xy())
-    # pinion-side base flanges and gusset
-    fl = [G.box(28.0, X0 + 0.01, 24.0, PLATE_Y[1], *FLANGE_Z),
-          G.box(28.0, X0 + 0.01, FLANGE_Y0, -19.8, *FLANGE_Z)]      # spur clears this by 4 mm
-    gus = G.profile_xz([(28.0, FLANGE_Z[1] - 0.01), (X0 + 0.01, FLANGE_Z[1] - 0.01), (X0 + 0.01, 12.0)], 48.0, PLATE_Y[1])
-    m = G.union([plate] + fl + [gus])
+    xw = XT - (K.ALU_PLATE_T if alu else 0.0)                  # motor-side face of the printed web
+    yz = _plate_cs()
+    corridor = G.stadium((cd0, 0), (cd1, 0), CORRIDOR_R)
+    web = _yz(yz, X0, xw)
+    frame = _yz(yz - corridor, XF_, X0 + 0.01)
+    tab = _yz(G.rect(-TAB_Y, TAB_Y, PLATE_Z[1] - 6.0, TAB_Z1), XF_, xw)           # ties into the upper deck
+    tab = tab + _yz(G.rect(-TAB_Y, TAB_Y, TAB_BOSS_Z0, TAB_Z1), TAB_BOSS_X0, XF_ + 0.01)   # boss above the dust cover
+    fl = [G.box(28.0, XF_ + 0.01, 24.0, PLATE_Y[1], *FLANGE_Z),
+          G.box(28.0, XF_ + 0.01, FLANGE_Y0, -19.8, *FLANGE_Z)]      # spur clears this
+    m = G.union([web, frame, tab] + fl)
     cuts = []
-    # input-shaft bearing 2
-    bx = (X0 + 1.5, X0 + 1.5 + K.MR105[2])
-    cuts += [G.cylx(X0 - 1, bx[0] + 0.01, 0, 0, K.SHOULDER_MR105 / 2), G.cylx(*bx, 0, 0, K.SEAT_MR105 / 2),
+    # input-shaft bearing 2 (in the frame) and the shaft passage
+    bx = K.BRG2_X_R
+    cuts += [G.cylx(XF_ - 1, bx[0] + 0.01, 0, 0, K.SHOULDER_MR105 / 2), G.cylx(*bx, 0, 0, K.SEAT_MR105 / 2),
              G.cylx(bx[1] - 0.01, XT + 1, 0, 0, K.SHOULDER_MR105 / 2)]
-    # motor boss / shaft obround and the two screw slots (with head counterbores on the pinion side)
-    cuts.append(G.xf(G.stadium((cd0, 0), (cd1, 0), K.MOTOR_BOSS_D / 2 + 0.5).extrude(XT - X0 + 2), G.T(X0 - 1, 0, 0) @ G._yz_to_xy()))
+    # motor boss / shaft obround and the two screw slots
+    cuts.append(_yz(G.stadium((cd0, 0), (cd1, 0), K.MOTOR_BOSS_D / 2 + 0.5), XF_ - 1, XT + 1))
     for s in (1, -1):
         z = s * MOTOR_SCREW_DZ
-        cuts.append(G.xf(G.stadium((cd0, z), (cd1, z), F3["hole"] / 2).extrude(XT - X0 + 2), G.T(X0 - 1, 0, 0) @ G._yz_to_xy()))
-        cuts.append(G.xf(G.stadium((cd0, z), (cd1, z), F3["cb_d"] / 2).extrude(F3["cb_h"] + 1), G.T(X0 - 1, 0, 0) @ G._yz_to_xy()))
+        cuts.append(_yz(G.stadium((cd0, z), (cd1, z), F3["hole"] / 2), XF_ - 1, XT + 1))
     for bxy in MM_BOLTS:
         cuts.append(G.cylz(FLANGE_Z[0] - 1, FLANGE_Z[1] + 1, bxy[0], bxy[1], F3["hole"] / 2, 32))
+    # upper-deck insert, vertical, in the top of the tab
+    cuts.append(G.cylz(TAB_Z1 - K.INSERT_DEPTH - 2.0, TAB_Z1 + 1, TAB_HOLE_X, 0, K.INSERT_HOLE / 2, 32))
+    if alu:
+        for y, z in ALU_SCREWS:
+            cuts.append(G.cylx(xw - K.INSERT_DEPTH, xw + 1, y, z, K.INSERT_HOLE / 2, 32))
     return G.diff(m, cuts)
 
 
-def motor_mount_holes():
+def motor_mount_holes(alu=False):
     hs = [Hole("M3", (x, y, FLANGE_Z[0]), (0, 0, 1), FLANGE_Z[1] - FLANGE_Z[0], "mount to chassis") for x, y in MM_BOLTS]
+    xw = XT - (K.ALU_PLATE_T if alu else 0.0)
     for s in (1, -1):
-        x = X0 + K.FAST["M3"]["cb_h"]
-        hs.append(Hole("M3", (x, K.SLOT_CD[0], s * MOTOR_SCREW_DZ), (1, 0, 0), XT - x, "motor slot",
-                       p2=(x, K.SLOT_CD[1], s * MOTOR_SCREW_DZ)))
+        hs.append(Hole("M3", (X0, K.SLOT_CD[0], s * MOTOR_SCREW_DZ), (1, 0, 0), xw - X0, "motor slot",
+                       p2=(X0, K.SLOT_CD[1], s * MOTOR_SCREW_DZ)))
+    hs.append(Hole("INS", (TAB_HOLE_X, 0, TAB_Z1), (0, 0, -1), K.INSERT_DEPTH, "upper deck insert"))
+    if alu:
+        hs += [Hole("INS", (xw, y, z), (-1, 0, 0), K.INSERT_DEPTH, "alu plate insert") for y, z in ALU_SCREWS]
     return hs
+
+
+def alu_plate():
+    """Optional 3 mm 6061 plate (local frame): same outline as the printed web, motor side."""
+    cd0, cd1 = K.SLOT_CD
+    cs = _plate_cs() - G.stadium((cd0, 0), (cd1, 0), K.MOTOR_BOSS_D / 2 + 0.5) - G.circ(0, 0, K.SHOULDER_MR105 / 2)
+    for s in (1, -1):
+        cs = cs - G.stadium((cd0, s * MOTOR_SCREW_DZ), (cd1, s * MOTOR_SCREW_DZ), F3["hole"] / 2)
+    for y, z in ALU_SCREWS:
+        cs = cs - G.circ(y, z, F3["hole"] / 2)
+    m = _yz(cs, XT - K.ALU_PLATE_T, XT)
+    return m
+
+
+# ------------------------------------------------------------------ spur / pinion dust cover
+COVER_X = (28.8, XF_ - 0.25)
+COVER_WALL = 1.6
+
+
+def dust_cover():
+    """Removable tunnel over the 54T spur and every pinion position. Extruded along the shaft axis, so it
+    prints standing on its edge with no support; its two feet go under two of the motor-mount nuts."""
+    cd1 = K.SLOT_CD[1]
+    zf = FLANGE_Z[1]
+    r_sp = K.SPUR_OD / 2 + 1.5
+    r_pn = 0.8 * (K.PINION_T[1] + 2) / 2 + 1.0                  # largest pinion (28T Mod 0.8) + 1.0
+    y_nut = MM_BOLTS[0][1] + 3.7                                  # the left mount nut sits outside every pinion's reach
+    inner = G.hull2(G.circ(0, 0, r_sp), G.circ(cd1, 0, r_pn), G.rect(-r_sp, cd1 + r_pn, zf, zf + 1.0)) \
+        + G.rrect(cd1, y_nut, zf - 2.0, zf + 12.0, 2.0)
+    outer = inner.offset(COVER_WALL, G._round(), 2.0, 48)
+    keep = G.rect(-60, 80, zf, 60)
+    shell = (outer - inner) ^ keep
+    foot_l = G.rect(40.0, y_nut + 0.5, zf, zf + COVER_FOOT_T)                # inside the tunnel, bolt (33, 44)
+    foot_r = G.rect(FLANGE_Y0, -r_sp - 0.5, zf, zf + COVER_FOOT_T)        # outside, bolt (33, -32)
+    m = _yz(shell, *COVER_X) + _yz(foot_l, 27.2, COVER_X[1]) + _yz(foot_r, 27.2, COVER_X[1])
+    cuts = [G.cylz(zf - 1, zf + COVER_FOOT_T + 1, x, y, F3["hole"] / 2, 32) for x, y in MM_BOLTS[:2]]
+    x3, y3 = MM_BOLTS[2]
+    cuts.append(G.cylz(zf - 1, zf + 7.5, x3, y3, 4.2, 32))                        # third mount nut
+    return G.diff(m, cuts)
+
+
+def dust_cover_holes():
+    zf = FLANGE_Z[1]
+    return [Hole("M3", (x, y, zf), (0, 0, 1), COVER_FOOT_T, "cover foot") for x, y in MM_BOLTS[:2]]
 
 
 # ------------------------------------------------------------------ registration
@@ -236,11 +317,24 @@ def build(car):
                           [Inst(f"GB_CAP_{tag}", np.eye(4), "CHASSIS")],
                           "Bores are 45-degree teardrops; the diff chamber ends in a 14 mm flat bridge."))
     Mr = gb_to_world(False)
-    car.add_part(Part("MOTOR_MOUNT", "Adjustable 3650 motor mount (16T-28T, 32P / Mod 0.8)", 3, "PAHT-CF",
+    car.add_part(Part("MOTOR_MOUNT", "Adjustable 3650 motor mount (16T-28T, 32P / Mod 0.8), 10 mm framed section", 3, "PAHT-CF",
                       G.xf(motor_mount(), Mr), _xf_holes(motor_mount_holes(), Mr), G.Ry(90),
                       "Motor face (+X, the flat face the motor bolts against) down",
                       [Inst("MOTOR_MOUNT", np.eye(4), "CHASSIS")],
-                      "Slots give a motor-axis travel of %.2f-%.2f mm from the input shaft." % K.SLOT_CD))
+                      "Slots give a motor-axis travel of %.2f-%.2f mm from the input shaft. Top tab bolts to the upper deck." % K.SLOT_CD))
+    car.add_part(Part("DUST_COVER", "Spur / pinion dust cover (removable)", 3, "PAHT-CF",
+                      G.xf(dust_cover(), Mr), _xf_holes(dust_cover_holes(), Mr), G.Ry(90),
+                      "Motor-side edge (+X) down: the tunnel stands on its edge",
+                      [Inst("DUST_COVER", np.eye(4), "CHASSIS")],
+                      "Held by two of the motor-mount nuts; lift off to change the pinion."))
+    # optional aluminium-plate variant: not part of the printed set, checked and exported separately
+    car.data["alu_variant"] = dict(
+        mount=Part("MOTOR_MOUNT_AL", "Motor mount carrier for the optional 3 mm aluminium plate", 3, "PAHT-CF",
+                   G.xf(motor_mount(True), Mr), _xf_holes(motor_mount_holes(True), Mr), G.Ry(90),
+                   "Motor-side face (+X) down", [Inst("MOTOR_MOUNT_AL", np.eye(4), "CHASSIS")],
+                   "Print INSTEAD of MOTOR_MOUNT when using the CNC plate."),
+        plate=G.xf(alu_plate(), Mr), Mr=Mr,
+        screws=[(tuple(G.P(Mr, (XT, y, z))), tuple(G.V(Mr, (-1, 0, 0)))) for y, z in ALU_SCREWS])
     # ---------------- fasteners
     zh = K.RIDE + F3["cb_h"]                      # head bearing face in the chassis counterbore
     for front in (True, False):
@@ -250,13 +344,19 @@ def build(car):
             outer = cx < 0
             ztop = K.Z_AX + K.CAP_PAD_T + (5.0 if outer else 0.0)
             p = G.P(M, (cx, cy, 0))
-            car.add_fast(f"GB{tag} through-bolt {'outer' if outer else 'inner'} {i}", "M3", (p[0], p[1], zh), (0, 0, 1),
-                         ztop - zh, "CHASSIS", f"chassis + GB {where_of(front)}" + (" + shock tower" if outer else ""))
-    for x, y in MM_BOLTS:
+            if outer:
+                car.add_fast(f"GB{tag} through-bolt outer {i}", "M3", (p[0], p[1], zh), (0, 0, 1),
+                             ztop - zh, "CHASSIS", f"chassis + GB {where_of(front)} + shock tower")
+            else:                             # the inner pair screws into the upper-deck standoffs instead of a nut
+                car.add_fast(f"GB{tag} through-bolt inner {i}", "M3", (p[0], p[1], zh), (0, 0, 1),
+                             ztop - zh, "CHASSIS", f"chassis + GB {where_of(front)} + deck standoff", nut="thread",
+                             kit="deck", engage=(4.0, 12.0))
+    for i, (x, y) in enumerate(MM_BOLTS):
         p = G.P(Mr, (x, y, 0))
-        car.add_fast("Motor mount to chassis", "M3", (p[0], p[1], zh), (0, 0, 1), K.Z_AX + FLANGE_Z[1] - zh, "CHASSIS",
-                     "chassis + motor mount")
-    car.data["motor_screw_grip"] = XT - (X0 + F3["cb_h"])
+        foot = COVER_FOOT_T if i < 2 else 0.0
+        car.add_fast("Motor mount to chassis" + (" + dust cover" if foot else ""), "M3", (p[0], p[1], zh), (0, 0, 1),
+                     K.Z_AX + FLANGE_Z[1] + foot - zh, "CHASSIS", "chassis + motor mount" + (" + cover foot" if foot else ""))
+    car.data["motor_screw_grip"] = XT - X0
 
 
 def where_of(front):

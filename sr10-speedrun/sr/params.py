@@ -13,7 +13,9 @@ import math
 # ----------------------------------------------------------------------------------------
 # Print and fit rules (LOCKED by the brief)
 # ----------------------------------------------------------------------------------------
-CLR_R = 0.20          # radial clearance: bearing seats and bolt pass-throughs
+CLR_R = 0.20          # radial clearance of bolt pass-throughs (M3 -> 3.4): slip fit
+FIT_PRESS = 0.15      # diametral allowance of bearing seats (light press in PAHT-CF; ream if tight)
+FIT_SLIP = 0.25       # per-side allowance of slip pockets (battery, ESC, servo, receiver)
 WALL_MIN = 3.0        # minimum wall around every M3/M4 hole (checked from geometry)
 POCKET_WALL_MIN = 2.0 # minimum wall around nut pockets / head counterbores (DESIGN, reported)
 BED = (256.0, 256.0)  # usable bed, every part must fit flat
@@ -30,12 +32,21 @@ FAST = {
     "M4": dict(d=4.0, head_d=7.0, head_h=4.0, nut_af=7.0, nut_h=5.0, pitch=0.7,
                lens=[8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50]),
 }
+# Heat-set brass insert, M3 x 5.7 long, 4.6 knurl OD (CNC-Kitchen / Ruthex pattern). Pocket: 4.0 bore,
+# 6.4 deep where blind (0.7 melt relief); through the 6 mm lugs. Supplier minimum wall is 1.8 mm.
+INSERT_L = 5.7
+INSERT_OD = 4.6
+INSERT_HOLE = 4.0
+INSERT_DEPTH = 6.4
+INSERT_EYE_R = 5.2        # boss radius round an insert pocket: 3.2 mm wall
+INSERT_MIN_ENGAGE = 4.5   # screw thread inside the insert (mm)
 for _k, _f in FAST.items():
     _f["hole"] = _f["d"] + 2 * CLR_R             # 3.4 / 4.4 pass-through
     _f["cb_d"] = _f["head_d"] + 2 * 0.35          # head counterbore 6.2 / 7.7
     _f["cb_h"] = _f["head_h"] + 0.2               # 3.2 / 4.2 deep
     _f["pocket_af"] = _f["nut_af"] + 2 * CLR_R    # hex pocket across flats 5.9 / 7.4
     _f["boss_r"] = _f["hole"] / 2 + WALL_MIN      # smallest boss radius that meets the wall rule
+FAST["INS"] = dict(hole=INSERT_HOLE)     # hole class for the wall check only
 NUT_MIN_PROTRUDE = 1.0   # thread must pass fully through the nylon insert (>= 2 pitches)
 NUT_MAX_PROTRUDE = 6.0   # longest acceptable stick-out past a nut (DESIGN)
 
@@ -44,8 +55,8 @@ NUT_MAX_PROTRUDE = 6.0   # longest acceptable stick-out past a nut (DESIGN)
 # ----------------------------------------------------------------------------------------
 MR105 = (5.0, 10.0, 4.0)
 B6700 = (10.0, 15.0, 4.0)
-SEAT_MR105 = MR105[1] + 2 * CLR_R    # 10.4
-SEAT_6700 = B6700[1] + 2 * CLR_R     # 15.4
+SEAT_MR105 = MR105[1] + FIT_PRESS    # 10.15
+SEAT_6700 = B6700[1] + FIT_PRESS     # 15.15
 SHOULDER_MR105 = 7.6                  # bore of the shoulder behind an MR105 (clears inner race)
 SHOULDER_6700 = 13.0                  # lip bore outside a 6700 (outdrive passes through)
 
@@ -64,9 +75,9 @@ CAMBER_F = 1.5             # deg negative, front (LOCKED)
 CAMBER_R = 1.0             # deg negative, rear (DESIGN: brief does not set it; touring baseline)
 TOE_R = 2.0                # deg toe-in per side, rear (LOCKED)
 CASTER = 4.0               # deg, front kingpin top rearward (DESIGN: straight-line self-centring)
-STEER_MAX = 20.0           # deg knuckle lock checked each way (DESIGN: plenty for a speed run)
-BUMP = 5.0                 # mm wheel travel up checked (chassis is 6 mm off the ground)
-DROOP = 5.0                # mm wheel travel down checked
+STEER_MAX = 30.0           # deg inside-wheel lock checked each way
+BUMP = 6.0                 # mm wheel travel up = bottom-out (chassis underside on the ground)
+DROOP = 6.0                # mm wheel travel down = full droop (70 mm shock fully extended)
 
 # ----------------------------------------------------------------------------------------
 # Locked purchased parts
@@ -78,7 +89,7 @@ WHEEL_FACE_Y = 3.0                    # inner face of the hex hub, from the whee
 AXLE_D = 5.0                          # CVD / axle journal in MR105
 
 MOTOR_D, MOTOR_L = 36.0, 50.0         # 3650
-MOTOR_SHAFT_D, MOTOR_SHAFT_L = 3.175, 15.0
+MOTOR_SHAFT_D, MOTOR_SHAFT_L = 3.175, 15.0   # Hobbywing 3650: 3.175 x 15 from the can face
 MOTOR_HOLE_PCD = 25.0                 # 2 x M3 on a 25 mm pattern (used as a vertical pair)
 MOTOR_BOSS_D = 13.0                   # front-face bearing boss clearance (measure yours)
 
@@ -88,6 +99,7 @@ SPUR_OD = (SPUR_T + 2) * GEAR_MOD     # 44.45
 SPUR_FACE = 6.0
 PINION_T = (16, 28)
 PINION_FACE = 8.0
+PINION_BOSS = (5.0, 11.0)             # set-screw boss length, OD (boss faces the motor)
 DIFF_RATIO = 2.8
 
 
@@ -99,22 +111,22 @@ CD_MIN = centre_distance(16, GEAR_MOD)          # 27.78 (32P 16T)
 CD_MAX = centre_distance(28, 0.8)               # 32.80 (Mod0.8 28T)
 SLOT_CD = (CD_MIN - 0.5, CD_MAX + 0.6)          # 27.28 .. 33.40 motor-axis travel
 
-BATT = (140.0, 48.0, 36.0)            # 3S 5000 hard case
+BATT = (140.0, 48.0, 38.5)            # tray pocket 140 x 48 (LOCKED); height = tallest 3S 5000 hard case found (139 x 47 x 38.5)
 BATT_CLR = 0.5
 STRAP_W = 20.0
 ESC_BAY = (55.0, 45.0)
-ESC_ENV = (50.0, 42.0, 36.0)          # 80-120 A 1/10 ESC with fan (envelope)
+ESC_ENV = (53.0, 40.0, 38.5)          # Hobbywing QuicRun WP 10BL120 G2 is 52.8 x 39.8 x 38.2 (largest of the class)
 ESC_AIR = 10.0                        # free air above the fan
-RX_ENV = (36.0, 24.0, 14.0)           # receiver envelope
-SERVO = (40.5, 20.0, 38.0)            # body L x W x H
+RX_ENV = (36.0, 24.0, 14.0)           # covers Futaba R304SB-E 35.1 x 23.2 x 12.5
+SERVO = (40.0, 20.0, 40.5)            # standard 20 kg servo (DS3218 class): case L x W x H
 SERVO_EAR_L = 54.5                    # over the ears
 SERVO_EAR_PITCH = (49.5, 10.0)        # 4 x M3 holes
 SERVO_EAR_Z = 27.5                    # ear underside above case bottom
 SERVO_EAR_T = 2.5
 SERVO_OUT_FROM_END = 10.0             # output spline centre from the case end
-SERVO_SPLINE_H = 4.5
-HORN_R = 21.0                         # servo horn ball radius
-HORN_T = 2.5                          # horn arm thickness
+SERVO_SPLINE_H = 4.0
+HORN_R = 16.0                         # servo horn ball radius (a standard 25T alloy horn hole)
+HORN_T = 4.0                          # horn arm thickness (alloy horn, M3 tapped)
 HORN_BALL_DZ = HORN_T + 5.5                    # horn ball centre above the spline top
 SHOCK_EYE_EYE = 70.0                  # LOCKED: fully extended
 SHOCK_STROKE = 15.0                   # typical 70 mm touring/buggy shock
@@ -157,8 +169,11 @@ NOSE_END_R = 28.5          # rear: short nose, second bearing lives in the motor
 CUP_X_F = (44.0, 54.0)
 SPUR_X = 33.5              # rear spur centre (local x)
 SPUR_HUB = (29.0, 37.5, 16.0)   # x0, x1, OD of the spur adapter hub (sourced)
-MOTOR_PLATE_T = 7.0            # slot counterbores 3.2 deep keep the screw heads clear of a 28T pinion
-MOTOR_PLATE_X0 = 38.0          # pinion-side face of the motor plate (local); motor face at X0 + T
+MOTOR_PLATE_T = 5.0            # web under the motor: capped by the 15 mm motor shaft (see README)
+MOTOR_PLATE_X0 = 43.0          # pinion-side face of the web (local); motor face at X0 + T
+MOTOR_FRAME_X0 = 38.0          # stiffening frame on the pinion side runs from here to X0 (10 mm deep section)
+ALU_PLATE_T = 3.0              # optional CNC 6061 plate replacing the motor-side 3 mm of the web
+BRG2_X_R = (MOTOR_FRAME_X0 + 1.5, MOTOR_FRAME_X0 + 1.5 + 4.0)   # second input-shaft MR105, in the motor-mount frame
 CUP_X_R = (MOTOR_PLATE_X0 + MOTOR_PLATE_T + 1.0, MOTOR_PLATE_X0 + MOTOR_PLATE_T + 11.0)
 GB_COLS = [(-28.0, 12.0), (-28.0, -12.0), (25.0, 14.0), (25.0, -14.0)]  # through-bolts (outer pair also clamps the tower)
 GB_COL_R = 5.0
@@ -183,7 +198,7 @@ BRG_W_IN = (-12.0, -8.0)
 
 # Shock geometry (local GB x for the shock plane; world y,z)
 SHOCK_X = -28.0            # shock plane, GB-local x (outboard of the axle)
-SHOCK_LO = (50.0, 23.7)    # lower eye (y, z) on the lower arm at static
+SHOCK_LO = (47.5, 23.7)    # lower eye (y, z) on the lower arm at static
 SHOCK_UP_Y = 28.0          # upper eye y on the tower; z solved for SHOCK_STATIC
 TOWER_X = (-43.5, -38.5)   # tower plate, GB-local x
 TOWER_TAB_Z = (CAP_PAD_T, CAP_PAD_T + 5.0)   # tab on the cap pads, GB-local z
@@ -191,12 +206,14 @@ TOWER_TAB_Z = (CAP_PAD_T, CAP_PAD_T + 5.0)   # tab on the cap pads, GB-local z
 # Steering (world, front-left; right side mirrored)
 SERVO_POS = (33.0, 26.0)        # servo case rear-end x, centre y (long axis along x)
 SERVO_Z0 = Z_CH_TOP + 1.0       # case bottom
-BC_PIVOT = (96.0, 34.0)         # bellcrank pivot posts (tie-rod arm along x -> ball moves laterally, like a rack)
+BC_PIVOT = (96.0, 36.0)         # bellcrank pivot posts (tie-rod arm along x -> ball moves laterally, like a rack)
 BC_Z = (45.36, 49.36)            # bellcrank plate z
-TR_ARM = (108.0, 32.30)          # bellcrank tie-rod ball (x, y): on the inner-pivot line -> zero bump steer
-DL_ARM = (86.0, 34.0)           # bellcrank drag-link pivot (x, y): parallelogram
-SV_ARM = (92.0, 49.5)           # left bellcrank servo-link ball (x, y); z = BC_Z[1] + 5.5
-KN_ARM = (-22.0, -26.0, 6.0)    # knuckle steering ball, wheel frame: mid-height, clears both arm/upright joints
+TR_ARM = (111.0, 37.8)           # bellcrank tie-rod ball (x, y): placed with KN_ARM for near-zero bump steer and >= 30 deg
+                                # between tie rod and knuckle arm at full lock (the first layout was 14 deg from toggle)
+DL_ARM = (86.0, 36.0)           # bellcrank drag-link pivot (x, y): parallelogram
+DL_BALL = (86.0, 0.0)           # servo-link ball on the middle of the drag link (insert boss)
+DL_BOSS_T = 6.2                 # drag-link thickness at the ball (takes a 5.7 insert)
+KN_ARM = (-20.0, -20.0, 5.8455)   # knuckle steering ball, wheel frame: mid-height, arm nearly straight back from the kingpin
 TR_DZ = 0.54                    # bellcrank ball sits this much above the knuckle ball (tie rod aims at the instant centre)
 
 # ----------------------------------------------------------------------------------------
@@ -206,9 +223,9 @@ CH_X = (-186.0, 186.0)
 CH_JOINT_X = 0.0
 CH_HALF_W_MID = 70.0       # between the wheels
 CH_HALF_W_AXLE = 20.5      # under the gearboxes, inside the arm hinges
-BATT_X0 = -80.0            # battery rear end (tray clears the motor plate)
+BATT_X0 = -76.0            # battery rear end (tray clears the motor plate by 2.5)
 STRAP_X = (-50.0, 30.0)    # strap centres along x
-ESC_X0, ESC_Y0 = -30.0, 11.5   # bay corner; the 55 mm side runs across the car (y), 45 mm along x
+ESC_X0, ESC_Y0 = -27.0, 11.5   # bay corner; the 55 mm side runs across the car (y), 45 mm along x
 RX_POS = (36.0, 39.0)      # receiver pad corner (x0, y0); receiver long side along x, beside the servo
 JOINT_BOLT_X = 16.0        # splice bolts at +-this from the joint
 
@@ -234,3 +251,14 @@ LOAD_FACTOR = 0.85
 
 def wheel_circ():
     return math.pi * TIRE_OD
+
+
+# ----------------------------------------------------------------------------------------
+# Upper deck (centre spine) and M3 standoffs (DESIGN)
+# ----------------------------------------------------------------------------------------
+STANDOFF_L = 30.0          # M3 female-female hex standoff, 5.5 AF, on the inner gearbox through-bolts
+STANDOFF_AF = 5.5
+DECK_T = 5.0
+DECK_Z0 = Z_AX + CAP_PAD_T + STANDOFF_L      # 71.0 : underside of the spine
+DECK_HALF_W = 17.0         # spine half width
+DECK_WAIST = (55.0, 93.0, 12.0)   # x0, x1, half width: clears the servo-horn rod end

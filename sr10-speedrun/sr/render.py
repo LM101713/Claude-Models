@@ -16,7 +16,7 @@ PRINTED_RGB = {1: (58, 61, 68), 2: (70, 75, 86), 3: (50, 56, 62), 4: (44, 46, 52
 MAT = {  # colour key -> (roughness, metallic)
     "steel": (0.30, 1.0), "alu": (0.35, 0.9), "tyre": (0.85, 0.0), "wheel": (0.30, 0.8), "motor": (0.35, 0.8),
     "battery": (0.5, 0.0), "strap": (0.9, 0.0), "esc": (0.45, 0.0), "servo": (0.45, 0.0), "shock": (0.3, 0.6),
-    "screw": (0.35, 1.0), "tpu": (0.6, 0.0), "pa": (0.62, 0.0),
+    "screw": (0.35, 1.0), "brass": (0.35, 1.0), "tpu": (0.6, 0.0), "pa": (0.62, 0.0),
 }
 S = 0.001          # mm -> m
 
@@ -215,6 +215,15 @@ def render_all(car, corners, outdir, log=print):
     cam = sc.camera
     cam.location = (tgt * S + np.array([0.55, 0.62, 0.56]) / np.linalg.norm([0.55, 0.62, 0.56]) * 0.36).tolist()
     _render(bpy, sc, os.path.join(outdir, "06_steering_lock_bump.png"), log)
+    # the engineering-pass parts: upper deck on its standoffs, motor mount with its deck tab, spur dust cover
+    sc = _reset(bpy)
+    obs = _scene_items(bpy, sc, static, car, ("Tyre", "Wheel", "battery", "strap", "esc", "WING", "Wing"))
+    _ground(bpy, sc)
+    tgt = np.array([K.XR + 60.0, 5.0, 45.0])
+    d = np.array([-0.35, 0.72, 0.60])
+    _camera(bpy, sc, obs, tuple(d), 50.0, False, target=tgt)
+    sc.camera.location = (tgt * S + d / np.linalg.norm(d) * 0.52).tolist()
+    _render(bpy, sc, os.path.join(outdir, "08_upper_deck_motor_mount.png"), log)
     render_plates(car, outdir, log)
 
 

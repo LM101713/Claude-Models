@@ -16,6 +16,7 @@ HW_RGB = {
     "steel": (176, 178, 184), "alu": (60, 110, 200), "tyre": (22, 22, 24), "wheel": (205, 207, 212),
     "motor": (30, 85, 170), "battery": (40, 40, 44), "strap": (20, 20, 20), "esc": (24, 24, 26),
     "servo": (24, 24, 26), "shock": (200, 45, 40), "screw": (34, 34, 36), "air": (90, 200, 255),
+    "brass": (190, 150, 70),
 }
 SPACING = 6.0           # mm between parts on a plate
 
@@ -28,18 +29,112 @@ def tmesh(m, rgb=None):
     return mesh
 
 
+def mat_dir(material):
+    return "TPU-95A" if "TPU" in material else "PAHT-CF"
+
+
 def stl_name(p):
-    return f"M{p.module}_{p.key}.stl"
+    """Path under models/stl: one folder per material."""
+    return os.path.join(mat_dir(p.material), f"M{p.module}_{p.key}.stl")
 
 
 def export_stls(car, outdir):
-    os.makedirs(outdir, exist_ok=True)
     out = []
     for p in car.parts.values():
         path = os.path.join(outdir, stl_name(p))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         tmesh(print_shape(p)).export(path)
         out.append(path)
     return out
+
+
+# ------------------------------------------------------------------ optional aluminium motor plate (DXF + STEP)
+def motor_plate_geometry():
+    """2D definition of the 3 mm plate in its own drawing frame (u = car y, v = car z, mm), from the same
+    constants that cut the printed mount. Returns outline segments and features as true lines / arcs / circles."""
+    from . import m3_drivetrain as M
+    y0, y1 = M.PLATE_Y
+    z0, z1 = M.PLATE_Z
+    fy0 = M.FLANGE_Y0
+    fz1 = M.FLANGE_Z[1]
+    r = 4.0
+    cd0, cd1 = K.SLOT_CD
+    f3 = K.FAST["M3"]["hole"]
+    return dict(
+        # outline, counter-clockwise: foot strip to the left, rounded top corners (the lower corners are square on the chassis)
+        outline=[("line", (fy0, z0), (y1, z0)), ("line", (y1, z0), (y1, z1 - r)), ("arc", (y1 - r, z1 - r), r, 0, 90),
+                 ("line", (y1 - r, z1), (y0 + r, z1)), ("arc", (y0 + r, z1 - r), r, 90, 180), ("line", (y0, z1 - r), (y0, fz1)),
+                 ("line", (y0, fz1), (fy0, fz1)), ("line", (fy0, fz1), (fy0, z0))],
+        slots=[((cd0, 0.0), (cd1, 0.0), K.MOTOR_BOSS_D + 1.0, "motor boss / shaft"),
+               ((cd0, M.MOTOR_SCREW_DZ), (cd1, M.MOTOR_SCREW_DZ), f3, "M3 motor screw slot"),
+               ((cd0, -M.MOTOR_SCREW_DZ), (cd1, -M.MOTOR_SCREW_DZ), f3, "M3 motor screw slot")],
+        circles=[((0.0, 0.0), K.SHOULDER_MR105, "input shaft passage")]
+        + [((y, z), f3, "M3 countersunk 90 deg, motor side") for y, z in M.ALU_SCREWS],
+        thickness=K.ALU_PLATE_T)
+
+
+def export_motor_plate(car, outdir):
+    """DXF (R2010, mm, true arcs), STEP (solid) and a reference STL of the plate; STL of the printed carrier."""
+    import ezdxf
+    from . import m3_drivetrain as M
+    os.makedirs(outdir, exist_ok=True)
+    g = motor_plate_geometry()
+    doc = ezdxf.new("R2010")
+    doc.units = ezdxf.units.MM
+    for name, col in (("OUTLINE", 7), ("SLOTS", 1), ("HOLES", 3), ("NOTES", 5)):
+        doc.layers.add(name, color=col)
+    msp = doc.modelspace()
+    for seg in g["outline"]:
+        if seg[0] == "line":
+            msp.add_line(seg[1], seg[2], dxfattribs={"layer": "OUTLINE"})
+        else:
+            msp.add_arc(seg[1], seg[2], seg[3], seg[4], dxfattribs={"layer": "OUTLINE"})
+    for (a, b, w, _) in g["slots"]:
+        rr = w / 2
+        msp.add_line((a[0], a[1] + rr), (b[0], b[1] + rr), dxfattribs={"layer": "SLOTS"})
+        msp.add_line((a[0], a[1] - rr), (b[0], b[1] - rr), dxfattribs={"layer": "SLOTS"})
+        msp.add_arc(a, rr, 90, 270, dxfattribs={"layer": "SLOTS"})
+        msp.add_arc(b, rr, 270, 90, dxfattribs={"layer": "SLOTS"})
+    for (c, d, _) in g["circles"]:
+        msp.add_circle(c, d / 2, dxfattribs={"layer": "HOLES"})
+    notes = [f"SR10 MOTOR PLATE  6061-T6  T = {g['thickness']:.1f} mm  UNITS mm  1:1",
+             "3x DIA 3.4: COUNTERSINK 90 DEG TO DIA 6.3 ON THE MOTOR SIDE",
+             "SLOTS: 2x 3.4 WIDE (M3), 1x %.1f WIDE (BOSS)  DEBURR ALL EDGES" % (K.MOTOR_BOSS_D + 1.0)]
+    for i, t in enumerate(notes):
+        msp.add_text(t, height=2.5, dxfattribs={"layer": "NOTES"}).set_placement((M.FLANGE_Y0, M.PLATE_Z[0] - 6.0 - 4.0 * i))
+    dxf = os.path.join(outdir, "SR10_motor_plate_3mm.dxf")
+    doc.saveas(dxf)
+    # STEP: the same profile as a solid, built with OpenCascade (build123d)
+    import build123d as bd
+    y0, y1 = M.PLATE_Y
+    z0, z1 = M.PLATE_Z
+    with bd.BuildPart() as part:
+        with bd.BuildSketch():
+            with bd.Locations(((y0 + y1) / 2, (z0 + z1) / 2)):
+                bd.RectangleRounded(y1 - y0, z1 - z0, 4.0)
+            with bd.Locations(((y0 + y1) / 2, (z0 + z0 + 6.0) / 2)):
+                bd.Rectangle(y1 - y0, 6.0)                         # square lower corners
+            with bd.Locations(((M.FLANGE_Y0 + y1) / 2, (M.FLANGE_Z[0] + M.FLANGE_Z[1]) / 2)):
+                bd.Rectangle(y1 - M.FLANGE_Y0, M.FLANGE_Z[1] - M.FLANGE_Z[0])
+            for (a, b, w, _) in g["slots"]:
+                with bd.Locations(((a[0] + b[0]) / 2, a[1])):
+                    bd.SlotOverall(b[0] - a[0] + w, w, mode=bd.Mode.SUBTRACT)
+            for (c, d, _) in g["circles"]:
+                with bd.Locations(c):
+                    bd.Circle(d / 2, mode=bd.Mode.SUBTRACT)
+        bd.extrude(amount=g["thickness"])
+    step = os.path.join(outdir, "SR10_motor_plate_3mm.step")
+    bd.export_step(part.part, step)
+    var = car.data["alu_variant"]
+    stl_plate = os.path.join(outdir, "SR10_motor_plate_3mm_reference.stl")
+    Mr_inv = np.linalg.inv(var["Mr"])
+    flat = G.xf(G.xf(var["plate"], Mr_inv), G.Ry(90))
+    b = flat.bounding_box()
+    tmesh(flat.translate([-b[0], -b[1], -b[2]])).export(stl_plate)
+    stl_mount = os.path.join(outdir, "M3_MOTOR_MOUNT_AL.stl")
+    tmesh(print_shape(var["mount"])).export(stl_mount)
+    return dict(dxf=dxf, step=step, stl_plate=stl_plate, stl_mount=stl_mount, step_volume=float(part.part.volume),
+                model_volume=float(var["plate"].volume()))
 
 
 # ------------------------------------------------------------------ plates

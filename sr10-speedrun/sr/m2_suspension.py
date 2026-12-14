@@ -18,6 +18,8 @@ from .reg import Hole, Inst, Part
 
 F3 = K.FAST["M3"]
 HOLE_R = F3["hole"] / 2
+INS_R = K.INSERT_HOLE / 2
+INS_EYE = K.INSERT_EYE_R
 EYE_R = 5.0                  # every pivot eye / boss radius (3.3 mm wall around a 3.4 hole)
 PIV_CLR = 5.3                # clearance radius kept free around a mating eye
 LUG_IN, LUG_OUT = K.OUT_BOSS + K.LUG_GAP, K.OUT_BOSS + K.LUG_GAP + K.LUG_W     # 6.2 .. 12.2
@@ -35,8 +37,8 @@ def _arm_frame(p_in, p_out):
     return M, L
 
 
-def _hl(M, p, d, L, label):
-    return Hole("M3", tuple(G.P(M, p)), tuple(G.V(M, d)), L, label)
+def _hl(M, p, d, L, label, size="M3"):
+    return Hole(size, tuple(G.P(M, p)), tuple(G.V(M, d)), L, label)
 
 
 # ------------------------------------------------------------------ arms
@@ -52,17 +54,17 @@ def lower_arm(cr):
     branch = G.poly([(4.0, us - 10.0), (lug[0] + 0.5, us - 7.0), (lug[0] + 0.5, La - 5.6), (4.0, La - 5.6)])
     parts = [G.cylx(-blk, blk, 0, 0, EYE_R), G.cylx(-K.OUT_BOSS, K.OUT_BOSS, La, 0, EYE_R),
              G.ext(plan + branch, -EYE_R, 3.0)]
-    prof = G.hull2(G.circ(us, ws, EYE_R), G.rect(us - 8.0, us + 2.0, -EYE_R, 0.0))
+    prof = G.hull2(G.circ(us, ws, INS_EYE), G.rect(us - 8.0, us + 2.0, -EYE_R, 0.0))
     parts.append(G.xf(prof.extrude(lug[1] - lug[0]), G.T(lug[0], 0, 0) @ G._yz_to_xy()))
     m = G.union(parts)
     # keep the shock branch 10.5 mm clear of the outer pivot where the upright lugs swing (|x'| 5.7..12.7)
     clear = G.box(K.OUT_BOSS - 0.3, LUG_OUT + 0.5, La - 10.5, La + 8.0, -EYE_R - 1, EYE_R + 1)
     m = G.diff(m, [clear, G.cylx(-blk - 1, blk + 1, 0, 0, HOLE_R, 32), G.cylx(-K.OUT_BOSS - 1, K.OUT_BOSS + 1, La, 0, HOLE_R, 32),
-                   G.cylx(lug[0] - 1, lug[1] + 1, us, ws, HOLE_R, 32)])
+                   G.cylx(lug[0] - 1, lug[1] + 1, us, ws, INS_R, 32)])
     m = m + G.cylx(-K.OUT_BOSS, K.OUT_BOSS, La, 0, EYE_R) - G.cylx(-K.OUT_BOSS - 1, K.OUT_BOSS + 1, La, 0, HOLE_R, 32)
     holes = [_hl(M, (-blk, 0, 0), (1, 0, 0), 2 * blk, "inner hinge"),
              _hl(M, (-K.OUT_BOSS, La, 0), (1, 0, 0), 2 * K.OUT_BOSS, "outer pivot"),
-             _hl(M, (lug[0], us, ws), (1, 0, 0), K.LUG_W, "shock pin")]
+             _hl(M, (lug[0], us, ws), (1, 0, 0), K.LUG_W, "shock pin insert", "INS")]
     return G.xf(m, M), holes, M, lug
 
 
@@ -93,7 +95,7 @@ def chub(cr):
         ear = G.kp_cyl(I, kp0, kd, min(sg * e0, sg * e1), max(sg * e0, sg * e1), EYE_R)
         zb0, zb1 = sorted((sg * BRIDGE[0], sg * BRIDGE[1]))
         bridge = G.box(-LUG_OUT, LUG_OUT, P[1] - 3.5, P[1] + 3.5, zb0, zb1)
-        prof = G.hull2(G.circ(P[1], P[2], EYE_R), G.rect(P[1] - 3.5, P[1] + 3.5, zb0, zb1))
+        prof = G.hull2(G.circ(P[1], P[2], INS_EYE), G.rect(P[1] - 3.5, P[1] + 3.5, zb0, zb1))
         for xa, xb in ((LUG_IN, LUG_OUT), (-LUG_OUT, -LUG_IN)):
             parts.append(G.xf(prof.extrude(xb - xa), G.T(xa, 0, 0) @ G._yz_to_xy()))
         web = G.hull([ear, G.box(-5.0, 5.0, P[1] + 2.0, P[1] + 3.5, zb0, zb1)])
@@ -104,14 +106,15 @@ def chub(cr):
         s_head = sg * e1
         cuts.append(G.kp_cyl(I, kp0, kd, min(s_head, s_head + sg * 20), max(s_head, s_head + sg * 20), F3["head_d"] / 2 + 0.8, 32))
         cuts.append(G.cylx(-LUG_OUT - 1, LUG_OUT + 1, P[1], P[2], HOLE_R, 32))
+        cuts.append(G.cylx(-LUG_OUT - 1, -LUG_IN + 0.01, P[1], P[2], INS_R, 32))      # heat-set insert in the rear lug
     yp = (Dw[1] - 3.5, Dw[1] + 3.5)
     parts.append(G.box(LUG_IN, LUG_OUT, yp[0], yp[1], -BRIDGE[1], BRIDGE[1]))          # front post
     m = G.diff(G.union(parts), cuts)
     holes = []
     for sg, P in ((1, Dw), (-1, Cw)):
         holes.append(Hole("M3", tuple(kp0 + kd * sg * e0), tuple(kd * sg), e1 - e0, "kingpin"))
-        for xa in (LUG_IN, -LUG_OUT):
-            holes.append(Hole("M3", (xa, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot"))
+        holes.append(Hole("M3", (LUG_IN, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot"))
+        holes.append(Hole("INS", (-LUG_OUT, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot insert"))
     return m, holes
 
 
@@ -135,27 +138,26 @@ def knuckle(cr):
     body, cuts = _hub_body()
     b0, b1 = K.KN_BOSS_S
     parts = [body]
-    nut_s = (7.9, 12.5)
+    ins_s = b1 - K.INSERT_DEPTH                     # heat-set insert pocket in the outer end of each boss
     for sg in (1, -1):
         boss_n = G.kp_cyl(I, kp0, kd, *sorted((sg * b0, sg * 12.6)), 5.5)
-        boss_t = G.kp_cyl(I, kp0, kd, *sorted((sg * 12.5, sg * b1)), 4.8)
+        boss_t = G.kp_cyl(I, kp0, kd, *sorted((sg * 12.5, sg * b1)), INS_EYE)
         zw = sorted((sg * 8.0, sg * KN_HALF_Z))
         web = G.hull([G.kp_cyl(I, kp0, kd, *sorted((sg * b0, sg * KN_HALF_Z)), 4.8), G.box(-4.8, 4.8, -12.5, -11.0, *zw)])
         parts += [boss_n, boss_t, web]
         cuts.append(G.kp_cyl(I, kp0, kd, *sorted((sg * 6.0, sg * (b1 + 1))), HOLE_R, 32))
-        a, b = kp0 + kd * sg * nut_s[0], kp0 + kd * sg * nut_s[1]
-        cuts.append(G.hexprism(b, a, F3["pocket_af"], ref=(1, 0, 0)))     # corner toward +x: matches the modelled nut
+        cuts.append(G.kp_cyl(I, kp0, kd, *sorted((sg * ins_s, sg * (b1 + 0.01))), INS_R, 32))
     # steering arm (ball stud from below the arm, ball 5.5 above its top face)
     kx, ky, kz = K.KN_ARM
-    za = (kz - 5.5 - 5.0, kz - 5.5)
-    arm = G.ext(G.hull2(G.rect(-8.2, -5.5, -12.0, -3.0), G.circ(kx, ky, EYE_R)), *za)
+    za = (kz - 5.5 - K.DL_BOSS_T, kz - 5.5)         # 6.2 thick: takes a 5.7 insert
+    arm = G.ext(G.hull2(G.rect(-8.2, -5.5, -12.0, -3.0), G.circ(kx, ky, INS_EYE)), *za)
     parts.append(arm)
-    cuts.append(G.cylz(za[0] - 1, za[1] + 1, kx, ky, HOLE_R, 32))
+    cuts.append(G.cylz(za[0] - 1, za[1] + 1, kx, ky, INS_R, 32))
     cuts.append(G.cyly(K.KP_Y - 12.0, K.KN_HOUSING[0] - 0.01, 0, 0, K.CVD_JOINT_D / 2 + 0.6))   # CVD cup runs inside the arm
     m = G.diff(G.union(parts), cuts)
-    holes = [Hole("M3", tuple(kp0 + kd * 12.6), tuple(kd), b1 - 12.6, "kingpin (above nut)"),
-             Hole("M3", tuple(kp0 - kd * b1), tuple(kd), b1 - 12.6, "kingpin (above nut)"),
-             Hole("M3", (kx, ky, za[0]), (0, 0, 1), za[1] - za[0], "steering ball stud")]
+    holes = [Hole("INS", tuple(kp0 + kd * ins_s), tuple(kd), K.INSERT_DEPTH, "kingpin insert"),
+             Hole("INS", tuple(kp0 - kd * b1), tuple(kd), K.INSERT_DEPTH, "kingpin insert"),
+             Hole("INS", (kx, ky, za[0]), (0, 0, 1), za[1] - za[0], "steering ball stud insert")]
     return m, holes
 
 
@@ -166,22 +168,23 @@ def carrier(cr):
     Mtoe = G.Rz(-K.TOE_R)
     parts = [G.xf(body, Mtoe)]
     cuts = [G.xf(c, Mtoe) for c in cuts]
-    cheek = G.hull2(G.circ(Cw[1], Cw[2], EYE_R), G.circ(Dw[1], Dw[2], EYE_R), G.rect(-20.0, -11.6, -15.0, 15.0))
+    cheek = G.hull2(G.circ(Cw[1], Cw[2], INS_EYE), G.circ(Dw[1], Dw[2], INS_EYE), G.rect(-20.0, -11.6, -15.0, 15.0))
     wedge = G.poly([(7.7, -11.5), (LUG_OUT + 0.1, -11.5), (LUG_OUT + 0.1, -16.1 - (LUG_OUT - 12.2))])   # 45-deg underside
     for xa, xb in ((7.7, LUG_OUT), (-LUG_OUT, -7.7)):
         ch = G.xf(cheek.extrude(xb - xa), G.T(xa, 0, 0) @ G._yz_to_xy())
         w = G.ext(wedge if xa > 0 else wedge.mirror([1, 0]), -16.0, 16.0)
         parts.append(ch - G.xf(w, np.eye(4)))
     for P in (Cw, Dw):
-        lug = G.circ(P[1], P[2], EYE_R)
+        lug = G.circ(P[1], P[2], INS_EYE)
         for xa, xb in ((LUG_IN, 7.8), (-7.8, -LUG_IN)):
             parts.append(G.xf(lug.extrude(xb - xa), G.T(xa, 0, 0) @ G._yz_to_xy()))
         cuts.append(G.cylx(-LUG_OUT - 1, LUG_OUT + 1, P[1], P[2], HOLE_R, 32))
+        cuts.append(G.cylx(-LUG_OUT - 1, -LUG_IN + 0.01, P[1], P[2], INS_R, 32))
     m = G.diff(G.union(parts), cuts)
     holes = []
     for P in (Cw, Dw):
-        for xa in (LUG_IN, -LUG_OUT):
-            holes.append(Hole("M3", (xa, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot"))
+        holes.append(Hole("M3", (LUG_IN, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot"))
+        holes.append(Hole("INS", (-LUG_OUT, P[1], P[2]), (1, 0, 0), K.LUG_W, "arm pivot insert"))
     return m, holes
 
 
@@ -207,10 +210,13 @@ def tower():
     m = G.union([plate, tab, gus] + bosses)
     cuts = [G.cylz(zt0 - 1, zt1 + 1, cx, cy, HOLE_R, 32) for cx, cy in K.GB_COLS if cx < 0]
     cuts += [G.cylx(x0 - 1, K.SHOCK_X, s * ys, zs, HOLE_R, 32) for s in (1, -1)]
+    cuts += [G.cylx(x0 - 1, x0 + K.INSERT_DEPTH, s * ys, zs, INS_R, 32) for s in (1, -1)]     # inserts from the back face
     cuts += [G.cylx(x0 - 1, x1 + 1, y, z, HOLE_R, 32) for y, z in TOWER_STAY_HOLES]
     m = G.diff(m, cuts)
     holes = [Hole("M3", (cx, cy, zt0), (0, 0, 1), zt1 - zt0, "GB through-bolt") for cx, cy in K.GB_COLS if cx < 0]
-    holes += [Hole("M3", (x0, s * ys, zs), (1, 0, 0), K.SHOCK_X - 3.0 - K.LUG_GAP - x0, "shock top pin") for s in (1, -1)]
+    xb = x0 + K.INSERT_DEPTH
+    holes += [Hole("M3", (xb, s * ys, zs), (1, 0, 0), K.SHOCK_X - 3.0 - K.LUG_GAP - xb, "shock top pin") for s in (1, -1)]
+    holes += [Hole("INS", (x0, s * ys, zs), (1, 0, 0), K.INSERT_DEPTH, "shock top insert") for s in (1, -1)]
     holes += [Hole("M3", (x0, y, z), (1, 0, 0), x1 - x0, "wing stay") for y, z in TOWER_STAY_HOLES]
     return m, holes, zs
 
@@ -219,30 +225,41 @@ def tower():
 def bellcrank(g, side):
     s = 1 if side == "L" else -1
     z0, z1 = K.BC_Z
-    pts = [(K.BC_PIVOT[0], s * K.BC_PIVOT[1], 5.5), (g["tr_" + side][0], g["tr_" + side][1], EYE_R),
-           (K.DL_ARM[0], s * K.DL_ARM[1], EYE_R)]
-    if side == "L":
-        pts.append((g["sv_L"][0], g["sv_L"][1], EYE_R))
-    m = G.ext(G.hull2(*[G.circ(x, y, r) for x, y, r in pts]), z0, z1)
-    m = G.diff(m, [G.cylz(z0 - 1, z1 + 1, x, y, HOLE_R, 32) for x, y, _ in pts])
-    holes = [Hole("M3", (x, y, z0), (0, 0, 1), z1 - z0, "bellcrank") for x, y, _ in pts]
+    zb = z0 + K.DL_BOSS_T                                   # local boss: the tie-rod ball stud screws into an insert
+    tr = g["tr_" + side]
+    pts = [(K.BC_PIVOT[0], s * K.BC_PIVOT[1], 5.5), (tr[0], tr[1], INS_EYE), (K.DL_ARM[0], s * K.DL_ARM[1], EYE_R)]
+    m = G.ext(G.hull2(*[G.circ(x, y, r) for x, y, r in pts]), z0, z1) + G.cylz(z1 - 0.01, zb, tr[0], tr[1], INS_EYE)
+    cuts = [G.cylz(z0 - 1, zb + 1, x, y, HOLE_R, 32) for x, y, _ in (pts[0], pts[2])]
+    cuts.append(G.cylz(z0 - 1, zb + 1, tr[0], tr[1], INS_R, 32))
+    m = G.diff(m, cuts)
+    holes = [Hole("M3", (x, y, z0), (0, 0, 1), z1 - z0, "bellcrank") for x, y, _ in (pts[0], pts[2])]
+    holes.append(Hole("INS", (tr[0], tr[1], z0), (0, 0, 1), zb - z0, "tie-rod ball stud insert"))
     return m, holes
 
 
 DL_Z = (K.BC_Z[1] + 0.2, K.BC_Z[1] + 4.2)
+DL_R = HOLE_R + K.WALL_MIN + 0.05   # 4.75: the wall rule with tessellation margin; the bar still clears the pivot nuts at full lock
 
 
 def drag_link():
     x, y = K.DL_ARM
-    m = G.ext(G.stadium((x, y), (x, -y), EYE_R), *DL_Z)
-    m = G.diff(m, [G.cylz(DL_Z[0] - 1, DL_Z[1] + 1, x, sy, HOLE_R, 32) for sy in (y, -y)])
+    bx, by = K.DL_BALL
+    zb = DL_Z[0] + K.DL_BOSS_T
+    m = G.ext(G.stadium((x, y), (x, -y), DL_R), *DL_Z) + G.cylz(DL_Z[0], zb, bx, by, INS_EYE)
+    cuts = [G.cylz(DL_Z[0] - 1, DL_Z[1] + 1, x, sy, HOLE_R, 32) for sy in (y, -y)]
+    cuts.append(G.cylz(DL_Z[0] - 1, zb + 1, bx, by, INS_R, 32))
+    m = G.diff(m, cuts)
     holes = [Hole("M3", (x, sy, DL_Z[0]), (0, 0, 1), DL_Z[1] - DL_Z[0], "drag link") for sy in (y, -y)]
+    holes.append(Hole("INS", (bx, by, DL_Z[0]), (0, 0, 1), zb - DL_Z[0], "servo-link ball stud insert"))
     return m, holes
 
 
 # ------------------------------------------------------------------ registration
 def _xh(hs, M):
     return [Hole(h.size, tuple(G.P(M, h.p)), tuple(G.V(M, h.d)), h.L, h.label) for h in hs]
+
+
+THREADLOCK = "Screws into heat-set inserts: a drop of medium (blue) threadlocker on assembly."
 
 
 def build(car, corners):
@@ -301,10 +318,10 @@ def build(car, corners):
     g = steer_geometry(corners)
     for side in "LR":
         bc, bc_h = bellcrank(g, side)
-        car.add_part(Part("BC_" + side, f"Steering bellcrank, {'left (with servo arm)' if side == 'L' else 'right'}", 2,
+        car.add_part(Part("BC_" + side, f"Steering bellcrank, {'left' if side == 'L' else 'right'}", 2,
                           "PAHT-CF", bc, bc_h, I, "Bottom face down", [Inst("BC_" + side, I, "BC_" + side)]))
     dl, dl_h = drag_link()
-    car.add_part(Part("DRAG_LINK", "Steering drag link (parallelogram)", 2, "PAHT-CF", dl, dl_h, I, "Bottom face down",
+    car.add_part(Part("DRAG_LINK", "Steering drag link (parallelogram, servo-link ball in the middle)", 2, "PAHT-CF", dl, dl_h, I, "Bottom face down",
                       [Inst("DRAG_LINK", I, "DL")]))
     fasteners(car, corners, g, zs)
 
@@ -321,32 +338,34 @@ def fasteners(car, corners, g, zs):
                                  ("Upper arm hinge", K.Y_UI, cr.B[2] - K.Z_AX, K.UA_BLOCK)):
             sy = (1 if c[1] == "L" else -1) * (-1 if cr.front else 1)     # front GB frame is Rz180: local y = -world y
             xo = half + K.LUG_GAP + K.LUG_W
-            p = G.P(M, (xo, sy * y, z))
-            car.add_fast(f"{name} {c}", "M3", p, G.V(M, (-1, 0, 0)), 2 * xo, "CHASSIS", f"GB lugs + {name.split()[0].lower()} arm")
+            dr = -1.0 if name.startswith("Upper") else 1.0      # upper pins go in from outboard (bellcranks swing inboard)
+            p = G.P(M, (dr * xo, sy * y, z))
+            car.add_fast(f"{name} {c}", "M3", p, G.V(M, (-dr, 0, 0)), 2 * xo, "CHASSIS",
+                         f"GB lugs + {name.split()[0].lower()} arm (insert in the far lug)", nut="insert")
         # outer pivots through the upright lugs (head on the +x wheel-frame side)
         Mw = S @ cr.Mw_left
         Mi = np.linalg.inv(cr.Mw_left)
         Cw, Dw = G.P(Mi, G.P(S, cr.C)), G.P(Mi, G.P(S, cr.D))        # left-hand design coordinates
         for nm, P in (("lower", Cw), ("upper", Dw)):
             p = G.P(Mw, (LUG_OUT, P[1], P[2]))
-            car.add_fast(f"Outer {nm} pivot {c}", "M3", p, G.V(Mw, (-1, 0, 0)), 2 * LUG_OUT, "UP_" + c, f"upright + {nm} arm")
+            car.add_fast(f"Outer {nm} pivot {c}", "M3", p, G.V(Mw, (-1, 0, 0)), 2 * LUG_OUT, "UP_" + c,
+                         f"upright + {nm} arm (insert in the far lug)", nut="insert")
         # shock pins
         sy = (1 if c[1] == "L" else -1) * (-1 if cr.front else 1)
         xl = K.SHOCK_X
         p_top = G.P(M, (xl + 3.0, sy * K.SHOCK_UP_Y, zs))
         car.add_fast(f"Shock top pin {c}", "M3", p_top, G.V(M, (-1, 0, 0)), (xl + 3.0) - K.TOWER_X[0], "CHASSIS",
-                     "shock eye + tower")
+                     "shock eye + tower (insert)", nut="insert")
         p_lo = G.P(M, (xl - 3.0, sy * K.SHOCK_LO[0], K.SHOCK_LO[1] - K.Z_AX))
         car.add_fast(f"Shock bottom pin {c}", "M3", p_lo, G.V(M, (1, 0, 0)), 6.0 + K.LUG_GAP + K.LUG_W, "LA_" + c,
-                     "shock eye + lower arm lug")
+                     "shock eye + lower arm lug (insert)", nut="insert")
         # kingpins (front): head on the C-hub ear, captive nylock in the knuckle boss
         if cr.front:
             kp0 = np.array([0.0, K.KP_Y, 0.0])
             for sg in (1, -1):
                 head = G.P(Mw, kp0 + kd_wf * sg * K.CH_EAR_S[1])
                 car.add_fast(f"Kingpin {'upper' if sg > 0 else 'lower'} {c}", "M3", head, G.V(Mw, -kd_wf * sg),
-                             K.CH_EAR_S[1] - 12.5, "KN_" + c, "C-hub ear + knuckle (captive nylock)", nut="captive",
-                             nut_ref=G.V(Mw, (1, 0, 0)))
+                             K.CH_EAR_S[1] - K.KN_BOSS_S[1] + K.INSERT_L, "KN_" + c, "C-hub ear + knuckle (insert)", nut="insert")
     # steering pivots
     zh = K.RIDE + F3["cb_h"]
     for side, s in (("L", 1), ("R", -1)):

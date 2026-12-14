@@ -60,12 +60,24 @@ def rod_link(a, b, r_end=5.0, r_rod=2.5):
     return G.union([G.sphere(a, r_end, 32), G.sphere(b, r_end, 32), G.cyl(a, b, r_rod, 24)])
 
 
+STUD_THREAD = 6.0          # M3 x 6 ball stud, screwed into a heat-set insert or a tapped horn
+
+
+def insert(p, n):
+    """Brass heat-set insert, flush at p, body along n. Drawn at the pocket bore (the knurls melt into
+    the wall), so it never overlaps the printed part; the screw runs inside its 3.0 bore."""
+    p, n = np.asarray(p, float), np.asarray(n, float) / np.linalg.norm(n)
+    return G.cyl(p, p + n * K.INSERT_L, K.INSERT_HOLE / 2 - 0.02, 24) - G.cyl(p - n, p + n * (K.INSERT_L + 1), 1.5, 16)
+
+
 def ball_stud(c, n, t, nut=True):
-    """M3 ball stud: 6.8 ball at c, collar/neck toward the mounting face 5.5 below along -n,
-    thread through a part of thickness t, nylock on the far side."""
+    """M3 ball stud: 6.8 ball at c, collar/neck toward the mounting face 5.5 below along -n.
+    nut=True: thread through a part of thickness t with a nylock on the far side.
+    nut=False: M3 x 6 thread into a heat-set insert / tapped hole (no nut)."""
     c, n = np.asarray(c, float), np.asarray(n, float) / np.linalg.norm(n)
     s0 = c - n * 5.5                        # mounting face
-    parts = [G.sphere(c, 3.4, 32), G.cyl(s0, c, 3.2, 24), G.cyl(s0 - n * (t + 4.0 + 1.5), s0, 1.45, 16)]
+    L = (t + 4.0 + 1.5) if nut else STUD_THREAD
+    parts = [G.sphere(c, 3.4, 32), G.cyl(s0, c, 3.2, 24), G.cyl(s0 - n * L, s0, 1.45, 16)]
     if nut:
         n0 = s0 - n * t
         parts.append(G.hexprism(n0 - n * F3["nut_h"], n0, F3["nut_af"]) - G.cyl(n0 - n * 5, n0 + n, 1.4, 16))
@@ -102,29 +114,36 @@ def gb_hw(front, pinion=STATIC_PINION):
     cup = K.CUP_X_F if front else K.CUP_X_R
     add(f"Bevel pinion 15T {tag}", G.cylx(*K.BEVEL_PINION_X, 0, 0, K.BEVEL_PINION_OD / 2), "pinion15", "steel")
     add(f"Input shaft {tag}", G.cylx(10.0, cup[1], 0, 0, K.AXLE_D / 2), "inshaft", "steel")
-    seats = [K.BRG1_X] + ([K.BRG2_X_F] if front else [(K.MOTOR_PLATE_X0 + 1.5, K.MOTOR_PLATE_X0 + 5.5)])
+    seats = [K.BRG1_X] + ([K.BRG2_X_F] if front else [K.BRG2_X_R])
     for i, (x0, x1) in enumerate(seats):
         add(f"MR105 input {tag}{i}", ring_x(x0, x1, 2.5, 5.0), "MR105")
     add(f"Input cup {tag}", G.cylx(cup[0], cup[1], 0, 0, K.CUP_D / 2), "cup", "steel", k=kit + "|cs")
+    for cx, cy in K.GB_COLS:                 # upper-deck standoffs on the inner through-bolts
+        if cx > 0:
+            so = G.hexprism((cx, cy, K.CAP_PAD_T), (cx, cy, K.CAP_PAD_T + K.STANDOFF_L), K.STANDOFF_AF) \
+                - G.cylz(K.CAP_PAD_T - 1, K.CAP_PAD_T + K.STANDOFF_L + 1, cx, cy, 1.5, 16)
+            add(f"Deck standoff M3x30 {tag}{'+' if cy > 0 else '-'}", so, "standoff", "alu", k="deck")
     if not front:
         n, m, cd = PINION_CONFIGS[pinion]
         add("Spur 54T 32P + adapter hub", G.union([G.cylx(K.SPUR_X - K.SPUR_FACE / 2, K.SPUR_X + K.SPUR_FACE / 2, 0, 0, K.SPUR_OD / 2),
                                                  G.cylx(K.SPUR_HUB[0], K.SPUR_HUB[1], 0, 0, K.SPUR_HUB[2] / 2)]),
             "spur", "steel")
         xf_ = K.MOTOR_PLATE_X0 + K.MOTOR_PLATE_T            # motor face
-        px1 = K.MOTOR_PLATE_X0 - 0.5
+        bx1 = K.MOTOR_PLATE_X0 - 0.5                        # set-screw boss faces the motor
+        px1 = bx1 - K.PINION_BOSS[0]                        # teeth: in line with the spur
         motor = G.union([G.cylx(xf_, xf_ + K.MOTOR_L, cd, 0, K.MOTOR_D / 2),
                          G.cylx(xf_ - 1.5, xf_ + 0.01, cd, 0, K.MOTOR_BOSS_D / 2),
-                         G.cylx(px1 - K.PINION_FACE - 0.5, xf_, cd, 0, K.MOTOR_SHAFT_D / 2, 24)])
+                         G.cylx(xf_ - K.MOTOR_SHAFT_L, xf_, cd, 0, K.MOTOR_SHAFT_D / 2, 24)])
         add("3650 motor", motor, "motor", "motor")
-        add(f"Pinion {n}T", G.cylx(px1 - K.PINION_FACE, px1, cd, 0, module_od(n, m) / 2), f"pinion{n}", "steel")
+        add(f"Pinion {n}T", G.union([G.cylx(px1 - K.PINION_FACE, px1, cd, 0, module_od(n, m) / 2),
+                                     G.cylx(px1 - 0.01, bx1, cd, 0, K.PINION_BOSS[1] / 2)]), f"pinion{n}", "steel")
     return out
 
 
 def motor_screws(car, pinion=STATIC_PINION):
     n, m, cd = PINION_CONFIGS[pinion]
     M = gb_to_world(False)
-    x_head = K.MOTOR_PLATE_X0 + F3["cb_h"]
+    x_head = K.MOTOR_PLATE_X0                    # heads sit proud beside the pinion boss (no counterbore)
     fs = []
     for s in (1, -1):
         p = G.P(M, (x_head, cd, s * K.MOTOR_HOLE_PCD / 2))
@@ -189,14 +208,19 @@ def build(car, corners, pinion=STATIC_PINION):
     for side, s in (("L", 1), ("R", -1)):
         cr = corners["F" + side]
         n_kn = G.V(cr.Mw, (0, 0, 1))
-        car.hw.append(Hw(f"Ball stud knuckle F{side}", ball_stud(cr.kn_ball, n_kn, 5.0), "KN_F" + side, "tr" + side, "ballstud"))
-        car.hw.append(Hw(f"Ball stud bellcrank tie rod {side}", ball_stud(g["tr_" + side], (0, 0, -1), K.BC_Z[1] - (g["tr_" + side][2] + 5.5)),
+        car.hw.append(Hw(f"Ball stud knuckle F{side}", ball_stud(cr.kn_ball, n_kn, 0, nut=False), "KN_F" + side, "tr" + side, "ballstud"))
+        car.hw.append(Hw(f"Insert knuckle arm F{side}", insert(cr.kn_ball - n_kn * (5.5 + K.DL_BOSS_T), n_kn), "KN_F" + side,
+                         "tr" + side, "insert", "brass"))
+        car.hw.append(Hw(f"Ball stud bellcrank tie rod {side}", ball_stud(g["tr_" + side], (0, 0, -1), 0, nut=False),
                          "BC_" + side, "tr" + side, "ballstud"))
+        car.hw.append(Hw(f"Insert bellcrank {side}", insert(g["tr_" + side] + np.array([0, 0, 5.5 + K.DL_BOSS_T]), (0, 0, -1)),
+                         "BC_" + side, "tr" + side, "insert", "brass"))
         car.two.append(TwoPoint(f"Tie rod F{side}", "BC_" + side, g["tr_" + side], "KN_F" + side, cr.kn_ball, rod_link,
                                 "tr" + side, "tierod", "alu"))
-    car.hw.append(Hw("Ball stud bellcrank servo link", ball_stud(g["sv_L"], (0, 0, 1), K.BC_Z[1] - K.BC_Z[0]), "BC_L", "sv", "ballstud"))
-    car.hw.append(Hw("Ball stud servo horn", ball_stud(g["horn_ball"], (0, 0, 1), K.HORN_T), "HORN", "sv|servo", "ballstud"))
-    car.two.append(TwoPoint("Servo link", "HORN", g["horn_ball"], "BC_L", g["sv_L"], rod_link, "sv", "servolink", "alu"))
+    car.hw.append(Hw("Ball stud drag link (servo link)", ball_stud(g["sv_L"], (0, 0, 1), 0, nut=False), "DL", "sv", "ballstud"))
+    car.hw.append(Hw("Insert drag link", insert(g["sv_L"] - np.array([0, 0, 5.5 + K.DL_BOSS_T]), (0, 0, 1)), "DL", "sv", "insert", "brass"))
+    car.hw.append(Hw("Ball stud servo horn", ball_stud(g["horn_ball"], (0, 0, 1), 0, nut=False), "HORN", "sv|servo", "ballstud"))
+    car.two.append(TwoPoint("Servo link", "HORN", g["horn_ball"], "DL", g["sv_L"], rod_link, "sv", "servolink", "alu"))
     # ---------------- servo, horn
     sx0, sy = K.SERVO_POS
     L, W, H = K.SERVO

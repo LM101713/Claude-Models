@@ -44,8 +44,8 @@ def poses():
     s = K.STEER_MAX
     return [
         Pose("static", note="ride height, wheels straight, 24T pinion"),
-        Pose("bump +5 (all)", {c: b for c in kin.CORNERS}),
-        Pose("droop -5 (all)", {c: d for c in kin.CORNERS}),
+        Pose("bump +%g (all)" % b, {c: b for c in kin.CORNERS}),
+        Pose("droop %g (all)" % d, {c: d for c in kin.CORNERS}),
         Pose("full lock left", steer=s),
         Pose("full lock right", steer=-s),
         Pose("lock left + bump", {c: b for c in kin.CORNERS}, s),

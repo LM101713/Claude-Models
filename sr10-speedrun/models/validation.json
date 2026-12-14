@@ -1,375 +1,719 @@
 {
- "generated": "2026-12-14 08:45 UTC",
+ "generated": "2026-12-14 16:12 UTC",
  "quick": false,
  "counts": {
-  "designs": 27,
-  "printed": 34,
-  "hw": 62,
+  "designs": 29,
+  "printed": 36,
+  "hw": 71,
   "links": 11,
-  "fasteners": 69,
-  "items": 176
+  "fasteners": 74,
+  "items": 192
  },
  "collisions": [
   {
    "pose": "static",
    "note": "ride height, wheels straight, 24T pinion",
-   "tested": 418,
-   "items": 176,
+   "tested": 449,
+   "items": 192,
    "hits": [],
    "delta_FL": -1.570173146442599e-14,
    "delta_FR": -3.140346279650308e-15,
-   "servo": 4.330968116529291e-15,
-   "seconds": 0.5
+   "servo": 6.441629729177607e-15,
+   "seconds": 0.8
   },
   {
-   "pose": "bump +5 (all)",
+   "pose": "bump +6 (all)",
    "note": "",
-   "tested": 222,
-   "items": 176,
+   "tested": 233,
+   "items": 192,
    "hits": [],
-   "delta_FL": 0.0012284259164439147,
-   "delta_FR": -0.001228425916437631,
-   "servo": 4.330968116529291e-15,
-   "seconds": 0.2
+   "delta_FL": 0.029889950616225104,
+   "delta_FR": -0.029889950616225104,
+   "servo": 6.441629729177607e-15,
+   "seconds": 0.4
   },
   {
-   "pose": "droop -5 (all)",
+   "pose": "droop -6 (all)",
    "note": "",
-   "tested": 231,
-   "items": 176,
+   "tested": 233,
+   "items": 192,
    "hits": [],
-   "delta_FL": -0.0015691169770608079,
-   "delta_FR": 0.001569116977079647,
-   "servo": 4.330968116529291e-15,
-   "seconds": 0.3
+   "delta_FL": -0.026713360517548433,
+   "delta_FR": 0.026713360517548433,
+   "servo": 6.441629729177607e-15,
+   "seconds": 0.4
   },
   {
    "pose": "full lock left",
    "note": "",
-   "tested": 240,
-   "items": 176,
+   "tested": 273,
+   "items": 192,
    "hits": [],
-   "delta_FL": 20.00000000000007,
-   "delta_FR": 15.934559637744904,
-   "servo": -24.027345375436447,
-   "seconds": 0.7
+   "delta_FL": 29.999999999999936,
+   "delta_FR": 23.632701288196643,
+   "servo": 17.816249901167666,
+   "seconds": 1.1
   },
   {
    "pose": "full lock right",
    "note": "",
-   "tested": 238,
-   "items": 176,
+   "tested": 273,
+   "items": 192,
    "hits": [],
-   "delta_FL": -15.934559637744904,
-   "delta_FR": -20.00000000000007,
-   "servo": 20.53600513019387,
-   "seconds": 0.7
+   "delta_FL": -23.632701288196643,
+   "delta_FR": -29.999999999999936,
+   "servo": -25.43703418100369,
+   "seconds": 1.0
   },
   {
    "pose": "lock left + bump",
    "note": "",
-   "tested": 235,
-   "items": 176,
+   "tested": 269,
+   "items": 192,
    "hits": [],
-   "delta_FL": 19.99999999999998,
-   "delta_FR": 15.815601831493947,
-   "servo": -23.927538195345385,
-   "seconds": 2.5
+   "delta_FL": 30.000000000000092,
+   "delta_FR": 23.3520229830202,
+   "servo": 17.820053025444125,
+   "seconds": 3.3
   },
   {
    "pose": "lock left + droop",
    "note": "",
-   "tested": 244,
-   "items": 176,
+   "tested": 279,
+   "items": 192,
    "hits": [],
-   "delta_FL": 20.0,
-   "delta_FR": 15.959582753097042,
-   "servo": -24.065056720957166,
-   "seconds": 2.7
+   "delta_FL": 30.0,
+   "delta_FR": 23.81074001324467,
+   "servo": 17.84307477728047,
+   "seconds": 3.6
   },
   {
    "pose": "lock right + bump",
    "note": "",
-   "tested": 233,
-   "items": 176,
+   "tested": 269,
+   "items": 192,
    "hits": [],
-   "delta_FL": -15.815601831493947,
-   "delta_FR": -19.999999999999964,
-   "servo": 20.46629647336431,
-   "seconds": 2.5
+   "delta_FL": -23.3520229830202,
+   "delta_FR": -30.000000000000092,
+   "servo": -25.446903162926112,
+   "seconds": 3.3
   },
   {
    "pose": "lock right + droop",
    "note": "",
-   "tested": 244,
-   "items": 176,
+   "tested": 279,
+   "items": 192,
    "hits": [],
-   "delta_FL": -15.95958275309706,
-   "delta_FR": -20.00000000000002,
-   "servo": 20.562304428596534,
-   "seconds": 2.5
+   "delta_FL": -23.81074001324464,
+   "delta_FR": -29.999999999999993,
+   "servo": -25.506777403797393,
+   "seconds": 3.5
   },
   {
    "pose": "roll right, lock left",
    "note": "left wheels droop, right wheels bump",
-   "tested": 239,
-   "items": 176,
+   "tested": 275,
+   "items": 192,
    "hits": [],
-   "delta_FL": 20.0,
-   "delta_FR": 15.896893444404885,
-   "servo": -24.065056720957166,
-   "seconds": 2.5
+   "delta_FL": 30.0,
+   "delta_FR": 23.3843135049489,
+   "servo": 17.84307477728047,
+   "seconds": 3.2
   },
   {
    "pose": "roll left, lock right",
    "note": "",
-   "tested": 238,
-   "items": 176,
+   "tested": 275,
+   "items": 192,
    "hits": [],
-   "delta_FL": -15.896893444404903,
-   "delta_FR": -20.00000000000002,
-   "servo": 20.562304428596534,
-   "seconds": 2.5
+   "delta_FL": -23.384313504948885,
+   "delta_FR": -29.999999999999993,
+   "servo": -25.506777403797393,
+   "seconds": 3.3
   },
   {
    "pose": "pinion 16T (slot min)",
    "note": "",
    "tested": 9,
-   "items": 176,
+   "items": 192,
    "hits": [],
    "delta_FL": -1.570173146442599e-14,
    "delta_FR": -3.140346279650308e-15,
-   "servo": 4.330968116529291e-15,
-   "seconds": 0.1
+   "servo": 6.441629729177607e-15,
+   "seconds": 0.2
   },
   {
    "pose": "pinion 28T (slot max)",
    "note": "",
    "tested": 10,
-   "items": 176,
+   "items": 192,
    "hits": [],
    "delta_FL": -1.570173146442599e-14,
    "delta_FR": -3.140346279650308e-15,
-   "servo": 4.330968116529291e-15,
-   "seconds": 0.1
+   "servo": 6.441629729177607e-15,
+   "seconds": 0.2
   }
  ],
  "sweep": [
   {
-   "steer": 5.0,
-   "travel": -5.0,
-   "tested": 115,
-   "hits": [],
-   "servo": -6.761341498539474,
-   "delta_FL": 5.000000000000032,
-   "delta_FR": 4.812226819076006
-  },
-  {
-   "steer": -5.0,
-   "travel": -5.0,
-   "tested": 115,
-   "hits": [],
-   "servo": 6.4861856713425485,
-   "delta_FL": -4.812226819075997,
-   "delta_FR": -5.000000000000016
-  },
-  {
    "steer": 10.0,
-   "travel": -5.0,
-   "tested": 114,
+   "travel": -6.0,
+   "tested": 126,
    "hits": [],
-   "servo": -13.261583473278368,
-   "delta_FL": 9.999999999999993,
-   "delta_FR": 9.183604820399463
+   "servo": 7.587714293377374,
+   "phi": -12.831219632723215,
+   "reached": 9.999999999999996,
+   "gain": 1.4411926856556996,
+   "t_in": 72.9789784649488,
+   "t_out": 93.23908192609217,
+   "delta_FL": 9.999999999999996,
+   "delta_FR": 9.67256696779964
   },
   {
    "steer": -10.0,
-   "travel": -5.0,
-   "tested": 114,
+   "travel": -6.0,
+   "tested": 126,
    "hits": [],
-   "servo": 12.21485049351033,
-   "delta_FL": -9.183604820399456,
-   "delta_FR": -9.999999999999964
-  },
-  {
-   "steer": 15.0,
-   "travel": -5.0,
-   "tested": 118,
-   "hits": [],
-   "servo": -19.151665763388138,
-   "delta_FL": 14.999999999999986,
-   "delta_FR": 12.95850256118176
-  },
-  {
-   "steer": -15.0,
-   "travel": -5.0,
-   "tested": 117,
-   "hits": [],
-   "servo": 16.960606478899095,
-   "delta_FL": -12.958502561181753,
-   "delta_FR": -14.999999999999996
+   "servo": -8.402230816811201,
+   "phi": 12.831219632723215,
+   "reached": -9.999999999999982,
+   "gain": 1.1646025846140289,
+   "t_in": 72.97897846494877,
+   "t_out": 93.23908192609227,
+   "delta_FL": -9.672566967799625,
+   "delta_FR": -9.999999999999982
   },
   {
    "steer": 20.0,
-   "travel": -5.0,
-   "tested": 118,
+   "travel": -6.0,
+   "tested": 134,
    "hits": [],
-   "servo": -24.065056720957166,
-   "delta_FL": 20.0,
-   "delta_FR": 15.959582753097042
+   "servo": 13.705508223201093,
+   "phi": -24.852686521654476,
+   "reached": 20.00000000000002,
+   "gain": 1.9260251028206505,
+   "t_in": 57.913441167958126,
+   "t_out": 97.49738384370914,
+   "delta_FL": 20.00000000000002,
+   "delta_FR": 17.96197202347286
   },
   {
    "steer": -20.0,
-   "travel": -5.0,
-   "tested": 118,
+   "travel": -6.0,
+   "tested": 133,
    "hits": [],
-   "servo": 20.562304428596534,
-   "delta_FL": -15.95958275309706,
+   "servo": -17.074982484053365,
+   "phi": 24.852686521654476,
+   "reached": -20.00000000000002,
+   "gain": 1.153079477673679,
+   "t_in": 57.91344116795814,
+   "t_out": 97.49738384370916,
+   "delta_FL": -17.96197202347284,
    "delta_FR": -20.00000000000002
   },
   {
-   "steer": 5.0,
-   "travel": 0.0,
-   "tested": 112,
+   "steer": 25.0,
+   "travel": -6.0,
+   "tested": 145,
    "hits": [],
-   "servo": -6.74272064674938,
-   "delta_FL": 4.9999999999999645,
-   "delta_FR": 4.805336045807996
+   "servo": 16.040636618101694,
+   "phi": -30.256268868261174,
+   "reached": 25.000000000000007,
+   "gain": 2.4168215406522466,
+   "t_in": 49.42773490158447,
+   "t_out": 98.24844180825913,
+   "delta_FL": 25.000000000000007,
+   "delta_FR": 21.2429700456806
   },
   {
-   "steer": -5.0,
-   "travel": 0.0,
-   "tested": 112,
+   "steer": -25.0,
+   "travel": -6.0,
+   "tested": 145,
    "hits": [],
-   "servo": 6.469062755424655,
-   "delta_FL": -4.805336045807996,
-   "delta_FR": -4.9999999999999645
+   "servo": -21.370040722649904,
+   "phi": 30.256268868261138,
+   "reached": -24.99999999999993,
+   "gain": 1.1803138938054851,
+   "t_in": 49.42773490158447,
+   "t_out": 98.24844180825919,
+   "delta_FL": -21.242970045680536,
+   "delta_FR": -24.99999999999993
+  },
+  {
+   "steer": 30.0,
+   "travel": -6.0,
+   "tested": 153,
+   "hits": [],
+   "servo": 17.84307477728047,
+   "phi": -35.0205158455432,
+   "reached": 30.0,
+   "gain": 3.2480853740498334,
+   "t_in": 40.48516144822082,
+   "t_out": 98.296943563578,
+   "delta_FL": 30.0,
+   "delta_FR": 23.81074001324467
+  },
+  {
+   "steer": -30.0,
+   "travel": -6.0,
+   "tested": 153,
+   "hits": [],
+   "servo": -25.506777403797393,
+   "phi": 35.02051584554319,
+   "reached": -29.999999999999993,
+   "gain": 1.2463168665194952,
+   "t_in": 40.48516144822089,
+   "t_out": 98.29694356357805,
+   "delta_FL": -23.81074001324464,
+   "delta_FR": -29.999999999999993
+  },
+  {
+   "steer": 10.0,
+   "travel": -3.0,
+   "tested": 126,
+   "hits": [],
+   "servo": 7.5695511211803375,
+   "phi": -12.79842616567436,
+   "reached": 9.999999999999964,
+   "gain": 1.4420596457845307,
+   "t_in": 72.44696908448465,
+   "t_out": 92.63079483646308,
+   "delta_FL": 9.999999999999964,
+   "delta_FR": 9.608372596879171
+  },
+  {
+   "steer": -10.0,
+   "travel": -3.0,
+   "tested": 126,
+   "hits": [],
+   "servo": -8.379761594870079,
+   "phi": 12.79842616567436,
+   "reached": -9.999999999999964,
+   "gain": 1.1660419096333234,
+   "t_in": 72.44696908448465,
+   "t_out": 92.63079483646308,
+   "delta_FL": -9.608372596879171,
+   "delta_FR": -9.999999999999964
+  },
+  {
+   "steer": 20.0,
+   "travel": -3.0,
+   "tested": 134,
+   "hits": [],
+   "servo": 13.683643031546268,
+   "phi": -24.805025762183256,
+   "reached": 19.99999999999998,
+   "gain": 1.9262212783588546,
+   "t_in": 57.53199393533597,
+   "t_out": 96.99026158731259,
+   "delta_FL": 19.99999999999998,
+   "delta_FR": 17.86766257466899
+  },
+  {
+   "steer": -20.0,
+   "travel": -3.0,
+   "tested": 133,
+   "hits": [],
+   "servo": -17.038490751767682,
+   "phi": 24.805025762183256,
+   "reached": -19.99999999999998,
+   "gain": 1.1549839219605753,
+   "t_in": 57.53199393533597,
+   "t_out": 96.99026158731259,
+   "delta_FL": -17.86766257466899,
+   "delta_FR": -19.99999999999998
+  },
+  {
+   "steer": 25.0,
+   "travel": -3.0,
+   "tested": 143,
+   "hits": [],
+   "servo": 16.019979298856356,
+   "phi": -30.205242391978466,
+   "reached": 25.00000000000002,
+   "gain": 2.4135994923346753,
+   "t_in": 49.14983395698228,
+   "t_out": 97.81426706782273,
+   "delta_FL": 25.00000000000002,
+   "delta_FR": 21.142408892757416
+  },
+  {
+   "steer": -25.0,
+   "travel": -3.0,
+   "tested": 143,
+   "hits": [],
+   "servo": -21.32779338279297,
+   "phi": 30.205242391978466,
+   "reached": -25.00000000000002,
+   "gain": 1.181363673001787,
+   "t_in": 49.14983395698228,
+   "t_out": 97.81426706782273,
+   "delta_FL": -21.142408892757416,
+   "delta_FR": -25.00000000000002
+  },
+  {
+   "steer": 30.0,
+   "travel": -3.0,
+   "tested": 151,
+   "hits": [],
+   "servo": 17.82664519246437,
+   "phi": -34.973773191196585,
+   "reached": 30.000000000000064,
+   "gain": 3.236364862881371,
+   "t_in": 40.32346496500911,
+   "t_out": 97.93999512204421,
+   "delta_FL": 30.000000000000064,
+   "delta_FR": 23.713669878386938
+  },
+  {
+   "steer": -30.0,
+   "travel": -3.0,
+   "tested": 151,
+   "hits": [],
+   "servo": -25.464024401912454,
+   "phi": 34.973773191196585,
+   "reached": -30.000000000000064,
+   "gain": 1.245229485197733,
+   "t_in": 40.32346496500912,
+   "t_out": 97.93999512204421,
+   "delta_FL": -23.713669878386938,
+   "delta_FR": -30.000000000000064
   },
   {
    "steer": 10.0,
    "travel": 0.0,
-   "tested": 109,
+   "tested": 125,
    "hits": [],
-   "servo": -13.2268128458354,
-   "delta_FL": 10.000000000000018,
-   "delta_FR": 9.168102176636928
+   "servo": 7.569707191900589,
+   "phi": -12.79870789562846,
+   "reached": 9.999999999999996,
+   "gain": 1.4426617820618834,
+   "t_in": 71.97206323340941,
+   "t_out": 92.12331734974298,
+   "delta_FL": 9.999999999999996,
+   "delta_FR": 9.58722742990053
   },
   {
    "steer": -10.0,
    "travel": 0.0,
-   "tested": 108,
+   "tested": 125,
    "hits": [],
-   "servo": 12.185544816065569,
-   "delta_FL": -9.168102176636928,
+   "servo": -8.379954605564851,
+   "phi": 12.79870789562846,
+   "reached": -9.999999999999996,
+   "gain": 1.1665224461240518,
+   "t_in": 71.97206323340941,
+   "t_out": 92.12331734974298,
+   "delta_FL": -9.58722742990053,
+   "delta_FR": -9.999999999999996
+  },
+  {
+   "steer": 20.0,
+   "travel": 0.0,
+   "tested": 134,
+   "hits": [],
+   "servo": 13.67829734459998,
+   "phi": -24.793380493029268,
+   "reached": 20.000000000000007,
+   "gain": 1.9286395393362417,
+   "t_in": 57.12322137495906,
+   "t_out": 96.50486284227993,
+   "delta_FL": 20.000000000000007,
+   "delta_FR": 17.8132623891957
+  },
+  {
+   "steer": -20.0,
+   "travel": 0.0,
+   "tested": 133,
+   "hits": [],
+   "servo": -17.029577695565948,
+   "phi": 24.793380493029268,
+   "reached": -20.000000000000007,
+   "gain": 1.156870876338344,
+   "t_in": 57.12322137495906,
+   "t_out": 96.50486284227993,
+   "delta_FL": -17.8132623891957,
+   "delta_FR": -20.000000000000007
+  },
+  {
+   "steer": 25.0,
+   "travel": 0.0,
+   "tested": 141,
+   "hits": [],
+   "servo": 16.01164781821096,
+   "phi": -30.18468179393738,
+   "reached": 24.99999999999998,
+   "gain": 2.416628059533684,
+   "t_in": 48.78825555600961,
+   "t_out": 97.35111836221162,
+   "delta_FL": 24.99999999999998,
+   "delta_FR": 21.07254873849292
+  },
+  {
+   "steer": -25.0,
+   "travel": 0.0,
+   "tested": 141,
+   "hits": [],
+   "servo": -21.31078076714177,
+   "phi": 30.18468179393738,
+   "reached": -24.99999999999998,
+   "gain": 1.1839038673378415,
+   "t_in": 48.78825555600961,
+   "t_out": 97.35111836221162,
+   "delta_FL": -21.07254873849292,
+   "delta_FR": -24.99999999999998
+  },
+  {
+   "steer": 30.0,
+   "travel": 0.0,
+   "tested": 149,
+   "hits": [],
+   "servo": 17.816249901167666,
+   "phi": -34.94423587641094,
+   "reached": 29.999999999999936,
+   "gain": 3.2395393945346935,
+   "t_in": 40.01630729445096,
+   "t_out": 97.50420809478139,
+   "delta_FL": 29.999999999999936,
+   "delta_FR": 23.632701288196643
+  },
+  {
+   "steer": -30.0,
+   "travel": 0.0,
+   "tested": 149,
+   "hits": [],
+   "servo": -25.43703418100369,
+   "phi": 34.94423587641094,
+   "reached": -29.999999999999936,
+   "gain": 1.248607041271907,
+   "t_in": 40.01630729445096,
+   "t_out": 97.50420809478139,
+   "delta_FL": -23.632701288196643,
+   "delta_FR": -29.999999999999936
+  },
+  {
+   "steer": 10.0,
+   "travel": 3.0,
+   "tested": 125,
+   "hits": [],
+   "servo": 7.577931015611325,
+   "phi": -12.813554409214479,
+   "reached": 9.999999999999986,
+   "gain": 1.4415237253391346,
+   "t_in": 71.52907664906886,
+   "t_out": 91.64777473517333,
+   "delta_FL": 9.999999999999986,
+   "delta_FR": 9.56353870800099
+  },
+  {
+   "steer": -10.0,
+   "travel": 3.0,
+   "tested": 125,
+   "hits": [],
+   "servo": -8.390126390885431,
+   "phi": 12.813554409214479,
+   "reached": -9.999999999999986,
+   "gain": 1.1652679388340001,
+   "t_in": 71.52907664906886,
+   "t_out": 91.64777473517341,
+   "delta_FL": -9.563538708001008,
+   "delta_FR": -9.999999999999986
+  },
+  {
+   "steer": 20.0,
+   "travel": 3.0,
+   "tested": 134,
+   "hits": [],
+   "servo": 13.685612907496463,
+   "phi": -24.809317717190183,
+   "reached": 19.999999999999993,
+   "gain": 1.9311349715216606,
+   "t_in": 56.68009325091471,
+   "t_out": 95.98891884301035,
+   "delta_FL": 19.999999999999993,
+   "delta_FR": 17.752617195655013
+  },
+  {
+   "steer": -20.0,
+   "travel": 3.0,
+   "tested": 133,
+   "hits": [],
+   "servo": -17.041776045980328,
+   "phi": 24.809317717190133,
+   "reached": -20.000000000000007,
+   "gain": 1.1577689586263047,
+   "t_in": 56.68009325091466,
+   "t_out": 95.98891884301035,
+   "delta_FL": -17.752617195655,
+   "delta_FR": -20.000000000000007
+  },
+  {
+   "steer": 25.0,
+   "travel": 3.0,
+   "tested": 141,
+   "hits": [],
+   "servo": 16.014526306102667,
+   "phi": -30.191784131736085,
+   "reached": 24.99999999999995,
+   "gain": 2.422920169494667,
+   "t_in": 48.34781914375224,
+   "t_out": 96.81554014055514,
+   "delta_FL": 24.99999999999995,
+   "delta_FR": 20.988085129242485
+  },
+  {
+   "steer": -25.0,
+   "travel": 3.0,
+   "tested": 141,
+   "hits": [],
+   "servo": -21.316656827982214,
+   "phi": 30.191784131736085,
+   "reached": -24.99999999999995,
+   "gain": 1.1866200405108223,
+   "t_in": 48.34781914375224,
+   "t_out": 96.81554014055517,
+   "delta_FL": -20.988085129242506,
+   "delta_FR": -24.99999999999995
+  },
+  {
+   "steer": 30.0,
+   "travel": 3.0,
+   "tested": 149,
+   "hits": [],
+   "servo": 17.813165327897387,
+   "phi": -34.935476917235505,
+   "reached": 30.000000000000163,
+   "gain": 3.2530438408667326,
+   "t_in": 39.581642997754024,
+   "t_out": 96.95391841308017,
+   "delta_FL": 30.000000000000163,
+   "delta_FR": 23.524212644248514
+  },
+  {
+   "steer": -30.0,
+   "travel": 3.0,
+   "tested": 149,
+   "hits": [],
+   "servo": -25.429034389159398,
+   "phi": 34.935476917235505,
+   "reached": -30.000000000000163,
+   "gain": 1.254453950545189,
+   "t_in": 39.58164299775401,
+   "t_out": 96.9539184130802,
+   "delta_FL": -23.52421264424855,
+   "delta_FR": -30.000000000000163
+  },
+  {
+   "steer": 10.0,
+   "travel": 6.0,
+   "tested": 127,
+   "hits": [],
+   "servo": 7.587939981533246,
+   "phi": -12.831627191521537,
+   "reached": 9.999999999999975,
+   "gain": 1.4372709681878424,
+   "t_in": 71.10112443268036,
+   "t_out": 91.15345491318426,
+   "delta_FL": 9.999999999999975,
+   "delta_FR": 9.502958112364343
+  },
+  {
+   "steer": -10.0,
+   "travel": 6.0,
+   "tested": 127,
+   "hits": [],
+   "servo": -8.402510099773988,
+   "phi": 12.831627191521548,
+   "reached": -10.000000000000018,
+   "gain": 1.1614243604082153,
+   "t_in": 71.10112443268038,
+   "t_out": 91.15345491318425,
+   "delta_FL": -9.502958112364297,
    "delta_FR": -10.000000000000018
   },
   {
-   "steer": 15.0,
-   "travel": 0.0,
-   "tested": 114,
-   "hits": [],
-   "servo": -19.10872761151824,
-   "delta_FL": 14.999999999999964,
-   "delta_FR": 12.935256616241048
-  },
-  {
-   "steer": -15.0,
-   "travel": 0.0,
-   "tested": 112,
-   "hits": [],
-   "servo": 16.927638515922368,
-   "delta_FL": -12.935256616241048,
-   "delta_FR": -14.999999999999964
-  },
-  {
    "steer": 20.0,
-   "travel": 0.0,
-   "tested": 116,
+   "travel": 6.0,
+   "tested": 137,
    "hits": [],
-   "servo": -24.027345375436447,
-   "delta_FL": 20.00000000000007,
-   "delta_FR": 15.934559637744904
+   "servo": 13.704893358178268,
+   "phi": -24.851345635095676,
+   "reached": 20.00000000000002,
+   "gain": 1.9320393690061826,
+   "t_in": 56.19336756131637,
+   "t_out": 95.39674946313521,
+   "delta_FL": 20.00000000000002,
+   "delta_FR": 17.650209409772913
   },
   {
    "steer": -20.0,
-   "travel": 0.0,
-   "tested": 114,
+   "travel": 6.0,
+   "tested": 136,
    "hits": [],
-   "servo": 20.53600513019387,
-   "delta_FL": -15.934559637744904,
-   "delta_FR": -20.00000000000007
+   "servo": -17.073955537491415,
+   "phi": 24.851345635095704,
+   "reached": -19.999999999999957,
+   "gain": 1.1567305684178621,
+   "t_in": 56.1933675613164,
+   "t_out": 95.39674946313525,
+   "delta_FL": -17.65020940977294,
+   "delta_FR": -19.999999999999957
   },
   {
-   "steer": 5.0,
-   "travel": 5.0,
-   "tested": 114,
+   "steer": 25.0,
+   "travel": 6.0,
+   "tested": 146,
    "hits": [],
-   "servo": -6.746273310793448,
-   "delta_FL": 4.999999999999998,
-   "delta_FR": 4.795063412368723
+   "servo": 16.02986889277833,
+   "phi": -30.229662541460073,
+   "reached": 25.00000000000003,
+   "gain": 2.430550296629409,
+   "t_in": 47.824266876928796,
+   "t_out": 96.1639008354217,
+   "delta_FL": 25.00000000000003,
+   "delta_FR": 20.853033954189435
   },
   {
-   "steer": -5.0,
-   "travel": 5.0,
-   "tested": 113,
+   "steer": -25.0,
+   "travel": 6.0,
+   "tested": 146,
    "hits": [],
-   "servo": 6.472329941082847,
-   "delta_FL": -4.795063412368723,
-   "delta_FR": -4.999999999999998
+   "servo": -21.348007381017844,
+   "phi": 30.229662541460073,
+   "reached": -25.000000000000014,
+   "gain": 1.1883963874773935,
+   "t_in": 47.82426687692876,
+   "t_out": 96.1639008354217,
+   "delta_FL": -20.853033954189435,
+   "delta_FR": -25.000000000000014
   },
   {
-   "steer": 10.0,
-   "travel": 5.0,
-   "tested": 113,
+   "steer": 30.0,
+   "travel": 6.0,
+   "tested": 153,
    "hits": [],
-   "servo": -13.218890882374463,
-   "delta_FL": 10.000000000000018,
-   "delta_FR": 9.134899687044005
+   "servo": 17.820053025444125,
+   "phi": -34.95503875138188,
+   "reached": 30.000000000000092,
+   "gain": 3.274657080802874,
+   "t_in": 39.02093615992161,
+   "t_out": 96.24720058629649,
+   "delta_FL": 30.000000000000092,
+   "delta_FR": 23.3520229830202
   },
   {
-   "steer": -10.0,
-   "travel": 5.0,
-   "tested": 110,
+   "steer": -30.0,
+   "travel": 6.0,
+   "tested": 153,
    "hits": [],
-   "servo": 12.178865904531257,
-   "delta_FL": -9.134899687044005,
-   "delta_FR": -10.000000000000004
-  },
-  {
-   "steer": 15.0,
-   "travel": 5.0,
-   "tested": 116,
-   "hits": [],
-   "servo": -19.067194389351982,
-   "delta_FL": 14.999999999999986,
-   "delta_FR": 12.864886928280601
-  },
-  {
-   "steer": -15.0,
-   "travel": 5.0,
-   "tested": 113,
-   "hits": [],
-   "servo": 16.895725618361062,
-   "delta_FL": -12.86488692828058,
-   "delta_FR": -14.999999999999986
-  },
-  {
-   "steer": 20.0,
-   "travel": 5.0,
-   "tested": 121,
-   "hits": [],
-   "servo": -23.927538195345385,
-   "delta_FL": 19.99999999999998,
-   "delta_FR": 15.815601831493947
-  },
-  {
-   "steer": -20.0,
-   "travel": 5.0,
-   "tested": 119,
-   "hits": [],
-   "servo": 20.46629647336431,
-   "delta_FL": -15.815601831493947,
-   "delta_FR": -19.999999999999964
+   "servo": -25.446903162926112,
+   "phi": 34.955038751381906,
+   "reached": -30.000000000000092,
+   "gain": 1.2613453057542963,
+   "t_in": 39.020936159921625,
+   "t_out": 96.24720058629647,
+   "delta_FL": -23.3520229830202,
+   "delta_FR": -30.000000000000092
   }
  ],
  "tight": [
@@ -400,12 +744,12 @@
   },
   {
    "a": "LA_FL",
-   "b": "Lower arm hinge FL (M3x45)",
+   "b": "Lower arm hinge FL (M3x40)",
    "gap": 0.242
   },
   {
    "a": "LA_FL",
-   "b": "Outer lower pivot FL (M3x30)",
+   "b": "Outer lower pivot FL (M3x25)",
    "gap": 0.242
   },
   {
@@ -425,12 +769,12 @@
   },
   {
    "a": "LA_RR",
-   "b": "Lower arm hinge RR (M3x45)",
+   "b": "Lower arm hinge RR (M3x40)",
    "gap": 0.242
   },
   {
    "a": "LA_RR",
-   "b": "Outer lower pivot RR (M3x30)",
+   "b": "Outer lower pivot RR (M3x25)",
    "gap": 0.242
   },
   {
@@ -450,12 +794,12 @@
   },
   {
    "a": "LA_FR",
-   "b": "Lower arm hinge FR (M3x45)",
+   "b": "Lower arm hinge FR (M3x40)",
    "gap": 0.242
   },
   {
    "a": "LA_FR",
-   "b": "Outer lower pivot FR (M3x30)",
+   "b": "Outer lower pivot FR (M3x25)",
    "gap": 0.242
   },
   {
@@ -475,12 +819,12 @@
   },
   {
    "a": "LA_RL",
-   "b": "Lower arm hinge RL (M3x45)",
+   "b": "Lower arm hinge RL (M3x40)",
    "gap": 0.242
   },
   {
    "a": "LA_RL",
-   "b": "Outer lower pivot RL (M3x30)",
+   "b": "Outer lower pivot RL (M3x25)",
    "gap": 0.242
   },
   {
@@ -495,12 +839,12 @@
   },
   {
    "a": "UA_FL",
-   "b": "Upper arm hinge FL (M3x30)",
+   "b": "Upper arm hinge FL (M3x25)",
    "gap": 0.243
   },
   {
    "a": "UA_FL",
-   "b": "Outer upper pivot FL (M3x30)",
+   "b": "Outer upper pivot FL (M3x25)",
    "gap": 0.243
   },
   {
@@ -515,12 +859,12 @@
   },
   {
    "a": "UA_FR",
-   "b": "Upper arm hinge FR (M3x30)",
+   "b": "Upper arm hinge FR (M3x25)",
    "gap": 0.243
   },
   {
    "a": "UA_FR",
-   "b": "Outer upper pivot FR (M3x30)",
+   "b": "Outer upper pivot FR (M3x25)",
    "gap": 0.243
   },
   {
@@ -535,12 +879,12 @@
   },
   {
    "a": "UA_RL",
-   "b": "Upper arm hinge RL (M3x30)",
+   "b": "Upper arm hinge RL (M3x25)",
    "gap": 0.243
   },
   {
    "a": "UA_RL",
-   "b": "Outer upper pivot RL (M3x30)",
+   "b": "Outer upper pivot RL (M3x25)",
    "gap": 0.243
   },
   {
@@ -555,12 +899,12 @@
   },
   {
    "a": "UA_RR",
-   "b": "Upper arm hinge RR (M3x30)",
+   "b": "Upper arm hinge RR (M3x25)",
    "gap": 0.243
   },
   {
    "a": "UA_RR",
-   "b": "Outer upper pivot RR (M3x30)",
+   "b": "Outer upper pivot RR (M3x25)",
    "gap": 0.243
   },
   {
@@ -570,12 +914,12 @@
   },
   {
    "a": "CHUB_FL",
-   "b": "Kingpin upper FL (M3x14)",
+   "b": "Kingpin upper FL (M3x12)",
    "gap": 0.0
   },
   {
    "a": "CHUB_FL",
-   "b": "Kingpin lower FL (M3x14)",
+   "b": "Kingpin lower FL (M3x12)",
    "gap": 0.0
   },
   {
@@ -585,12 +929,12 @@
   },
   {
    "a": "CHUB_FR",
-   "b": "Kingpin upper FR (M3x14)",
+   "b": "Kingpin upper FR (M3x12)",
    "gap": 0.0
   },
   {
    "a": "CHUB_FR",
-   "b": "Kingpin lower FR (M3x14)",
+   "b": "Kingpin lower FR (M3x12)",
    "gap": 0.0
   },
   {
@@ -665,130 +1009,186 @@
   },
   {
    "a": "Shock FL",
-   "b": "Shock top pin FL (M3x25)",
+   "b": "Shock top pin FL (M3x18)",
    "gap": 0.0
   },
   {
    "a": "Shock FL",
-   "b": "Shock bottom pin FL (M3x18)",
+   "b": "Shock bottom pin FL (M3x12)",
    "gap": 0.0
   },
   {
    "a": "Shock FR",
-   "b": "Shock top pin FR (M3x25)",
+   "b": "Shock top pin FR (M3x18)",
    "gap": 0.0
   },
   {
    "a": "Shock FR",
-   "b": "Shock bottom pin FR (M3x18)",
+   "b": "Shock bottom pin FR (M3x12)",
    "gap": 0.0
   },
   {
    "a": "Shock RL",
-   "b": "Shock top pin RL (M3x25)",
+   "b": "Shock top pin RL (M3x18)",
    "gap": 0.0
   },
   {
    "a": "Shock RL",
-   "b": "Shock bottom pin RL (M3x18)",
+   "b": "Shock bottom pin RL (M3x12)",
    "gap": 0.0
   },
   {
    "a": "Shock RR",
-   "b": "Shock top pin RR (M3x25)",
+   "b": "Shock top pin RR (M3x18)",
    "gap": 0.0
   },
   {
    "a": "Shock RR",
-   "b": "Shock bottom pin RR (M3x18)",
+   "b": "Shock bottom pin RR (M3x12)",
    "gap": 0.0
   }
  ],
  "walls": {
-  "holes": 139,
+  "holes": 149,
   "bad": [],
+  "reg_exceptions": [
+   {
+    "part": "CH_F",
+    "hole": "servo tower insert",
+    "bore": 2.5499994577494984,
+    "pocket": null,
+    "breach": false,
+    "missing": false,
+    "at": [
+     28.25,
+     21.0,
+     34.4
+    ]
+   },
+   {
+    "part": "CH_F",
+    "hole": "servo tower insert",
+    "bore": 2.5499994577494984,
+    "pocket": null,
+    "breach": false,
+    "missing": false,
+    "at": [
+     28.25,
+     31.0,
+     34.4
+    ]
+   },
+   {
+    "part": "CH_F",
+    "hole": "servo tower insert",
+    "bore": 2.5499999999999967,
+    "pocket": null,
+    "breach": false,
+    "missing": false,
+    "at": [
+     77.75,
+     21.0,
+     36.58
+    ]
+   },
+   {
+    "part": "CH_F",
+    "hole": "servo tower insert",
+    "bore": 2.549999999999997,
+    "pocket": null,
+    "breach": false,
+    "missing": false,
+    "at": [
+     77.75,
+     31.0,
+     40.2
+    ]
+   }
+  ],
   "per_part": {
-   "CH_F": 4.282555349344332,
-   "CH_R": 4.10486814215022,
-   "BATT_TRAY": 3.1500000000000026,
+   "CH_F": 2.5499994577494984,
+   "CH_R": 3.953163745150519,
+   "BATT_TRAY": 3.150000000000003,
    "ESC_DECK": 3.3,
-   "LA_A": 3.2960250054770643,
-   "LA_B": 3.2960250054770643,
+   "UPPER_DECK": 4.7942181897848215,
+   "LA_A": 3.1961454598565484,
+   "LA_B": 3.196145459856548,
    "UA": 3.296025005477067,
-   "CHUB_L": 3.2960250054770595,
-   "CHUB_R": 3.296025005477059,
-   "KN_L": 3.09626591423603,
-   "KN_R": 3.09626591423603,
-   "CARR_L": 3.296025005477062,
-   "CARR_R": 3.296025005477062,
+   "CHUB_L": 3.1961454598565453,
+   "CHUB_R": 3.1961454598565453,
+   "KN_L": 3.196145459856549,
+   "KN_R": 3.196145459856549,
+   "CARR_L": 3.1961454598565466,
+   "CARR_R": 3.1961454598565466,
    "TOWER": 3.100000000000001,
-   "BC_L": 3.296025005477062,
-   "BC_R": 3.296025005477062,
-   "DRAG_LINK": 3.2960250054770635,
-   "GB_LOWER_F": 3.296025005477062,
-   "GB_CAP_F": 3.2960250054770635,
-   "GB_LOWER_R": 3.296025005477062,
-   "GB_CAP_R": 3.2960250054770635,
-   "MOTOR_MOUNT": 3.0999999999999943,
+   "BC_L": 3.196145459856543,
+   "BC_R": 3.196145459856543,
+   "DRAG_LINK": 3.0463261414257663,
+   "GB_LOWER_F": 3.1961454598565493,
+   "GB_CAP_F": 3.1961454598565466,
+   "GB_LOWER_R": 3.1961454598565493,
+   "GB_CAP_R": 3.1961454598565466,
+   "MOTOR_MOUNT": 3.1999999999999953,
+   "DUST_COVER": 3.0499999999999967,
    "SPLITTER": 3.300000000000011,
    "BUMPER_F": 5.3000000000000105,
    "BUMPER_R": 5.3000000000000105,
    "WING": 3.2999999999999967,
    "WING_STAY": 3.5999999999999943
   },
-  "pairs": 138,
+  "pairs": 146,
   "fbad": [],
   "exceptions": [
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999980295324905,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.549999519974965,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false,
-    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+    "reason": "The servo's ear holes are 4.75 mm from its case, so the 4.0 mm heat-set insert pocket in the tower can have at most 2.75 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these pockets has >= 3.0 mm (the insert maker's minimum is 1.8 mm), and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
    },
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999994370092625,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.5499995199749654,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false,
-    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+    "reason": "The servo's ear holes are 4.75 mm from its case, so the 4.0 mm heat-set insert pocket in the tower can have at most 2.75 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these pockets has >= 3.0 mm (the insert maker's minimum is 1.8 mm), and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
    },
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999999999999934,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.5499999999999967,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false,
-    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+    "reason": "The servo's ear holes are 4.75 mm from its case, so the 4.0 mm heat-set insert pocket in the tower can have at most 2.75 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these pockets has >= 3.0 mm (the insert maker's minimum is 1.8 mm), and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
    },
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999999999999934,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.549999999999997,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false,
-    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+    "reason": "The servo's ear holes are 4.75 mm from its case, so the 4.0 mm heat-set insert pocket in the tower can have at most 2.75 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these pockets has >= 3.0 mm (the insert maker's minimum is 1.8 mm), and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
    }
   ],
   "open_seats": [
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Kingpin upper FL (M3x14)",
+    "fastener": "Kingpin upper FL (M3x12)",
     "bore": 3.296025005477059,
     "seat": null,
     "open": [
@@ -800,7 +1200,7 @@
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Kingpin lower FL (M3x14)",
+    "fastener": "Kingpin lower FL (M3x12)",
     "bore": 3.296025005477061,
     "seat": null,
     "open": [
@@ -812,7 +1212,7 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Kingpin upper FR (M3x14)",
+    "fastener": "Kingpin upper FR (M3x12)",
     "bore": 3.296025005477059,
     "seat": null,
     "open": [
@@ -824,7 +1224,7 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Kingpin lower FR (M3x14)",
+    "fastener": "Kingpin lower FR (M3x12)",
     "bore": 3.296025005477061,
     "seat": null,
     "open": [
@@ -835,7 +1235,9 @@
    }
   ],
   "seat_min": {
-   "CH_R": 2.706659283136324,
+   "UPPER_DECK": null,
+   "MOTOR_MOUNT": null,
+   "CH_R": 2.554954886136623,
    "BATT_TRAY": null,
    "CH_F": 2.607029425207522,
    "ESC_DECK": null,
@@ -845,10 +1247,10 @@
    "GB_CAP_F": null,
    "CHUB_L": null,
    "TOWER": null,
-   "KN_L": 2.087464404261951,
+   "KN_L": null,
    "LA_B": null,
    "CHUB_R": null,
-   "KN_R": 2.0874644042619503,
+   "KN_R": null,
    "GB_LOWER_R": null,
    "GB_CAP_R": null,
    "CARR_L": null,
@@ -856,7 +1258,7 @@
    "BC_L": null,
    "DRAG_LINK": null,
    "BC_R": null,
-   "MOTOR_MOUNT": 2.4000000000000004,
+   "DUST_COVER": null,
    "SPLITTER": null,
    "BUMPER_F": 3.593633411781212,
    "BUMPER_R": 3.593633411781212,
@@ -864,28 +1266,30 @@
    "WING": null
   },
   "bore_min": {
-   "CH_R": 4.10486814215022,
-   "BATT_TRAY": 3.150000000000003,
-   "CH_F": 2.5999980295324905,
-   "ESC_DECK": 3.3,
-   "LA_A": 3.2960250054770643,
-   "GB_LOWER_F": 3.296025005477062,
-   "UA": 3.296025005477067,
-   "GB_CAP_F": 3.2960250054770635,
-   "CHUB_L": 3.296025005477059,
+   "UPPER_DECK": 4.7942181897848215,
+   "MOTOR_MOUNT": 3.1999999999999953,
+   "CH_R": 3.9531637451505195,
+   "BATT_TRAY": 3.1500000000000026,
+   "CH_F": 2.549999519974965,
+   "ESC_DECK": 3.2999999999999994,
+   "LA_A": 3.1961454598565484,
+   "GB_LOWER_F": 3.1961454598565493,
+   "UA": 3.2960250054770666,
+   "GB_CAP_F": 3.196145459856544,
+   "CHUB_L": 3.1961454598565457,
    "TOWER": 3.0999999999999988,
-   "KN_L": 3.0962659142360303,
-   "LA_B": 3.296025005477064,
-   "CHUB_R": 3.296025005477059,
-   "KN_R": 3.09626591423603,
-   "GB_LOWER_R": 3.296025005477062,
-   "GB_CAP_R": 3.2960250054770635,
-   "CARR_L": 3.296025005477062,
-   "CARR_R": 3.296025005477062,
+   "KN_L": 3.1961454598565493,
+   "LA_B": 3.1961454598565484,
+   "CHUB_R": 3.1961454598565457,
+   "KN_R": 3.1961454598565493,
+   "GB_LOWER_R": 3.1961454598565493,
+   "GB_CAP_R": 3.196145459856544,
+   "CARR_L": 3.196145459856546,
+   "CARR_R": 3.196145459856546,
    "BC_L": 3.296025005477064,
-   "DRAG_LINK": 3.296025005477064,
+   "DRAG_LINK": 3.0463261414257663,
    "BC_R": 3.296025005477064,
-   "MOTOR_MOUNT": 3.099999999999994,
+   "DUST_COVER": 3.0499999999999967,
    "SPLITTER": 3.300000000000011,
    "BUMPER_F": 5.3000000000000105,
    "BUMPER_R": 5.3000000000000105,
@@ -893,6 +1297,66 @@
    "WING": 3.2999999999999967
   },
   "rows": [
+   {
+    "part": "UPPER_DECK",
+    "key": "UPPER_DECK",
+    "fastener": "Upper deck to standoff (M3x10)",
+    "bore": 4.7942181897848215,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UPPER_DECK",
+    "key": "UPPER_DECK",
+    "fastener": "Upper deck to standoff (M3x10)",
+    "bore": 4.7942181897848215,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UPPER_DECK",
+    "key": "UPPER_DECK",
+    "fastener": "Upper deck to standoff (M3x10)",
+    "bore": 4.7942181897848215,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UPPER_DECK",
+    "key": "UPPER_DECK",
+    "fastener": "Upper deck to standoff (M3x10)",
+    "bore": 4.7942181897848215,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UPPER_DECK",
+    "key": "UPPER_DECK",
+    "fastener": "Upper deck to motor mount (M3x10)",
+    "bore": 7.999999999999999,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Upper deck to motor mount (M3x10)",
+    "bore": 3.1999999999999953,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
    {
     "part": "CH_R",
     "key": "CH_R",
@@ -907,7 +1371,7 @@
     "part": "BATT_TRAY",
     "key": "BATT_TRAY",
     "fastener": "Battery tray to chassis (M3x12)",
-    "bore": 3.150000000000003,
+    "bore": 3.1500000000000026,
     "seat": null,
     "open": [],
     "breach": false,
@@ -987,7 +1451,7 @@
     "part": "ESC_DECK",
     "key": "ESC_DECK",
     "fastener": "ESC deck to chassis (M3x12)",
-    "bore": 3.3,
+    "bore": 3.2999999999999994,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1016,9 +1480,9 @@
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999980295324905,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.549999519974965,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1026,9 +1490,9 @@
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999994370092625,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.5499995199749654,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1036,9 +1500,9 @@
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999999999999934,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.5499999999999967,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1046,9 +1510,9 @@
    {
     "part": "CH_F",
     "key": "CH_F",
-    "fastener": "Servo to towers (M3x40)",
-    "bore": 2.5999999999999934,
-    "seat": 3.799999999999997,
+    "fastener": "Servo to towers (M3x8)",
+    "bore": 2.549999999999997,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1056,8 +1520,8 @@
    {
     "part": "LA_FL",
     "key": "LA_A",
-    "fastener": "Lower arm hinge FL (M3x45)",
-    "bore": 3.2960250054770674,
+    "fastener": "Lower arm hinge FL (M3x40)",
+    "bore": 3.296025005477067,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1066,8 +1530,8 @@
    {
     "part": "GB_LOWER_F",
     "key": "GB_LOWER_F",
-    "fastener": "Lower arm hinge FL (M3x45)",
-    "bore": 3.296025005477062,
+    "fastener": "Lower arm hinge FL (M3x40)",
+    "bore": 3.1961454598565493,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1076,8 +1540,8 @@
    {
     "part": "UA_FL",
     "key": "UA",
-    "fastener": "Upper arm hinge FL (M3x30)",
-    "bore": 3.2960250054770674,
+    "fastener": "Upper arm hinge FL (M3x25)",
+    "bore": 3.296025005477068,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1086,8 +1550,8 @@
    {
     "part": "GB_CAP_F",
     "key": "GB_CAP_F",
-    "fastener": "Upper arm hinge FL (M3x30)",
-    "bore": 3.2960250054770635,
+    "fastener": "Upper arm hinge FL (M3x25)",
+    "bore": 3.196145459856544,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1096,7 +1560,7 @@
    {
     "part": "LA_FL",
     "key": "LA_A",
-    "fastener": "Outer lower pivot FL (M3x30)",
+    "fastener": "Outer lower pivot FL (M3x25)",
     "bore": 3.296025005477065,
     "seat": null,
     "open": [],
@@ -1106,8 +1570,8 @@
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Outer lower pivot FL (M3x30)",
-    "bore": 3.2960250054770635,
+    "fastener": "Outer lower pivot FL (M3x25)",
+    "bore": 3.1961454598565457,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1116,8 +1580,8 @@
    {
     "part": "UA_FL",
     "key": "UA",
-    "fastener": "Outer upper pivot FL (M3x30)",
-    "bore": 3.296025005477067,
+    "fastener": "Outer upper pivot FL (M3x25)",
+    "bore": 3.2960250054770666,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1126,8 +1590,8 @@
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Outer upper pivot FL (M3x30)",
-    "bore": 3.296025005477062,
+    "fastener": "Outer upper pivot FL (M3x25)",
+    "bore": 3.1961454598565457,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1136,8 +1600,8 @@
    {
     "part": "TOWER_F",
     "key": "TOWER",
-    "fastener": "Shock top pin FL (M3x25)",
-    "bore": 3.7954227335796493,
+    "fastener": "Shock top pin FL (M3x18)",
+    "bore": 3.4957840967180984,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1146,8 +1610,8 @@
    {
     "part": "LA_FL",
     "key": "LA_A",
-    "fastener": "Shock bottom pin FL (M3x18)",
-    "bore": 3.2960250054770643,
+    "fastener": "Shock bottom pin FL (M3x12)",
+    "bore": 3.196145459856549,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1156,7 +1620,7 @@
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Kingpin upper FL (M3x14)",
+    "fastener": "Kingpin upper FL (M3x12)",
     "bore": 3.296025005477059,
     "seat": null,
     "open": [
@@ -1168,9 +1632,9 @@
    {
     "part": "KN_FL",
     "key": "KN_L",
-    "fastener": "Kingpin upper FL (M3x14)",
-    "bore": 3.0962659142360303,
-    "seat": 2.087464404261951,
+    "fastener": "Kingpin upper FL (M3x12)",
+    "bore": 3.1961454598565493,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1178,7 +1642,7 @@
    {
     "part": "CHUB_FL",
     "key": "CHUB_L",
-    "fastener": "Kingpin lower FL (M3x14)",
+    "fastener": "Kingpin lower FL (M3x12)",
     "bore": 3.296025005477061,
     "seat": null,
     "open": [
@@ -1190,9 +1654,9 @@
    {
     "part": "KN_FL",
     "key": "KN_L",
-    "fastener": "Kingpin lower FL (M3x14)",
-    "bore": 3.096265914236032,
-    "seat": 2.0874644042619526,
+    "fastener": "Kingpin lower FL (M3x12)",
+    "bore": 3.1961454598565493,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1200,8 +1664,8 @@
    {
     "part": "LA_FR",
     "key": "LA_B",
-    "fastener": "Lower arm hinge FR (M3x45)",
-    "bore": 3.296025005477067,
+    "fastener": "Lower arm hinge FR (M3x40)",
+    "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1210,8 +1674,8 @@
    {
     "part": "GB_LOWER_F",
     "key": "GB_LOWER_F",
-    "fastener": "Lower arm hinge FR (M3x45)",
-    "bore": 3.296025005477062,
+    "fastener": "Lower arm hinge FR (M3x40)",
+    "bore": 3.1961454598565497,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1220,8 +1684,8 @@
    {
     "part": "UA_FR",
     "key": "UA",
-    "fastener": "Upper arm hinge FR (M3x30)",
-    "bore": 3.296025005477068,
+    "fastener": "Upper arm hinge FR (M3x25)",
+    "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1230,8 +1694,8 @@
    {
     "part": "GB_CAP_F",
     "key": "GB_CAP_F",
-    "fastener": "Upper arm hinge FR (M3x30)",
-    "bore": 3.296025005477064,
+    "fastener": "Upper arm hinge FR (M3x25)",
+    "bore": 3.1961454598565466,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1240,7 +1704,7 @@
    {
     "part": "LA_FR",
     "key": "LA_B",
-    "fastener": "Outer lower pivot FR (M3x30)",
+    "fastener": "Outer lower pivot FR (M3x25)",
     "bore": 3.296025005477065,
     "seat": null,
     "open": [],
@@ -1250,8 +1714,8 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Outer lower pivot FR (M3x30)",
-    "bore": 3.296025005477063,
+    "fastener": "Outer lower pivot FR (M3x25)",
+    "bore": 3.1961454598565457,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1260,8 +1724,8 @@
    {
     "part": "UA_FR",
     "key": "UA",
-    "fastener": "Outer upper pivot FR (M3x30)",
-    "bore": 3.296025005477067,
+    "fastener": "Outer upper pivot FR (M3x25)",
+    "bore": 3.2960250054770666,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1270,8 +1734,8 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Outer upper pivot FR (M3x30)",
-    "bore": 3.296025005477062,
+    "fastener": "Outer upper pivot FR (M3x25)",
+    "bore": 3.1961454598565457,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1280,8 +1744,8 @@
    {
     "part": "TOWER_F",
     "key": "TOWER",
-    "fastener": "Shock top pin FR (M3x25)",
-    "bore": 3.7954227335796493,
+    "fastener": "Shock top pin FR (M3x18)",
+    "bore": 3.4957840967180984,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1290,8 +1754,8 @@
    {
     "part": "LA_FR",
     "key": "LA_B",
-    "fastener": "Shock bottom pin FR (M3x18)",
-    "bore": 3.2960250054770652,
+    "fastener": "Shock bottom pin FR (M3x12)",
+    "bore": 3.1961454598565484,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1300,7 +1764,7 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Kingpin upper FR (M3x14)",
+    "fastener": "Kingpin upper FR (M3x12)",
     "bore": 3.296025005477059,
     "seat": null,
     "open": [
@@ -1312,9 +1776,9 @@
    {
     "part": "KN_FR",
     "key": "KN_R",
-    "fastener": "Kingpin upper FR (M3x14)",
-    "bore": 3.09626591423603,
-    "seat": 2.0874644042619503,
+    "fastener": "Kingpin upper FR (M3x12)",
+    "bore": 3.1961454598565493,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1322,7 +1786,7 @@
    {
     "part": "CHUB_FR",
     "key": "CHUB_R",
-    "fastener": "Kingpin lower FR (M3x14)",
+    "fastener": "Kingpin lower FR (M3x12)",
     "bore": 3.296025005477061,
     "seat": null,
     "open": [
@@ -1334,9 +1798,9 @@
    {
     "part": "KN_FR",
     "key": "KN_R",
-    "fastener": "Kingpin lower FR (M3x14)",
-    "bore": 3.096265914236032,
-    "seat": 2.087464404261952,
+    "fastener": "Kingpin lower FR (M3x12)",
+    "bore": 3.1961454598565493,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -1344,7 +1808,7 @@
    {
     "part": "LA_RL",
     "key": "LA_B",
-    "fastener": "Lower arm hinge RL (M3x45)",
+    "fastener": "Lower arm hinge RL (M3x40)",
     "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
@@ -1354,8 +1818,8 @@
    {
     "part": "GB_LOWER_R",
     "key": "GB_LOWER_R",
-    "fastener": "Lower arm hinge RL (M3x45)",
-    "bore": 3.296025005477062,
+    "fastener": "Lower arm hinge RL (M3x40)",
+    "bore": 3.1961454598565497,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1364,8 +1828,8 @@
    {
     "part": "UA_RL",
     "key": "UA",
-    "fastener": "Upper arm hinge RL (M3x30)",
-    "bore": 3.296025005477068,
+    "fastener": "Upper arm hinge RL (M3x25)",
+    "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1374,8 +1838,8 @@
    {
     "part": "GB_CAP_R",
     "key": "GB_CAP_R",
-    "fastener": "Upper arm hinge RL (M3x30)",
-    "bore": 3.296025005477064,
+    "fastener": "Upper arm hinge RL (M3x25)",
+    "bore": 3.1961454598565466,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1384,7 +1848,7 @@
    {
     "part": "LA_RL",
     "key": "LA_B",
-    "fastener": "Outer lower pivot RL (M3x30)",
+    "fastener": "Outer lower pivot RL (M3x25)",
     "bore": 3.296025005477065,
     "seat": null,
     "open": [],
@@ -1394,8 +1858,8 @@
    {
     "part": "CARR_RL",
     "key": "CARR_L",
-    "fastener": "Outer lower pivot RL (M3x30)",
-    "bore": 3.296025005477062,
+    "fastener": "Outer lower pivot RL (M3x25)",
+    "bore": 3.196145459856546,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1404,7 +1868,7 @@
    {
     "part": "UA_RL",
     "key": "UA",
-    "fastener": "Outer upper pivot RL (M3x30)",
+    "fastener": "Outer upper pivot RL (M3x25)",
     "bore": 3.296025005477067,
     "seat": null,
     "open": [],
@@ -1414,8 +1878,8 @@
    {
     "part": "CARR_RL",
     "key": "CARR_L",
-    "fastener": "Outer upper pivot RL (M3x30)",
-    "bore": 3.296025005477062,
+    "fastener": "Outer upper pivot RL (M3x25)",
+    "bore": 3.196145459856548,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1424,8 +1888,8 @@
    {
     "part": "TOWER_R",
     "key": "TOWER",
-    "fastener": "Shock top pin RL (M3x25)",
-    "bore": 3.7954227335796493,
+    "fastener": "Shock top pin RL (M3x18)",
+    "bore": 3.4957840967180984,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1434,8 +1898,8 @@
    {
     "part": "LA_RL",
     "key": "LA_B",
-    "fastener": "Shock bottom pin RL (M3x18)",
-    "bore": 3.296025005477064,
+    "fastener": "Shock bottom pin RL (M3x12)",
+    "bore": 3.196145459856549,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1444,8 +1908,8 @@
    {
     "part": "LA_RR",
     "key": "LA_A",
-    "fastener": "Lower arm hinge RR (M3x45)",
-    "bore": 3.2960250054770674,
+    "fastener": "Lower arm hinge RR (M3x40)",
+    "bore": 3.296025005477067,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1454,8 +1918,8 @@
    {
     "part": "GB_LOWER_R",
     "key": "GB_LOWER_R",
-    "fastener": "Lower arm hinge RR (M3x45)",
-    "bore": 3.296025005477062,
+    "fastener": "Lower arm hinge RR (M3x40)",
+    "bore": 3.1961454598565493,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1464,8 +1928,8 @@
    {
     "part": "UA_RR",
     "key": "UA",
-    "fastener": "Upper arm hinge RR (M3x30)",
-    "bore": 3.296025005477068,
+    "fastener": "Upper arm hinge RR (M3x25)",
+    "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1474,8 +1938,8 @@
    {
     "part": "GB_CAP_R",
     "key": "GB_CAP_R",
-    "fastener": "Upper arm hinge RR (M3x30)",
-    "bore": 3.2960250054770635,
+    "fastener": "Upper arm hinge RR (M3x25)",
+    "bore": 3.196145459856544,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1484,7 +1948,7 @@
    {
     "part": "LA_RR",
     "key": "LA_A",
-    "fastener": "Outer lower pivot RR (M3x30)",
+    "fastener": "Outer lower pivot RR (M3x25)",
     "bore": 3.296025005477065,
     "seat": null,
     "open": [],
@@ -1494,8 +1958,8 @@
    {
     "part": "CARR_RR",
     "key": "CARR_R",
-    "fastener": "Outer lower pivot RR (M3x30)",
-    "bore": 3.2960250054770626,
+    "fastener": "Outer lower pivot RR (M3x25)",
+    "bore": 3.196145459856546,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1504,7 +1968,7 @@
    {
     "part": "UA_RR",
     "key": "UA",
-    "fastener": "Outer upper pivot RR (M3x30)",
+    "fastener": "Outer upper pivot RR (M3x25)",
     "bore": 3.2960250054770674,
     "seat": null,
     "open": [],
@@ -1514,8 +1978,8 @@
    {
     "part": "CARR_RR",
     "key": "CARR_R",
-    "fastener": "Outer upper pivot RR (M3x30)",
-    "bore": 3.296025005477062,
+    "fastener": "Outer upper pivot RR (M3x25)",
+    "bore": 3.1961454598565475,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1524,8 +1988,8 @@
    {
     "part": "TOWER_R",
     "key": "TOWER",
-    "fastener": "Shock top pin RR (M3x25)",
-    "bore": 3.7954227335796493,
+    "fastener": "Shock top pin RR (M3x18)",
+    "bore": 3.4957840967180984,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1534,8 +1998,8 @@
    {
     "part": "LA_RR",
     "key": "LA_A",
-    "fastener": "Shock bottom pin RR (M3x18)",
-    "bore": 3.296025005477065,
+    "fastener": "Shock bottom pin RR (M3x12)",
+    "bore": 3.1961454598565484,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1545,8 +2009,8 @@
     "part": "CH_F",
     "key": "CH_F",
     "fastener": "Bellcrank pivot L (M3x50)",
-    "bore": 4.294820461682231,
-    "seat": 2.977909805812256,
+    "bore": 4.239420717303402,
+    "seat": 2.8426271343386724,
     "open": [],
     "breach": false,
     "missing": false
@@ -1555,7 +2019,7 @@
     "part": "BC_L",
     "key": "BC_L",
     "fastener": "Bellcrank pivot L (M3x50)",
-    "bore": 4.074375070873812,
+    "bore": 3.7954227335796515,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1575,7 +2039,7 @@
     "part": "DRAG_LINK",
     "key": "DRAG_LINK",
     "fastener": "Drag link pin L (M3x14)",
-    "bore": 3.296025005477064,
+    "bore": 3.0463261414257663,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1585,8 +2049,8 @@
     "part": "CH_F",
     "key": "CH_F",
     "fastener": "Bellcrank pivot R (M3x50)",
-    "bore": 4.294820461682231,
-    "seat": 2.977909805812256,
+    "bore": 4.239420717303404,
+    "seat": 2.8426271343386733,
     "open": [],
     "breach": false,
     "missing": false
@@ -1615,7 +2079,7 @@
     "part": "DRAG_LINK",
     "key": "DRAG_LINK",
     "fastener": "Drag link pin R (M3x14)",
-    "bore": 3.296025005477064,
+    "bore": 3.0463261414257663,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1904,9 +2368,9 @@
    {
     "part": "CH_R",
     "key": "CH_R",
-    "fastener": "Motor mount to chassis (M3x14)",
-    "bore": 4.10486814215022,
-    "seat": 2.706659283136324,
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
+    "bore": 3.9531637451505195,
+    "seat": 2.554954886136623,
     "open": [],
     "breach": false,
     "missing": false
@@ -1914,8 +2378,18 @@
    {
     "part": "MOTOR_MOUNT",
     "key": "MOTOR_MOUNT",
-    "fastener": "Motor mount to chassis (M3x14)",
-    "bore": 3.3000000000000003,
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
+    "bore": 3.3,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "DUST_COVER",
+    "key": "DUST_COVER",
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
+    "bore": 3.049999999999997,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1924,7 +2398,7 @@
    {
     "part": "CH_R",
     "key": "CH_R",
-    "fastener": "Motor mount to chassis (M3x14)",
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
     "bore": 4.711685730149021,
     "seat": 3.313476871135125,
     "open": [],
@@ -1934,8 +2408,18 @@
    {
     "part": "MOTOR_MOUNT",
     "key": "MOTOR_MOUNT",
-    "fastener": "Motor mount to chassis (M3x14)",
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
     "bore": 3.2999999999999967,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "DUST_COVER",
+    "key": "DUST_COVER",
+    "fastener": "Motor mount to chassis + dust cover (M3x20)",
+    "bore": 3.0499999999999967,
     "seat": null,
     "open": [],
     "breach": false,
@@ -1944,7 +2428,7 @@
    {
     "part": "CH_R",
     "key": "CH_R",
-    "fastener": "Motor mount to chassis (M3x14)",
+    "fastener": "Motor mount to chassis (M3x16)",
     "bore": 6.997685771209843,
     "seat": 4.199830463877807,
     "open": [],
@@ -1954,8 +2438,8 @@
    {
     "part": "MOTOR_MOUNT",
     "key": "MOTOR_MOUNT",
-    "fastener": "Motor mount to chassis (M3x14)",
-    "bore": 3.099999999999994,
+    "fastener": "Motor mount to chassis (M3x16)",
+    "bore": 3.4919812422718968,
     "seat": null,
     "open": [],
     "breach": false,
@@ -2125,7 +2609,7 @@
     "part": "TOWER_R",
     "key": "TOWER",
     "fastener": "Wing stay to tower (M3x18)",
-    "bore": 4.371408663800948,
+    "bore": 4.309243998166929,
     "seat": null,
     "open": [],
     "breach": false,
@@ -2205,7 +2689,7 @@
     "part": "TOWER_R",
     "key": "TOWER",
     "fastener": "Wing stay to tower (M3x18)",
-    "bore": 4.371408663800948,
+    "bore": 4.30924399816693,
     "seat": null,
     "open": [],
     "breach": false,
@@ -2264,9 +2748,9 @@
    {
     "part": "MOTOR_MOUNT",
     "key": "MOTOR_MOUNT",
-    "fastener": "Motor to mount (M3x8)",
-    "bore": 3.8000000000000003,
-    "seat": 2.4000000000000004,
+    "fastener": "Motor to mount (M3x10)",
+    "bore": 3.8000000000000007,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -2274,9 +2758,9 @@
    {
     "part": "MOTOR_MOUNT",
     "key": "MOTOR_MOUNT",
-    "fastener": "Motor to mount (M3x8)",
+    "fastener": "Motor to mount (M3x10)",
     "bore": 3.8000000000000003,
-    "seat": 2.4000000000000004,
+    "seat": null,
     "open": [],
     "breach": false,
     "missing": false
@@ -2297,9 +2781,9 @@
    "height": 39.4,
    "fits": true,
    "fits_axis": true,
-   "contact": 16898.0,
-   "overhang": 1441.0,
-   "flat_down": 1441.0
+   "contact": 16979.0,
+   "overhang": 1357.0,
+   "flat_down": 1357.0
   },
   {
    "key": "CH_R",
@@ -2314,7 +2798,7 @@
    "height": 6.0,
    "fits": true,
    "fits_axis": true,
-   "contact": 15907.0,
+   "contact": 15965.0,
    "overhang": 1336.0,
    "flat_down": 1336.0
   },
@@ -2348,9 +2832,26 @@
    "height": 5.0,
    "fits": true,
    "fits_axis": true,
-   "contact": 2491.0,
+   "contact": 2511.0,
    "overhang": 4.0,
    "flat_down": 4.0
+  },
+  {
+   "key": "UPPER_DECK",
+   "footprint": [
+    223.0,
+    41.0
+   ],
+   "min_rect": [
+    41.0,
+    223.0
+   ],
+   "height": 9.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 5906.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
   },
   {
    "key": "LA_A",
@@ -2359,14 +2860,14 @@
     38.5
    ],
    "min_rect": [
-    33.8,
-    41.4
+    36.8,
+    38.5
    ],
    "height": 17.1,
    "fits": true,
    "fits_axis": true,
-   "contact": 615.0,
-   "overhang": 232.0,
+   "contact": 641.0,
+   "overhang": 234.0,
    "flat_down": 0.0
   },
   {
@@ -2376,14 +2877,14 @@
     38.5
    ],
    "min_rect": [
-    33.8,
-    41.4
+    36.8,
+    38.5
    ],
    "height": 17.1,
    "fits": true,
    "fits_axis": true,
-   "contact": 615.0,
-   "overhang": 232.0,
+   "contact": 641.0,
+   "overhang": 234.0,
    "flat_down": 0.0
   },
   {
@@ -2407,169 +2908,169 @@
    "key": "CHUB_L",
    "footprint": [
     51.8,
-    22.0
+    22.2
    ],
    "min_rect": [
-    21.0,
+    21.2,
     51.6
    ],
    "height": 24.4,
    "fits": true,
    "fits_axis": true,
-   "contact": 386.0,
-   "overhang": 359.0,
-   "flat_down": 162.0
+   "contact": 393.0,
+   "overhang": 362.0,
+   "flat_down": 166.0
   },
   {
    "key": "CHUB_R",
    "footprint": [
     51.8,
-    22.0
+    22.2
    ],
    "min_rect": [
-    21.0,
+    21.2,
     51.6
    ],
    "height": 24.4,
    "fits": true,
    "fits_axis": true,
-   "contact": 386.0,
-   "overhang": 359.0,
-   "flat_down": 162.0
+   "contact": 393.0,
+   "overhang": 362.0,
+   "flat_down": 166.0
   },
   {
    "key": "KN_L",
    "footprint": [
-    35.2,
+    33.4,
     32.2
    ],
    "min_rect": [
     32.2,
-    35.2
+    33.4
    ],
-   "height": 33.5,
+   "height": 27.7,
    "fits": true,
    "fits_axis": true,
-   "contact": 126.0,
-   "overhang": 131.0,
-   "flat_down": 90.0
+   "contact": 130.0,
+   "overhang": 261.0,
+   "flat_down": 55.0
   },
   {
    "key": "KN_R",
    "footprint": [
-    35.2,
+    33.4,
     32.2
    ],
    "min_rect": [
     32.2,
-    35.2
+    33.4
    ],
-   "height": 33.5,
+   "height": 27.7,
    "fits": true,
    "fits_axis": true,
-   "contact": 126.0,
-   "overhang": 131.0,
-   "flat_down": 90.0
+   "contact": 130.0,
+   "overhang": 261.0,
+   "flat_down": 55.0
   },
   {
    "key": "CARR_L",
    "footprint": [
     26.3,
-    44.8
+    45.2
    ],
    "min_rect": [
     25.1,
-    44.0
+    44.4
    ],
-   "height": 36.1,
+   "height": 36.3,
    "fits": true,
    "fits_axis": true,
-   "contact": 126.0,
-   "overhang": 500.0,
-   "flat_down": 40.0
+   "contact": 130.0,
+   "overhang": 504.0,
+   "flat_down": 36.0
   },
   {
    "key": "CARR_R",
    "footprint": [
     26.3,
-    44.8
+    45.2
    ],
    "min_rect": [
     25.1,
-    44.0
+    44.4
    ],
-   "height": 36.1,
+   "height": 36.3,
    "fits": true,
    "fits_axis": true,
-   "contact": 126.0,
-   "overhang": 500.0,
-   "flat_down": 40.0
+   "contact": 130.0,
+   "overhang": 504.0,
+   "flat_down": 36.0
   },
   {
    "key": "TOWER",
    "footprint": [
-    52.4,
+    53.2,
     69.0
    ],
    "min_rect": [
-    52.4,
+    53.2,
     69.0
    ],
    "height": 20.3,
    "fits": true,
    "fits_axis": true,
-   "contact": 2843.0,
-   "overhang": 27.0,
-   "flat_down": 0.0
+   "contact": 2868.0,
+   "overhang": 34.0,
+   "flat_down": 7.0
   },
   {
    "key": "BC_L",
    "footprint": [
-    32.0,
-    27.2
+    35.2,
+    12.5
    ],
    "min_rect": [
-    26.6,
-    31.1
+    11.3,
+    35.3
    ],
-   "height": 4.0,
+   "height": 6.2,
    "fits": true,
    "fits_axis": true,
-   "contact": 529.0,
+   "contact": 321.0,
    "overhang": 0.0,
    "flat_down": 0.0
   },
   {
    "key": "BC_R",
    "footprint": [
-    32.0,
-    12.2
+    35.2,
+    12.5
    ],
    "min_rect": [
     11.3,
-    32.1
+    35.3
    ],
-   "height": 4.0,
+   "height": 6.2,
    "fits": true,
    "fits_axis": true,
-   "contact": 287.0,
+   "contact": 321.0,
    "overhang": 0.0,
    "flat_down": 0.0
   },
   {
    "key": "DRAG_LINK",
    "footprint": [
-    10.0,
-    78.0
+    10.4,
+    81.5
    ],
    "min_rect": [
-    10.0,
-    78.0
+    10.4,
+    81.5
    ],
-   "height": 4.0,
+   "height": 6.2,
    "fits": true,
    "fits_axis": true,
-   "contact": 740.0,
+   "contact": 727.0,
    "overhang": 0.0,
    "flat_down": 0.0
   },
@@ -2577,86 +3078,103 @@
    "key": "GB_LOWER_F",
    "footprint": [
     75.5,
-    62.0
+    62.4
    ],
    "min_rect": [
-    62.0,
+    62.4,
     75.5
    ],
    "height": 22.0,
    "fits": true,
    "fits_axis": true,
    "contact": 2773.0,
-   "overhang": 237.0,
+   "overhang": 243.0,
    "flat_down": 156.0
   },
   {
    "key": "GB_CAP_F",
    "footprint": [
     75.5,
-    74.0
+    74.4
    ],
    "min_rect": [
-    71.9,
-    72.4
+    72.0,
+    72.6
    ],
    "height": 22.5,
    "fits": true,
    "fits_axis": true,
-   "contact": 1075.0,
-   "overhang": 592.0,
-   "flat_down": 526.0
+   "contact": 1025.0,
+   "overhang": 581.0,
+   "flat_down": 510.0
   },
   {
    "key": "GB_LOWER_R",
    "footprint": [
     63.0,
-    62.0
+    62.4
    ],
    "min_rect": [
-    62.0,
+    62.4,
     63.0
    ],
    "height": 22.0,
    "fits": true,
    "fits_axis": true,
    "contact": 2561.0,
-   "overhang": 237.0,
+   "overhang": 243.0,
    "flat_down": 156.0
   },
   {
    "key": "GB_CAP_R",
    "footprint": [
     63.0,
-    74.0
+    74.4
    ],
    "min_rect": [
     63.0,
-    74.0
+    74.4
    ],
    "height": 22.5,
    "fits": true,
    "fits_axis": true,
-   "contact": 935.0,
-   "overhang": 591.0,
-   "flat_down": 526.0
+   "contact": 938.0,
+   "overhang": 581.0,
+   "flat_down": 510.0
   },
   {
    "key": "MOTOR_MOUNT",
    "footprint": [
-    41.6,
-    89.0
+    59.0,
+    91.0
    ],
    "min_rect": [
-    41.6,
-    89.0
+    59.0,
+    91.0
    ],
-   "height": 17.0,
+   "height": 20.0,
    "fits": true,
    "fits_axis": true,
-   "contact": 2497.0,
-   "overhang": 88.0,
-   "flat_down": 40.0
+   "contact": 2999.0,
+   "overhang": 152.0,
+   "flat_down": 62.0
+  },
+  {
+   "key": "DUST_COVER",
+   "footprint": [
+    39.3,
+    89.3
+   ],
+   "min_rect": [
+    39.3,
+    89.3
+   ],
+   "height": 10.6,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 240.0,
+   "overhang": 32.0,
+   "flat_down": 0.0
   },
   {
    "key": "SPLITTER",
@@ -2749,14 +3267,14 @@
    "key": "CH_F",
    "support_mm3": 0,
    "max_bridge": 21.5,
-   "first_layer": 16898.0,
+   "first_layer": 16979.0,
    "features": []
   },
   {
    "key": "CH_R",
    "support_mm3": 0,
    "max_bridge": 21.5,
-   "first_layer": 15907.0,
+   "first_layer": 15965.0,
    "features": []
   },
   {
@@ -2770,7 +3288,7 @@
    "key": "ESC_DECK",
    "support_mm3": 0.2,
    "max_bridge": 0.0,
-   "first_layer": 2491.0,
+   "first_layer": 2511.0,
    "features": [
     {
      "z0": 3.1,
@@ -2795,10 +3313,17 @@
    ]
   },
   {
+   "key": "UPPER_DECK",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 5906.0,
+   "features": []
+  },
+  {
    "key": "LA_A",
-   "support_mm3": 1.2,
+   "support_mm3": 1.6,
    "max_bridge": 1.1,
-   "first_layer": 627.0,
+   "first_layer": 653.0,
    "features": [
     {
      "z0": 0.3,
@@ -2817,6 +3342,16 @@
      "at": [
       -6.4,
       15.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 13.9,
+     "z1": 13.9,
+     "unsupported": 0.4,
+     "at": [
+      15.4,
+      7.2
      ],
      "floating": false
     }
@@ -2824,9 +3359,9 @@
   },
   {
    "key": "LA_B",
-   "support_mm3": 1.2,
+   "support_mm3": 1.6,
    "max_bridge": 1.1,
-   "first_layer": 627.0,
+   "first_layer": 653.0,
    "features": [
     {
      "z0": 0.3,
@@ -2845,6 +3380,16 @@
      "at": [
       -6.4,
       -15.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 13.9,
+     "z1": 13.9,
+     "unsupported": 0.4,
+     "at": [
+      15.4,
+      -6.4
      ],
      "floating": false
     }
@@ -2880,27 +3425,27 @@
   },
   {
    "key": "CHUB_L",
-   "support_mm3": 39.7,
+   "support_mm3": 39.9,
    "max_bridge": 1.0,
-   "first_layer": 386.0,
+   "first_layer": 393.0,
    "features": [
     {
      "z0": 18.5,
      "z1": 18.5,
-     "unsupported": 15.1,
+     "unsupported": 15.2,
      "at": [
-      -17.5,
-      -5.1
+      -17.4,
+      -5.0
      ],
      "floating": false
     },
     {
      "z0": 18.5,
      "z1": 18.5,
-     "unsupported": 15.0,
+     "unsupported": 15.1,
      "at": [
-      17.5,
-      -6.0
+      17.4,
+      -5.9
      ],
      "floating": false
     },
@@ -2910,7 +3455,7 @@
      "unsupported": 5.0,
      "at": [
       -20.9,
-      0.9
+      1.0
      ],
      "floating": true
     },
@@ -2920,7 +3465,7 @@
      "unsupported": 4.6,
      "at": [
       20.2,
-      6.4
+      6.5
      ],
      "floating": false
     }
@@ -2928,27 +3473,27 @@
   },
   {
    "key": "CHUB_R",
-   "support_mm3": 39.8,
+   "support_mm3": 39.9,
    "max_bridge": 1.0,
-   "first_layer": 386.0,
+   "first_layer": 393.0,
    "features": [
     {
      "z0": 18.5,
      "z1": 18.5,
      "unsupported": 15.2,
      "at": [
-      -17.5,
-      5.1
+      -17.4,
+      5.0
      ],
      "floating": false
     },
     {
      "z0": 18.5,
      "z1": 18.5,
-     "unsupported": 14.9,
+     "unsupported": 15.0,
      "at": [
-      17.5,
-      6.0
+      17.4,
+      5.9
      ],
      "floating": false
     },
@@ -2958,7 +3503,7 @@
      "unsupported": 5.1,
      "at": [
       -22.0,
-      0.4
+      0.3
      ],
      "floating": true
     },
@@ -2968,7 +3513,7 @@
      "unsupported": 4.6,
      "at": [
       20.2,
-      -6.4
+      -6.5
      ],
      "floating": false
     }
@@ -2977,15 +3522,15 @@
   {
    "key": "KN_L",
    "support_mm3": 1.9,
-   "max_bridge": 3.1,
-   "first_layer": 126.0,
+   "max_bridge": 1.2,
+   "first_layer": 130.0,
    "features": [
     {
      "z0": 13.7,
      "z1": 13.7,
      "unsupported": 0.9,
      "at": [
-      9.4,
+      8.5,
       14.6
      ],
      "floating": false
@@ -2995,18 +3540,18 @@
      "z1": 13.7,
      "unsupported": 0.9,
      "at": [
-      9.4,
+      8.5,
       -14.6
      ],
      "floating": false
     },
     {
-     "z0": 14.9,
-     "z1": 14.9,
+     "z0": 14.5,
+     "z1": 14.5,
      "unsupported": 0.1,
      "at": [
-      8.4,
-      15.6
+      7.5,
+      15.5
      ],
      "floating": false
     }
@@ -3015,15 +3560,15 @@
   {
    "key": "KN_R",
    "support_mm3": 1.9,
-   "max_bridge": 3.1,
-   "first_layer": 126.0,
+   "max_bridge": 1.2,
+   "first_layer": 130.0,
    "features": [
     {
      "z0": 13.7,
      "z1": 13.7,
      "unsupported": 0.9,
      "at": [
-      9.4,
+      8.5,
       -14.6
      ],
      "floating": false
@@ -3033,18 +3578,18 @@
      "z1": 13.7,
      "unsupported": 0.9,
      "at": [
-      9.4,
+      8.5,
       14.6
      ],
      "floating": false
     },
     {
-     "z0": 14.9,
-     "z1": 14.9,
+     "z0": 14.5,
+     "z1": 14.5,
      "unsupported": 0.1,
      "at": [
-      10.4,
-      15.6
+      9.5,
+      15.5
      ],
      "floating": false
     }
@@ -3052,24 +3597,14 @@
   },
   {
    "key": "CARR_L",
-   "support_mm3": 1.3,
+   "support_mm3": 1.4,
    "max_bridge": 1.1,
-   "first_layer": 126.0,
+   "first_layer": 130.0,
    "features": [
     {
      "z0": 25.5,
      "z1": 25.5,
-     "unsupported": 0.4,
-     "at": [
-      7.4,
-      16.8
-     ],
-     "floating": false
-    },
-    {
-     "z0": 25.7,
-     "z1": 25.7,
-     "unsupported": 0.4,
+     "unsupported": 0.5,
      "at": [
       -7.5,
       -16.7
@@ -3079,6 +3614,16 @@
     {
      "z0": 25.3,
      "z1": 25.3,
+     "unsupported": 0.4,
+     "at": [
+      7.4,
+      16.8
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.1,
+     "z1": 25.1,
      "unsupported": 0.3,
      "at": [
       6.1,
@@ -3087,8 +3632,8 @@
      "floating": false
     },
     {
-     "z0": 25.9,
-     "z1": 25.9,
+     "z0": 25.7,
+     "z1": 25.7,
      "unsupported": 0.2,
      "at": [
       -6.2,
@@ -3100,24 +3645,14 @@
   },
   {
    "key": "CARR_R",
-   "support_mm3": 1.3,
+   "support_mm3": 1.4,
    "max_bridge": 1.1,
-   "first_layer": 126.0,
+   "first_layer": 130.0,
    "features": [
     {
      "z0": 25.5,
      "z1": 25.5,
-     "unsupported": 0.4,
-     "at": [
-      7.4,
-      -16.8
-     ],
-     "floating": false
-    },
-    {
-     "z0": 25.7,
-     "z1": 25.7,
-     "unsupported": 0.4,
+     "unsupported": 0.5,
      "at": [
       -7.5,
       16.7
@@ -3127,6 +3662,16 @@
     {
      "z0": 25.3,
      "z1": 25.3,
+     "unsupported": 0.4,
+     "at": [
+      7.4,
+      -16.8
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.1,
+     "z1": 25.1,
      "unsupported": 0.3,
      "at": [
       6.1,
@@ -3135,8 +3680,8 @@
      "floating": false
     },
     {
-     "z0": 25.9,
-     "z1": 25.9,
+     "z0": 25.7,
+     "z1": 25.7,
      "unsupported": 0.2,
      "at": [
       -6.2,
@@ -3150,28 +3695,28 @@
    "key": "TOWER",
    "support_mm3": 0,
    "max_bridge": 0.6,
-   "first_layer": 2843.0,
+   "first_layer": 2868.0,
    "features": []
   },
   {
    "key": "BC_L",
    "support_mm3": 0,
    "max_bridge": 0.0,
-   "first_layer": 529.0,
+   "first_layer": 321.0,
    "features": []
   },
   {
    "key": "BC_R",
    "support_mm3": 0,
    "max_bridge": 0.0,
-   "first_layer": 287.0,
+   "first_layer": 321.0,
    "features": []
   },
   {
    "key": "DRAG_LINK",
    "support_mm3": 0,
    "max_bridge": 0.0,
-   "first_layer": 740.0,
+   "first_layer": 727.0,
    "features": []
   },
   {
@@ -3185,7 +3730,7 @@
    "key": "GB_CAP_F",
    "support_mm3": 0,
    "max_bridge": 13.7,
-   "first_layer": 1076.0,
+   "first_layer": 1026.0,
    "features": []
   },
   {
@@ -3199,15 +3744,44 @@
    "key": "GB_CAP_R",
    "support_mm3": 0,
    "max_bridge": 13.7,
-   "first_layer": 936.0,
+   "first_layer": 939.0,
    "features": []
   },
   {
    "key": "MOTOR_MOUNT",
-   "support_mm3": 0,
+   "support_mm3": 2.3,
    "max_bridge": 1.1,
-   "first_layer": 2497.0,
-   "features": []
+   "first_layer": 2999.0,
+   "features": [
+    {
+     "z0": 10.1,
+     "z1": 10.1,
+     "unsupported": 2.3,
+     "at": [
+      -22.3,
+      22.8
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "DUST_COVER",
+   "support_mm3": 0.8,
+   "max_bridge": 0.9,
+   "first_layer": 240.0,
+   "features": [
+    {
+     "z0": 1.7,
+     "z1": 1.7,
+     "unsupported": 0.8,
+     "at": [
+      -16.6,
+      -32.9
+     ],
+     "floating": false
+    }
+   ]
   },
   {
    "key": "SPLITTER",
@@ -3245,44 +3819,647 @@
    "features": []
   }
  ],
+ "alu": {
+  "tested": 28,
+  "hits": [],
+  "wall_min": 2.9999999999999996,
+  "bad": [],
+  "bed": {
+   "key": "MOTOR_MOUNT_AL",
+   "footprint": [
+    59.0,
+    91.0
+   ],
+   "min_rect": [
+    59.0,
+    91.0
+   ],
+   "height": 17.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2961.0,
+   "overhang": 189.0,
+   "flat_down": 99.0
+  },
+  "support_mm3": 2.3,
+  "plate_mm3": 8284.54987798723,
+  "plate_g": 22.368284670565522
+ },
+ "sim": {
+  "torsion": [
+   {
+    "k_nm_per_rad": 23.65601457010467,
+    "k_nm_per_deg": 0.4128753421480774,
+    "twist_deg_per_nm": 2.422038562044596,
+    "nodes": 73,
+    "elements": 120,
+    "case": "Chassis plate only (before this pass)",
+    "gain": 1.0
+   },
+   {
+    "k_nm_per_rad": 99.6530926615176,
+    "k_nm_per_deg": 1.7392745767384812,
+    "twist_deg_per_nm": 0.5749523470153964,
+    "nodes": 111,
+    "elements": 161,
+    "case": "+ upper deck on 4 standoffs",
+    "gain": 4.212590094844394
+   },
+   {
+    "k_nm_per_rad": 126.58394664306606,
+    "k_nm_per_deg": 2.209306649090326,
+    "twist_deg_per_nm": 0.45263069316871263,
+    "nodes": 113,
+    "elements": 166,
+    "case": "+ upper deck tied to the motor mount (as designed)",
+    "gain": 5.351025899478298
+   },
+   {
+    "k_nm_per_rad": 89.31170797547601,
+    "k_nm_per_deg": 1.5587833647517353,
+    "twist_deg_per_nm": 0.6415259635255783,
+    "nodes": 113,
+    "elements": 166,
+    "case": "as designed, moisture-conditioned nylon",
+    "gain": 3.77543341930233
+   }
+  ],
+  "arms": {
+   "bump": {
+    "Fz": 185.518125,
+    "Fx": 127.79085766673116,
+    "angle": 34.56032177999784
+   },
+   "upper_axial": 150.35065081748488,
+   "lower_C": [
+    61.13963475891368,
+    150.35065081748488,
+    185.518125
+   ],
+   "upper_Dx": 66.65122290781747,
+   "shock": -252.3137044454519,
+   "stations": [
+    {
+     "part": "LA_A",
+     "s": 5.5,
+     "A": 168.5611669984465,
+     "M_vert": 854.6384421367197,
+     "M_plan": 1407.845177059986,
+     "N": 229.39400953526862,
+     "sigma": 7.541922121935185
+    },
+    {
+     "part": "LA_A",
+     "s": 7.093338072625828,
+     "A": 161.77098790766584,
+     "M_vert": 916.7330991328176,
+     "M_plan": 1310.4290692521715,
+     "N": 229.39400953526862,
+     "sigma": 8.071711713181204
+    },
+    {
+     "part": "LA_A",
+     "s": 8.686676145251656,
+     "A": 154.9808088168851,
+     "M_vert": 978.8277561289146,
+     "M_plan": 1213.012961444357,
+     "N": 229.39400953526862,
+     "sigma": 8.641096120343343
+    },
+    {
+     "part": "LA_A",
+     "s": 10.280014217877486,
+     "A": 148.19062972610436,
+     "M_vert": 1040.922413125012,
+     "M_plan": 1115.5968536365422,
+     "N": 229.39400953526862,
+     "sigma": 9.254536438721571
+    },
+    {
+     "part": "LA_A",
+     "s": 11.873352290503313,
+     "A": 141.40045063532364,
+     "M_vert": 1103.0170701211096,
+     "M_plan": 1018.1807458287276,
+     "N": 229.39400953526862,
+     "sigma": 9.917153048249222
+    },
+    {
+     "part": "LA_A",
+     "s": 13.466690363129143,
+     "A": 234.18631749945564,
+     "M_vert": 1165.1117271172072,
+     "M_plan": 920.7646380209129,
+     "N": 229.39400953526862,
+     "sigma": 5.852920066257746
+    },
+    {
+     "part": "LA_A",
+     "s": 15.06002843575497,
+     "A": 277.71243668948375,
+     "M_vert": 1227.2063841133047,
+     "M_plan": 823.3485302130983,
+     "N": 229.39400953526862,
+     "sigma": 5.6109602198135144
+    },
+    {
+     "part": "LA_A",
+     "s": 16.6533665083808,
+     "A": 298.8836756040332,
+     "M_vert": 1289.3010411094024,
+     "M_plan": 725.9324224052837,
+     "N": 229.39400953526862,
+     "sigma": 4.90350561273263
+    },
+    {
+     "part": "LA_A",
+     "s": 18.246704581006625,
+     "A": 249.21186771024315,
+     "M_vert": 1351.3956981054994,
+     "M_plan": 628.5163145974692,
+     "N": 229.39400953526862,
+     "sigma": 4.943561796364927
+    },
+    {
+     "part": "LA_A",
+     "s": 19.840042653632455,
+     "A": 231.03376764835946,
+     "M_vert": 1413.490355101597,
+     "M_plan": 531.1002067896544,
+     "N": 229.39400953526862,
+     "sigma": 5.840695130871994
+    },
+    {
+     "part": "LA_A",
+     "s": 21.433380726258285,
+     "A": 223.74414913609868,
+     "M_vert": 1388.4014662946556,
+     "M_plan": 433.6840989818397,
+     "N": 136.78751226429802,
+     "sigma": 5.574176793318403
+    },
+    {
+     "part": "LA_A",
+     "s": 23.02671879888411,
+     "A": 189.67512983540496,
+     "M_vert": 1076.5323725496448,
+     "M_plan": 336.2679911740252,
+     "N": 136.78751226429802,
+     "sigma": 4.107474616620907
+    },
+    {
+     "part": "UA",
+     "s": 5.5,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 1070.7243543591367,
+     "N": -150.35065081748488,
+     "sigma": 9.523789277736851
+    },
+    {
+     "part": "UA",
+     "s": 6.46041697995005,
+     "A": 72.00000000000001,
+     "M_vert": 0.0,
+     "M_plan": 1006.711388144033,
+     "N": -150.35065081748488,
+     "sigma": 9.079254790131962
+    },
+    {
+     "part": "UA",
+     "s": 7.420833959900102,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 942.6984219289293,
+     "N": -150.35065081748488,
+     "sigma": 8.634720302527077
+    },
+    {
+     "part": "UA",
+     "s": 8.381250939850151,
+     "A": 72.00000000000001,
+     "M_vert": 0.0,
+     "M_plan": 878.6854557138257,
+     "N": -150.35065081748488,
+     "sigma": 8.19018581492219
+    },
+    {
+     "part": "UA",
+     "s": 9.341667919800203,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 814.6724894987219,
+     "N": -150.35065081748488,
+     "sigma": 7.745651327317303
+    },
+    {
+     "part": "UA",
+     "s": 10.302084899750254,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 750.6595232836182,
+     "N": -150.35065081748488,
+     "sigma": 7.301116839712417
+    },
+    {
+     "part": "UA",
+     "s": 11.262501879700304,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 686.6465570685145,
+     "N": -150.35065081748488,
+     "sigma": 6.85658235210753
+    },
+    {
+     "part": "UA",
+     "s": 12.222918859650356,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 622.6335908534107,
+     "N": -150.35065081748488,
+     "sigma": 6.412047864502643
+    },
+    {
+     "part": "UA",
+     "s": 13.183335839600407,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 558.620624638307,
+     "N": -150.35065081748488,
+     "sigma": 5.967513376897756
+    },
+    {
+     "part": "UA",
+     "s": 14.143752819550457,
+     "A": 71.99999999999999,
+     "M_vert": 0.0,
+     "M_plan": 494.6076584232034,
+     "N": -150.35065081748488,
+     "sigma": 5.522978889292869
+    },
+    {
+     "part": "UA",
+     "s": 15.104169799500507,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 430.59469220809973,
+     "N": -150.35065081748488,
+     "sigma": 5.078444401687982
+    },
+    {
+     "part": "UA",
+     "s": 16.064586779450558,
+     "A": 71.99999999999999,
+     "M_vert": 0.0,
+     "M_plan": 366.5817259929961,
+     "N": -150.35065081748488,
+     "sigma": 4.633909914083096
+    }
+   ],
+   "worst": {
+    "LA_A": {
+     "part": "LA_A",
+     "s": 11.873352290503313,
+     "A": 141.40045063532364,
+     "M_vert": 1103.0170701211096,
+     "M_plan": 1018.1807458287276,
+     "N": 229.39400953526862,
+     "sigma": 9.917153048249222
+    },
+    "UA": {
+     "part": "UA",
+     "s": 5.5,
+     "A": 72.0,
+     "M_vert": 0.0,
+     "M_plan": 1070.7243543591367,
+     "N": -150.35065081748488,
+     "sigma": 9.523789277736851
+    }
+   },
+   "shock_pin_bending": -602.4170027797104,
+   "shock_pin_shear": -56.24127486888702,
+   "shock_lug_bearing": -9.622948300741873,
+   "outer_pivot_bearing": 6.847115045544474,
+   "outer_pivot_pin_shear": 27.47226371738763,
+   "tower_root": -14.805970686568738,
+   "allow_dry": 125.0,
+   "allow_wet": 80.0
+  },
+  "drive": {
+   "rows": [
+    {
+     "kv": 3900,
+     "pinion": 20,
+     "fdr": 7.56,
+     "volts": 11.1,
+     "mph": 44.771509462113116,
+     "ms": 20.014622413704934,
+     "wheel_rpm": 5621.340161045262,
+     "motor_rpm": 42497.331617502176,
+     "amps": 10.58584912523792,
+     "watts_in": 117.5029252901409,
+     "motor_loss": 55.178531734531425,
+     "esc_loss": 1.2870894546037095,
+     "drag_n": 2.5849835297432637,
+     "motor_K_per_s": 0.5808266498371729,
+     "full_pack_mph": 50.839691185397754,
+     "in_band": false
+    },
+    {
+     "kv": 3900,
+     "pinion": 22,
+     "fdr": 6.872727272727272,
+     "volts": 11.1,
+     "mph": 49.119417063577345,
+     "ms": 21.958307806010595,
+     "wheel_rpm": 6167.246875164596,
+     "motor_rpm": 42385.805796585766,
+     "amps": 12.075243101151528,
+     "watts_in": 134.03519842278197,
+     "motor_loss": 55.244807937191275,
+     "esc_loss": 1.4861634801797274,
+     "drag_n": 2.976577952176828,
+     "motor_K_per_s": 0.5815242940756976,
+     "full_pack_mph": 55.760954112352046,
+     "in_band": false
+    },
+    {
+     "kv": 3900,
+     "pinion": 24,
+     "fdr": 6.3,
+     "volts": 11.1,
+     "mph": 53.420091119087346,
+     "ms": 23.880877948933517,
+     "wheel_rpm": 6707.2231252006095,
+     "motor_rpm": 42255.50568876384,
+     "amps": 13.815362062448804,
+     "watts_in": 153.35051889318171,
+     "motor_loss": 55.35708346128752,
+     "esc_loss": 1.7243694178483668,
+     "drag_n": 3.3995973917369233,
+     "motor_K_per_s": 0.5827061416977634,
+     "full_pack_mph": 60.6223503971156,
+     "in_band": true
+    },
+    {
+     "kv": 3900,
+     "pinion": 26,
+     "fdr": 5.815384615384615,
+     "volts": 11.1,
+     "mph": 57.66608298686199,
+     "ms": 25.779003007171397,
+     "wheel_rpm": 7240.333688068521,
+     "motor_rpm": 42105.32513984463,
+     "amps": 15.820978367459647,
+     "watts_in": 175.61285987880208,
+     "motor_loss": 55.53306688704635,
+     "esc_loss": 2.0064319552916468,
+     "drag_n": 3.852048581010009,
+     "motor_K_per_s": 0.5845585988110142,
+     "full_pack_mph": 65.41450478365363,
+     "in_band": false
+    },
+    {
+     "kv": 3900,
+     "pinion": 28,
+     "fdr": 5.3999999999999995,
+     "volts": 11.1,
+     "mph": 61.8497516203306,
+     "ms": 27.649267132927392,
+     "wheel_rpm": 7765.619183071183,
+     "motor_rpm": 41934.34358858439,
+     "amps": 18.104385836212643,
+     "watts_in": 200.95868278196033,
+     "motor_loss": 55.79414543606362,
+     "esc_loss": 2.3373556143260603,
+     "drag_n": 4.331688470342298,
+     "motor_K_per_s": 0.5873067940638276,
+     "full_pack_mph": 70.12787339447463,
+     "in_band": false
+    },
+    {
+     "kv": 4300,
+     "pinion": 20,
+     "fdr": 7.56,
+     "volts": 11.1,
+     "mph": 49.218670219390624,
+     "ms": 22.002677863237558,
+     "wheel_rpm": 6179.708723281551,
+     "motor_rpm": 46718.59794800852,
+     "amps": 12.714042136913509,
+     "watts_in": 141.12586771973994,
+     "motor_loss": 61.73188300564142,
+     "esc_loss": 1.5729055446566118,
+     "drag_n": 2.985940599136339,
+     "motor_K_per_s": 0.6498092947962255,
+     "full_pack_mph": 55.879744252463766,
+     "in_band": false
+    },
+    {
+     "kv": 4300,
+     "pinion": 22,
+     "fdr": 6.872727272727272,
+     "volts": 11.1,
+     "mph": 53.961539392927435,
+     "ms": 24.12292658405117,
+     "wheel_rpm": 6775.205307696412,
+     "motor_rpm": 46564.1382965317,
+     "amps": 14.655709660192166,
+     "watts_in": 162.67837722813303,
+     "motor_loss": 61.82301252024526,
+     "esc_loss": 1.8415735979251804,
+     "drag_n": 3.455369817501709,
+     "motor_K_per_s": 0.6507685528446869,
+     "full_pack_mph": 61.24183879344293,
+     "in_band": true
+    },
+    {
+     "kv": 4300,
+     "pinion": 24,
+     "fdr": 6.3,
+     "volts": 11.1,
+     "mph": 58.639073864676575,
+     "ms": 26.213968128191446,
+     "wheel_rpm": 7362.498715861884,
+     "motor_rpm": 46383.74190992987,
+     "amps": 16.923420365432104,
+     "watts_in": 187.84996605629635,
+     "motor_loss": 61.9819455128994,
+     "esc_loss": 2.1649018174280856,
+     "drag_n": 3.9606012001240174,
+     "motor_K_per_s": 0.6524415317147305,
+     "full_pack_mph": 66.52117380515554,
+     "in_band": false
+    },
+    {
+     "kv": 4300,
+     "pinion": 26,
+     "fdr": 5.815384615384615,
+     "volts": 11.1,
+     "mph": 63.24129053923513,
+     "ms": 28.27133966008705,
+     "wheel_rpm": 7940.335508351996,
+     "motor_rpm": 46176.104956262374,
+     "amps": 19.53356434616747,
+     "watts_in": 216.8225642424589,
+     "motor_loss": 62.2349034820993,
+     "esc_loss": 2.5497857784904543,
+     "drag_n": 4.4986645016448525,
+     "motor_K_per_s": 0.6551042471799926,
+     "full_pack_mph": 71.70528155441299,
+     "in_band": false
+    },
+    {
+     "kv": 4300,
+     "pinion": 28,
+     "fdr": 5.3999999999999995,
+     "volts": 11.1,
+     "mph": 67.75811966833544,
+     "ms": 30.290539606934217,
+     "wheel_rpm": 8507.451365937206,
+     "motor_rpm": 45940.237376060904,
+     "amps": 22.498587353099772,
+     "watts_in": 249.73431961940747,
+     "motor_loss": 62.6131717310867,
+     "esc_loss": 3.003529629079136,
+     "drag_n": 5.066255590460402,
+     "motor_K_per_s": 0.6590860182219653,
+     "full_pack_mph": 76.78171233300347,
+     "in_band": false
+    }
+   ],
+   "pick": {
+    "kv": 4300,
+    "pinion": 22,
+    "fdr": 6.872727272727272,
+    "volts": 11.1,
+    "mph": 53.961539392927435,
+    "ms": 24.12292658405117,
+    "wheel_rpm": 6775.205307696412,
+    "motor_rpm": 46564.1382965317,
+    "amps": 14.655709660192166,
+    "watts_in": 162.67837722813303,
+    "motor_loss": 61.82301252024526,
+    "esc_loss": 1.8415735979251804,
+    "drag_n": 3.455369817501709,
+    "motor_K_per_s": 0.6507685528446869,
+    "full_pack_mph": 61.24183879344293,
+    "in_band": true
+   },
+   "launch": {
+    "t_50mph": 2.9959999999998916,
+    "t_98pct": 3.3319999999998546,
+    "dist_98pct": 42.02684242768766,
+    "heat_J": 163.24037921356728,
+    "dT_motor": 1.7183197811954452,
+    "peak_amps": 57.66213685607718,
+    "peak_spur_torque": 0.28378928571428574,
+    "peak_tooth_force": 13.241844769403826,
+    "centre_shaft_torque": 0.14189464285714287
+   },
+   "hold_seconds": 89.55823074738234,
+   "esc_margin": 2.081088328369032,
+   "assumptions": {
+    "CdA": 0.008,
+    "Crr": 0.03,
+    "eta": 0.85,
+    "mass": 2.25,
+    "R_pack": 0.009,
+    "R_wire": 0.003,
+    "R_esc": 0.001,
+    "V": 11.1,
+    "motors": {
+     "3900": {
+      "R": 0.0062,
+      "I0": 5.0
+     },
+     "4300": {
+      "R": 0.0055,
+      "I0": 5.6
+     }
+    },
+    "heat_cap": 95.0,
+    "T_max": 85.0,
+    "mu": 0.9
+   }
+  },
+  "cvd": {
+   "FL": {
+    "outer": 31.059528932950272,
+    "inner": 9.94694386581753,
+    "pose_outer": "lock left + droop",
+    "pose_inner": "lock left + droop"
+   },
+   "FR": {
+    "outer": 31.059528932950286,
+    "inner": 9.94694386581753,
+    "pose_outer": "lock right + droop",
+    "pose_inner": "droop -6 (all)"
+   },
+   "RL": {
+    "outer": 10.734451046639279,
+    "inner": 9.75982699821864,
+    "pose_outer": "droop -6 (all)",
+    "pose_inner": "droop -6 (all)"
+   },
+   "RR": {
+    "outer": 10.734451046639279,
+    "inner": 9.75982699821864,
+    "pose_outer": "droop -6 (all)",
+    "pose_inner": "droop -6 (all)"
+   }
+  },
+  "constants": {
+   "E_dry": 4120.0,
+   "E_wet": 2500.0,
+   "sigma_dry": 125.0,
+   "sigma_wet": 80.0,
+   "tyre_rate": 30.0,
+   "bump_h": 6.0,
+   "screw_yield": {
+    "12.9 alloy steel": 1100.0,
+    "A2-70 stainless": 450.0
+   }
+  }
+ },
  "kin": {
   "susp": [
    {
-    "travel": -5.0,
+    "travel": -6.0,
     "FL": {
-     "camber": -1.133569832644763,
-     "toe": 0.0015656010866042386,
-     "track": 162.7003597342579,
-     "shock": 69.12448520742872,
-     "cvd": 36.7430724768113,
-     "motion_ratio": 0.8117081687130266
+     "camber": -1.1148206186974048,
+     "toe": 0.026653333240726215,
+     "track": 162.18510713466426,
+     "shock": 69.53118819671744,
+     "cvd": 36.64664083814821,
+     "motion_ratio": 0.7360531069322575
     },
     "RL": {
-     "camber": -0.6334603765775235,
-     "toe": 2.000122141399334,
-     "track": 162.70036103185276,
-     "shock": 69.12448520742872,
-     "cvd": 36.73458492972167,
-     "motion_ratio": 0.8117081687130266
+     "camber": -0.6129571887314803,
+     "toe": 2.000114362294685,
+     "track": 162.18513230755795,
+     "shock": 69.53118819671744,
+     "cvd": 36.63409968301776,
+     "motion_ratio": 0.7360531069322575
     }
    },
    {
-    "travel": -2.5,
+    "travel": -3.0,
     "FL": {
-     "camber": -1.265135990684141,
-     "toe": -0.00019608569696257885,
-     "track": 163.60194375737242,
-     "shock": 67.04401698109788,
-     "cvd": 36.917261308932304,
-     "motion_ratio": 0.8117081687130266
+     "camber": -1.2304301583986237,
+     "toe": 0.0030921503997589617,
+     "track": 163.46355585114335,
+     "shock": 67.2340078779035,
+     "cvd": 36.889491860948546,
+     "motion_ratio": 0.7360531069322575
     },
     "RL": {
-     "camber": -0.7651496989892995,
-     "toe": 2.0001782078964236,
-     "track": 163.60194357796502,
-     "shock": 67.04401698109788,
-     "cvd": 36.91846762332038,
-     "motion_ratio": 0.8117081687130266
+     "camber": -0.7302139840359286,
+     "toe": 2.0001623048643578,
+     "track": 163.46355865499905,
+     "shock": 67.2340078779035,
+     "cvd": 36.888804517351716,
+     "motion_ratio": 0.7360531069322575
     }
    },
    {
@@ -3293,7 +4470,7 @@
      "track": 163.99999999999997,
      "shock": 65.0,
      "cvd": 37.00850106860416,
-     "motion_ratio": 0.8117081687130266
+     "motion_ratio": 0.7360531069322575
     },
     "RL": {
      "camber": -0.9999999999999998,
@@ -3301,90 +4478,90 @@
      "track": 164.0,
      "shock": 65.0,
      "cvd": 37.01888576040254,
-     "motion_ratio": 0.8117081687130266
+     "motion_ratio": 0.7360531069322575
     }
    },
    {
-    "travel": 2.5,
+    "travel": 3.0,
     "FL": {
-     "camber": -1.8323868585205698,
-     "toe": 1.565506223794677e-05,
-     "track": 163.9341849231399,
-     "shock": 62.98791551004695,
-     "cvd": 37.02750685311437,
-     "motion_ratio": 0.8117081687130266
+     "camber": -1.9102608638970635,
+     "toe": -0.005255636224588717,
+     "track": 163.86762349918442,
+     "shock": 62.8213636792705,
+     "cvd": 37.023302452732395,
+     "motion_ratio": 0.7360531069322575
     },
     "RL": {
-     "camber": -1.3323857643717607,
-     "toe": 2.000540455058485,
-     "track": 163.93418494390238,
-     "shock": 62.98791551004695,
-     "cvd": 37.04664945855339,
-     "motion_ratio": 0.8117081687130266
+     "camber": -1.4106281695449145,
+     "toe": 2.000605810140324,
+     "track": 163.86761637565345,
+     "shock": 62.8213636792705,
+     "cvd": 37.04415186045501,
+     "motion_ratio": 0.7360531069322575
     }
    },
    {
-    "travel": 5.0,
+    "travel": 6.0,
     "FL": {
-     "camber": -2.264193854003977,
-     "toe": -0.001226391000920939,
-     "track": 163.42766238555055,
-     "shock": 61.00740352029845,
-     "cvd": 36.981275496393266,
-     "motion_ratio": 0.8117081687130266
+     "camber": -2.4644415198447533,
+     "toe": -0.029844743592870128,
+     "track": 163.1046774835584,
+     "shock": 60.69855091353035,
+     "cvd": 36.94562617092931,
+     "motion_ratio": 0.7360531069322575
     },
     "RL": {
-     "camber": -1.7642795446641772,
-     "toe": 2.0009477811178926,
-     "track": 163.4276603843395,
-     "shock": 61.00740352029845,
-     "cvd": 37.008814527974366,
-     "motion_ratio": 0.8117081687130266
+     "camber": -1.9665265375883507,
+     "toe": 2.00117764509169,
+     "track": 163.1046288588064,
+     "shock": 60.69855091353035,
+     "cvd": 36.97643085644141,
+     "motion_ratio": 0.7360531069322575
     }
    }
   ],
   "bump": [
    [
-    -5.0,
-    -0.0015691169770608079
+    -6.0,
+    -0.026713360517548433
    ],
    [
-    -2.5,
-    0.00019651660157830647
+    -3.0,
+    -0.003098986386238408
    ],
    [
     0.0,
     -1.570173146442599e-14
    ],
    [
-    2.5,
-    -1.5685265470181072e-05
+    3.0,
+    0.005265542065232632
    ],
    [
-    5.0,
-    0.0012284259164439147
+    6.0,
+    0.029889950616225104
    ]
   ],
   "links": {
-   "tie_rod_L": 23.55803764445836,
-   "tie_rod_R": 23.55803764445836,
-   "servo_link": 29.885608576704605
+   "tie_rod_L": 24.080670234256957,
+   "tie_rod_R": 24.080670234256957,
+   "servo_link": 27.530848152572414
   },
   "cvd": {
    "FL": [
-    36.7430724768113,
+    36.64664083814817,
     37.008501068604176
    ],
    "FR": [
-    36.7430724768113,
+    36.64664083814819,
     37.00850106860419
    ],
    "RL": [
-    36.73458492972167,
+    36.63409968301776,
     37.01888576040254
    ],
    "RR": [
-    36.73458492972167,
+    36.63409968301776,
     37.01888576040254
    ]
   },
@@ -3393,47 +4570,63 @@
     "inside": -1.570173146442599e-14,
     "outside": -3.140346279650308e-15,
     "phi": 0.0,
-    "servo": 4.330968116529291e-15,
+    "servo": 6.441629729177607e-15,
     "ideal_inside": 0.0,
     "ackermann": 0.0
    },
    {
-    "inside": 4.9999999999999645,
-    "outside": 4.805336045807996,
-    "phi": -8.767983532843719,
-    "servo": -6.74272064674938,
-    "ideal_inside": 5.015128673888237,
-    "ackermann": 92.78874857200141
+    "inside": 5.000000000000002,
+    "outside": 4.905905629012157,
+    "phi": -6.462982155117571,
+    "servo": 3.9354925880021456,
+    "ideal_inside": 5.124747311742066,
+    "ackermann": 42.99654883570543
    },
    {
-    "inside": 10.000000000000018,
-    "outside": 9.168102176636928,
-    "phi": -16.952500937395634,
-    "servo": -13.2268128458354,
-    "ideal_inside": 9.957404653095509,
-    "ackermann": 105.39658092745694
+    "inside": 9.999999999999996,
+    "outside": 9.58722742990053,
+    "phi": -12.79870789562846,
+    "servo": 7.569707191900589,
+    "ideal_inside": 10.452899408176375,
+    "ackermann": 47.68233008091401
    },
    {
     "inside": 14.999999999999964,
-    "outside": 12.935256616241048,
-    "phi": -24.225484935482193,
-    "servo": -19.10872761151824,
-    "ideal_inside": 14.546108200936784,
-    "ackermann": 128.1771333483161
+    "outside": 13.938342618176875,
+    "phi": -18.946547361355833,
+    "servo": 10.842809821113711,
+    "ideal_inside": 15.819892542481375,
+    "ackermann": 56.42461930504037
    },
    {
-    "inside": 20.00000000000007,
-    "outside": 15.934559637744904,
-    "phi": -30.224148732406782,
-    "servo": -24.027345375436447,
-    "ideal_inside": 18.420592064094674,
-    "ackermann": 163.53126850499032
+    "inside": 20.000000000000007,
+    "outside": 17.8132623891957,
+    "phi": -24.793380493029268,
+    "servo": 13.67829734459998,
+    "ideal_inside": 20.948091414152284,
+    "ackermann": 69.75620020726944
+   },
+   {
+    "inside": 24.99999999999998,
+    "outside": 21.07254873849292,
+    "phi": -30.18468179393738,
+    "servo": 16.01164781821096,
+    "ideal_inside": 25.51361514888601,
+    "ackermann": 88.4348689836284
+   },
+   {
+    "inside": 29.999999999999936,
+    "outside": 23.632701288196643,
+    "phi": -34.94423587641094,
+    "servo": 17.816249901167666,
+    "ideal_inside": 29.253765224139084,
+    "ackermann": 113.27568560622922
    }
   ],
   "right": {
-   "right_inside": -20.00000000000007,
-   "right_outside": -15.934559637744904,
-   "right_servo": 20.53600513019387
+   "right_inside": -29.999999999999936,
+   "right_outside": -23.632701288196643,
+   "right_servo": -25.43703418100369
   }
  },
  "gears": [
@@ -3445,8 +4638,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 31.0124340411187,
-    "4300": 34.19319650687446
+    "3900": 35.9621419881556,
+    "4300": 39.57529328027318
    }
   },
   {
@@ -3457,8 +4650,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 32.95071116868861,
-    "4300": 36.33027128855412
+    "3900": 38.176594492131066,
+    "4300": 42.002974202649256
    }
   },
   {
@@ -3469,8 +4662,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 34.88898829625853,
-    "4300": 38.46734607023377
+    "3900": 40.383508778543444,
+    "4300": 44.420171689331106
    }
   },
   {
@@ -3481,8 +4674,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 36.82726542382845,
-    "4300": 40.604420851913424
+    "3900": 42.582089476046356,
+    "4300": 46.82578387290393
    }
   },
   {
@@ -3493,8 +4686,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 38.76554255139837,
-    "4300": 42.741495633593075
+    "3900": 44.771509462113116,
+    "4300": 49.218670219390624
    }
   },
   {
@@ -3505,8 +4698,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 40.70381967896828,
-    "4300": 44.87857041527273
+    "3900": 46.95091266310891,
+    "4300": 51.59765638541399
    }
   },
   {
@@ -3517,8 +4710,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 42.642096806538206,
-    "4300": 47.015645196952384
+    "3900": 49.119417063577345,
+    "4300": 53.961539392927435
    }
   },
   {
@@ -3529,8 +4722,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 44.580373934108124,
-    "4300": 49.15271997863203
+    "3900": 51.27611791350968,
+    "4300": 56.30909309059093
    }
   },
   {
@@ -3541,8 +4734,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 46.51865106167805,
-    "4300": 51.28979476031168
+    "3900": 53.420091119087346,
+    "4300": 58.639073864676575
    }
   },
   {
@@ -3553,8 +4746,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 48.456928189247954,
-    "4300": 53.42686954199134
+    "3900": 55.55039679918549,
+    "4300": 60.950226556628806
    }
   },
   {
@@ -3565,8 +4758,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 50.39520531681787,
-    "4300": 55.563944323671
+    "3900": 57.66608298686199,
+    "4300": 63.24129053923513
    }
   },
   {
@@ -3577,8 +4770,8 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 52.3334824443878,
-    "4300": 57.70101910535064
+    "3900": 59.76618945220378,
+    "4300": 65.5110058989443
    }
   },
   {
@@ -3589,12 +4782,36 @@
    "in32": true,
    "in08": true,
    "mph": {
-    "3900": 54.271759571957716,
-    "4300": 59.838093887030304
+    "3900": 61.8497516203306,
+    "4300": 67.75811966833544
    }
   }
  ],
  "fasteners": [
+  {
+   "joint": "Upper deck to standoff",
+   "size": "M3",
+   "length": 10,
+   "nut": "thread",
+   "qty": 4,
+   "grip": 5.0,
+   "protrude": 5.0,
+   "parts": "deck + M3 standoff",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Upper deck to motor mount",
+   "size": "M3",
+   "length": 10,
+   "nut": "insert",
+   "qty": 1,
+   "grip": 10.7,
+   "protrude": -0.6999999999999993,
+   "parts": "deck + motor-mount tab (insert)",
+   "ok": true,
+   "msg": ""
+  },
   {
    "joint": "Battery tray to chassis",
    "size": "M3",
@@ -3622,108 +4839,108 @@
   {
    "joint": "Servo to towers",
    "size": "M3",
-   "length": 40,
-   "nut": "nylock",
+   "length": 8,
+   "nut": "insert",
    "qty": 4,
-   "grip": 33.8,
-   "protrude": 2.200000000000003,
-   "parts": "chassis tower + servo ear",
+   "grip": 8.2,
+   "protrude": -0.1999999999999993,
+   "parts": "servo ear + tower (insert)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Lower arm hinge",
    "size": "M3",
-   "length": 45,
-   "nut": "nylock",
+   "length": 40,
+   "nut": "insert",
    "qty": 4,
    "grip": 36.4,
-   "protrude": 4.600000000000001,
-   "parts": "GB lugs + lower arm",
+   "protrude": 3.6000000000000014,
+   "parts": "GB lugs + lower arm (insert in the far lug)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Upper arm hinge",
    "size": "M3",
-   "length": 30,
-   "nut": "nylock",
+   "length": 25,
+   "nut": "insert",
    "qty": 4,
    "grip": 24.4,
-   "protrude": 1.6000000000000014,
-   "parts": "GB lugs + upper arm",
+   "protrude": 0.6000000000000014,
+   "parts": "GB lugs + upper arm (insert in the far lug)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Outer lower pivot",
    "size": "M3",
-   "length": 30,
-   "nut": "nylock",
+   "length": 25,
+   "nut": "insert",
    "qty": 4,
    "grip": 24.4,
-   "protrude": 1.6000000000000014,
-   "parts": "upright + lower arm",
+   "protrude": 0.6000000000000014,
+   "parts": "upright + lower arm (insert in the far lug)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Outer upper pivot",
    "size": "M3",
-   "length": 30,
-   "nut": "nylock",
+   "length": 25,
+   "nut": "insert",
    "qty": 4,
    "grip": 24.4,
-   "protrude": 1.6000000000000014,
-   "parts": "upright + upper arm",
+   "protrude": 0.6000000000000014,
+   "parts": "upright + upper arm (insert in the far lug)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Shock top pin",
    "size": "M3",
-   "length": 25,
-   "nut": "nylock",
+   "length": 18,
+   "nut": "insert",
    "qty": 4,
    "grip": 18.5,
-   "protrude": 2.5,
-   "parts": "shock eye + tower",
+   "protrude": -0.5,
+   "parts": "shock eye + tower (insert)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Shock bottom pin",
    "size": "M3",
-   "length": 18,
-   "nut": "nylock",
+   "length": 12,
+   "nut": "insert",
    "qty": 4,
    "grip": 12.2,
-   "protrude": 1.8000000000000007,
-   "parts": "shock eye + lower arm lug",
+   "protrude": -0.1999999999999993,
+   "parts": "shock eye + lower arm lug (insert)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Kingpin upper",
    "size": "M3",
-   "length": 14,
-   "nut": "captive",
+   "length": 12,
+   "nut": "insert",
    "qty": 2,
-   "grip": 9.0,
-   "protrude": 1.0,
-   "parts": "C-hub ear + knuckle (captive nylock)",
+   "grip": 11.399999999999999,
+   "protrude": 0.6000000000000014,
+   "parts": "C-hub ear + knuckle (insert)",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Kingpin lower",
    "size": "M3",
-   "length": 14,
-   "nut": "captive",
+   "length": 12,
+   "nut": "insert",
    "qty": 2,
-   "grip": 9.0,
-   "protrude": 1.0,
-   "parts": "C-hub ear + knuckle (captive nylock)",
+   "grip": 11.399999999999999,
+   "protrude": 0.6000000000000014,
+   "parts": "C-hub ear + knuckle (insert)",
    "ok": true,
    "msg": ""
   },
@@ -3767,21 +4984,33 @@
    "joint": "Gearbox through-bolt inner",
    "size": "M3",
    "length": 40,
-   "nut": "nylock",
+   "nut": "thread",
    "qty": 4,
    "grip": 31.8,
-   "protrude": 4.199999999999999,
-   "parts": "chassis + gearbox",
+   "protrude": 8.2,
+   "parts": "chassis + gearbox + deck standoff",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Motor mount to chassis + dust cover",
+   "size": "M3",
+   "length": 20,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 13.3,
+   "protrude": 2.6999999999999993,
+   "parts": "chassis + motor mount + cover foot",
    "ok": true,
    "msg": ""
   },
   {
    "joint": "Motor mount to chassis",
    "size": "M3",
-   "length": 14,
+   "length": 16,
    "nut": "nylock",
-   "qty": 3,
-   "grip": 8.8,
+   "qty": 1,
+   "grip": 10.8,
    "protrude": 1.1999999999999993,
    "parts": "chassis + motor mount",
    "ok": true,
@@ -3850,11 +5079,11 @@
   {
    "joint": "Motor to mount",
    "size": "M3",
-   "length": 8,
+   "length": 10,
    "nut": "thread",
    "qty": 2,
-   "grip": 3.799999999999997,
-   "protrude": 4.200000000000003,
+   "grip": 5.0,
+   "protrude": 5.0,
    "parts": "motor mount + 3650 motor (threaded)",
    "ok": true,
    "msg": ""
@@ -3866,21 +5095,35 @@
     "M3",
     8
    ],
-   2
+   4
+  ],
+  [
+   [
+    "M3",
+    10
+   ],
+   7
   ],
   [
    [
     "M3",
     12
    ],
-   8
+   16
   ],
   [
    [
     "M3",
     14
    ],
-   9
+   2
+  ],
+  [
+   [
+    "M3",
+    16
+   ],
+   1
   ],
   [
    [
@@ -3894,7 +5137,7 @@
     "M3",
     20
    ],
-   2
+   4
   ],
   [
    [
@@ -3908,14 +5151,7 @@
     "M3",
     25
    ],
-   6
-  ],
-  [
-   [
-    "M3",
-    30
-   ],
-   12
+   14
   ],
   [
    [
@@ -3929,7 +5165,7 @@
     "M3",
     45
    ],
-   8
+   4
   ],
   [
    [
@@ -3940,9 +5176,8 @@
   ]
  ],
  "nut_totals": {
-  "M3 x nylock": 63,
-  "M3 x captive": 4,
-  "M3 x ball stud": 6
+  "M3 x insert": 38,
+  "M3 x nylock": 31
  },
  "hw_counts": {
   "diff": 2,
@@ -3951,6 +5186,7 @@
   "inshaft": 2,
   "MR105": 12,
   "cup": 2,
+  "standoff": 4,
   "spur": 1,
   "motor": 1,
   "pinion24": 1,
@@ -3961,6 +5197,7 @@
   "hex": 4,
   "wheelnut": 4,
   "ballstud": 6,
+  "insert": 5,
   "servo": 1,
   "horn": 1,
   "battery": 1,
@@ -3976,38 +5213,44 @@
   {
    "key": "CH_F",
    "qty": 1,
-   "cm3": 125.6144986642747,
-   "g": 150.73739839712965
+   "cm3": 126.78314614163506,
+   "g": 152.13977536996205
   },
   {
    "key": "CH_R",
    "qty": 1,
-   "cm3": 100.83002825089932,
-   "g": 120.99603390107917
+   "cm3": 101.18102825089932,
+   "g": 121.41723390107917
   },
   {
    "key": "BATT_TRAY",
    "qty": 1,
-   "cm3": 39.343423583320806,
-   "g": 47.21210829998497
+   "cm3": 39.3434235833208,
+   "g": 47.212108299984955
   },
   {
    "key": "ESC_DECK",
    "qty": 1,
-   "cm3": 8.125035119248547,
-   "g": 9.750042143098257
+   "cm3": 8.183545478076306,
+   "g": 9.820254573691567
+  },
+  {
+   "key": "UPPER_DECK",
+   "qty": 1,
+   "cm3": 30.970187076290646,
+   "g": 37.16422449154877
   },
   {
    "key": "LA_A",
    "qty": 2,
-   "cm3": 6.5511168895692595,
-   "g": 15.722680534966223
+   "cm3": 6.756469259351143,
+   "g": 16.215526222442744
   },
   {
    "key": "LA_B",
    "qty": 2,
-   "cm3": 6.5511168895692595,
-   "g": 15.722680534966223
+   "cm3": 6.756469259351143,
+   "g": 16.215526222442744
   },
   {
    "key": "UA",
@@ -4018,98 +5261,104 @@
   {
    "key": "CHUB_L",
    "qty": 1,
-   "cm3": 5.582012412344728,
-   "g": 6.6984148948136735
+   "cm3": 5.646457924790748,
+   "g": 6.775749509748898
   },
   {
    "key": "CHUB_R",
    "qty": 1,
-   "cm3": 5.582012412344728,
-   "g": 6.6984148948136735
+   "cm3": 5.646457924790748,
+   "g": 6.775749509748898
   },
   {
    "key": "KN_L",
    "qty": 1,
-   "cm3": 5.658668734071321,
-   "g": 6.790402480885585
+   "cm3": 5.908928448068146,
+   "g": 7.090714137681775
   },
   {
    "key": "KN_R",
    "qty": 1,
-   "cm3": 5.658668734071321,
-   "g": 6.790402480885585
+   "cm3": 5.908928448068146,
+   "g": 7.090714137681775
   },
   {
    "key": "CARR_L",
    "qty": 1,
-   "cm3": 10.440155962046537,
-   "g": 12.528187154455845
+   "cm3": 10.595074638311797,
+   "g": 12.714089565974156
   },
   {
    "key": "CARR_R",
    "qty": 1,
-   "cm3": 10.440155962046537,
-   "g": 12.528187154455845
+   "cm3": 10.595074638311797,
+   "g": 12.714089565974156
   },
   {
    "key": "TOWER",
    "qty": 2,
-   "cm3": 18.385067955305427,
-   "g": 44.12416309273302
+   "cm3": 18.502867634114445,
+   "g": 44.40688232187467
   },
   {
    "key": "BC_L",
    "qty": 1,
-   "cm3": 2.1147766573913307,
-   "g": 2.537731988869597
+   "cm3": 1.4448797818564862,
+   "g": 1.7338557382277835
   },
   {
    "key": "BC_R",
    "qty": 1,
-   "cm3": 1.1468159413603891,
-   "g": 1.3761791296324668
+   "cm3": 1.4448797818564865,
+   "g": 1.7338557382277837
   },
   {
    "key": "DRAG_LINK",
    "qty": 1,
-   "cm3": 2.961487037134387,
-   "g": 3.5537844445612645
+   "cm3": 3.0661869348410384,
+   "g": 3.679424321809246
   },
   {
    "key": "GB_LOWER_F",
    "qty": 1,
-   "cm3": 37.3607440921458,
-   "g": 44.83289291057496
+   "cm3": 37.41169652480944,
+   "g": 44.89403582977133
   },
   {
    "key": "GB_CAP_F",
    "qty": 1,
-   "cm3": 31.285386548856597,
-   "g": 37.54246385862791
+   "cm3": 30.27126057480314,
+   "g": 36.32551268976377
   },
   {
    "key": "GB_LOWER_R",
    "qty": 1,
-   "cm3": 32.68916474787635,
-   "g": 39.226997697451615
+   "cm3": 32.73206017160489,
+   "g": 39.27847220592587
   },
   {
    "key": "GB_CAP_R",
    "qty": 1,
-   "cm3": 29.98170360706144,
-   "g": 35.97804432847373
+   "cm3": 30.002408699608257,
+   "g": 36.00289043952991
   },
   {
    "key": "MOTOR_MOUNT",
    "qty": 1,
-   "cm3": 20.183209642750896,
-   "g": 24.219851571301074
+   "cm3": 30.407933706823822,
+   "g": 36.489520448188586
+  },
+  {
+   "key": "DUST_COVER",
+   "qty": 1,
+   "cm3": 2.3342302892264044,
+   "g": 2.8010763470716853
   },
   {
    "key": "SPLITTER",
    "qty": 1,
    "cm3": 29.501664376159592,
-   "g": 35.401997251391506
+   "g": 35.992030538914705
   },
   {
    "key": "BUMPER_F",
@@ -4136,36 +5385,38 @@
    "g": 11.748789005566017
   }
  ],
- "centre_shaft": 158.0,
+ "centre_shaft": 155.0,
  "files": {
   "stl": [
-   "models/stl/M1_CH_F.stl",
-   "models/stl/M1_CH_R.stl",
-   "models/stl/M1_BATT_TRAY.stl",
-   "models/stl/M1_ESC_DECK.stl",
-   "models/stl/M2_LA_A.stl",
-   "models/stl/M2_LA_B.stl",
-   "models/stl/M2_UA.stl",
-   "models/stl/M2_CHUB_L.stl",
-   "models/stl/M2_CHUB_R.stl",
-   "models/stl/M2_KN_L.stl",
-   "models/stl/M2_KN_R.stl",
-   "models/stl/M2_CARR_L.stl",
-   "models/stl/M2_CARR_R.stl",
-   "models/stl/M2_TOWER.stl",
-   "models/stl/M2_BC_L.stl",
-   "models/stl/M2_BC_R.stl",
-   "models/stl/M2_DRAG_LINK.stl",
-   "models/stl/M3_GB_LOWER_F.stl",
-   "models/stl/M3_GB_CAP_F.stl",
-   "models/stl/M3_GB_LOWER_R.stl",
-   "models/stl/M3_GB_CAP_R.stl",
-   "models/stl/M3_MOTOR_MOUNT.stl",
-   "models/stl/M4_SPLITTER.stl",
-   "models/stl/M4_BUMPER_F.stl",
-   "models/stl/M4_BUMPER_R.stl",
-   "models/stl/M4_WING.stl",
-   "models/stl/M4_WING_STAY.stl"
+   "models/stl/PAHT-CF/M1_CH_F.stl",
+   "models/stl/PAHT-CF/M1_CH_R.stl",
+   "models/stl/PAHT-CF/M1_BATT_TRAY.stl",
+   "models/stl/PAHT-CF/M1_ESC_DECK.stl",
+   "models/stl/PAHT-CF/M1_UPPER_DECK.stl",
+   "models/stl/PAHT-CF/M2_LA_A.stl",
+   "models/stl/PAHT-CF/M2_LA_B.stl",
+   "models/stl/PAHT-CF/M2_UA.stl",
+   "models/stl/PAHT-CF/M2_CHUB_L.stl",
+   "models/stl/PAHT-CF/M2_CHUB_R.stl",
+   "models/stl/PAHT-CF/M2_KN_L.stl",
+   "models/stl/PAHT-CF/M2_KN_R.stl",
+   "models/stl/PAHT-CF/M2_CARR_L.stl",
+   "models/stl/PAHT-CF/M2_CARR_R.stl",
+   "models/stl/PAHT-CF/M2_TOWER.stl",
+   "models/stl/PAHT-CF/M2_BC_L.stl",
+   "models/stl/PAHT-CF/M2_BC_R.stl",
+   "models/stl/PAHT-CF/M2_DRAG_LINK.stl",
+   "models/stl/PAHT-CF/M3_GB_LOWER_F.stl",
+   "models/stl/PAHT-CF/M3_GB_CAP_F.stl",
+   "models/stl/PAHT-CF/M3_GB_LOWER_R.stl",
+   "models/stl/PAHT-CF/M3_GB_CAP_R.stl",
+   "models/stl/PAHT-CF/M3_MOTOR_MOUNT.stl",
+   "models/stl/PAHT-CF/M3_DUST_COVER.stl",
+   "models/stl/TPU-95A/M4_SPLITTER.stl",
+   "models/stl/TPU-95A/M4_BUMPER_F.stl",
+   "models/stl/TPU-95A/M4_BUMPER_R.stl",
+   "models/stl/PAHT-CF/M4_WING.stl",
+   "models/stl/PAHT-CF/M4_WING_STAY.stl"
   ],
   "glb": [
    "models/SR10_assembly_static.glb",
@@ -4173,24 +5424,24 @@
   ],
   "stl_check": [
    {
-    "file": "models/stl/M1_CH_F.stl",
+    "file": "models/stl/PAHT-CF/M1_CH_F.stl",
     "watertight": true,
-    "volume": 125614.5,
-    "model_volume": 125614.5,
+    "volume": 126783.1,
+    "model_volume": 126783.1,
     "zmin": 0.0,
     "extents": [
      198.0,
      140.0,
      39.4
     ],
-    "bytes": 361084,
+    "bytes": 335684,
     "ok": true
    },
    {
-    "file": "models/stl/M1_CH_R.stl",
+    "file": "models/stl/PAHT-CF/M1_CH_R.stl",
     "watertight": true,
-    "volume": 100830.0,
-    "model_volume": 100830.0,
+    "volume": 101181.0,
+    "model_volume": 101181.0,
     "zmin": 0.0,
     "extents": [
      186.0,
@@ -4201,7 +5452,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M1_BATT_TRAY.stl",
+    "file": "models/stl/PAHT-CF/M1_BATT_TRAY.stl",
     "watertight": true,
     "volume": 39343.4,
     "model_volume": 39343.4,
@@ -4215,10 +5466,10 @@
     "ok": true
    },
    {
-    "file": "models/stl/M1_ESC_DECK.stl",
+    "file": "models/stl/PAHT-CF/M1_ESC_DECK.stl",
     "watertight": true,
-    "volume": 8125.0,
-    "model_volume": 8125.0,
+    "volume": 8183.5,
+    "model_volume": 8183.5,
     "zmin": 0.0,
     "extents": [
      49.0,
@@ -4229,10 +5480,24 @@
     "ok": true
    },
    {
-    "file": "models/stl/M2_LA_A.stl",
+    "file": "models/stl/PAHT-CF/M1_UPPER_DECK.stl",
     "watertight": true,
-    "volume": 6551.1,
-    "model_volume": 6551.1,
+    "volume": 30970.2,
+    "model_volume": 30970.2,
+    "zmin": 0.0,
+    "extents": [
+     223.0,
+     41.0,
+     9.0
+    ],
+    "bytes": 86884,
+    "ok": true
+   },
+   {
+    "file": "models/stl/PAHT-CF/M2_LA_A.stl",
+    "watertight": true,
+    "volume": 6756.5,
+    "model_volume": 6756.5,
     "zmin": 0.0,
     "extents": [
      36.8,
@@ -4243,10 +5508,10 @@
     "ok": true
    },
    {
-    "file": "models/stl/M2_LA_B.stl",
+    "file": "models/stl/PAHT-CF/M2_LA_B.stl",
     "watertight": true,
-    "volume": 6551.1,
-    "model_volume": 6551.1,
+    "volume": 6756.5,
+    "model_volume": 6756.5,
     "zmin": 0.0,
     "extents": [
      36.8,
@@ -4257,7 +5522,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M2_UA.stl",
+    "file": "models/stl/PAHT-CF/M2_UA.stl",
     "watertight": true,
     "volume": 2628.5,
     "model_volume": 2628.5,
@@ -4271,217 +5536,231 @@
     "ok": true
    },
    {
-    "file": "models/stl/M2_CHUB_L.stl",
+    "file": "models/stl/PAHT-CF/M2_CHUB_L.stl",
     "watertight": true,
-    "volume": 5582.0,
-    "model_volume": 5582.0,
+    "volume": 5646.5,
+    "model_volume": 5646.5,
     "zmin": -0.0,
     "extents": [
      51.8,
-     22.0,
+     22.2,
      24.4
     ],
     "bytes": 121884,
     "ok": true
    },
    {
-    "file": "models/stl/M2_CHUB_R.stl",
+    "file": "models/stl/PAHT-CF/M2_CHUB_R.stl",
     "watertight": true,
-    "volume": 5582.0,
-    "model_volume": 5582.0,
+    "volume": 5646.5,
+    "model_volume": 5646.5,
     "zmin": -0.0,
     "extents": [
      51.8,
-     22.0,
+     22.2,
      24.4
     ],
     "bytes": 121884,
     "ok": true
    },
    {
-    "file": "models/stl/M2_KN_L.stl",
+    "file": "models/stl/PAHT-CF/M2_KN_L.stl",
     "watertight": true,
-    "volume": 5658.7,
-    "model_volume": 5658.7,
+    "volume": 5908.9,
+    "model_volume": 5908.9,
     "zmin": -0.0,
     "extents": [
-     35.2,
+     33.4,
      32.2,
-     33.5
+     27.7
     ],
-    "bytes": 180584,
+    "bytes": 177584,
     "ok": true
    },
    {
-    "file": "models/stl/M2_KN_R.stl",
+    "file": "models/stl/PAHT-CF/M2_KN_R.stl",
     "watertight": true,
-    "volume": 5658.7,
-    "model_volume": 5658.7,
+    "volume": 5908.9,
+    "model_volume": 5908.9,
     "zmin": -0.0,
     "extents": [
-     35.2,
+     33.4,
      32.2,
-     33.5
+     27.7
     ],
-    "bytes": 180584,
+    "bytes": 177584,
     "ok": true
    },
    {
-    "file": "models/stl/M2_CARR_L.stl",
+    "file": "models/stl/PAHT-CF/M2_CARR_L.stl",
     "watertight": true,
-    "volume": 10440.2,
-    "model_volume": 10440.2,
+    "volume": 10595.1,
+    "model_volume": 10595.1,
     "zmin": -0.0,
     "extents": [
      26.3,
-     44.8,
-     36.1
+     45.2,
+     36.3
     ],
     "bytes": 142684,
     "ok": true
    },
    {
-    "file": "models/stl/M2_CARR_R.stl",
+    "file": "models/stl/PAHT-CF/M2_CARR_R.stl",
     "watertight": true,
-    "volume": 10440.2,
-    "model_volume": 10440.2,
+    "volume": 10595.1,
+    "model_volume": 10595.1,
     "zmin": -0.0,
     "extents": [
      26.3,
-     44.8,
-     36.1
+     45.2,
+     36.3
     ],
     "bytes": 142684,
     "ok": true
    },
    {
-    "file": "models/stl/M2_TOWER.stl",
+    "file": "models/stl/PAHT-CF/M2_TOWER.stl",
     "watertight": true,
-    "volume": 18385.1,
-    "model_volume": 18385.1,
+    "volume": 18502.9,
+    "model_volume": 18502.9,
     "zmin": 0.0,
     "extents": [
-     52.4,
+     53.2,
      69.0,
      20.3
     ],
-    "bytes": 95084,
+    "bytes": 107884,
     "ok": true
    },
    {
-    "file": "models/stl/M2_BC_L.stl",
+    "file": "models/stl/PAHT-CF/M2_BC_L.stl",
     "watertight": true,
-    "volume": 2114.8,
-    "model_volume": 2114.8,
+    "volume": 1444.9,
+    "model_volume": 1444.9,
     "zmin": 0.0,
     "extents": [
-     32.0,
-     27.2,
-     4.0
+     35.2,
+     12.5,
+     6.2
     ],
-    "bytes": 39684,
+    "bytes": 39484,
     "ok": true
    },
    {
-    "file": "models/stl/M2_BC_R.stl",
+    "file": "models/stl/PAHT-CF/M2_BC_R.stl",
     "watertight": true,
-    "volume": 1146.8,
-    "model_volume": 1146.8,
+    "volume": 1444.9,
+    "model_volume": 1444.9,
     "zmin": 0.0,
     "extents": [
-     32.0,
-     12.2,
-     4.0
+     35.2,
+     12.5,
+     6.2
     ],
-    "bytes": 33084,
+    "bytes": 39484,
     "ok": true
    },
    {
-    "file": "models/stl/M2_DRAG_LINK.stl",
+    "file": "models/stl/PAHT-CF/M2_DRAG_LINK.stl",
     "watertight": true,
-    "volume": 2961.5,
-    "model_volume": 2961.5,
+    "volume": 3066.2,
+    "model_volume": 3066.2,
     "zmin": 0.0,
     "extents": [
-     10.0,
-     78.0,
-     4.0
+     10.4,
+     81.5,
+     6.2
     ],
-    "bytes": 26284,
+    "bytes": 46484,
     "ok": true
    },
    {
-    "file": "models/stl/M3_GB_LOWER_F.stl",
+    "file": "models/stl/PAHT-CF/M3_GB_LOWER_F.stl",
     "watertight": true,
-    "volume": 37360.7,
-    "model_volume": 37360.7,
+    "volume": 37411.7,
+    "model_volume": 37411.7,
     "zmin": 0.0,
     "extents": [
      75.5,
-     62.0,
+     62.4,
      22.0
     ],
-    "bytes": 194984,
+    "bytes": 197384,
     "ok": true
    },
    {
-    "file": "models/stl/M3_GB_CAP_F.stl",
+    "file": "models/stl/PAHT-CF/M3_GB_CAP_F.stl",
     "watertight": true,
-    "volume": 31285.4,
-    "model_volume": 31285.4,
+    "volume": 30271.3,
+    "model_volume": 30271.3,
     "zmin": 0.0,
     "extents": [
      75.5,
-     74.0,
+     74.4,
      22.5
     ],
-    "bytes": 175084,
+    "bytes": 174984,
     "ok": true
    },
    {
-    "file": "models/stl/M3_GB_LOWER_R.stl",
+    "file": "models/stl/PAHT-CF/M3_GB_LOWER_R.stl",
     "watertight": true,
-    "volume": 32689.2,
-    "model_volume": 32689.2,
+    "volume": 32732.1,
+    "model_volume": 32732.1,
     "zmin": 0.0,
     "extents": [
      63.0,
-     62.0,
+     62.4,
      22.0
     ],
-    "bytes": 181584,
+    "bytes": 183984,
     "ok": true
    },
    {
-    "file": "models/stl/M3_GB_CAP_R.stl",
+    "file": "models/stl/PAHT-CF/M3_GB_CAP_R.stl",
     "watertight": true,
-    "volume": 29981.7,
-    "model_volume": 29981.7,
+    "volume": 30002.4,
+    "model_volume": 30002.4,
     "zmin": 0.0,
     "extents": [
      63.0,
-     74.0,
+     74.4,
      22.5
     ],
     "bytes": 165684,
     "ok": true
    },
    {
-    "file": "models/stl/M3_MOTOR_MOUNT.stl",
+    "file": "models/stl/PAHT-CF/M3_MOTOR_MOUNT.stl",
     "watertight": true,
-    "volume": 20183.2,
-    "model_volume": 20183.2,
+    "volume": 30407.9,
+    "model_volume": 30407.9,
     "zmin": 0.0,
     "extents": [
-     41.6,
-     89.0,
-     17.0
+     59.0,
+     91.0,
+     20.0
     ],
-    "bytes": 134384,
+    "bytes": 131384,
     "ok": true
    },
    {
-    "file": "models/stl/M4_SPLITTER.stl",
+    "file": "models/stl/PAHT-CF/M3_DUST_COVER.stl",
+    "watertight": true,
+    "volume": 2334.2,
+    "model_volume": 2334.2,
+    "zmin": 0.0,
+    "extents": [
+     39.3,
+     89.3,
+     10.6
+    ],
+    "bytes": 48284,
+    "ok": true
+   },
+   {
+    "file": "models/stl/TPU-95A/M4_SPLITTER.stl",
     "watertight": true,
     "volume": 29501.7,
     "model_volume": 29501.7,
@@ -4495,7 +5774,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M4_BUMPER_F.stl",
+    "file": "models/stl/TPU-95A/M4_BUMPER_F.stl",
     "watertight": true,
     "volume": 40675.0,
     "model_volume": 40675.0,
@@ -4509,7 +5788,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M4_BUMPER_R.stl",
+    "file": "models/stl/TPU-95A/M4_BUMPER_R.stl",
     "watertight": true,
     "volume": 40675.0,
     "model_volume": 40675.0,
@@ -4523,7 +5802,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M4_WING.stl",
+    "file": "models/stl/PAHT-CF/M4_WING.stl",
     "watertight": true,
     "volume": 54300.1,
     "model_volume": 54300.1,
@@ -4537,7 +5816,7 @@
     "ok": true
    },
    {
-    "file": "models/stl/M4_WING_STAY.stl",
+    "file": "models/stl/PAHT-CF/M4_WING_STAY.stl",
     "watertight": true,
     "volume": 4895.3,
     "model_volume": 4895.3,
@@ -4561,8 +5840,8 @@
      "GB_CAP_F",
      "BATT_TRAY",
      "LA_A_1",
-     "CARR_R",
      "CARR_L",
+     "CARR_R",
      "CHUB_R",
      "CHUB_L",
      "UA_1"
@@ -4572,13 +5851,13 @@
      3.0
     ],
     "xy_max": [
-     249.8,
-     252.0
+     250.6,
+     252.1
     ],
     "height": 39.4,
     "on_bed": true,
     "watertight": true,
-    "bytes": 319719,
+    "bytes": 311084,
     "ok": true
    },
    {
@@ -4591,43 +5870,44 @@
      "GB_LOWER_F",
      "GB_LOWER_R",
      "LA_A_2",
-     "LA_B_1",
-     "LA_B_2",
      "KN_L",
      "KN_R",
-     "BC_L",
-     "UA_2"
+     "UA_2",
+     "UA_3",
+     "UA_4",
+     "WING_STAY_1"
     ],
     "xy_min": [
      3.0,
      3.0
     ],
     "xy_max": [
-     248.9,
-     251.8
+     248.5,
+     250.2
     ],
-    "height": 33.5,
+    "height": 27.7,
     "on_bed": true,
     "watertight": true,
-    "bytes": 323815,
+    "bytes": 300273,
     "ok": true
    },
    {
     "file": "models/3mf/plate03_PAHT-CF.3mf",
     "material": "PAHT-CF",
-    "objects": 12,
+    "objects": 13,
     "names": [
+     "MOTOR_MOUNT",
      "WING",
      "TOWER_1",
      "TOWER_2",
-     "SPLITTER",
      "ESC_DECK",
-     "MOTOR_MOUNT",
-     "UA_3",
-     "UA_4",
-     "WING_STAY_1",
+     "UPPER_DECK",
+     "DUST_COVER",
+     "LA_B_1",
+     "LA_B_2",
      "WING_STAY_2",
      "BC_R",
+     "BC_L",
      "DRAG_LINK"
     ],
     "xy_min": [
@@ -4635,20 +5915,21 @@
      3.0
     ],
     "xy_max": [
-     250.6,
-     240.5
+     251.1,
+     247.0
     ],
     "height": 23.9,
     "on_bed": true,
     "watertight": true,
-    "bytes": 146400,
+    "bytes": 195706,
     "ok": true
    },
    {
     "file": "models/3mf/plate04_TPU95A.3mf",
     "material": "TPU 95A",
-    "objects": 2,
+    "objects": 3,
     "names": [
+     "SPLITTER",
      "BUMPER_F",
      "BUMPER_R"
     ],
@@ -4657,52 +5938,90 @@
      3.0
     ],
     "xy_max": [
-     147.0,
-     61.0
+     175.0,
+     117.5
     ],
     "height": 18.0,
     "on_bed": true,
     "watertight": true,
-    "bytes": 19809,
+    "bytes": 25528,
     "ok": true
    }
-  ]
+  ],
+  "motor_plate": {
+   "dxf": "models/motor_plate_option/SR10_motor_plate_3mm.dxf",
+   "step": "models/motor_plate_option/SR10_motor_plate_3mm.step",
+   "entities": {
+    "LINE": 12,
+    "ARC": 8,
+    "CIRCLE": 4,
+    "TEXT": 3
+   },
+   "step_volume": 8283.492268321826,
+   "model_volume": 8284.54987798723,
+   "stls": {
+    "stl_plate": {
+     "file": "models/motor_plate_option/SR10_motor_plate_3mm_reference.stl",
+     "watertight": true,
+     "extents": [
+      44.0,
+      91.0,
+      3.0
+     ]
+    },
+    "stl_mount": {
+     "file": "models/motor_plate_option/M3_MOTOR_MOUNT_AL.stl",
+     "watertight": true,
+     "extents": [
+      59.0,
+      91.0,
+      17.0
+     ]
+    }
+   },
+   "ok": true
+  }
  },
  "summary": [
   [
    "Zero overlapping geometry",
    true,
-   "37 poses, 5546 part pairs tested, 0 overlaps"
+   "53 poses (droop to bottom-out, lock to lock), 8667 part pairs tested, 0 overlaps"
   ],
   [
    "Hole wall >= 3.0 mm (registered holes)",
    true,
-   "139 M3/M4 holes, thinnest 3.10 mm, 0 below"
+   "149 M3/M4 holes and insert pockets, 0 below; documented exception: 4 servo-tower insert pockets at 2.55 mm (see section 2)"
   ],
   [
    "Hole wall >= 3.0 mm along every screw",
    true,
-   "138 screw x part pairs, 0 below; documented exception: CH_F Servo to towers, 2.60 mm (4 holes)"
+   "146 screw x part pairs, 0 below; documented exception: CH_F Servo to towers, 2.55 mm (4 holes)"
   ],
   [
    "Nut pocket / counterbore wall >= 2.0 mm",
    true,
-   "thinnest 2.09 mm"
+   "thinnest 2.55 mm"
+  ],
+  [
+   "Steering reaches +-30 deg with no binding",
+   true,
+   "40 lock x travel poses: lock error 0.000 deg, servo at most 25.5 deg (limit 45), tie rod never closer than 39 deg to in line with the knuckle arm (toggle = 0, rule >= 30)"
   ],
   [
    "Every part fits flat on 256 x 256",
    true,
-   "largest CH_F 198.0 x 140.0 mm"
+   "largest UPPER_DECK 223.0 x 41.0 mm"
   ],
   [
    "Print flat with minimal supports",
    true,
-   "25 of 27 designs need none; CHUB_L ~40 mm3, CHUB_R ~40 mm3"
+   "26 of 29 designs need none; CHUB_L ~40 mm3, CHUB_R ~40 mm3, MOTOR_MOUNT ~2 mm3"
   ],
   [
    "Every screw has a stocked length",
    true,
-   "69 screws, 22 joint types, thread past nut 1.0-5.8 mm"
+   "74 screws, 25 joint types, thread past nut 1.0-5.8 mm; thread inside heat-set inserts 5.0-5.7 mm"
   ],
   [
    "1.5 deg front camber, 2 deg rear toe-in",
@@ -4712,12 +6031,12 @@
   [
    "Bump steer",
    true,
-   "max 0.002 deg over +-5 mm"
+   "max 0.030 deg over +-6 mm"
   ],
   [
    "Shocks stay inside their stroke",
    true,
-   "61.0-69.1 mm (shock range 55-70)"
+   "60.7-69.5 mm (shock range 55-70)"
   ],
   [
    "16T-28T pinions fit the motor slots",
@@ -4725,14 +6044,49 @@
    "centre distance 27.78-32.80 mm in a 27.28-33.40 mm slot (32P and Mod 0.8)"
   ],
   [
-   "50-56 mph reachable",
+   "50-56 mph reachable (drivetrain model, 11.1 V)",
    true,
-   "3900 kV: 26T, 27T, 28T; 4300 kV: 24T, 25T, 26T"
+   "3900 kV: 23T, 24T, 25T; 4300 kV: 21T, 22T"
+  ],
+  [
+   "20T / 24T mesh distance inside the slot",
+   true,
+   "54T + 20T = 29.369 mm, 54T + 24T = 30.956 mm"
+  ],
+  [
+   "Upper deck stiffens the chassis in torsion",
+   true,
+   "0.41 -> 2.21 N.m/deg (x5.4); beam model"
+  ],
+  [
+   "Arms and tower survive the 55 mph bump load",
+   "True",
+   "wheel load 186 N up + 128 N back; peak printed-part stress 14.8 MPa vs 80 MPa conditioned nylon (factor 5.4)"
+  ],
+  [
+   "Shock pins (class 12.9 screws) stay elastic",
+   "True",
+   "602 MPa bending vs 1100 MPa yield (factor 1.8); stainless A2 would bend"
+  ],
+  [
+   "Motor / ESC margin on a full 3S run",
+   true,
+   "4300 kV + 22T: 54.0 mph, 15 A at speed, launch peak 58 A (ESC margin x2.1), ~90 s at top speed before 85 C"
+  ],
+  [
+   "CVD joint angle <= 40 deg in every pose",
+   true,
+   "largest 31.1 deg (front outer joint at full lock)"
+  ],
+  [
+   "Aluminium motor-plate option fits",
+   true,
+   "28 pairs, 0 overlaps, thinnest hole wall 3.00 mm"
   ],
   [
    "Exported files re-read from disk",
    true,
-   "27 STLs watertight and on z = 0, 4 plates all inside the bed margin"
+   "29 STLs watertight and on z = 0, 4 plates all inside the bed margin, motor-plate DXF + STEP read back"
   ]
  ],
  "parts": [
@@ -4744,7 +6098,7 @@
    "qty": 1,
    "print_face": "Bottom face (-Z, counterbored side) down",
    "notes": "Dovetail tabs slide into CH_R; splice bolts through tray and deck.",
-   "stl": "M1_CH_F.stl",
+   "stl": "PAHT-CF/M1_CH_F.stl",
    "instances": [
     "CH_F"
    ]
@@ -4757,20 +6111,20 @@
    "qty": 1,
    "print_face": "Bottom face (-Z, counterbored side) down",
    "notes": "",
-   "stl": "M1_CH_R.stl",
+   "stl": "PAHT-CF/M1_CH_R.stl",
    "instances": [
     "CH_R"
    ]
   },
   {
    "key": "BATT_TRAY",
-   "name": "Battery tray 140 x 48 x 36 (3S 5000) with 2 strap slots",
+   "name": "Battery tray 140 x 48 pocket (3S 5000, up to 38.5 mm tall) with 2 strap slots",
    "module": 1,
    "material": "PAHT-CF",
    "qty": 1,
    "print_face": "Bottom face (-Z) down",
    "notes": "Splices the chassis joint (right side).",
-   "stl": "M1_BATT_TRAY.stl",
+   "stl": "PAHT-CF/M1_BATT_TRAY.stl",
    "instances": [
     "BATT_TRAY"
    ]
@@ -4783,9 +6137,22 @@
    "qty": 1,
    "print_face": "Bottom face (-Z) down",
    "notes": "Splices the chassis joint (left side); vents line up with the chassis.",
-   "stl": "M1_ESC_DECK.stl",
+   "stl": "PAHT-CF/M1_ESC_DECK.stl",
    "instances": [
     "ESC_DECK"
+   ]
+  },
+  {
+   "key": "UPPER_DECK",
+   "name": "Upper deck / centre spine (ties both gearboxes and the motor mount)",
+   "module": 1,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z) down",
+   "notes": "Sits on four M3 x 30 standoffs and the motor-mount tab, 59 mm above the chassis plate.",
+   "stl": "PAHT-CF/M1_UPPER_DECK.stl",
+   "instances": [
+    "UPPER_DECK"
    ]
   },
   {
@@ -4796,7 +6163,7 @@
    "qty": 2,
    "print_face": "Flat underside (the face opposite the shock lug) down",
    "notes": "",
-   "stl": "M2_LA_A.stl",
+   "stl": "PAHT-CF/M2_LA_A.stl",
    "instances": [
     "LA_FL",
     "LA_RR"
@@ -4810,7 +6177,7 @@
    "qty": 2,
    "print_face": "Flat underside (the face opposite the shock lug) down",
    "notes": "",
-   "stl": "M2_LA_B.stl",
+   "stl": "PAHT-CF/M2_LA_B.stl",
    "instances": [
     "LA_FR",
     "LA_RL"
@@ -4824,7 +6191,7 @@
    "qty": 4,
    "print_face": "Flat underside down",
    "notes": "",
-   "stl": "M2_UA.stl",
+   "stl": "PAHT-CF/M2_UA.stl",
    "instances": [
     "UA_FL",
     "UA_FR",
@@ -4840,7 +6207,7 @@
    "qty": 1,
    "print_face": "Front face (+X: post and outer lug faces) down",
    "notes": "Caster 4 deg, kingpin 17 mm inboard of the wheel centre.",
-   "stl": "M2_CHUB_L.stl",
+   "stl": "PAHT-CF/M2_CHUB_L.stl",
    "instances": [
     "CHUB_FL"
    ]
@@ -4853,7 +6220,7 @@
    "qty": 1,
    "print_face": "Front face (+X: post and outer lug faces) down",
    "notes": "",
-   "stl": "M2_CHUB_R.stl",
+   "stl": "PAHT-CF/M2_CHUB_R.stl",
    "instances": [
     "CHUB_FR"
    ]
@@ -4866,7 +6233,7 @@
    "qty": 1,
    "print_face": "Wheel-side face (bearing end) down",
    "notes": "",
-   "stl": "M2_KN_L.stl",
+   "stl": "PAHT-CF/M2_KN_L.stl",
    "instances": [
     "KN_FL"
    ]
@@ -4879,7 +6246,7 @@
    "qty": 1,
    "print_face": "Wheel-side face (bearing end) down",
    "notes": "",
-   "stl": "M2_KN_R.stl",
+   "stl": "PAHT-CF/M2_KN_R.stl",
    "instances": [
     "KN_FR"
    ]
@@ -4892,7 +6259,7 @@
    "qty": 1,
    "print_face": "Wheel-side face (bearing end) down",
    "notes": "",
-   "stl": "M2_CARR_L.stl",
+   "stl": "PAHT-CF/M2_CARR_L.stl",
    "instances": [
     "CARR_RL"
    ]
@@ -4905,7 +6272,7 @@
    "qty": 1,
    "print_face": "Wheel-side face (bearing end) down",
    "notes": "",
-   "stl": "M2_CARR_R.stl",
+   "stl": "PAHT-CF/M2_CARR_R.stl",
    "instances": [
     "CARR_RR"
    ]
@@ -4918,7 +6285,7 @@
    "qty": 2,
    "print_face": "Outer face (the flat plate face away from the car centre) down",
    "notes": "",
-   "stl": "M2_TOWER.stl",
+   "stl": "PAHT-CF/M2_TOWER.stl",
    "instances": [
     "TOWER_R",
     "TOWER_F"
@@ -4926,13 +6293,13 @@
   },
   {
    "key": "BC_L",
-   "name": "Steering bellcrank, left (with servo arm)",
+   "name": "Steering bellcrank, left",
    "module": 2,
    "material": "PAHT-CF",
    "qty": 1,
    "print_face": "Bottom face down",
    "notes": "",
-   "stl": "M2_BC_L.stl",
+   "stl": "PAHT-CF/M2_BC_L.stl",
    "instances": [
     "BC_L"
    ]
@@ -4945,20 +6312,20 @@
    "qty": 1,
    "print_face": "Bottom face down",
    "notes": "",
-   "stl": "M2_BC_R.stl",
+   "stl": "PAHT-CF/M2_BC_R.stl",
    "instances": [
     "BC_R"
    ]
   },
   {
    "key": "DRAG_LINK",
-   "name": "Steering drag link (parallelogram)",
+   "name": "Steering drag link (parallelogram, servo-link ball in the middle)",
    "module": 2,
    "material": "PAHT-CF",
    "qty": 1,
    "print_face": "Bottom face down",
    "notes": "",
-   "stl": "M2_DRAG_LINK.stl",
+   "stl": "PAHT-CF/M2_DRAG_LINK.stl",
    "instances": [
     "DRAG_LINK"
    ]
@@ -4971,7 +6338,7 @@
    "qty": 1,
    "print_face": "Bottom face (-Z, the face that sits on the chassis) down",
    "notes": "All bores open upward in this orientation: no supports.",
-   "stl": "M3_GB_LOWER_F.stl",
+   "stl": "PAHT-CF/M3_GB_LOWER_F.stl",
    "instances": [
     "GB_LOWER_F"
    ]
@@ -4984,7 +6351,7 @@
    "qty": 1,
    "print_face": "Split face (-Z, the flat face with the half-bores) down",
    "notes": "Bores are 45-degree teardrops; the diff chamber ends in a 14 mm flat bridge.",
-   "stl": "M3_GB_CAP_F.stl",
+   "stl": "PAHT-CF/M3_GB_CAP_F.stl",
    "instances": [
     "GB_CAP_F"
    ]
@@ -4997,7 +6364,7 @@
    "qty": 1,
    "print_face": "Bottom face (-Z, the face that sits on the chassis) down",
    "notes": "All bores open upward in this orientation: no supports.",
-   "stl": "M3_GB_LOWER_R.stl",
+   "stl": "PAHT-CF/M3_GB_LOWER_R.stl",
    "instances": [
     "GB_LOWER_R"
    ]
@@ -5010,33 +6377,46 @@
    "qty": 1,
    "print_face": "Split face (-Z, the flat face with the half-bores) down",
    "notes": "Bores are 45-degree teardrops; the diff chamber ends in a 14 mm flat bridge.",
-   "stl": "M3_GB_CAP_R.stl",
+   "stl": "PAHT-CF/M3_GB_CAP_R.stl",
    "instances": [
     "GB_CAP_R"
    ]
   },
   {
    "key": "MOTOR_MOUNT",
-   "name": "Adjustable 3650 motor mount (16T-28T, 32P / Mod 0.8)",
+   "name": "Adjustable 3650 motor mount (16T-28T, 32P / Mod 0.8), 10 mm framed section",
    "module": 3,
    "material": "PAHT-CF",
    "qty": 1,
    "print_face": "Motor face (+X, the flat face the motor bolts against) down",
-   "notes": "Slots give a motor-axis travel of 27.28-33.40 mm from the input shaft.",
-   "stl": "M3_MOTOR_MOUNT.stl",
+   "notes": "Slots give a motor-axis travel of 27.28-33.40 mm from the input shaft. Top tab bolts to the upper deck.",
+   "stl": "PAHT-CF/M3_MOTOR_MOUNT.stl",
    "instances": [
     "MOTOR_MOUNT"
    ]
   },
   {
-   "key": "SPLITTER",
-   "name": "Front aero splitter with chin lip and side fences",
-   "module": 4,
+   "key": "DUST_COVER",
+   "name": "Spur / pinion dust cover (removable)",
+   "module": 3,
    "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Motor-side edge (+X) down: the tunnel stands on its edge",
+   "notes": "Held by two of the motor-mount nuts; lift off to change the pinion.",
+   "stl": "PAHT-CF/M3_DUST_COVER.stl",
+   "instances": [
+    "DUST_COVER"
+   ]
+  },
+  {
+   "key": "SPLITTER",
+   "name": "Front aero splitter with chin lip and side fences (sacrificial, flexible)",
+   "module": 4,
+   "material": "TPU 95A",
    "qty": 1,
    "print_face": "Top face (+Z, flat) down: chin lip and fences point up",
    "notes": "",
-   "stl": "M4_SPLITTER.stl",
+   "stl": "TPU-95A/M4_SPLITTER.stl",
    "instances": [
     "SPLITTER"
    ]
@@ -5049,7 +6429,7 @@
    "qty": 1,
    "print_face": "Bottom face (-Z) down",
    "notes": "Hollow (5 mm walls) so it crushes; nylocks sit in hex pockets in the top.",
-   "stl": "M4_BUMPER_F.stl",
+   "stl": "TPU-95A/M4_BUMPER_F.stl",
    "instances": [
     "BUMPER_F"
    ]
@@ -5062,7 +6442,7 @@
    "qty": 1,
    "print_face": "Bottom face (-Z) down",
    "notes": "Hollow (5 mm walls) so it crushes; nylocks sit in hex pockets in the top.",
-   "stl": "M4_BUMPER_R.stl",
+   "stl": "TPU-95A/M4_BUMPER_R.stl",
    "instances": [
     "BUMPER_R"
    ]
@@ -5075,7 +6455,7 @@
    "qty": 1,
    "print_face": "Flat upper face down (endplates and fins point up)",
    "notes": "",
-   "stl": "M4_WING.stl",
+   "stl": "PAHT-CF/M4_WING.stl",
    "instances": [
     "WING"
    ]
@@ -5088,12 +6468,12 @@
    "qty": 2,
    "print_face": "Large flat side (+X, the face against the tower) down",
    "notes": "",
-   "stl": "M4_WING_STAY.stl",
+   "stl": "PAHT-CF/M4_WING_STAY.stl",
    "instances": [
     "WING_STAY_L",
     "WING_STAY_R"
    ]
   }
  ],
- "seconds": 97.0
+ "seconds": 193.0
 }

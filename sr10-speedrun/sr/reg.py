@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import geo as G
-from .params import FAST, NUT_MAX_PROTRUDE, NUT_MIN_PROTRUDE
+from .params import FAST, INSERT_HOLE, INSERT_L, INSERT_MIN_ENGAGE, NUT_MAX_PROTRUDE, NUT_MIN_PROTRUDE
 
 
 @dataclass
@@ -83,7 +83,8 @@ class Fastener:
     grip: float               # head bearing face -> nut bearing face
     body: str
     joint: str
-    nut: str = "nylock"       # nylock | captive (nylock in a hex pocket)
+    nut: str = "nylock"       # nylock | captive (nylock in a hex pocket) | thread (into a bought part) | insert (heat-set)
+    engage: tuple = (4.0, 6.0)  # thread: allowed engagement past the grip
     max_protrude: float = NUT_MAX_PROTRUDE
     kit: str = ""             # purchased kit it may touch (e.g. motor screws in the motor)
     nut_ref: np.ndarray = None  # captive nut: direction of a hex corner (world), matches its pocket
@@ -95,12 +96,20 @@ class Fastener:
     def choose(self):
         f = FAST[self.size]
         if self.nut == "thread":           # screws into a threaded part (motor face): 4-6 mm engagement
-            lo, hi = self.grip + 4.0, self.grip + 6.0
+            lo, hi = self.grip + self.engage[0], self.grip + self.engage[1]
             cands = [L for L in f["lens"] if lo - 1e-6 <= L <= hi + 1e-6]
             self.length = cands[0] if cands else f["lens"][-1]
             self.ok = bool(cands)
             self.protrude = self.length - self.grip
-            self.msg = "" if cands else f"no stocked length gives 4-6 mm engagement past {self.grip:.1f}"
+            self.msg = "" if cands else f"no stocked length gives {self.engage[0]:.0f}-{self.engage[1]:.0f} mm engagement past {self.grip:.1f}"
+            return self
+        if self.nut == "insert":           # grip = head face -> far end of the 5.7 mm insert
+            need = self.grip - (INSERT_L - INSERT_MIN_ENGAGE)
+            cands = [L for L in f["lens"] if L >= need - 1e-6]
+            self.length = cands[0] if cands else f["lens"][-1]
+            self.protrude = self.length - self.grip          # negative: tip stops short of the insert's far end
+            self.ok = bool(cands) and self.protrude <= self.max_protrude + 1e-6
+            self.msg = "" if self.ok else f"no stocked length engages the insert past {self.grip:.1f}"
             return self
         need = self.grip + f["nut_h"] + NUT_MIN_PROTRUDE
         for L in f["lens"]:
@@ -126,6 +135,10 @@ class Fastener:
         shank = G.cyl(h, h + a * self.length, f["d"] / 2 - 0.05, 24)
         if self.nut == "thread":
             return G.union([head, shank])
+        if self.nut == "insert":
+            i0 = h + a * (self.grip - INSERT_L)
+            ins = G.cyl(i0, i0 + a * INSERT_L, INSERT_HOLE / 2 - 0.02, 24) - G.cyl(i0 - a, i0 + a * (INSERT_L + 1), 1.5, 16)
+            return G.union([head, shank, ins])
         n0 = h + a * self.grip
         ref = None if self.nut_ref is None else G.V(M, self.nut_ref)
         nut = G.hexprism(n0, n0 + a * f["nut_h"], f["nut_af"], ref=ref) - G.cyl(n0 - a, n0 + a * (f["nut_h"] + 1), f["d"] / 2 - 0.04, 24)
@@ -146,9 +159,10 @@ class Car:
         self.parts[p.key] = p
         return p
 
-    def add_fast(self, name, size, head, axis, grip, body, joint, nut="nylock", max_protrude=None, kit="", nut_ref=None):
+    def add_fast(self, name, size, head, axis, grip, body, joint, nut="nylock", max_protrude=None, kit="", nut_ref=None,
+                 engage=(4.0, 6.0)):
         f = Fastener(name, size, np.asarray(head, float), np.asarray(axis, float) / np.linalg.norm(axis), float(grip),
-                     body, joint, nut, NUT_MAX_PROTRUDE if max_protrude is None else max_protrude, kit,
+                     body, joint, nut, engage, NUT_MAX_PROTRUDE if max_protrude is None else max_protrude, kit,
                      None if nut_ref is None else np.asarray(nut_ref, float))
         f.choose()
         self.fast.append(f)

@@ -243,7 +243,11 @@ def fastener_walls(car, items):
         a = f.axis / np.linalg.norm(f.axis)
         tail = (f.length - f.grip) if f.nut == "thread" else F["nut_h"]
         zones = {"bore": (f.head, f.grip), "head": (f.head - a * F["head_h"], F["head_h"])}
-        if f.nut != "thread":
+        if f.nut == "insert":                  # plain bore up to the insert, then the 4.0 insert pocket
+            zones["bore"] = (f.head, f.grip - K.INSERT_L)
+            zones["insert"] = (f.head + a * (f.grip - K.INSERT_L), K.INSERT_L)
+            tail = 0.0
+        elif f.nut != "thread":
             zones["nut"] = (f.head + a * f.grip, tail)
         p0, p1 = f.head - a * F["head_h"], f.head + a * (f.grip + tail)
         lo, hi = np.minimum(p0, p1) - 5.0, np.maximum(p0, p1) + 5.0
@@ -254,9 +258,9 @@ def fastener_walls(car, items):
             for zn, (p, L) in zones.items():
                 if L < 0.2:
                     continue
-                w = hole_wall(it.shape, Hole(f.size, tuple(p), tuple(a), L, zn))
+                w = hole_wall(it.shape, Hole("INS" if zn == "insert" else f.size, tuple(p), tuple(a), L, zn))
                 r[zn] = w if w.stations else None
-            if r.get("bore") is None and r.get("head") is None and r.get("nut") is None:
+            if all(r.get(z) is None for z in ("bore", "head", "nut", "insert")):
                 continue
             out.append(r)
     return out

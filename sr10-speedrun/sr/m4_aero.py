@@ -149,7 +149,7 @@ def stay():
 def build(car):
     I = np.eye(4)
     sp, sp_h = splitter()
-    car.add_part(Part("SPLITTER", "Front aero splitter with chin lip and side fences", 4, "PAHT-CF", sp, sp_h, G.Rx(180),
+    car.add_part(Part("SPLITTER", "Front aero splitter with chin lip and side fences (sacrificial, flexible)", 4, "TPU 95A", sp, sp_h, G.Rx(180),
                       "Top face (+Z, flat) down: chin lip and fences point up", [Inst("SPLITTER", I, "CHASSIS")]))
     for front in (True, False):
         bm, bm_h, z_nut = bumper(front)

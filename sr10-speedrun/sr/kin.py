@@ -157,13 +157,14 @@ def steer_geometry(corners):
     g = {}
     for side, s in (("L", 1.0), ("R", -1.0)):
         g["piv_" + side] = np.array([K.BC_PIVOT[0], s * K.BC_PIVOT[1], 0.0])
-        zt = corners["F" + side].kn_ball[2] + K.TR_DZ
+        zt = K.BC_Z[0] - 5.5          # the stud's seat is the bellcrank underside; KN_ARM z sets the rod's slope (TR_DZ)
         g["tr_" + side] = np.array([K.TR_ARM[0], s * K.TR_ARM[1], zt])
         g["dl_" + side] = np.array([K.DL_ARM[0], s * K.DL_ARM[1], K.BC_Z[1]])
-    g["sv_L"] = np.array([K.SV_ARM[0], K.SV_ARM[1], K.BC_Z[1] + 5.5])
+    # servo link: horn (pointing forward) -> ball on the middle of the drag link, so it runs across the car
+    g["sv_L"] = np.array([K.DL_BALL[0], K.DL_BALL[1], K.BC_Z[1] + 0.2 + K.DL_BOSS_T + 5.5])
     out_x = K.SERVO_POS[0] + K.SERVO[0] - K.SERVO_OUT_FROM_END
     g["servo_out"] = np.array([out_x, K.SERVO_POS[1], K.SERVO_Z0 + K.SERVO[2] + K.SERVO_SPLINE_H])
-    g["horn_ball"] = np.array([out_x, K.SERVO_POS[1] + K.HORN_R, g["servo_out"][2] + K.HORN_BALL_DZ])
+    g["horn_ball"] = np.array([out_x + K.HORN_R, K.SERVO_POS[1], g["servo_out"][2] + K.HORN_BALL_DZ])
     g["L_tr"] = {side: float(np.linalg.norm(corners["F" + side].kn_ball - g["tr_" + side])) for side in "LR"}
     g["L_sv"] = float(np.linalg.norm(g["sv_L"] - g["horn_ball"]))
     return g
@@ -232,7 +233,7 @@ def pose(corners, travel=None, phi=0.0):
     for c in ("RL", "RR"):
         B["KN_" + c] = B["UP_" + c]
     # servo horn angle from the servo link
-    sv = G.P(B["BC_L"], g["sv_L"])
+    sv = G.P(B["DL"], g["sv_L"])
     out = g["servo_out"]
 
     def f(psi):
@@ -248,6 +249,20 @@ def pose(corners, travel=None, phi=0.0):
         info[c]["wheel_z"] = G.P(Mwh, corners[c].W)[2]
         info[c]["track_y"] = G.P(Mwh, corners[c].W)[1]
     return B, info
+
+
+def transmission(corners, B, side):
+    """Angle (deg) between the tie rod and the knuckle steering arm, seen along the kingpin. 0 or 180 = toggle."""
+    g = steer_geometry(corners)
+    cr = corners["F" + side]
+    tr = G.P(B["BC_" + side], g["tr_" + side])
+    kb = G.P(B["KN_F" + side], cr.kn_ball)
+    K0 = G.P(B["UP_F" + side], cr.K0)
+    kd = G.V(B["UP_F" + side], cr.kdir)
+    arm = (kb - K0) - np.dot(kb - K0, kd) * kd
+    rod = (tr - kb) - np.dot(tr - kb, kd) * kd
+    c = float(np.dot(arm, rod) / np.linalg.norm(arm) / np.linalg.norm(rod))
+    return math.degrees(math.acos(max(-1.0, min(1.0, c))))
 
 
 def phi_for_steer(corners, delta, side="FL", travel=None):
