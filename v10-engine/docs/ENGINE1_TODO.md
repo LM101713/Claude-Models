@@ -59,6 +59,9 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
 - [x] 6 x 3 mm magnets: in hand (bought 2026-11). One goes in the rear end web pocket before Test 3.
 
+- [ ] **Open decision: ASA or PETG for the 50** (2026-12-14). Not PLA: it softens at ~55 C (hot truck / car in Las Vegas). Layer lines get primed and painted over either way. Test: print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG, sand + prime + paint both (`docs/FINISH_PLAN.md`), compare side by side, then log the choice in DECISIONS.
+- [x] Ordered 2026-12-14: alligator-clip test leads for the meter, a helping-hands stand.
+
 ## Controller board rev B (after engine #1 runs)
 
 - [ ] Board #2's fuse F1 is a 16 V kit part (X16 200). Fine on 12 V for engine #1; the 50 get the 72 V RXEF200 from the BOM.
