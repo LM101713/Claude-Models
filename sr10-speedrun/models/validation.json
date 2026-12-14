@@ -1,0 +1,5099 @@
+{
+ "generated": "2026-12-14 08:45 UTC",
+ "quick": false,
+ "counts": {
+  "designs": 27,
+  "printed": 34,
+  "hw": 62,
+  "links": 11,
+  "fasteners": 69,
+  "items": 176
+ },
+ "collisions": [
+  {
+   "pose": "static",
+   "note": "ride height, wheels straight, 24T pinion",
+   "tested": 418,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -1.570173146442599e-14,
+   "delta_FR": -3.140346279650308e-15,
+   "servo": 4.330968116529291e-15,
+   "seconds": 0.5
+  },
+  {
+   "pose": "bump +5 (all)",
+   "note": "",
+   "tested": 222,
+   "items": 176,
+   "hits": [],
+   "delta_FL": 0.0012284259164439147,
+   "delta_FR": -0.001228425916437631,
+   "servo": 4.330968116529291e-15,
+   "seconds": 0.2
+  },
+  {
+   "pose": "droop -5 (all)",
+   "note": "",
+   "tested": 231,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -0.0015691169770608079,
+   "delta_FR": 0.001569116977079647,
+   "servo": 4.330968116529291e-15,
+   "seconds": 0.3
+  },
+  {
+   "pose": "full lock left",
+   "note": "",
+   "tested": 240,
+   "items": 176,
+   "hits": [],
+   "delta_FL": 20.00000000000007,
+   "delta_FR": 15.934559637744904,
+   "servo": -24.027345375436447,
+   "seconds": 0.7
+  },
+  {
+   "pose": "full lock right",
+   "note": "",
+   "tested": 238,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -15.934559637744904,
+   "delta_FR": -20.00000000000007,
+   "servo": 20.53600513019387,
+   "seconds": 0.7
+  },
+  {
+   "pose": "lock left + bump",
+   "note": "",
+   "tested": 235,
+   "items": 176,
+   "hits": [],
+   "delta_FL": 19.99999999999998,
+   "delta_FR": 15.815601831493947,
+   "servo": -23.927538195345385,
+   "seconds": 2.5
+  },
+  {
+   "pose": "lock left + droop",
+   "note": "",
+   "tested": 244,
+   "items": 176,
+   "hits": [],
+   "delta_FL": 20.0,
+   "delta_FR": 15.959582753097042,
+   "servo": -24.065056720957166,
+   "seconds": 2.7
+  },
+  {
+   "pose": "lock right + bump",
+   "note": "",
+   "tested": 233,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -15.815601831493947,
+   "delta_FR": -19.999999999999964,
+   "servo": 20.46629647336431,
+   "seconds": 2.5
+  },
+  {
+   "pose": "lock right + droop",
+   "note": "",
+   "tested": 244,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -15.95958275309706,
+   "delta_FR": -20.00000000000002,
+   "servo": 20.562304428596534,
+   "seconds": 2.5
+  },
+  {
+   "pose": "roll right, lock left",
+   "note": "left wheels droop, right wheels bump",
+   "tested": 239,
+   "items": 176,
+   "hits": [],
+   "delta_FL": 20.0,
+   "delta_FR": 15.896893444404885,
+   "servo": -24.065056720957166,
+   "seconds": 2.5
+  },
+  {
+   "pose": "roll left, lock right",
+   "note": "",
+   "tested": 238,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -15.896893444404903,
+   "delta_FR": -20.00000000000002,
+   "servo": 20.562304428596534,
+   "seconds": 2.5
+  },
+  {
+   "pose": "pinion 16T (slot min)",
+   "note": "",
+   "tested": 9,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -1.570173146442599e-14,
+   "delta_FR": -3.140346279650308e-15,
+   "servo": 4.330968116529291e-15,
+   "seconds": 0.1
+  },
+  {
+   "pose": "pinion 28T (slot max)",
+   "note": "",
+   "tested": 10,
+   "items": 176,
+   "hits": [],
+   "delta_FL": -1.570173146442599e-14,
+   "delta_FR": -3.140346279650308e-15,
+   "servo": 4.330968116529291e-15,
+   "seconds": 0.1
+  }
+ ],
+ "sweep": [
+  {
+   "steer": 5.0,
+   "travel": -5.0,
+   "tested": 115,
+   "hits": [],
+   "servo": -6.761341498539474,
+   "delta_FL": 5.000000000000032,
+   "delta_FR": 4.812226819076006
+  },
+  {
+   "steer": -5.0,
+   "travel": -5.0,
+   "tested": 115,
+   "hits": [],
+   "servo": 6.4861856713425485,
+   "delta_FL": -4.812226819075997,
+   "delta_FR": -5.000000000000016
+  },
+  {
+   "steer": 10.0,
+   "travel": -5.0,
+   "tested": 114,
+   "hits": [],
+   "servo": -13.261583473278368,
+   "delta_FL": 9.999999999999993,
+   "delta_FR": 9.183604820399463
+  },
+  {
+   "steer": -10.0,
+   "travel": -5.0,
+   "tested": 114,
+   "hits": [],
+   "servo": 12.21485049351033,
+   "delta_FL": -9.183604820399456,
+   "delta_FR": -9.999999999999964
+  },
+  {
+   "steer": 15.0,
+   "travel": -5.0,
+   "tested": 118,
+   "hits": [],
+   "servo": -19.151665763388138,
+   "delta_FL": 14.999999999999986,
+   "delta_FR": 12.95850256118176
+  },
+  {
+   "steer": -15.0,
+   "travel": -5.0,
+   "tested": 117,
+   "hits": [],
+   "servo": 16.960606478899095,
+   "delta_FL": -12.958502561181753,
+   "delta_FR": -14.999999999999996
+  },
+  {
+   "steer": 20.0,
+   "travel": -5.0,
+   "tested": 118,
+   "hits": [],
+   "servo": -24.065056720957166,
+   "delta_FL": 20.0,
+   "delta_FR": 15.959582753097042
+  },
+  {
+   "steer": -20.0,
+   "travel": -5.0,
+   "tested": 118,
+   "hits": [],
+   "servo": 20.562304428596534,
+   "delta_FL": -15.95958275309706,
+   "delta_FR": -20.00000000000002
+  },
+  {
+   "steer": 5.0,
+   "travel": 0.0,
+   "tested": 112,
+   "hits": [],
+   "servo": -6.74272064674938,
+   "delta_FL": 4.9999999999999645,
+   "delta_FR": 4.805336045807996
+  },
+  {
+   "steer": -5.0,
+   "travel": 0.0,
+   "tested": 112,
+   "hits": [],
+   "servo": 6.469062755424655,
+   "delta_FL": -4.805336045807996,
+   "delta_FR": -4.9999999999999645
+  },
+  {
+   "steer": 10.0,
+   "travel": 0.0,
+   "tested": 109,
+   "hits": [],
+   "servo": -13.2268128458354,
+   "delta_FL": 10.000000000000018,
+   "delta_FR": 9.168102176636928
+  },
+  {
+   "steer": -10.0,
+   "travel": 0.0,
+   "tested": 108,
+   "hits": [],
+   "servo": 12.185544816065569,
+   "delta_FL": -9.168102176636928,
+   "delta_FR": -10.000000000000018
+  },
+  {
+   "steer": 15.0,
+   "travel": 0.0,
+   "tested": 114,
+   "hits": [],
+   "servo": -19.10872761151824,
+   "delta_FL": 14.999999999999964,
+   "delta_FR": 12.935256616241048
+  },
+  {
+   "steer": -15.0,
+   "travel": 0.0,
+   "tested": 112,
+   "hits": [],
+   "servo": 16.927638515922368,
+   "delta_FL": -12.935256616241048,
+   "delta_FR": -14.999999999999964
+  },
+  {
+   "steer": 20.0,
+   "travel": 0.0,
+   "tested": 116,
+   "hits": [],
+   "servo": -24.027345375436447,
+   "delta_FL": 20.00000000000007,
+   "delta_FR": 15.934559637744904
+  },
+  {
+   "steer": -20.0,
+   "travel": 0.0,
+   "tested": 114,
+   "hits": [],
+   "servo": 20.53600513019387,
+   "delta_FL": -15.934559637744904,
+   "delta_FR": -20.00000000000007
+  },
+  {
+   "steer": 5.0,
+   "travel": 5.0,
+   "tested": 114,
+   "hits": [],
+   "servo": -6.746273310793448,
+   "delta_FL": 4.999999999999998,
+   "delta_FR": 4.795063412368723
+  },
+  {
+   "steer": -5.0,
+   "travel": 5.0,
+   "tested": 113,
+   "hits": [],
+   "servo": 6.472329941082847,
+   "delta_FL": -4.795063412368723,
+   "delta_FR": -4.999999999999998
+  },
+  {
+   "steer": 10.0,
+   "travel": 5.0,
+   "tested": 113,
+   "hits": [],
+   "servo": -13.218890882374463,
+   "delta_FL": 10.000000000000018,
+   "delta_FR": 9.134899687044005
+  },
+  {
+   "steer": -10.0,
+   "travel": 5.0,
+   "tested": 110,
+   "hits": [],
+   "servo": 12.178865904531257,
+   "delta_FL": -9.134899687044005,
+   "delta_FR": -10.000000000000004
+  },
+  {
+   "steer": 15.0,
+   "travel": 5.0,
+   "tested": 116,
+   "hits": [],
+   "servo": -19.067194389351982,
+   "delta_FL": 14.999999999999986,
+   "delta_FR": 12.864886928280601
+  },
+  {
+   "steer": -15.0,
+   "travel": 5.0,
+   "tested": 113,
+   "hits": [],
+   "servo": 16.895725618361062,
+   "delta_FL": -12.86488692828058,
+   "delta_FR": -14.999999999999986
+  },
+  {
+   "steer": 20.0,
+   "travel": 5.0,
+   "tested": 121,
+   "hits": [],
+   "servo": -23.927538195345385,
+   "delta_FL": 19.99999999999998,
+   "delta_FR": 15.815601831493947
+  },
+  {
+   "steer": -20.0,
+   "travel": 5.0,
+   "tested": 119,
+   "hits": [],
+   "servo": 20.46629647336431,
+   "delta_FL": -15.815601831493947,
+   "delta_FR": -19.999999999999964
+  }
+ ],
+ "tight": [
+  {
+   "a": "CH_F",
+   "b": "BC_L",
+   "gap": 0.0
+  },
+  {
+   "a": "CH_F",
+   "b": "BC_R",
+   "gap": 0.0
+  },
+  {
+   "a": "LA_FL",
+   "b": "CHUB_FL",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FL",
+   "b": "GB_LOWER_F",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FL",
+   "b": "Shock FL",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FL",
+   "b": "Lower arm hinge FL (M3x45)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_FL",
+   "b": "Outer lower pivot FL (M3x30)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_RR",
+   "b": "CARR_RR",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RR",
+   "b": "GB_LOWER_R",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RR",
+   "b": "Shock RR",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RR",
+   "b": "Lower arm hinge RR (M3x45)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_RR",
+   "b": "Outer lower pivot RR (M3x30)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_FR",
+   "b": "CHUB_FR",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FR",
+   "b": "GB_LOWER_F",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FR",
+   "b": "Shock FR",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_FR",
+   "b": "Lower arm hinge FR (M3x45)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_FR",
+   "b": "Outer lower pivot FR (M3x30)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_RL",
+   "b": "CARR_RL",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RL",
+   "b": "GB_LOWER_R",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RL",
+   "b": "Shock RL",
+   "gap": 0.2
+  },
+  {
+   "a": "LA_RL",
+   "b": "Lower arm hinge RL (M3x45)",
+   "gap": 0.242
+  },
+  {
+   "a": "LA_RL",
+   "b": "Outer lower pivot RL (M3x30)",
+   "gap": 0.242
+  },
+  {
+   "a": "UA_FL",
+   "b": "CHUB_FL",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_FL",
+   "b": "GB_CAP_F",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_FL",
+   "b": "Upper arm hinge FL (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_FL",
+   "b": "Outer upper pivot FL (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_FR",
+   "b": "CHUB_FR",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_FR",
+   "b": "GB_CAP_F",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_FR",
+   "b": "Upper arm hinge FR (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_FR",
+   "b": "Outer upper pivot FR (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_RL",
+   "b": "CARR_RL",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_RL",
+   "b": "GB_CAP_R",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_RL",
+   "b": "Upper arm hinge RL (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_RL",
+   "b": "Outer upper pivot RL (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_RR",
+   "b": "CARR_RR",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_RR",
+   "b": "GB_CAP_R",
+   "gap": 0.2
+  },
+  {
+   "a": "UA_RR",
+   "b": "Upper arm hinge RR (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "UA_RR",
+   "b": "Outer upper pivot RR (M3x30)",
+   "gap": 0.243
+  },
+  {
+   "a": "CHUB_FL",
+   "b": "KN_FL",
+   "gap": 0.2
+  },
+  {
+   "a": "CHUB_FL",
+   "b": "Kingpin upper FL (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "CHUB_FL",
+   "b": "Kingpin lower FL (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "CHUB_FR",
+   "b": "KN_FR",
+   "gap": 0.2
+  },
+  {
+   "a": "CHUB_FR",
+   "b": "Kingpin upper FR (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "CHUB_FR",
+   "b": "Kingpin lower FR (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "CARR_RL",
+   "b": "MR105 hub RL0",
+   "gap": 0.0
+  },
+  {
+   "a": "CARR_RL",
+   "b": "MR105 hub RL1",
+   "gap": 0.0
+  },
+  {
+   "a": "CARR_RR",
+   "b": "MR105 hub RR0",
+   "gap": 0.0
+  },
+  {
+   "a": "CARR_RR",
+   "b": "MR105 hub RR1",
+   "gap": 0.0
+  },
+  {
+   "a": "TOWER_R",
+   "b": "Shock RL",
+   "gap": 0.2
+  },
+  {
+   "a": "TOWER_R",
+   "b": "Shock RR",
+   "gap": 0.2
+  },
+  {
+   "a": "TOWER_F",
+   "b": "Shock FL",
+   "gap": 0.2
+  },
+  {
+   "a": "TOWER_F",
+   "b": "Shock FR",
+   "gap": 0.2
+  },
+  {
+   "a": "BC_L",
+   "b": "DRAG_LINK",
+   "gap": 0.2
+  },
+  {
+   "a": "BC_L",
+   "b": "Bellcrank pivot L (M3x50)",
+   "gap": 0.0
+  },
+  {
+   "a": "BC_R",
+   "b": "DRAG_LINK",
+   "gap": 0.2
+  },
+  {
+   "a": "BC_R",
+   "b": "Bellcrank pivot R (M3x50)",
+   "gap": 0.0
+  },
+  {
+   "a": "DRAG_LINK",
+   "b": "Drag link pin L (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "DRAG_LINK",
+   "b": "Drag link pin R (M3x14)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock FL",
+   "b": "Shock top pin FL (M3x25)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock FL",
+   "b": "Shock bottom pin FL (M3x18)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock FR",
+   "b": "Shock top pin FR (M3x25)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock FR",
+   "b": "Shock bottom pin FR (M3x18)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock RL",
+   "b": "Shock top pin RL (M3x25)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock RL",
+   "b": "Shock bottom pin RL (M3x18)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock RR",
+   "b": "Shock top pin RR (M3x25)",
+   "gap": 0.0
+  },
+  {
+   "a": "Shock RR",
+   "b": "Shock bottom pin RR (M3x18)",
+   "gap": 0.0
+  }
+ ],
+ "walls": {
+  "holes": 139,
+  "bad": [],
+  "per_part": {
+   "CH_F": 4.282555349344332,
+   "CH_R": 4.10486814215022,
+   "BATT_TRAY": 3.1500000000000026,
+   "ESC_DECK": 3.3,
+   "LA_A": 3.2960250054770643,
+   "LA_B": 3.2960250054770643,
+   "UA": 3.296025005477067,
+   "CHUB_L": 3.2960250054770595,
+   "CHUB_R": 3.296025005477059,
+   "KN_L": 3.09626591423603,
+   "KN_R": 3.09626591423603,
+   "CARR_L": 3.296025005477062,
+   "CARR_R": 3.296025005477062,
+   "TOWER": 3.100000000000001,
+   "BC_L": 3.296025005477062,
+   "BC_R": 3.296025005477062,
+   "DRAG_LINK": 3.2960250054770635,
+   "GB_LOWER_F": 3.296025005477062,
+   "GB_CAP_F": 3.2960250054770635,
+   "GB_LOWER_R": 3.296025005477062,
+   "GB_CAP_R": 3.2960250054770635,
+   "MOTOR_MOUNT": 3.0999999999999943,
+   "SPLITTER": 3.300000000000011,
+   "BUMPER_F": 5.3000000000000105,
+   "BUMPER_R": 5.3000000000000105,
+   "WING": 3.2999999999999967,
+   "WING_STAY": 3.5999999999999943
+  },
+  "pairs": 138,
+  "fbad": [],
+  "exceptions": [
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999980295324905,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false,
+    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999994370092625,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false,
+    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999999999999934,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false,
+    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999999999999934,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false,
+    "reason": "The locked servo's ear holes are 4.5 mm from its case, so an M3 pass-through (3.4 mm) can have at most 2.8 mm of tower between it and the case; 0.2 mm is kept as case clearance. Every other side of these holes has >= 3.0 mm, and the screw clamps the ear down onto the tower top, so the thin side carries no bearing load."
+   }
+  ],
+  "open_seats": [
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Kingpin upper FL (M3x14)",
+    "bore": 3.296025005477059,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Kingpin lower FL (M3x14)",
+    "bore": 3.296025005477061,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Kingpin upper FR (M3x14)",
+    "bore": 3.296025005477059,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Kingpin lower FR (M3x14)",
+    "bore": 3.296025005477061,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   }
+  ],
+  "seat_min": {
+   "CH_R": 2.706659283136324,
+   "BATT_TRAY": null,
+   "CH_F": 2.607029425207522,
+   "ESC_DECK": null,
+   "LA_A": null,
+   "GB_LOWER_F": null,
+   "UA": null,
+   "GB_CAP_F": null,
+   "CHUB_L": null,
+   "TOWER": null,
+   "KN_L": 2.087464404261951,
+   "LA_B": null,
+   "CHUB_R": null,
+   "KN_R": 2.0874644042619503,
+   "GB_LOWER_R": null,
+   "GB_CAP_R": null,
+   "CARR_L": null,
+   "CARR_R": null,
+   "BC_L": null,
+   "DRAG_LINK": null,
+   "BC_R": null,
+   "MOTOR_MOUNT": 2.4000000000000004,
+   "SPLITTER": null,
+   "BUMPER_F": 3.593633411781212,
+   "BUMPER_R": 3.593633411781212,
+   "WING_STAY": null,
+   "WING": null
+  },
+  "bore_min": {
+   "CH_R": 4.10486814215022,
+   "BATT_TRAY": 3.150000000000003,
+   "CH_F": 2.5999980295324905,
+   "ESC_DECK": 3.3,
+   "LA_A": 3.2960250054770643,
+   "GB_LOWER_F": 3.296025005477062,
+   "UA": 3.296025005477067,
+   "GB_CAP_F": 3.2960250054770635,
+   "CHUB_L": 3.296025005477059,
+   "TOWER": 3.0999999999999988,
+   "KN_L": 3.0962659142360303,
+   "LA_B": 3.296025005477064,
+   "CHUB_R": 3.296025005477059,
+   "KN_R": 3.09626591423603,
+   "GB_LOWER_R": 3.296025005477062,
+   "GB_CAP_R": 3.2960250054770635,
+   "CARR_L": 3.296025005477062,
+   "CARR_R": 3.296025005477062,
+   "BC_L": 3.296025005477064,
+   "DRAG_LINK": 3.296025005477064,
+   "BC_R": 3.296025005477064,
+   "MOTOR_MOUNT": 3.099999999999994,
+   "SPLITTER": 3.300000000000011,
+   "BUMPER_F": 5.3000000000000105,
+   "BUMPER_R": 5.3000000000000105,
+   "WING_STAY": 3.5999999999999934,
+   "WING": 3.2999999999999967
+  },
+  "rows": [
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 5.15,
+    "seat": 3.7499999999999996,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BATT_TRAY",
+    "key": "BATT_TRAY",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 3.150000000000003,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 4.282555349344332,
+    "seat": 2.607029425207522,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BATT_TRAY",
+    "key": "BATT_TRAY",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 3.150000000000003,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 7.231782058648602,
+    "seat": 5.416707664178497,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BATT_TRAY",
+    "key": "BATT_TRAY",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 3.150000000000003,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 5.637323156432083,
+    "seat": 3.8664568887985222,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BATT_TRAY",
+    "key": "BATT_TRAY",
+    "fastener": "Battery tray to chassis (M3x12)",
+    "bore": 3.150000000000003,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "ESC deck to chassis (M3x12)",
+    "bore": 5.15,
+    "seat": 3.75,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "ESC_DECK",
+    "key": "ESC_DECK",
+    "fastener": "ESC deck to chassis (M3x12)",
+    "bore": 3.3,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "ESC deck to chassis (M3x12)",
+    "bore": 7.510482361722218,
+    "seat": 4.7118917424767925,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "ESC_DECK",
+    "key": "ESC_DECK",
+    "fastener": "ESC deck to chassis (M3x12)",
+    "bore": 3.3,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999980295324905,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999994370092625,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999999999999934,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Servo to towers (M3x40)",
+    "bore": 2.5999999999999934,
+    "seat": 3.799999999999997,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FL",
+    "key": "LA_A",
+    "fastener": "Lower arm hinge FL (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "Lower arm hinge FL (M3x45)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_FL",
+    "key": "UA",
+    "fastener": "Upper arm hinge FL (M3x30)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "Upper arm hinge FL (M3x30)",
+    "bore": 3.2960250054770635,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FL",
+    "key": "LA_A",
+    "fastener": "Outer lower pivot FL (M3x30)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Outer lower pivot FL (M3x30)",
+    "bore": 3.2960250054770635,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_FL",
+    "key": "UA",
+    "fastener": "Outer upper pivot FL (M3x30)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Outer upper pivot FL (M3x30)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_F",
+    "key": "TOWER",
+    "fastener": "Shock top pin FL (M3x25)",
+    "bore": 3.7954227335796493,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FL",
+    "key": "LA_A",
+    "fastener": "Shock bottom pin FL (M3x18)",
+    "bore": 3.2960250054770643,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Kingpin upper FL (M3x14)",
+    "bore": 3.296025005477059,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "KN_FL",
+    "key": "KN_L",
+    "fastener": "Kingpin upper FL (M3x14)",
+    "bore": 3.0962659142360303,
+    "seat": 2.087464404261951,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FL",
+    "key": "CHUB_L",
+    "fastener": "Kingpin lower FL (M3x14)",
+    "bore": 3.296025005477061,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "KN_FL",
+    "key": "KN_L",
+    "fastener": "Kingpin lower FL (M3x14)",
+    "bore": 3.096265914236032,
+    "seat": 2.0874644042619526,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FR",
+    "key": "LA_B",
+    "fastener": "Lower arm hinge FR (M3x45)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "Lower arm hinge FR (M3x45)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_FR",
+    "key": "UA",
+    "fastener": "Upper arm hinge FR (M3x30)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "Upper arm hinge FR (M3x30)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FR",
+    "key": "LA_B",
+    "fastener": "Outer lower pivot FR (M3x30)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Outer lower pivot FR (M3x30)",
+    "bore": 3.296025005477063,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_FR",
+    "key": "UA",
+    "fastener": "Outer upper pivot FR (M3x30)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Outer upper pivot FR (M3x30)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_F",
+    "key": "TOWER",
+    "fastener": "Shock top pin FR (M3x25)",
+    "bore": 3.7954227335796493,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_FR",
+    "key": "LA_B",
+    "fastener": "Shock bottom pin FR (M3x18)",
+    "bore": 3.2960250054770652,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Kingpin upper FR (M3x14)",
+    "bore": 3.296025005477059,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "KN_FR",
+    "key": "KN_R",
+    "fastener": "Kingpin upper FR (M3x14)",
+    "bore": 3.09626591423603,
+    "seat": 2.0874644042619503,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CHUB_FR",
+    "key": "CHUB_R",
+    "fastener": "Kingpin lower FR (M3x14)",
+    "bore": 3.296025005477061,
+    "seat": null,
+    "open": [
+     "head"
+    ],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "KN_FR",
+    "key": "KN_R",
+    "fastener": "Kingpin lower FR (M3x14)",
+    "bore": 3.096265914236032,
+    "seat": 2.087464404261952,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RL",
+    "key": "LA_B",
+    "fastener": "Lower arm hinge RL (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "Lower arm hinge RL (M3x45)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_RL",
+    "key": "UA",
+    "fastener": "Upper arm hinge RL (M3x30)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "Upper arm hinge RL (M3x30)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RL",
+    "key": "LA_B",
+    "fastener": "Outer lower pivot RL (M3x30)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CARR_RL",
+    "key": "CARR_L",
+    "fastener": "Outer lower pivot RL (M3x30)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_RL",
+    "key": "UA",
+    "fastener": "Outer upper pivot RL (M3x30)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CARR_RL",
+    "key": "CARR_L",
+    "fastener": "Outer upper pivot RL (M3x30)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Shock top pin RL (M3x25)",
+    "bore": 3.7954227335796493,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RL",
+    "key": "LA_B",
+    "fastener": "Shock bottom pin RL (M3x18)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RR",
+    "key": "LA_A",
+    "fastener": "Lower arm hinge RR (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "Lower arm hinge RR (M3x45)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_RR",
+    "key": "UA",
+    "fastener": "Upper arm hinge RR (M3x30)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "Upper arm hinge RR (M3x30)",
+    "bore": 3.2960250054770635,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RR",
+    "key": "LA_A",
+    "fastener": "Outer lower pivot RR (M3x30)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CARR_RR",
+    "key": "CARR_R",
+    "fastener": "Outer lower pivot RR (M3x30)",
+    "bore": 3.2960250054770626,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "UA_RR",
+    "key": "UA",
+    "fastener": "Outer upper pivot RR (M3x30)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CARR_RR",
+    "key": "CARR_R",
+    "fastener": "Outer upper pivot RR (M3x30)",
+    "bore": 3.296025005477062,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Shock top pin RR (M3x25)",
+    "bore": 3.7954227335796493,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "LA_RR",
+    "key": "LA_A",
+    "fastener": "Shock bottom pin RR (M3x18)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Bellcrank pivot L (M3x50)",
+    "bore": 4.294820461682231,
+    "seat": 2.977909805812256,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BC_L",
+    "key": "BC_L",
+    "fastener": "Bellcrank pivot L (M3x50)",
+    "bore": 4.074375070873812,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BC_L",
+    "key": "BC_L",
+    "fastener": "Drag link pin L (M3x14)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "DRAG_LINK",
+    "key": "DRAG_LINK",
+    "fastener": "Drag link pin L (M3x14)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Bellcrank pivot R (M3x50)",
+    "bore": 4.294820461682231,
+    "seat": 2.977909805812256,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BC_R",
+    "key": "BC_R",
+    "fastener": "Bellcrank pivot R (M3x50)",
+    "bore": 3.7954227335796515,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BC_R",
+    "key": "BC_R",
+    "fastener": "Drag link pin R (M3x14)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "DRAG_LINK",
+    "key": "DRAG_LINK",
+    "fastener": "Drag link pin R (M3x14)",
+    "bore": 3.296025005477064,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "GBF through-bolt outer 0 (M3x45)",
+    "bore": 6.865273281700497,
+    "seat": 5.47201466435942,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_F",
+    "key": "TOWER",
+    "fastener": "GBF through-bolt outer 0 (M3x45)",
+    "bore": 3.1000000000000036,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "GBF through-bolt outer 0 (M3x45)",
+    "bore": 3.296025005477065,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "GBF through-bolt outer 0 (M3x45)",
+    "bore": 3.2960250054770657,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "GBF through-bolt outer 1 (M3x45)",
+    "bore": 6.865273281700503,
+    "seat": 5.472014664359427,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_F",
+    "key": "TOWER",
+    "fastener": "GBF through-bolt outer 1 (M3x45)",
+    "bore": 3.0999999999999988,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "GBF through-bolt outer 1 (M3x45)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "GBF through-bolt outer 1 (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "GBF through-bolt inner 2 (M3x40)",
+    "bore": 4.800000000000004,
+    "seat": 3.400000000000002,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "GBF through-bolt inner 2 (M3x40)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "GBF through-bolt inner 2 (M3x40)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "GBF through-bolt inner 3 (M3x40)",
+    "bore": 4.799999999999996,
+    "seat": 3.399999999999995,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_F",
+    "key": "GB_LOWER_F",
+    "fastener": "GBF through-bolt inner 3 (M3x40)",
+    "bore": 3.2960250054770652,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_F",
+    "key": "GB_CAP_F",
+    "fastener": "GBF through-bolt inner 3 (M3x40)",
+    "bore": 3.2960250054770657,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "GBR through-bolt outer 0 (M3x45)",
+    "bore": 6.8652732817004996,
+    "seat": 5.472014664359423,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "GBR through-bolt outer 0 (M3x45)",
+    "bore": 3.1000000000000014,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "GBR through-bolt outer 0 (M3x45)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "GBR through-bolt outer 0 (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "GBR through-bolt outer 1 (M3x45)",
+    "bore": 6.8652732817004996,
+    "seat": 5.472014664359422,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "GBR through-bolt outer 1 (M3x45)",
+    "bore": 3.1000000000000014,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "GBR through-bolt outer 1 (M3x45)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "GBR through-bolt outer 1 (M3x45)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "GBR through-bolt inner 2 (M3x40)",
+    "bore": 4.800000000000001,
+    "seat": 3.399999999999998,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "GBR through-bolt inner 2 (M3x40)",
+    "bore": 3.2960250054770674,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "GBR through-bolt inner 2 (M3x40)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "GBR through-bolt inner 3 (M3x40)",
+    "bore": 4.800000000000001,
+    "seat": 3.399999999999998,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_LOWER_R",
+    "key": "GB_LOWER_R",
+    "fastener": "GBR through-bolt inner 3 (M3x40)",
+    "bore": 3.296025005477067,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "GB_CAP_R",
+    "key": "GB_CAP_R",
+    "fastener": "GBR through-bolt inner 3 (M3x40)",
+    "bore": 3.296025005477068,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 4.10486814215022,
+    "seat": 2.706659283136324,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 3.3000000000000003,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 4.711685730149021,
+    "seat": 3.313476871135125,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 3.2999999999999967,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 6.997685771209843,
+    "seat": 4.199830463877807,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Motor mount to chassis (M3x14)",
+    "bore": 3.099999999999994,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Splitter to chassis (M3x12)",
+    "bore": 6.299999999999996,
+    "seat": 4.899999999999999,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "SPLITTER",
+    "key": "SPLITTER",
+    "fastener": "Splitter to chassis (M3x12)",
+    "bore": 3.300000000000011,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Splitter to chassis (M3x12)",
+    "bore": 6.299999999999996,
+    "seat": 4.899999999999999,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "SPLITTER",
+    "key": "SPLITTER",
+    "fastener": "Splitter to chassis (M3x12)",
+    "bore": 3.300000000000011,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 5.300000000000011,
+    "seat": 3.900000000000005,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "SPLITTER",
+    "key": "SPLITTER",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 7.999999999999999,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BUMPER_F",
+    "key": "BUMPER_F",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 5.3000000000000105,
+    "seat": 3.593633411781212,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_F",
+    "key": "CH_F",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 5.3000000000000105,
+    "seat": 3.9000000000000044,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "SPLITTER",
+    "key": "SPLITTER",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 7.999999999999999,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BUMPER_F",
+    "key": "BUMPER_F",
+    "fastener": "Front bumper (M3x25)",
+    "bore": 5.300000000000011,
+    "seat": 3.593633411781212,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Rear bumper (M3x20)",
+    "bore": 5.300000000000011,
+    "seat": 3.9000000000000044,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BUMPER_R",
+    "key": "BUMPER_R",
+    "fastener": "Rear bumper (M3x20)",
+    "bore": 5.3000000000000105,
+    "seat": 3.593633411781212,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "CH_R",
+    "key": "CH_R",
+    "fastener": "Rear bumper (M3x20)",
+    "bore": 5.300000000000011,
+    "seat": 3.900000000000005,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "BUMPER_R",
+    "key": "BUMPER_R",
+    "fastener": "Rear bumper (M3x20)",
+    "bore": 5.300000000000011,
+    "seat": 3.593633411781212,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 5.071229513428199,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_L",
+    "key": "WING_STAY",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.299999999999996,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.371408663800948,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_L",
+    "key": "WING_STAY",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.3,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING",
+    "key": "WING",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.2999999999999967,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_L",
+    "key": "WING_STAY",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999934,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING",
+    "key": "WING",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999943,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_L",
+    "key": "WING_STAY",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999934,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 5.071229513428199,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_R",
+    "key": "WING_STAY",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.299999999999996,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "TOWER_R",
+    "key": "TOWER",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.371408663800948,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_R",
+    "key": "WING_STAY",
+    "fastener": "Wing stay to tower (M3x18)",
+    "bore": 4.3,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING",
+    "key": "WING",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.2999999999999967,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_R",
+    "key": "WING_STAY",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999934,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING",
+    "key": "WING",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999943,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "WING_STAY_R",
+    "key": "WING_STAY",
+    "fastener": "Wing to stay (M3x22)",
+    "bore": 3.5999999999999934,
+    "seat": null,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Motor to mount (M3x8)",
+    "bore": 3.8000000000000003,
+    "seat": 2.4000000000000004,
+    "open": [],
+    "breach": false,
+    "missing": false
+   },
+   {
+    "part": "MOTOR_MOUNT",
+    "key": "MOTOR_MOUNT",
+    "fastener": "Motor to mount (M3x8)",
+    "bore": 3.8000000000000003,
+    "seat": 2.4000000000000004,
+    "open": [],
+    "breach": false,
+    "missing": false
+   }
+  ]
+ },
+ "bed": [
+  {
+   "key": "CH_F",
+   "footprint": [
+    198.0,
+    140.0
+   ],
+   "min_rect": [
+    140.0,
+    198.0
+   ],
+   "height": 39.4,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 16898.0,
+   "overhang": 1441.0,
+   "flat_down": 1441.0
+  },
+  {
+   "key": "CH_R",
+   "footprint": [
+    186.0,
+    140.0
+   ],
+   "min_rect": [
+    140.0,
+    186.0
+   ],
+   "height": 6.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 15907.0,
+   "overhang": 1336.0,
+   "flat_down": 1336.0
+  },
+  {
+   "key": "BATT_TRAY",
+   "footprint": [
+    147.0,
+    67.2
+   ],
+   "min_rect": [
+    67.2,
+    147.0
+   ],
+   "height": 12.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 8012.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "ESC_DECK",
+   "footprint": [
+    49.0,
+    67.0
+   ],
+   "min_rect": [
+    49.0,
+    67.0
+   ],
+   "height": 5.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2491.0,
+   "overhang": 4.0,
+   "flat_down": 4.0
+  },
+  {
+   "key": "LA_A",
+   "footprint": [
+    36.8,
+    38.5
+   ],
+   "min_rect": [
+    33.8,
+    41.4
+   ],
+   "height": 17.1,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 615.0,
+   "overhang": 232.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "LA_B",
+   "footprint": [
+    36.8,
+    38.5
+   ],
+   "min_rect": [
+    33.8,
+    41.4
+   ],
+   "height": 17.1,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 615.0,
+   "overhang": 232.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "UA",
+   "footprint": [
+    12.0,
+    31.6
+   ],
+   "min_rect": [
+    12.0,
+    31.6
+   ],
+   "height": 10.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 275.0,
+   "overhang": 141.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "CHUB_L",
+   "footprint": [
+    51.8,
+    22.0
+   ],
+   "min_rect": [
+    21.0,
+    51.6
+   ],
+   "height": 24.4,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 386.0,
+   "overhang": 359.0,
+   "flat_down": 162.0
+  },
+  {
+   "key": "CHUB_R",
+   "footprint": [
+    51.8,
+    22.0
+   ],
+   "min_rect": [
+    21.0,
+    51.6
+   ],
+   "height": 24.4,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 386.0,
+   "overhang": 359.0,
+   "flat_down": 162.0
+  },
+  {
+   "key": "KN_L",
+   "footprint": [
+    35.2,
+    32.2
+   ],
+   "min_rect": [
+    32.2,
+    35.2
+   ],
+   "height": 33.5,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 126.0,
+   "overhang": 131.0,
+   "flat_down": 90.0
+  },
+  {
+   "key": "KN_R",
+   "footprint": [
+    35.2,
+    32.2
+   ],
+   "min_rect": [
+    32.2,
+    35.2
+   ],
+   "height": 33.5,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 126.0,
+   "overhang": 131.0,
+   "flat_down": 90.0
+  },
+  {
+   "key": "CARR_L",
+   "footprint": [
+    26.3,
+    44.8
+   ],
+   "min_rect": [
+    25.1,
+    44.0
+   ],
+   "height": 36.1,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 126.0,
+   "overhang": 500.0,
+   "flat_down": 40.0
+  },
+  {
+   "key": "CARR_R",
+   "footprint": [
+    26.3,
+    44.8
+   ],
+   "min_rect": [
+    25.1,
+    44.0
+   ],
+   "height": 36.1,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 126.0,
+   "overhang": 500.0,
+   "flat_down": 40.0
+  },
+  {
+   "key": "TOWER",
+   "footprint": [
+    52.4,
+    69.0
+   ],
+   "min_rect": [
+    52.4,
+    69.0
+   ],
+   "height": 20.3,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2843.0,
+   "overhang": 27.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "BC_L",
+   "footprint": [
+    32.0,
+    27.2
+   ],
+   "min_rect": [
+    26.6,
+    31.1
+   ],
+   "height": 4.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 529.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "BC_R",
+   "footprint": [
+    32.0,
+    12.2
+   ],
+   "min_rect": [
+    11.3,
+    32.1
+   ],
+   "height": 4.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 287.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "DRAG_LINK",
+   "footprint": [
+    10.0,
+    78.0
+   ],
+   "min_rect": [
+    10.0,
+    78.0
+   ],
+   "height": 4.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 740.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "GB_LOWER_F",
+   "footprint": [
+    75.5,
+    62.0
+   ],
+   "min_rect": [
+    62.0,
+    75.5
+   ],
+   "height": 22.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2773.0,
+   "overhang": 237.0,
+   "flat_down": 156.0
+  },
+  {
+   "key": "GB_CAP_F",
+   "footprint": [
+    75.5,
+    74.0
+   ],
+   "min_rect": [
+    71.9,
+    72.4
+   ],
+   "height": 22.5,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 1075.0,
+   "overhang": 592.0,
+   "flat_down": 526.0
+  },
+  {
+   "key": "GB_LOWER_R",
+   "footprint": [
+    63.0,
+    62.0
+   ],
+   "min_rect": [
+    62.0,
+    63.0
+   ],
+   "height": 22.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2561.0,
+   "overhang": 237.0,
+   "flat_down": 156.0
+  },
+  {
+   "key": "GB_CAP_R",
+   "footprint": [
+    63.0,
+    74.0
+   ],
+   "min_rect": [
+    63.0,
+    74.0
+   ],
+   "height": 22.5,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 935.0,
+   "overhang": 591.0,
+   "flat_down": 526.0
+  },
+  {
+   "key": "MOTOR_MOUNT",
+   "footprint": [
+    41.6,
+    89.0
+   ],
+   "min_rect": [
+    41.6,
+    89.0
+   ],
+   "height": 17.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 2497.0,
+   "overhang": 88.0,
+   "flat_down": 40.0
+  },
+  {
+   "key": "SPLITTER",
+   "footprint": [
+    50.5,
+    172.0
+   ],
+   "min_rect": [
+    50.5,
+    172.0
+   ],
+   "height": 7.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 6666.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "BUMPER_F",
+   "footprint": [
+    26.0,
+    144.0
+   ],
+   "min_rect": [
+    26.0,
+    144.0
+   ],
+   "height": 18.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 3561.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "BUMPER_R",
+   "footprint": [
+    26.0,
+    144.0
+   ],
+   "min_rect": [
+    26.0,
+    144.0
+   ],
+   "height": 18.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 3561.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "WING",
+   "footprint": [
+    59.0,
+    196.0
+   ],
+   "min_rect": [
+    59.0,
+    196.0
+   ],
+   "height": 23.9,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 10202.0,
+   "overhang": 103.0,
+   "flat_down": 0.0
+  },
+  {
+   "key": "WING_STAY",
+   "footprint": [
+    54.0,
+    12.0
+   ],
+   "min_rect": [
+    12.0,
+    54.0
+   ],
+   "height": 8.0,
+   "fits": true,
+   "fits_axis": true,
+   "contact": 612.0,
+   "overhang": 0.0,
+   "flat_down": 0.0
+  }
+ ],
+ "support": [
+  {
+   "key": "CH_F",
+   "support_mm3": 0,
+   "max_bridge": 21.5,
+   "first_layer": 16898.0,
+   "features": []
+  },
+  {
+   "key": "CH_R",
+   "support_mm3": 0,
+   "max_bridge": 21.5,
+   "first_layer": 15907.0,
+   "features": []
+  },
+  {
+   "key": "BATT_TRAY",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 8012.0,
+   "features": []
+  },
+  {
+   "key": "ESC_DECK",
+   "support_mm3": 0.2,
+   "max_bridge": 0.0,
+   "first_layer": 2491.0,
+   "features": [
+    {
+     "z0": 3.1,
+     "z1": 3.1,
+     "unsupported": 0.1,
+     "at": [
+      -24.0,
+      33.0
+     ],
+     "floating": false
+    },
+    {
+     "z0": 3.1,
+     "z1": 3.1,
+     "unsupported": 0.1,
+     "at": [
+      24.0,
+      33.0
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "LA_A",
+   "support_mm3": 1.2,
+   "max_bridge": 1.1,
+   "first_layer": 627.0,
+   "features": [
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.8,
+     "at": [
+      -6.4,
+      -15.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.4,
+     "at": [
+      -6.4,
+      15.7
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "LA_B",
+   "support_mm3": 1.2,
+   "max_bridge": 1.1,
+   "first_layer": 627.0,
+   "features": [
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.8,
+     "at": [
+      -6.4,
+      15.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.4,
+     "at": [
+      -6.4,
+      -15.7
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "UA",
+   "support_mm3": 0.8,
+   "max_bridge": 1.1,
+   "first_layer": 283.0,
+   "features": [
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.4,
+     "at": [
+      0.0,
+      12.2
+     ],
+     "floating": false
+    },
+    {
+     "z0": 0.3,
+     "z1": 0.3,
+     "unsupported": 0.4,
+     "at": [
+      0.0,
+      -12.2
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "CHUB_L",
+   "support_mm3": 39.7,
+   "max_bridge": 1.0,
+   "first_layer": 386.0,
+   "features": [
+    {
+     "z0": 18.5,
+     "z1": 18.5,
+     "unsupported": 15.1,
+     "at": [
+      -17.5,
+      -5.1
+     ],
+     "floating": false
+    },
+    {
+     "z0": 18.5,
+     "z1": 18.5,
+     "unsupported": 15.0,
+     "at": [
+      17.5,
+      -6.0
+     ],
+     "floating": false
+    },
+    {
+     "z0": 5.9,
+     "z1": 6.7,
+     "unsupported": 5.0,
+     "at": [
+      -20.9,
+      0.9
+     ],
+     "floating": true
+    },
+    {
+     "z0": 7.3,
+     "z1": 8.9,
+     "unsupported": 4.6,
+     "at": [
+      20.2,
+      6.4
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "CHUB_R",
+   "support_mm3": 39.8,
+   "max_bridge": 1.0,
+   "first_layer": 386.0,
+   "features": [
+    {
+     "z0": 18.5,
+     "z1": 18.5,
+     "unsupported": 15.2,
+     "at": [
+      -17.5,
+      5.1
+     ],
+     "floating": false
+    },
+    {
+     "z0": 18.5,
+     "z1": 18.5,
+     "unsupported": 14.9,
+     "at": [
+      17.5,
+      6.0
+     ],
+     "floating": false
+    },
+    {
+     "z0": 5.9,
+     "z1": 6.9,
+     "unsupported": 5.1,
+     "at": [
+      -22.0,
+      0.4
+     ],
+     "floating": true
+    },
+    {
+     "z0": 7.3,
+     "z1": 8.9,
+     "unsupported": 4.6,
+     "at": [
+      20.2,
+      -6.4
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "KN_L",
+   "support_mm3": 1.9,
+   "max_bridge": 3.1,
+   "first_layer": 126.0,
+   "features": [
+    {
+     "z0": 13.7,
+     "z1": 13.7,
+     "unsupported": 0.9,
+     "at": [
+      9.4,
+      14.6
+     ],
+     "floating": false
+    },
+    {
+     "z0": 13.7,
+     "z1": 13.7,
+     "unsupported": 0.9,
+     "at": [
+      9.4,
+      -14.6
+     ],
+     "floating": false
+    },
+    {
+     "z0": 14.9,
+     "z1": 14.9,
+     "unsupported": 0.1,
+     "at": [
+      8.4,
+      15.6
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "KN_R",
+   "support_mm3": 1.9,
+   "max_bridge": 3.1,
+   "first_layer": 126.0,
+   "features": [
+    {
+     "z0": 13.7,
+     "z1": 13.7,
+     "unsupported": 0.9,
+     "at": [
+      9.4,
+      -14.6
+     ],
+     "floating": false
+    },
+    {
+     "z0": 13.7,
+     "z1": 13.7,
+     "unsupported": 0.9,
+     "at": [
+      9.4,
+      14.6
+     ],
+     "floating": false
+    },
+    {
+     "z0": 14.9,
+     "z1": 14.9,
+     "unsupported": 0.1,
+     "at": [
+      10.4,
+      15.6
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "CARR_L",
+   "support_mm3": 1.3,
+   "max_bridge": 1.1,
+   "first_layer": 126.0,
+   "features": [
+    {
+     "z0": 25.5,
+     "z1": 25.5,
+     "unsupported": 0.4,
+     "at": [
+      7.4,
+      16.8
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.7,
+     "z1": 25.7,
+     "unsupported": 0.4,
+     "at": [
+      -7.5,
+      -16.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.3,
+     "z1": 25.3,
+     "unsupported": 0.3,
+     "at": [
+      6.1,
+      -17.2
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.9,
+     "z1": 25.9,
+     "unsupported": 0.2,
+     "at": [
+      -6.2,
+      17.2
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "CARR_R",
+   "support_mm3": 1.3,
+   "max_bridge": 1.1,
+   "first_layer": 126.0,
+   "features": [
+    {
+     "z0": 25.5,
+     "z1": 25.5,
+     "unsupported": 0.4,
+     "at": [
+      7.4,
+      -16.8
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.7,
+     "z1": 25.7,
+     "unsupported": 0.4,
+     "at": [
+      -7.5,
+      16.7
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.3,
+     "z1": 25.3,
+     "unsupported": 0.3,
+     "at": [
+      6.1,
+      17.2
+     ],
+     "floating": false
+    },
+    {
+     "z0": 25.9,
+     "z1": 25.9,
+     "unsupported": 0.2,
+     "at": [
+      -6.2,
+      -17.2
+     ],
+     "floating": false
+    }
+   ]
+  },
+  {
+   "key": "TOWER",
+   "support_mm3": 0,
+   "max_bridge": 0.6,
+   "first_layer": 2843.0,
+   "features": []
+  },
+  {
+   "key": "BC_L",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 529.0,
+   "features": []
+  },
+  {
+   "key": "BC_R",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 287.0,
+   "features": []
+  },
+  {
+   "key": "DRAG_LINK",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 740.0,
+   "features": []
+  },
+  {
+   "key": "GB_LOWER_F",
+   "support_mm3": 0,
+   "max_bridge": 2.9,
+   "first_layer": 2773.0,
+   "features": []
+  },
+  {
+   "key": "GB_CAP_F",
+   "support_mm3": 0,
+   "max_bridge": 13.7,
+   "first_layer": 1076.0,
+   "features": []
+  },
+  {
+   "key": "GB_LOWER_R",
+   "support_mm3": 0,
+   "max_bridge": 2.9,
+   "first_layer": 2561.0,
+   "features": []
+  },
+  {
+   "key": "GB_CAP_R",
+   "support_mm3": 0,
+   "max_bridge": 13.7,
+   "first_layer": 936.0,
+   "features": []
+  },
+  {
+   "key": "MOTOR_MOUNT",
+   "support_mm3": 0,
+   "max_bridge": 1.1,
+   "first_layer": 2497.0,
+   "features": []
+  },
+  {
+   "key": "SPLITTER",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 6666.0,
+   "features": []
+  },
+  {
+   "key": "BUMPER_F",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 3561.0,
+   "features": []
+  },
+  {
+   "key": "BUMPER_R",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 3561.0,
+   "features": []
+  },
+  {
+   "key": "WING",
+   "support_mm3": 0,
+   "max_bridge": 0.9,
+   "first_layer": 10203.0,
+   "features": []
+  },
+  {
+   "key": "WING_STAY",
+   "support_mm3": 0,
+   "max_bridge": 0.0,
+   "first_layer": 612.0,
+   "features": []
+  }
+ ],
+ "kin": {
+  "susp": [
+   {
+    "travel": -5.0,
+    "FL": {
+     "camber": -1.133569832644763,
+     "toe": 0.0015656010866042386,
+     "track": 162.7003597342579,
+     "shock": 69.12448520742872,
+     "cvd": 36.7430724768113,
+     "motion_ratio": 0.8117081687130266
+    },
+    "RL": {
+     "camber": -0.6334603765775235,
+     "toe": 2.000122141399334,
+     "track": 162.70036103185276,
+     "shock": 69.12448520742872,
+     "cvd": 36.73458492972167,
+     "motion_ratio": 0.8117081687130266
+    }
+   },
+   {
+    "travel": -2.5,
+    "FL": {
+     "camber": -1.265135990684141,
+     "toe": -0.00019608569696257885,
+     "track": 163.60194375737242,
+     "shock": 67.04401698109788,
+     "cvd": 36.917261308932304,
+     "motion_ratio": 0.8117081687130266
+    },
+    "RL": {
+     "camber": -0.7651496989892995,
+     "toe": 2.0001782078964236,
+     "track": 163.60194357796502,
+     "shock": 67.04401698109788,
+     "cvd": 36.91846762332038,
+     "motion_ratio": 0.8117081687130266
+    }
+   },
+   {
+    "travel": 0.0,
+    "FL": {
+     "camber": -1.5000000000000013,
+     "toe": 1.5668852160041844e-14,
+     "track": 163.99999999999997,
+     "shock": 65.0,
+     "cvd": 37.00850106860416,
+     "motion_ratio": 0.8117081687130266
+    },
+    "RL": {
+     "camber": -0.9999999999999998,
+     "toe": 2.000304408615499,
+     "track": 164.0,
+     "shock": 65.0,
+     "cvd": 37.01888576040254,
+     "motion_ratio": 0.8117081687130266
+    }
+   },
+   {
+    "travel": 2.5,
+    "FL": {
+     "camber": -1.8323868585205698,
+     "toe": 1.565506223794677e-05,
+     "track": 163.9341849231399,
+     "shock": 62.98791551004695,
+     "cvd": 37.02750685311437,
+     "motion_ratio": 0.8117081687130266
+    },
+    "RL": {
+     "camber": -1.3323857643717607,
+     "toe": 2.000540455058485,
+     "track": 163.93418494390238,
+     "shock": 62.98791551004695,
+     "cvd": 37.04664945855339,
+     "motion_ratio": 0.8117081687130266
+    }
+   },
+   {
+    "travel": 5.0,
+    "FL": {
+     "camber": -2.264193854003977,
+     "toe": -0.001226391000920939,
+     "track": 163.42766238555055,
+     "shock": 61.00740352029845,
+     "cvd": 36.981275496393266,
+     "motion_ratio": 0.8117081687130266
+    },
+    "RL": {
+     "camber": -1.7642795446641772,
+     "toe": 2.0009477811178926,
+     "track": 163.4276603843395,
+     "shock": 61.00740352029845,
+     "cvd": 37.008814527974366,
+     "motion_ratio": 0.8117081687130266
+    }
+   }
+  ],
+  "bump": [
+   [
+    -5.0,
+    -0.0015691169770608079
+   ],
+   [
+    -2.5,
+    0.00019651660157830647
+   ],
+   [
+    0.0,
+    -1.570173146442599e-14
+   ],
+   [
+    2.5,
+    -1.5685265470181072e-05
+   ],
+   [
+    5.0,
+    0.0012284259164439147
+   ]
+  ],
+  "links": {
+   "tie_rod_L": 23.55803764445836,
+   "tie_rod_R": 23.55803764445836,
+   "servo_link": 29.885608576704605
+  },
+  "cvd": {
+   "FL": [
+    36.7430724768113,
+    37.008501068604176
+   ],
+   "FR": [
+    36.7430724768113,
+    37.00850106860419
+   ],
+   "RL": [
+    36.73458492972167,
+    37.01888576040254
+   ],
+   "RR": [
+    36.73458492972167,
+    37.01888576040254
+   ]
+  },
+  "steer": [
+   {
+    "inside": -1.570173146442599e-14,
+    "outside": -3.140346279650308e-15,
+    "phi": 0.0,
+    "servo": 4.330968116529291e-15,
+    "ideal_inside": 0.0,
+    "ackermann": 0.0
+   },
+   {
+    "inside": 4.9999999999999645,
+    "outside": 4.805336045807996,
+    "phi": -8.767983532843719,
+    "servo": -6.74272064674938,
+    "ideal_inside": 5.015128673888237,
+    "ackermann": 92.78874857200141
+   },
+   {
+    "inside": 10.000000000000018,
+    "outside": 9.168102176636928,
+    "phi": -16.952500937395634,
+    "servo": -13.2268128458354,
+    "ideal_inside": 9.957404653095509,
+    "ackermann": 105.39658092745694
+   },
+   {
+    "inside": 14.999999999999964,
+    "outside": 12.935256616241048,
+    "phi": -24.225484935482193,
+    "servo": -19.10872761151824,
+    "ideal_inside": 14.546108200936784,
+    "ackermann": 128.1771333483161
+   },
+   {
+    "inside": 20.00000000000007,
+    "outside": 15.934559637744904,
+    "phi": -30.224148732406782,
+    "servo": -24.027345375436447,
+    "ideal_inside": 18.420592064094674,
+    "ackermann": 163.53126850499032
+   }
+  ],
+  "right": {
+   "right_inside": -20.00000000000007,
+   "right_outside": -15.934559637744904,
+   "right_servo": 20.53600513019387
+  }
+ },
+ "gears": [
+  {
+   "pinion": 16,
+   "fdr": 9.45,
+   "cd32": 27.78125,
+   "cd08": 28.0,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 31.0124340411187,
+    "4300": 34.19319650687446
+   }
+  },
+  {
+   "pinion": 17,
+   "fdr": 8.894117647058822,
+   "cd32": 28.178124999999998,
+   "cd08": 28.400000000000002,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 32.95071116868861,
+    "4300": 36.33027128855412
+   }
+  },
+  {
+   "pinion": 18,
+   "fdr": 8.399999999999999,
+   "cd32": 28.575,
+   "cd08": 28.8,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 34.88898829625853,
+    "4300": 38.46734607023377
+   }
+  },
+  {
+   "pinion": 19,
+   "fdr": 7.957894736842104,
+   "cd32": 28.971874999999997,
+   "cd08": 29.200000000000003,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 36.82726542382845,
+    "4300": 40.604420851913424
+   }
+  },
+  {
+   "pinion": 20,
+   "fdr": 7.56,
+   "cd32": 29.36875,
+   "cd08": 29.6,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 38.76554255139837,
+    "4300": 42.741495633593075
+   }
+  },
+  {
+   "pinion": 21,
+   "fdr": 7.2,
+   "cd32": 29.765625,
+   "cd08": 30.0,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 40.70381967896828,
+    "4300": 44.87857041527273
+   }
+  },
+  {
+   "pinion": 22,
+   "fdr": 6.872727272727272,
+   "cd32": 30.162499999999998,
+   "cd08": 30.400000000000002,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 42.642096806538206,
+    "4300": 47.015645196952384
+   }
+  },
+  {
+   "pinion": 23,
+   "fdr": 6.573913043478261,
+   "cd32": 30.559375,
+   "cd08": 30.8,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 44.580373934108124,
+    "4300": 49.15271997863203
+   }
+  },
+  {
+   "pinion": 24,
+   "fdr": 6.3,
+   "cd32": 30.956249999999997,
+   "cd08": 31.200000000000003,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 46.51865106167805,
+    "4300": 51.28979476031168
+   }
+  },
+  {
+   "pinion": 25,
+   "fdr": 6.048,
+   "cd32": 31.353125,
+   "cd08": 31.6,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 48.456928189247954,
+    "4300": 53.42686954199134
+   }
+  },
+  {
+   "pinion": 26,
+   "fdr": 5.815384615384615,
+   "cd32": 31.75,
+   "cd08": 32.0,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 50.39520531681787,
+    "4300": 55.563944323671
+   }
+  },
+  {
+   "pinion": 27,
+   "fdr": 5.6,
+   "cd32": 32.146875,
+   "cd08": 32.4,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 52.3334824443878,
+    "4300": 57.70101910535064
+   }
+  },
+  {
+   "pinion": 28,
+   "fdr": 5.3999999999999995,
+   "cd32": 32.543749999999996,
+   "cd08": 32.800000000000004,
+   "in32": true,
+   "in08": true,
+   "mph": {
+    "3900": 54.271759571957716,
+    "4300": 59.838093887030304
+   }
+  }
+ ],
+ "fasteners": [
+  {
+   "joint": "Battery tray to chassis",
+   "size": "M3",
+   "length": 12,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 6.800000000000001,
+   "protrude": 1.1999999999999993,
+   "parts": "chassis + tray",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "ESC deck to chassis",
+   "size": "M3",
+   "length": 12,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 5.800000000000001,
+   "protrude": 2.1999999999999993,
+   "parts": "chassis + deck",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Servo to towers",
+   "size": "M3",
+   "length": 40,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 33.8,
+   "protrude": 2.200000000000003,
+   "parts": "chassis tower + servo ear",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Lower arm hinge",
+   "size": "M3",
+   "length": 45,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 36.4,
+   "protrude": 4.600000000000001,
+   "parts": "GB lugs + lower arm",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Upper arm hinge",
+   "size": "M3",
+   "length": 30,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 24.4,
+   "protrude": 1.6000000000000014,
+   "parts": "GB lugs + upper arm",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Outer lower pivot",
+   "size": "M3",
+   "length": 30,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 24.4,
+   "protrude": 1.6000000000000014,
+   "parts": "upright + lower arm",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Outer upper pivot",
+   "size": "M3",
+   "length": 30,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 24.4,
+   "protrude": 1.6000000000000014,
+   "parts": "upright + upper arm",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Shock top pin",
+   "size": "M3",
+   "length": 25,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 18.5,
+   "protrude": 2.5,
+   "parts": "shock eye + tower",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Shock bottom pin",
+   "size": "M3",
+   "length": 18,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 12.2,
+   "protrude": 1.8000000000000007,
+   "parts": "shock eye + lower arm lug",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Kingpin upper",
+   "size": "M3",
+   "length": 14,
+   "nut": "captive",
+   "qty": 2,
+   "grip": 9.0,
+   "protrude": 1.0,
+   "parts": "C-hub ear + knuckle (captive nylock)",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Kingpin lower",
+   "size": "M3",
+   "length": 14,
+   "nut": "captive",
+   "qty": 2,
+   "grip": 9.0,
+   "protrude": 1.0,
+   "parts": "C-hub ear + knuckle (captive nylock)",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Bellcrank pivot",
+   "size": "M3",
+   "length": 50,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 40.16,
+   "protrude": 5.840000000000003,
+   "parts": "chassis post + bellcrank",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Drag link pin",
+   "size": "M3",
+   "length": 14,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 8.200000000000003,
+   "protrude": 1.7999999999999972,
+   "parts": "bellcrank + drag link",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Gearbox through-bolt outer",
+   "size": "M3",
+   "length": 45,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 36.8,
+   "protrude": 4.200000000000003,
+   "parts": "chassis + gearbox + shock tower",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Gearbox through-bolt inner",
+   "size": "M3",
+   "length": 40,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 31.8,
+   "protrude": 4.199999999999999,
+   "parts": "chassis + gearbox",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Motor mount to chassis",
+   "size": "M3",
+   "length": 14,
+   "nut": "nylock",
+   "qty": 3,
+   "grip": 8.8,
+   "protrude": 1.1999999999999993,
+   "parts": "chassis + motor mount",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Splitter to chassis",
+   "size": "M3",
+   "length": 12,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 6.800000000000001,
+   "protrude": 1.1999999999999993,
+   "parts": "chassis + splitter",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Front bumper",
+   "size": "M3",
+   "length": 25,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 18.8,
+   "protrude": 2.1999999999999993,
+   "parts": "chassis + splitter + TPU bumper (nylock in top pocket)",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Rear bumper",
+   "size": "M3",
+   "length": 20,
+   "nut": "nylock",
+   "qty": 2,
+   "grip": 14.8,
+   "protrude": 1.1999999999999993,
+   "parts": "chassis + TPU bumper (nylock in top pocket)",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Wing stay to tower",
+   "size": "M3",
+   "length": 18,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 13.0,
+   "protrude": 1.0,
+   "parts": "stay + rear tower",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Wing to stay",
+   "size": "M3",
+   "length": 22,
+   "nut": "nylock",
+   "qty": 4,
+   "grip": 16.19999999999999,
+   "protrude": 1.8000000000000114,
+   "parts": "stay + wing fin",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "joint": "Motor to mount",
+   "size": "M3",
+   "length": 8,
+   "nut": "thread",
+   "qty": 2,
+   "grip": 3.799999999999997,
+   "protrude": 4.200000000000003,
+   "parts": "motor mount + 3650 motor (threaded)",
+   "ok": true,
+   "msg": ""
+  }
+ ],
+ "screw_totals": [
+  [
+   [
+    "M3",
+    8
+   ],
+   2
+  ],
+  [
+   [
+    "M3",
+    12
+   ],
+   8
+  ],
+  [
+   [
+    "M3",
+    14
+   ],
+   9
+  ],
+  [
+   [
+    "M3",
+    18
+   ],
+   8
+  ],
+  [
+   [
+    "M3",
+    20
+   ],
+   2
+  ],
+  [
+   [
+    "M3",
+    22
+   ],
+   4
+  ],
+  [
+   [
+    "M3",
+    25
+   ],
+   6
+  ],
+  [
+   [
+    "M3",
+    30
+   ],
+   12
+  ],
+  [
+   [
+    "M3",
+    40
+   ],
+   8
+  ],
+  [
+   [
+    "M3",
+    45
+   ],
+   8
+  ],
+  [
+   [
+    "M3",
+    50
+   ],
+   2
+  ]
+ ],
+ "nut_totals": {
+  "M3 x nylock": 63,
+  "M3 x captive": 4,
+  "M3 x ball stud": 6
+ },
+ "hw_counts": {
+  "diff": 2,
+  "6700": 4,
+  "pinion15": 2,
+  "inshaft": 2,
+  "MR105": 12,
+  "cup": 2,
+  "spur": 1,
+  "motor": 1,
+  "pinion24": 1,
+  "cshaft": 1,
+  "tyre": 4,
+  "wheel": 4,
+  "cvd": 4,
+  "hex": 4,
+  "wheelnut": 4,
+  "ballstud": 6,
+  "servo": 1,
+  "horn": 1,
+  "battery": 1,
+  "strap": 2,
+  "esc": 1,
+  "rx": 1,
+  "cvdshaft": 4,
+  "shock": 4,
+  "tierod": 2,
+  "servolink": 1
+ },
+ "mass": [
+  {
+   "key": "CH_F",
+   "qty": 1,
+   "cm3": 125.6144986642747,
+   "g": 150.73739839712965
+  },
+  {
+   "key": "CH_R",
+   "qty": 1,
+   "cm3": 100.83002825089932,
+   "g": 120.99603390107917
+  },
+  {
+   "key": "BATT_TRAY",
+   "qty": 1,
+   "cm3": 39.343423583320806,
+   "g": 47.21210829998497
+  },
+  {
+   "key": "ESC_DECK",
+   "qty": 1,
+   "cm3": 8.125035119248547,
+   "g": 9.750042143098257
+  },
+  {
+   "key": "LA_A",
+   "qty": 2,
+   "cm3": 6.5511168895692595,
+   "g": 15.722680534966223
+  },
+  {
+   "key": "LA_B",
+   "qty": 2,
+   "cm3": 6.5511168895692595,
+   "g": 15.722680534966223
+  },
+  {
+   "key": "UA",
+   "qty": 4,
+   "cm3": 2.6284934415059213,
+   "g": 12.616768519228422
+  },
+  {
+   "key": "CHUB_L",
+   "qty": 1,
+   "cm3": 5.582012412344728,
+   "g": 6.6984148948136735
+  },
+  {
+   "key": "CHUB_R",
+   "qty": 1,
+   "cm3": 5.582012412344728,
+   "g": 6.6984148948136735
+  },
+  {
+   "key": "KN_L",
+   "qty": 1,
+   "cm3": 5.658668734071321,
+   "g": 6.790402480885585
+  },
+  {
+   "key": "KN_R",
+   "qty": 1,
+   "cm3": 5.658668734071321,
+   "g": 6.790402480885585
+  },
+  {
+   "key": "CARR_L",
+   "qty": 1,
+   "cm3": 10.440155962046537,
+   "g": 12.528187154455845
+  },
+  {
+   "key": "CARR_R",
+   "qty": 1,
+   "cm3": 10.440155962046537,
+   "g": 12.528187154455845
+  },
+  {
+   "key": "TOWER",
+   "qty": 2,
+   "cm3": 18.385067955305427,
+   "g": 44.12416309273302
+  },
+  {
+   "key": "BC_L",
+   "qty": 1,
+   "cm3": 2.1147766573913307,
+   "g": 2.537731988869597
+  },
+  {
+   "key": "BC_R",
+   "qty": 1,
+   "cm3": 1.1468159413603891,
+   "g": 1.3761791296324668
+  },
+  {
+   "key": "DRAG_LINK",
+   "qty": 1,
+   "cm3": 2.961487037134387,
+   "g": 3.5537844445612645
+  },
+  {
+   "key": "GB_LOWER_F",
+   "qty": 1,
+   "cm3": 37.3607440921458,
+   "g": 44.83289291057496
+  },
+  {
+   "key": "GB_CAP_F",
+   "qty": 1,
+   "cm3": 31.285386548856597,
+   "g": 37.54246385862791
+  },
+  {
+   "key": "GB_LOWER_R",
+   "qty": 1,
+   "cm3": 32.68916474787635,
+   "g": 39.226997697451615
+  },
+  {
+   "key": "GB_CAP_R",
+   "qty": 1,
+   "cm3": 29.98170360706144,
+   "g": 35.97804432847373
+  },
+  {
+   "key": "MOTOR_MOUNT",
+   "qty": 1,
+   "cm3": 20.183209642750896,
+   "g": 24.219851571301074
+  },
+  {
+   "key": "SPLITTER",
+   "qty": 1,
+   "cm3": 29.501664376159592,
+   "g": 35.401997251391506
+  },
+  {
+   "key": "BUMPER_F",
+   "qty": 1,
+   "cm3": 40.67503498421233,
+   "g": 49.62354268073904
+  },
+  {
+   "key": "BUMPER_R",
+   "qty": 1,
+   "cm3": 40.675034984212346,
+   "g": 49.623542680739064
+  },
+  {
+   "key": "WING",
+   "qty": 1,
+   "cm3": 54.300132348538824,
+   "g": 65.16015881824659
+  },
+  {
+   "key": "WING_STAY",
+   "qty": 2,
+   "cm3": 4.895328752319174,
+   "g": 11.748789005566017
+  }
+ ],
+ "centre_shaft": 158.0,
+ "files": {
+  "stl": [
+   "models/stl/M1_CH_F.stl",
+   "models/stl/M1_CH_R.stl",
+   "models/stl/M1_BATT_TRAY.stl",
+   "models/stl/M1_ESC_DECK.stl",
+   "models/stl/M2_LA_A.stl",
+   "models/stl/M2_LA_B.stl",
+   "models/stl/M2_UA.stl",
+   "models/stl/M2_CHUB_L.stl",
+   "models/stl/M2_CHUB_R.stl",
+   "models/stl/M2_KN_L.stl",
+   "models/stl/M2_KN_R.stl",
+   "models/stl/M2_CARR_L.stl",
+   "models/stl/M2_CARR_R.stl",
+   "models/stl/M2_TOWER.stl",
+   "models/stl/M2_BC_L.stl",
+   "models/stl/M2_BC_R.stl",
+   "models/stl/M2_DRAG_LINK.stl",
+   "models/stl/M3_GB_LOWER_F.stl",
+   "models/stl/M3_GB_CAP_F.stl",
+   "models/stl/M3_GB_LOWER_R.stl",
+   "models/stl/M3_GB_CAP_R.stl",
+   "models/stl/M3_MOTOR_MOUNT.stl",
+   "models/stl/M4_SPLITTER.stl",
+   "models/stl/M4_BUMPER_F.stl",
+   "models/stl/M4_BUMPER_R.stl",
+   "models/stl/M4_WING.stl",
+   "models/stl/M4_WING_STAY.stl"
+  ],
+  "glb": [
+   "models/SR10_assembly_static.glb",
+   "models/SR10_assembly_lock_left_bump.glb"
+  ],
+  "stl_check": [
+   {
+    "file": "models/stl/M1_CH_F.stl",
+    "watertight": true,
+    "volume": 125614.5,
+    "model_volume": 125614.5,
+    "zmin": 0.0,
+    "extents": [
+     198.0,
+     140.0,
+     39.4
+    ],
+    "bytes": 361084,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M1_CH_R.stl",
+    "watertight": true,
+    "volume": 100830.0,
+    "model_volume": 100830.0,
+    "zmin": 0.0,
+    "extents": [
+     186.0,
+     140.0,
+     6.0
+    ],
+    "bytes": 205184,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M1_BATT_TRAY.stl",
+    "watertight": true,
+    "volume": 39343.4,
+    "model_volume": 39343.4,
+    "zmin": 0.0,
+    "extents": [
+     147.0,
+     67.2,
+     12.0
+    ],
+    "bytes": 66084,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M1_ESC_DECK.stl",
+    "watertight": true,
+    "volume": 8125.0,
+    "model_volume": 8125.0,
+    "zmin": 0.0,
+    "extents": [
+     49.0,
+     67.0,
+     5.0
+    ],
+    "bytes": 83484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_LA_A.stl",
+    "watertight": true,
+    "volume": 6551.1,
+    "model_volume": 6551.1,
+    "zmin": 0.0,
+    "extents": [
+     36.8,
+     38.5,
+     17.1
+    ],
+    "bytes": 58984,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_LA_B.stl",
+    "watertight": true,
+    "volume": 6551.1,
+    "model_volume": 6551.1,
+    "zmin": 0.0,
+    "extents": [
+     36.8,
+     38.5,
+     17.1
+    ],
+    "bytes": 58984,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_UA.stl",
+    "watertight": true,
+    "volume": 2628.5,
+    "model_volume": 2628.5,
+    "zmin": 0.0,
+    "extents": [
+     12.0,
+     31.6,
+     10.0
+    ],
+    "bytes": 35484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_CHUB_L.stl",
+    "watertight": true,
+    "volume": 5582.0,
+    "model_volume": 5582.0,
+    "zmin": -0.0,
+    "extents": [
+     51.8,
+     22.0,
+     24.4
+    ],
+    "bytes": 121884,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_CHUB_R.stl",
+    "watertight": true,
+    "volume": 5582.0,
+    "model_volume": 5582.0,
+    "zmin": -0.0,
+    "extents": [
+     51.8,
+     22.0,
+     24.4
+    ],
+    "bytes": 121884,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_KN_L.stl",
+    "watertight": true,
+    "volume": 5658.7,
+    "model_volume": 5658.7,
+    "zmin": -0.0,
+    "extents": [
+     35.2,
+     32.2,
+     33.5
+    ],
+    "bytes": 180584,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_KN_R.stl",
+    "watertight": true,
+    "volume": 5658.7,
+    "model_volume": 5658.7,
+    "zmin": -0.0,
+    "extents": [
+     35.2,
+     32.2,
+     33.5
+    ],
+    "bytes": 180584,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_CARR_L.stl",
+    "watertight": true,
+    "volume": 10440.2,
+    "model_volume": 10440.2,
+    "zmin": -0.0,
+    "extents": [
+     26.3,
+     44.8,
+     36.1
+    ],
+    "bytes": 142684,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_CARR_R.stl",
+    "watertight": true,
+    "volume": 10440.2,
+    "model_volume": 10440.2,
+    "zmin": -0.0,
+    "extents": [
+     26.3,
+     44.8,
+     36.1
+    ],
+    "bytes": 142684,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_TOWER.stl",
+    "watertight": true,
+    "volume": 18385.1,
+    "model_volume": 18385.1,
+    "zmin": 0.0,
+    "extents": [
+     52.4,
+     69.0,
+     20.3
+    ],
+    "bytes": 95084,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_BC_L.stl",
+    "watertight": true,
+    "volume": 2114.8,
+    "model_volume": 2114.8,
+    "zmin": 0.0,
+    "extents": [
+     32.0,
+     27.2,
+     4.0
+    ],
+    "bytes": 39684,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_BC_R.stl",
+    "watertight": true,
+    "volume": 1146.8,
+    "model_volume": 1146.8,
+    "zmin": 0.0,
+    "extents": [
+     32.0,
+     12.2,
+     4.0
+    ],
+    "bytes": 33084,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M2_DRAG_LINK.stl",
+    "watertight": true,
+    "volume": 2961.5,
+    "model_volume": 2961.5,
+    "zmin": 0.0,
+    "extents": [
+     10.0,
+     78.0,
+     4.0
+    ],
+    "bytes": 26284,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M3_GB_LOWER_F.stl",
+    "watertight": true,
+    "volume": 37360.7,
+    "model_volume": 37360.7,
+    "zmin": 0.0,
+    "extents": [
+     75.5,
+     62.0,
+     22.0
+    ],
+    "bytes": 194984,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M3_GB_CAP_F.stl",
+    "watertight": true,
+    "volume": 31285.4,
+    "model_volume": 31285.4,
+    "zmin": 0.0,
+    "extents": [
+     75.5,
+     74.0,
+     22.5
+    ],
+    "bytes": 175084,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M3_GB_LOWER_R.stl",
+    "watertight": true,
+    "volume": 32689.2,
+    "model_volume": 32689.2,
+    "zmin": 0.0,
+    "extents": [
+     63.0,
+     62.0,
+     22.0
+    ],
+    "bytes": 181584,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M3_GB_CAP_R.stl",
+    "watertight": true,
+    "volume": 29981.7,
+    "model_volume": 29981.7,
+    "zmin": 0.0,
+    "extents": [
+     63.0,
+     74.0,
+     22.5
+    ],
+    "bytes": 165684,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M3_MOTOR_MOUNT.stl",
+    "watertight": true,
+    "volume": 20183.2,
+    "model_volume": 20183.2,
+    "zmin": 0.0,
+    "extents": [
+     41.6,
+     89.0,
+     17.0
+    ],
+    "bytes": 134384,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M4_SPLITTER.stl",
+    "watertight": true,
+    "volume": 29501.7,
+    "model_volume": 29501.7,
+    "zmin": 0.0,
+    "extents": [
+     50.5,
+     172.0,
+     7.0
+    ],
+    "bytes": 29484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M4_BUMPER_F.stl",
+    "watertight": true,
+    "volume": 40675.0,
+    "model_volume": 40675.0,
+    "zmin": 0.0,
+    "extents": [
+     26.0,
+     144.0,
+     18.0
+    ],
+    "bytes": 43484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M4_BUMPER_R.stl",
+    "watertight": true,
+    "volume": 40675.0,
+    "model_volume": 40675.0,
+    "zmin": 0.0,
+    "extents": [
+     26.0,
+     144.0,
+     18.0
+    ],
+    "bytes": 43484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M4_WING.stl",
+    "watertight": true,
+    "volume": 54300.1,
+    "model_volume": 54300.1,
+    "zmin": 0.0,
+    "extents": [
+     59.0,
+     196.0,
+     23.9
+    ],
+    "bytes": 75484,
+    "ok": true
+   },
+   {
+    "file": "models/stl/M4_WING_STAY.stl",
+    "watertight": true,
+    "volume": 4895.3,
+    "model_volume": 4895.3,
+    "zmin": 0.0,
+    "extents": [
+     54.0,
+     12.0,
+     8.0
+    ],
+    "bytes": 27084,
+    "ok": true
+   }
+  ],
+  "plates": [
+   {
+    "file": "models/3mf/plate01_PAHT-CF.3mf",
+    "material": "PAHT-CF",
+    "objects": 9,
+    "names": [
+     "CH_F",
+     "GB_CAP_F",
+     "BATT_TRAY",
+     "LA_A_1",
+     "CARR_R",
+     "CARR_L",
+     "CHUB_R",
+     "CHUB_L",
+     "UA_1"
+    ],
+    "xy_min": [
+     3.0,
+     3.0
+    ],
+    "xy_max": [
+     249.8,
+     252.0
+    ],
+    "height": 39.4,
+    "on_bed": true,
+    "watertight": true,
+    "bytes": 319719,
+    "ok": true
+   },
+   {
+    "file": "models/3mf/plate02_PAHT-CF.3mf",
+    "material": "PAHT-CF",
+    "objects": 11,
+    "names": [
+     "CH_R",
+     "GB_CAP_R",
+     "GB_LOWER_F",
+     "GB_LOWER_R",
+     "LA_A_2",
+     "LA_B_1",
+     "LA_B_2",
+     "KN_L",
+     "KN_R",
+     "BC_L",
+     "UA_2"
+    ],
+    "xy_min": [
+     3.0,
+     3.0
+    ],
+    "xy_max": [
+     248.9,
+     251.8
+    ],
+    "height": 33.5,
+    "on_bed": true,
+    "watertight": true,
+    "bytes": 323815,
+    "ok": true
+   },
+   {
+    "file": "models/3mf/plate03_PAHT-CF.3mf",
+    "material": "PAHT-CF",
+    "objects": 12,
+    "names": [
+     "WING",
+     "TOWER_1",
+     "TOWER_2",
+     "SPLITTER",
+     "ESC_DECK",
+     "MOTOR_MOUNT",
+     "UA_3",
+     "UA_4",
+     "WING_STAY_1",
+     "WING_STAY_2",
+     "BC_R",
+     "DRAG_LINK"
+    ],
+    "xy_min": [
+     3.0,
+     3.0
+    ],
+    "xy_max": [
+     250.6,
+     240.5
+    ],
+    "height": 23.9,
+    "on_bed": true,
+    "watertight": true,
+    "bytes": 146400,
+    "ok": true
+   },
+   {
+    "file": "models/3mf/plate04_TPU95A.3mf",
+    "material": "TPU 95A",
+    "objects": 2,
+    "names": [
+     "BUMPER_F",
+     "BUMPER_R"
+    ],
+    "xy_min": [
+     3.0,
+     3.0
+    ],
+    "xy_max": [
+     147.0,
+     61.0
+    ],
+    "height": 18.0,
+    "on_bed": true,
+    "watertight": true,
+    "bytes": 19809,
+    "ok": true
+   }
+  ]
+ },
+ "summary": [
+  [
+   "Zero overlapping geometry",
+   true,
+   "37 poses, 5546 part pairs tested, 0 overlaps"
+  ],
+  [
+   "Hole wall >= 3.0 mm (registered holes)",
+   true,
+   "139 M3/M4 holes, thinnest 3.10 mm, 0 below"
+  ],
+  [
+   "Hole wall >= 3.0 mm along every screw",
+   true,
+   "138 screw x part pairs, 0 below; documented exception: CH_F Servo to towers, 2.60 mm (4 holes)"
+  ],
+  [
+   "Nut pocket / counterbore wall >= 2.0 mm",
+   true,
+   "thinnest 2.09 mm"
+  ],
+  [
+   "Every part fits flat on 256 x 256",
+   true,
+   "largest CH_F 198.0 x 140.0 mm"
+  ],
+  [
+   "Print flat with minimal supports",
+   true,
+   "25 of 27 designs need none; CHUB_L ~40 mm3, CHUB_R ~40 mm3"
+  ],
+  [
+   "Every screw has a stocked length",
+   true,
+   "69 screws, 22 joint types, thread past nut 1.0-5.8 mm"
+  ],
+  [
+   "1.5 deg front camber, 2 deg rear toe-in",
+   true,
+   "measured FL camber -1.50 deg, RL toe 2.00 deg (static)"
+  ],
+  [
+   "Bump steer",
+   true,
+   "max 0.002 deg over +-5 mm"
+  ],
+  [
+   "Shocks stay inside their stroke",
+   true,
+   "61.0-69.1 mm (shock range 55-70)"
+  ],
+  [
+   "16T-28T pinions fit the motor slots",
+   true,
+   "centre distance 27.78-32.80 mm in a 27.28-33.40 mm slot (32P and Mod 0.8)"
+  ],
+  [
+   "50-56 mph reachable",
+   true,
+   "3900 kV: 26T, 27T, 28T; 4300 kV: 24T, 25T, 26T"
+  ],
+  [
+   "Exported files re-read from disk",
+   true,
+   "27 STLs watertight and on z = 0, 4 plates all inside the bed margin"
+  ]
+ ],
+ "parts": [
+  {
+   "key": "CH_F",
+   "name": "Chassis plate, front half (servo towers, bellcrank posts, receiver pad)",
+   "module": 1,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z, counterbored side) down",
+   "notes": "Dovetail tabs slide into CH_R; splice bolts through tray and deck.",
+   "stl": "M1_CH_F.stl",
+   "instances": [
+    "CH_F"
+   ]
+  },
+  {
+   "key": "CH_R",
+   "name": "Chassis plate, rear half",
+   "module": 1,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z, counterbored side) down",
+   "notes": "",
+   "stl": "M1_CH_R.stl",
+   "instances": [
+    "CH_R"
+   ]
+  },
+  {
+   "key": "BATT_TRAY",
+   "name": "Battery tray 140 x 48 x 36 (3S 5000) with 2 strap slots",
+   "module": 1,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z) down",
+   "notes": "Splices the chassis joint (right side).",
+   "stl": "M1_BATT_TRAY.stl",
+   "instances": [
+    "BATT_TRAY"
+   ]
+  },
+  {
+   "key": "ESC_DECK",
+   "name": "ESC deck 55 x 45 bay with vents",
+   "module": 1,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z) down",
+   "notes": "Splices the chassis joint (left side); vents line up with the chassis.",
+   "stl": "M1_ESC_DECK.stl",
+   "instances": [
+    "ESC_DECK"
+   ]
+  },
+  {
+   "key": "LA_A",
+   "name": "Lower A-arm, A-hand (front-left / rear-right)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 2,
+   "print_face": "Flat underside (the face opposite the shock lug) down",
+   "notes": "",
+   "stl": "M2_LA_A.stl",
+   "instances": [
+    "LA_FL",
+    "LA_RR"
+   ]
+  },
+  {
+   "key": "LA_B",
+   "name": "Lower A-arm, B-hand (front-right / rear-left)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 2,
+   "print_face": "Flat underside (the face opposite the shock lug) down",
+   "notes": "",
+   "stl": "M2_LA_B.stl",
+   "instances": [
+    "LA_FR",
+    "LA_RL"
+   ]
+  },
+  {
+   "key": "UA",
+   "name": "Upper A-arm (all four corners)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 4,
+   "print_face": "Flat underside down",
+   "notes": "",
+   "stl": "M2_UA.stl",
+   "instances": [
+    "UA_FL",
+    "UA_FR",
+    "UA_RL",
+    "UA_RR"
+   ]
+  },
+  {
+   "key": "CHUB_L",
+   "name": "Front C-hub, left",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Front face (+X: post and outer lug faces) down",
+   "notes": "Caster 4 deg, kingpin 17 mm inboard of the wheel centre.",
+   "stl": "M2_CHUB_L.stl",
+   "instances": [
+    "CHUB_FL"
+   ]
+  },
+  {
+   "key": "CHUB_R",
+   "name": "Front C-hub, right",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Front face (+X: post and outer lug faces) down",
+   "notes": "",
+   "stl": "M2_CHUB_R.stl",
+   "instances": [
+    "CHUB_FR"
+   ]
+  },
+  {
+   "key": "KN_L",
+   "name": "Front steering knuckle, left (1.5 deg camber in the bore)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Wheel-side face (bearing end) down",
+   "notes": "",
+   "stl": "M2_KN_L.stl",
+   "instances": [
+    "KN_FL"
+   ]
+  },
+  {
+   "key": "KN_R",
+   "name": "Front steering knuckle, right (1.5 deg camber in the bore)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Wheel-side face (bearing end) down",
+   "notes": "",
+   "stl": "M2_KN_R.stl",
+   "instances": [
+    "KN_FR"
+   ]
+  },
+  {
+   "key": "CARR_L",
+   "name": "Rear hub carrier, left (2 deg toe-in, 1 deg camber in the bore)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Wheel-side face (bearing end) down",
+   "notes": "",
+   "stl": "M2_CARR_L.stl",
+   "instances": [
+    "CARR_RL"
+   ]
+  },
+  {
+   "key": "CARR_R",
+   "name": "Rear hub carrier, right (2 deg toe-in, 1 deg camber in the bore)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Wheel-side face (bearing end) down",
+   "notes": "",
+   "stl": "M2_CARR_R.stl",
+   "instances": [
+    "CARR_RR"
+   ]
+  },
+  {
+   "key": "TOWER",
+   "name": "Shock tower (front and rear)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 2,
+   "print_face": "Outer face (the flat plate face away from the car centre) down",
+   "notes": "",
+   "stl": "M2_TOWER.stl",
+   "instances": [
+    "TOWER_R",
+    "TOWER_F"
+   ]
+  },
+  {
+   "key": "BC_L",
+   "name": "Steering bellcrank, left (with servo arm)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face down",
+   "notes": "",
+   "stl": "M2_BC_L.stl",
+   "instances": [
+    "BC_L"
+   ]
+  },
+  {
+   "key": "BC_R",
+   "name": "Steering bellcrank, right",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face down",
+   "notes": "",
+   "stl": "M2_BC_R.stl",
+   "instances": [
+    "BC_R"
+   ]
+  },
+  {
+   "key": "DRAG_LINK",
+   "name": "Steering drag link (parallelogram)",
+   "module": 2,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face down",
+   "notes": "",
+   "stl": "M2_DRAG_LINK.stl",
+   "instances": [
+    "DRAG_LINK"
+   ]
+  },
+  {
+   "key": "GB_LOWER_F",
+   "name": "Gearbox lower, front",
+   "module": 3,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z, the face that sits on the chassis) down",
+   "notes": "All bores open upward in this orientation: no supports.",
+   "stl": "M3_GB_LOWER_F.stl",
+   "instances": [
+    "GB_LOWER_F"
+   ]
+  },
+  {
+   "key": "GB_CAP_F",
+   "name": "Gearbox cap, front",
+   "module": 3,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Split face (-Z, the flat face with the half-bores) down",
+   "notes": "Bores are 45-degree teardrops; the diff chamber ends in a 14 mm flat bridge.",
+   "stl": "M3_GB_CAP_F.stl",
+   "instances": [
+    "GB_CAP_F"
+   ]
+  },
+  {
+   "key": "GB_LOWER_R",
+   "name": "Gearbox lower, rear",
+   "module": 3,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Bottom face (-Z, the face that sits on the chassis) down",
+   "notes": "All bores open upward in this orientation: no supports.",
+   "stl": "M3_GB_LOWER_R.stl",
+   "instances": [
+    "GB_LOWER_R"
+   ]
+  },
+  {
+   "key": "GB_CAP_R",
+   "name": "Gearbox cap, rear",
+   "module": 3,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Split face (-Z, the flat face with the half-bores) down",
+   "notes": "Bores are 45-degree teardrops; the diff chamber ends in a 14 mm flat bridge.",
+   "stl": "M3_GB_CAP_R.stl",
+   "instances": [
+    "GB_CAP_R"
+   ]
+  },
+  {
+   "key": "MOTOR_MOUNT",
+   "name": "Adjustable 3650 motor mount (16T-28T, 32P / Mod 0.8)",
+   "module": 3,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Motor face (+X, the flat face the motor bolts against) down",
+   "notes": "Slots give a motor-axis travel of 27.28-33.40 mm from the input shaft.",
+   "stl": "M3_MOTOR_MOUNT.stl",
+   "instances": [
+    "MOTOR_MOUNT"
+   ]
+  },
+  {
+   "key": "SPLITTER",
+   "name": "Front aero splitter with chin lip and side fences",
+   "module": 4,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Top face (+Z, flat) down: chin lip and fences point up",
+   "notes": "",
+   "stl": "M4_SPLITTER.stl",
+   "instances": [
+    "SPLITTER"
+   ]
+  },
+  {
+   "key": "BUMPER_F",
+   "name": "Front impact bumper",
+   "module": 4,
+   "material": "TPU 95A",
+   "qty": 1,
+   "print_face": "Bottom face (-Z) down",
+   "notes": "Hollow (5 mm walls) so it crushes; nylocks sit in hex pockets in the top.",
+   "stl": "M4_BUMPER_F.stl",
+   "instances": [
+    "BUMPER_F"
+   ]
+  },
+  {
+   "key": "BUMPER_R",
+   "name": "Rear impact bumper",
+   "module": 4,
+   "material": "TPU 95A",
+   "qty": 1,
+   "print_face": "Bottom face (-Z) down",
+   "notes": "Hollow (5 mm walls) so it crushes; nylocks sit in hex pockets in the top.",
+   "stl": "M4_BUMPER_R.stl",
+   "instances": [
+    "BUMPER_R"
+   ]
+  },
+  {
+   "key": "WING",
+   "name": "Rear wing, inverted flat-top section, 6 deg, endplates",
+   "module": 4,
+   "material": "PAHT-CF",
+   "qty": 1,
+   "print_face": "Flat upper face down (endplates and fins point up)",
+   "notes": "",
+   "stl": "M4_WING.stl",
+   "instances": [
+    "WING"
+   ]
+  },
+  {
+   "key": "WING_STAY",
+   "name": "Wing stay (x2, identical)",
+   "module": 4,
+   "material": "PAHT-CF",
+   "qty": 2,
+   "print_face": "Large flat side (+X, the face against the tower) down",
+   "notes": "",
+   "stl": "M4_WING_STAY.stl",
+   "instances": [
+    "WING_STAY_L",
+    "WING_STAY_R"
+   ]
+  }
+ ],
+ "seconds": 97.0
+}
