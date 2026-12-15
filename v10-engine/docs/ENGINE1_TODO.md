@@ -62,6 +62,13 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Open decision: ASA or PETG for the 50** (2026-12-14). Not PLA: it softens at ~55 C (hot truck / car in Las Vegas). Layer lines get primed and painted over either way. Test: print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG, sand + prime + paint both (`docs/FINISH_PLAN.md`), compare side by side, then log the choice in DECISIONS.
 - [x] Ordered 2026-12-14: alligator-clip test leads for the meter, a helping-hands stand.
 
+## Fresh crank, rods and pistons (2026-12-15, your call)
+
+The old crank / rods / pistons go in the trash (stuck parts, old pins). Salvage first: 8 x 686
+bearings, the bronze bushings, wrist pins, screws, magnets. Reprint: M1 crank pieces in PETG, the
+size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lock-screw holes:
+16 x M3 x 8). Build with `docs/CRANK_REBUILD.md` from "assemble", skipping the gauge steps.
+
 ## Controller board rev B
 
 - [x] 2026-12-15: rev B sent to JLCPCB (5 boards, 2 assembled, $10 parts-selection service paid, BOM + CPL + assembly note uploaded).
