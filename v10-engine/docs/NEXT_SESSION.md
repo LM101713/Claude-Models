@@ -2,6 +2,8 @@
 
 (Everything else that's left for engine #1, in order: `docs/ENGINE1_WHATS_LEFT.md`.)
 
+**For Claude: the builder is on US Pacific time.** Photo names and server clocks are in UTC (8 hours ahead). Convert before saying it is night: soldering is daylight only.
+
 Short version. One step at a time. Ask Claude if anything looks different.
 
 ## 1. New D1 (outside, iron at 725 °F, adapter OUT of the wall)
