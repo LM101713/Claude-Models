@@ -28,5 +28,6 @@ kicad-cli pcb export step --subst-models -f -o "$P/v8_controller.step" "$P/v8_co
 if [ "$PCB_REV" != "A" ]; then   # 1:1 paper test: silkscreen + pad holes + outline, print at 100 % (docs/PCB_REV_B.md)
   kicad-cli pcb export pdf -l F.SilkS,F.Mask,Edge.Cuts --black-and-white -o "$P/rev${PCB_REV}_paper_test_1to1.pdf" "$P/v8_controller.kicad_pcb" > /dev/null
 fi
+[ "$PCB_REV" != "B" ] || /usr/bin/python3 tools/pcb/order_files.py   # factory BOM + placement (D123)
 tools/pcb/render_pcb.sh
 echo "PCB build OK (rev $PCB_REV in $P)"

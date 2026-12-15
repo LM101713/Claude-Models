@@ -225,8 +225,20 @@ if B:
     for i, nm in enumerate(["EN", "VIN", "GND", "GND", "OUT"]):
         silk_text(nm, RX0 + 2.54 * i, RY - 2.7, 0.8, rot=90)
     silk_rect(59.6, 35.1, 77.4, 52.9)
-    silk_text("Pololu D24V25F5", 68.5, 43.5, 1.0)
-    silk_text("match the labels", 68.5, 45.5, 0.8)
+    silk_text("Pololu D24V25F5", 68.5, 38.6, 0.8)
+    silk_text("OR U4 - never both", 68.5, 40.2, 0.8)
+    # U4 (D123): a second place for the 5 V regulator, inside the Pololu's square, for a board
+    # the factory assembles. A 3-pin SIP switching module, K7805-1000R3 type (the same shape and
+    # pin order as RECOM's R-78E: 1 VIN, 2 GND, 3 OUT), which the assembler stocks; the Pololu is
+    # not something they stock. Fit ONE of U2 / U4, never both.
+    U4X, U4Y = 65.96, 48.0
+    u4 = lib_fp("Converter_DCDC", "Converter_DCDC_RECOM_R-78E-0.5_THT", "U4", "K7805-1000R3", U4X, U4Y, 0,
+                {"1": "V12", "2": "GND", "3": "V5"})
+    u4.Reference().SetVisible(False)
+    u4.Value().SetVisible(False)
+    silk_text("U4 K7805", 68.5, 44.6, 0.8)
+    for i, nm in enumerate(["IN", "GND", "OUT"]):
+        silk_text(nm, U4X + 2.54 * i, 51.4, 0.8)
 else:
     RX0, RY = 63.27, 30.5
     header_fp("U2", "Pololu D24V25F5 5V", [(1, "V12"), (2, "GND"), (3, "V5")], RX0, RY, 2.54, 0.0, drill=1.1, size=2.0)
@@ -324,7 +336,7 @@ if B:
     # transistor: its value, and FLAT inside the outline on the side its flat face goes
     silk_text("2N3904", 48.04, 52.4, 0.8)
     silk_text("FLAT", 48.04, 57.27, 0.8)
-    silk_text("V8 display engine controller  rev B  DRAFT", 30.0, 3.6, 1.0)
+    silk_text("V8 display engine controller  rev B  2026-12", 30.0, 3.6, 1.0)
 else:
     silk_text("V8 display engine controller  rev A  2026-11", 45.0, 68.3, 1.0)
 for f in board.GetFootprints():                 # the connector labels above replace their references

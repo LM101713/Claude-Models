@@ -62,7 +62,9 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] **Open decision: ASA or PETG for the 50** (2026-12-14). Not PLA: it softens at ~55 C (hot truck / car in Las Vegas). Layer lines get primed and painted over either way. Test: print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG, sand + prime + paint both (`docs/FINISH_PLAN.md`), compare side by side, then log the choice in DECISIONS.
 - [x] Ordered 2026-12-14: alligator-clip test leads for the meter, a helping-hands stand.
 
-## Controller board rev B (after engine #1 runs)
+## Controller board rev B
+
+- [ ] **Parent:** order 5 boards, 2 factory-soldered: `docs/PCB_ORDER_CHECKLIST.md` (files ready 2026-12-15, D123).
 
 - [ ] Board #2's fuse F1 is a 16 V kit part (X16 200). Fine on 12 V for engine #1; the 50 get the 72 V RXEF200 from the BOM.
 - [ ] Checked 2026-12-04 against the board file: all 5 XH headers on board #2 face the right way (slotted wall = the side with the notches in the outline).

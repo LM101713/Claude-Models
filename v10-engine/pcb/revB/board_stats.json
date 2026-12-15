@@ -2,7 +2,7 @@
  "nets": {
   "V3": {
    "min_w": 0.4,
-   "length": 168.8
+   "length": 176.8
   },
   "KNOB": {
    "min_w": 0.4,
@@ -10,15 +10,15 @@
   },
   "HALL": {
    "min_w": 0.4,
-   "length": 66.6
+   "length": 66.7
   },
   "DRV_EN": {
    "min_w": 0.4,
-   "length": 77.0
+   "length": 77.1
   },
   "STEP": {
    "min_w": 0.4,
-   "length": 50.4
+   "length": 50.3
   },
   "DIR": {
    "min_w": 0.4,
@@ -30,15 +30,15 @@
   },
   "GND": {
    "min_w": 0.7,
-   "length": 288.1
+   "length": 292.6
   },
   "RING_PWM": {
    "min_w": 0.4,
-   "length": 67.6
+   "length": 67.7
   },
   "V5_MCU": {
    "min_w": 0.7,
-   "length": 38.4
+   "length": 38.3
   },
   "UART_TX": {
    "min_w": 0.4,
@@ -46,19 +46,19 @@
   },
   "TMC_UART": {
    "min_w": 0.4,
-   "length": 52.1
+   "length": 52.0
   },
   "V12": {
    "min_w": 0.8,
-   "length": 96.4
+   "length": 96.8
   },
   "MOT_A2": {
    "min_w": 0.6,
-   "length": 20.3
+   "length": 20.2
   },
   "MOT_A1": {
    "min_w": 0.6,
-   "length": 18.8
+   "length": 18.9
   },
   "MOT_B1": {
    "min_w": 0.6,
@@ -70,7 +70,7 @@
   },
   "V5": {
    "min_w": 0.7,
-   "length": 97.0
+   "length": 106.2
   },
   "12V_IN": {
    "min_w": 0.8,
@@ -86,7 +86,7 @@
   },
   "START_IN": {
    "min_w": 0.4,
-   "length": 33.6
+   "length": 29.6
   },
   "RING_K": {
    "min_w": 0.4,
@@ -98,7 +98,7 @@
   },
   "Q1_BASE": {
    "min_w": 0.4,
-   "length": 20.3
+   "length": 20.4
   }
  },
  "c1_to_vm_mm": 7.8,
@@ -196,6 +196,9 @@
   "U3B-14": "MOT_B2",
   "U3B-15": "V3",
   "U3B-16": "GND",
-  "U3B-9": "V12"
+  "U3B-9": "V12",
+  "U4-1": "V12",
+  "U4-2": "GND",
+  "U4-3": "V5"
  }
 }
