@@ -64,7 +64,9 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 ## Controller board rev B
 
-- [ ] **Parent:** order 5 boards, 2 factory-soldered: `docs/PCB_ORDER_CHECKLIST.md` (files ready 2026-12-15, D123).
+- [x] 2026-12-15: rev B sent to JLCPCB (5 boards, 2 assembled, $10 parts-selection service paid, BOM + CPL + assembly note uploaded).
+- [ ] Their part picks arrive by email in 1-2 business days: screenshot to Claude **before paying for the boards** (check D2 = P6KE18A not CA, C1 50 V, F1 >= 30 V, U4 5 V pin order, female sockets).
+- [ ] Buy a TMC2209 driver sold with its pins soldered.
 
 - [ ] Board #2's fuse F1 is a 16 V kit part (X16 200). Fine on 12 V for engine #1; the 50 get the 72 V RXEF200 from the BOM.
 - [ ] Checked 2026-12-04 against the board file: all 5 XH headers on board #2 face the right way (slotted wall = the side with the notches in the outline).
