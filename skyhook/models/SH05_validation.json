@@ -1,0 +1,1282 @@
+{
+ "product": "Odd Layer SH-05 SKYHOOK",
+ "generated": "2026-12-16",
+ "status": "CAD-validated only: nothing has been printed or physically tested",
+ "checks": [
+  {
+   "group": "B-rep",
+   "name": "pad: valid single solid",
+   "ok": true,
+   "value": 252.21,
+   "detail": "OpenCascade valid True, solids 1, exact volume 252.21 cm3"
+  },
+  {
+   "group": "B-rep",
+   "name": "core: valid single solid",
+   "ok": true,
+   "value": 546.56,
+   "detail": "OpenCascade valid True, solids 1, exact volume 546.56 cm3"
+  },
+  {
+   "group": "B-rep",
+   "name": "nose: valid single solid",
+   "ok": true,
+   "value": 114.27,
+   "detail": "OpenCascade valid True, solids 1, exact volume 114.27 cm3"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "pad (re-read SH05_A_Pad.stl)",
+   "ok": true,
+   "value": 252.18,
+   "detail": "watertight True, winding consistent True, volume 252.18 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 0, 40638 triangles"
+  },
+  {
+   "group": "Export",
+   "name": "pad: STL volume vs exact B-rep",
+   "ok": true,
+   "value": 0.011,
+   "detail": "252.18 vs 252.21 cm3 (0.011 % chordal loss)"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "core (re-read SH05_B_Core.stl)",
+   "ok": true,
+   "value": 546.49,
+   "detail": "watertight True, winding consistent True, volume 546.49 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 0, 213966 triangles"
+  },
+  {
+   "group": "Export",
+   "name": "core: STL volume vs exact B-rep",
+   "ok": true,
+   "value": 0.012,
+   "detail": "546.49 vs 546.56 cm3 (0.012 % chordal loss)"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "nose (re-read SH05_C_Nose.stl)",
+   "ok": true,
+   "value": 114.19,
+   "detail": "watertight True, winding consistent True, volume 114.19 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 0, 58698 triangles"
+  },
+  {
+   "group": "Export",
+   "name": "nose: STL volume vs exact B-rep",
+   "ok": true,
+   "value": 0.068,
+   "detail": "114.19 vs 114.27 cm3 (0.068 % chordal loss)"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "coupon plug (re-read)",
+   "ok": true,
+   "value": 9.25,
+   "detail": "watertight True, winding consistent True, volume 9.25 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 0, 7352 triangles"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "coupon ring_1_tight (re-read)",
+   "ok": true,
+   "value": 6.1,
+   "detail": "watertight True, winding consistent True, volume 6.10 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 1, 8594 triangles"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "coupon ring_2_standard (re-read)",
+   "ok": true,
+   "value": 6.05,
+   "detail": "watertight True, winding consistent True, volume 6.05 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 1, 8660 triangles"
+  },
+  {
+   "group": "Mesh integrity",
+   "name": "coupon ring_3_loose (re-read)",
+   "ok": true,
+   "value": 5.99,
+   "detail": "watertight True, winding consistent True, volume 5.99 cm3, bodies 1, degenerate faces 0, manifold3d status No error, genus 1, 8718 triangles"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_plate_1_core.3mf: re-read",
+   "ok": true,
+   "value": 1,
+   "detail": "1 objects / 1 build items, all watertight: True"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_plate_2_pad_nose.3mf: re-read",
+   "ok": true,
+   "value": 2,
+   "detail": "2 objects / 2 build items, all watertight: True"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_thread_test_first.3mf: re-read",
+   "ok": true,
+   "value": 4,
+   "detail": "4 objects / 4 build items, all watertight: True"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_A_Pad.step: re-imported",
+   "ok": true,
+   "value": 0.0,
+   "detail": "1 solid, volume 252.206 cm3 (exact 252.206)"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_B_Core.step: re-imported",
+   "ok": true,
+   "value": 0.0003,
+   "detail": "1 solid, volume 546.557 cm3 (exact 546.555)"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_C_Nose.step: re-imported",
+   "ok": true,
+   "value": 0.0,
+   "detail": "1 solid, volume 114.271 cm3 (exact 114.271)"
+  },
+  {
+   "group": "Export",
+   "name": "SH05_Assembly.step: re-imported",
+   "ok": true,
+   "value": 3,
+   "detail": "3 solids, total 913.03 cm3"
+  },
+  {
+   "group": "Printability",
+   "name": "pad: overhang steeper than 47 deg from vertical",
+   "ok": true,
+   "value": 0,
+   "detail": "none. 45 deg design faces measure up to ~46.5 deg once tessellated, hence the 47 deg limit. Pass = every region is a known feature no wider than 2 mm (arch tops: span <= 8 mm, i.e. no worse than the top of a 10 mm horizontal hole)"
+  },
+  {
+   "group": "Printability",
+   "name": "core: overhang steeper than 47 deg from vertical",
+   "ok": true,
+   "value": 208.8,
+   "detail": "stage-groove roof (0.6 mm deep): 1 region(s), 82.1 mm2, widest 0.60 mm; fin arch apex (bridged between body and fin): 3 region(s), 78.3 mm2, widest 1.73 mm; thread ridge end (fade): 1 region(s), 5.8 mm2, widest 0.14 mm; engraved-letter roof (0.6 mm deep): 19 region(s), 42.7 mm2, widest 0.55 mm; arch-top span 6.8 mm. 45 deg design faces measure up to ~46.5 deg once tessellated, hence the 47 deg limit. Pass = every region is a known feature no wider than 2 mm (arch tops: span <= 8 mm, i.e. no worse than the top of a 10 mm horizontal hole)"
+  },
+  {
+   "group": "Printability",
+   "name": "nose: overhang steeper than 47 deg from vertical",
+   "ok": true,
+   "value": 246.8,
+   "detail": "nose seating ledge (short overhang, anchored on its inner edge): 1 region(s), 246.8 mm2, widest 1.62 mm. 45 deg design faces measure up to ~46.5 deg once tessellated, hence the 47 deg limit. Pass = every region is a known feature no wider than 2 mm (arch tops: span <= 8 mm, i.e. no worse than the top of a 10 mm horizontal hole)"
+  },
+  {
+   "group": "Printability",
+   "name": "pad: walls thinner than 1.2 mm (sliced every 0.4 mm)",
+   "ok": true,
+   "value": 0,
+   "detail": "thread ridge (crest / fade): 1 slice hits"
+  },
+  {
+   "group": "Printability",
+   "name": "core: walls thinner than 1.2 mm (sliced every 0.4 mm)",
+   "ok": true,
+   "value": 0,
+   "detail": "thread ridge (crest / fade): 2 slice hits, letter edge (0.6 mm relief): 3 slice hits"
+  },
+  {
+   "group": "Printability",
+   "name": "nose: walls thinner than 1.2 mm (sliced every 0.4 mm)",
+   "ok": true,
+   "value": 0,
+   "detail": "nothing thinner than 1.2 mm"
+  },
+  {
+   "group": "Printability",
+   "name": "pad: fits the Bambu Lab H2C build volume",
+   "ok": true,
+   "value": "150.0 x 150.0 x 26.0",
+   "detail": "Bambu Lab H2C: yes; Bambu Lab X1C / P1S / P2S / A1 (256 class): yes; Bambu Lab A1 mini: yes"
+  },
+  {
+   "group": "Printability",
+   "name": "core: fits the Bambu Lab H2C build volume",
+   "ok": true,
+   "value": "137.8 x 119.4 x 246.0",
+   "detail": "Bambu Lab H2C: yes; Bambu Lab X1C / P1S / P2S / A1 (256 class): yes; Bambu Lab A1 mini: NO"
+  },
+  {
+   "group": "Printability",
+   "name": "nose: fits the Bambu Lab H2C build volume",
+   "ok": true,
+   "value": "50.0 x 50.0 x 109.7",
+   "detail": "Bambu Lab H2C: yes; Bambu Lab X1C / P1S / P2S / A1 (256 class): yes; Bambu Lab A1 mini: yes"
+  },
+  {
+   "group": "Printability",
+   "name": "every part sits on the bed (min z = 0)",
+   "ok": true,
+   "value": 0.0,
+   "detail": "pad 0.000, core -0.000, nose 0.000"
+  },
+  {
+   "group": "Threads",
+   "name": "pad -> core: seats without interference",
+   "ok": true,
+   "value": 52.5,
+   "detail": "free rotation window at the seated height 52.5 deg (theory for 0.3 mm axial clearance per flank: 54 deg); part set to 265.0 deg"
+  },
+  {
+   "group": "Threads",
+   "name": "pad -> core: screws out along the helix without collision",
+   "ok": true,
+   "value": 0.0,
+   "detail": "25 positions, 0.5 mm apart over 12.5 mm of travel; largest overlap 0.00000 mm3; unscrews clockwise seen from the male end"
+  },
+  {
+   "group": "Threads",
+   "name": "pad -> core: smallest gap between the threads",
+   "ok": true,
+   "value": 0.166,
+   "detail": "0.166 mm with the ridge centred (design: 0.35 radial, 0.3 axial = 0.21 normal to the 45 deg flanks)"
+  },
+  {
+   "group": "Threads",
+   "name": "pad -> core: thread engagement",
+   "ok": true,
+   "value": 10.5,
+   "detail": "10.5 mm = 2.6 turns (incl. fade ends); spigot end gap 2.00 mm, so the shoulder seats first"
+  },
+  {
+   "group": "Threads",
+   "name": "nose -> core: seats without interference",
+   "ok": true,
+   "value": 52.5,
+   "detail": "free rotation window at the seated height 52.5 deg (theory for 0.3 mm axial clearance per flank: 54 deg); part set to 47.5 deg"
+  },
+  {
+   "group": "Threads",
+   "name": "nose -> core: screws out along the helix without collision",
+   "ok": true,
+   "value": 0.0,
+   "detail": "25 positions, 0.5 mm apart over 12.5 mm of travel; largest overlap 0.00000 mm3; unscrews counter-clockwise seen from the male end"
+  },
+  {
+   "group": "Threads",
+   "name": "nose -> core: smallest gap between the threads",
+   "ok": true,
+   "value": 0.167,
+   "detail": "0.167 mm with the ridge centred (design: 0.35 radial, 0.3 axial = 0.21 normal to the 45 deg flanks)"
+  },
+  {
+   "group": "Threads",
+   "name": "nose -> core: thread engagement",
+   "ok": true,
+   "value": 9.78,
+   "detail": "9.8 mm = 2.4 turns (incl. fade ends); spigot end gap 1.97 mm, so the shoulder seats first"
+  },
+  {
+   "group": "Threads",
+   "name": "pad / core: assembled, whole parts",
+   "ok": true,
+   "value": 0.0,
+   "detail": "overlap 0.00000 mm3 with the shoulder lifted 0.05 mm (0.0000 mm3 resting on it: faces touching, nothing passes through)"
+  },
+  {
+   "group": "Threads",
+   "name": "nose / core: assembled, whole parts",
+   "ok": true,
+   "value": 0.0,
+   "detail": "overlap 0.00000 mm3 with the shoulder lifted 0.05 mm (0.0000 mm3 resting on it: faces touching, nothing passes through)"
+  },
+  {
+   "group": "Headphones",
+   "name": "S compact: hangs clear of the stand",
+   "ok": true,
+   "value": 31.2,
+   "detail": "band rests at x 26-56 mm (centre 41.5, inside the 74.4 mm pad edge), band top 240.6 mm above the desk; closest part pad_-1 31.2 mm from the stand; cups 63 mm above the desk; lip rises 19.4 mm above the band rest"
+  },
+  {
+   "group": "Headphones",
+   "name": "M typical: hangs clear of the stand",
+   "ok": true,
+   "value": 30.4,
+   "detail": "band rests at x 26-64 mm (centre 45.0, inside the 74.4 mm pad edge), band top 241.1 mm above the desk; closest part pad_1 30.4 mm from the stand; cups 43 mm above the desk; lip rises 18.9 mm above the band rest"
+  },
+  {
+   "group": "Headphones",
+   "name": "L studio: hangs clear of the stand",
+   "ok": true,
+   "value": 12.3,
+   "detail": "band rests at x 26-76 mm (centre 50.5, inside the 74.4 mm pad edge), band top 245.0 mm above the desk; closest part pad_-1 12.3 mm from the stand; cups 20 mm above the desk; lip rises 15.0 mm above the band rest"
+  },
+  {
+   "group": "Stability",
+   "name": "headphone weight alone can never tip it",
+   "ok": true,
+   "value": 23.9,
+   "detail": "headband rests 50.5 mm from the axis at most; the pad's edge is at 74.4 mm, so any weight on the saddle stays inside the base. Stand centre of mass +4.1 mm from the axis (estimated 449 g printed)"
+  },
+  {
+   "group": "Stability",
+   "name": "sideways push needed to tip it, empty, at saddle height",
+   "ok": null,
+   "value": 1.26,
+   "detail": "1.26 N (~129 g-force) at 245 mm; with M headphones 1.62 N. Estimate: depends on printed mass"
+  },
+  {
+   "group": "Strength",
+   "name": "20 N on the saddle's outer end (hand calc, walls only)",
+   "ok": true,
+   "value": 19.9,
+   "detail": "lowest margin 20x against assumed PLA strength (30 MPa in-plane, 10 MPa between layers); load at x 75 mm. Prediction only"
+  }
+ ],
+ "overhangs": {
+  "pad": [],
+  "core": [
+   {
+    "area": 82.05019696222841,
+    "width": 0.5971216544069456,
+    "max_ang": 90.0,
+    "z0": 174.69999999999996,
+    "z1": 174.70000000000002,
+    "r": 24.699086964365954,
+    "r0": 24.598105158042145,
+    "r1": 24.798147377969062,
+    "az": 179.99999999999994,
+    "feature": "stage-groove roof (0.6 mm deep)"
+   },
+   {
+    "area": 26.151616306200403,
+    "width": 1.727385629527705,
+    "max_ang": 89.58340585399833,
+    "z0": 48.00119755171833,
+    "z1": 49.766980848847936,
+    "r": 30.149469319067133,
+    "r0": 26.586977354306967,
+    "r1": 33.432610479245895,
+    "az": 120.01259287186053,
+    "feature": "fin arch apex (bridged between body and fin)"
+   },
+   {
+    "area": 26.12478676028335,
+    "width": 1.5758711873068727,
+    "max_ang": 89.58340585399745,
+    "z0": 48.01222373271562,
+    "z1": 49.78709445696779,
+    "r": 30.158626192258755,
+    "r0": 26.61495393196046,
+    "r1": 33.424054936172816,
+    "az": 359.9993686855977,
+    "feature": "fin arch apex (bridged between body and fin)"
+   },
+   {
+    "area": 25.986618342492484,
+    "width": 1.6691157482586374,
+    "max_ang": 89.58340585399745,
+    "z0": 48.02789638559144,
+    "z1": 49.76886380567913,
+    "r": 30.144138572169226,
+    "r0": 26.58697692229813,
+    "r1": 33.39157765972298,
+    "az": 240.0012706647318,
+    "feature": "fin arch apex (bridged between body and fin)"
+   },
+   {
+    "area": 5.7928624492216825,
+    "width": 0.13660585816377557,
+    "max_ang": 88.61369266466946,
+    "z0": 14.453590271561565,
+    "z1": 15.190107959486957,
+    "r": 15.429582661283835,
+    "r0": 15.354998706283574,
+    "r1": 15.484543597069658,
+    "az": 2.241732151464383,
+    "feature": "thread ridge end (fade)"
+   },
+   {
+    "area": 4.153242171368232,
+    "width": 0.5518295383664711,
+    "max_ang": 90.0,
+    "z0": 223.22006845937503,
+    "z1": 225.40927528597695,
+    "r": 24.698214232287512,
+    "r0": 24.59807431600334,
+    "r1": 24.79867380626303,
+    "az": 266.5911976212837,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 3.7722102578172128,
+    "width": 0.5472876413091552,
+    "max_ang": 90.0,
+    "z0": 217.08012695312496,
+    "z1": 217.08012695312496,
+    "r": 24.69782726696081,
+    "r0": 24.597810395643645,
+    "r1": 24.798102861712746,
+    "az": 266.3392315538575,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 3.7722102578172123,
+    "width": 0.5472876413091551,
+    "max_ang": 90.0,
+    "z0": 192.23969676562498,
+    "z1": 192.23969676562498,
+    "r": 24.697827266960815,
+    "r0": 24.597810395643645,
+    "r1": 24.798102861712746,
+    "az": 266.3392315538575,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 3.7722102578172123,
+    "width": 0.5472876413091551,
+    "max_ang": 90.0,
+    "z0": 233.517236628125,
+    "z1": 233.517236628125,
+    "r": 24.697827266960818,
+    "r0": 24.597810395643645,
+    "r1": 24.798102861712746,
+    "az": 266.3392315538575,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 3.0835150037272383,
+    "width": 0.5398895067371062,
+    "max_ang": 89.94886300912097,
+    "z0": 208.41267385614105,
+    "z1": 209.2393741952266,
+    "r": 24.69970875035802,
+    "r0": 24.41314394204172,
+    "r1": 24.99064548170686,
+    "az": 266.3652705462559,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 3.083515003726095,
+    "width": 0.5398895067406811,
+    "max_ang": 89.94886300910673,
+    "z0": 199.9127713123938,
+    "z1": 200.7394716514766,
+    "r": 24.69970855023102,
+    "r0": 24.413143942041682,
+    "r1": 24.990645481706874,
+    "az": 266.3652705462354,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 2.2968378414552473,
+    "width": 0.5187146519828028,
+    "max_ang": 50.22051880014998,
+    "z0": 188.6445664935358,
+    "z1": 190.8437416633873,
+    "r": 24.698524327585318,
+    "r0": 24.45963315337378,
+    "r1": 24.934352930140964,
+    "az": 270.2526274393981,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 2.2968378414552473,
+    "width": 0.5187146519828028,
+    "max_ang": 50.22051880014998,
+    "z0": 229.9221063560358,
+    "z1": 232.12128152588733,
+    "r": 24.698524327585318,
+    "r0": 24.45963315337378,
+    "r1": 24.934352930140964,
+    "az": 270.2526274393981,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 2.152359273267924,
+    "width": 0.5229296049887995,
+    "max_ang": 89.58334671498658,
+    "z0": 204.64155891845522,
+    "z1": 205.1809897376465,
+    "r": 24.699556751531738,
+    "r0": 24.403700705808504,
+    "r1": 24.99178962088641,
+    "az": 266.3645901535282,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 2.1523592732671815,
+    "width": 0.5229296049884803,
+    "max_ang": 89.58334671341815,
+    "z0": 196.14165637470578,
+    "z1": 196.68108719389647,
+    "r": 24.699557142683222,
+    "r0": 24.403700705808475,
+    "r1": 24.99178962088642,
+    "az": 266.3645901535647,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.9471670007840307,
+    "width": 0.5068149236733857,
+    "max_ang": 56.62143237435601,
+    "z0": 188.5270017043362,
+    "z1": 190.00059645812402,
+    "r": 24.69772313813477,
+    "r0": 24.597292158637153,
+    "r1": 24.79883270256192,
+    "az": 262.1903794516991,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.9471670007840307,
+    "width": 0.5068149236733857,
+    "max_ang": 56.62143237435601,
+    "z0": 229.8045415668362,
+    "z1": 231.27813632062404,
+    "r": 24.69772313813477,
+    "r0": 24.597292158637153,
+    "r1": 24.79883270256192,
+    "az": 262.1903794516991,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.7981525262159355,
+    "width": 0.49986445792809786,
+    "max_ang": 62.95596895503346,
+    "z0": 221.2682770579479,
+    "z1": 222.5389137043596,
+    "r": 24.698664812474583,
+    "r0": 24.463124954411615,
+    "r1": 24.934503390366917,
+    "az": 270.5816081170012,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.5981615442184944,
+    "width": 0.48873897982026726,
+    "max_ang": 90.0,
+    "z0": 213.12866210937497,
+    "z1": 213.12866210937497,
+    "r": 24.698034945246487,
+    "r0": 24.598154638665815,
+    "r1": 24.7982874579586,
+    "az": 262.1367362293542,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.5075290070183964,
+    "width": 0.48424252321859435,
+    "max_ang": 90.0,
+    "z0": 213.12866210937497,
+    "z1": 213.12866210937497,
+    "r": 24.69823427247994,
+    "r0": 24.598218149226483,
+    "r1": 24.798314809379164,
+    "az": 270.71693258105466,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 1.4857545926283757,
+    "width": 0.48307204091510914,
+    "max_ang": 89.77037263320032,
+    "z0": 240.56235667004617,
+    "z1": 241.0176568050682,
+    "r": 24.699439461154963,
+    "r0": 24.424517221598393,
+    "r1": 24.98310722688755,
+    "az": 269.6681735206756,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 0.9380031671131583,
+    "width": 0.4333641922632959,
+    "max_ang": 89.54316659786844,
+    "z0": 240.6543542826861,
+    "z1": 241.1393778494615,
+    "r": 24.70166298905806,
+    "r0": 24.599985893251002,
+    "r1": 24.799992475967603,
+    "az": 262.11949464043664,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 0.5608328813249255,
+    "width": 0.3225580471306185,
+    "max_ang": 89.55726854794116,
+    "z0": 237.39805954506042,
+    "z1": 237.57990472038307,
+    "r": 24.699936434134788,
+    "r0": 24.4085329002923,
+    "r1": 24.990828026840607,
+    "az": 263.1101575443414,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   },
+   {
+    "area": 0.40528786949753187,
+    "width": 0.3125350384109051,
+    "max_ang": 84.63328944856546,
+    "z0": 237.4836685320528,
+    "z1": 237.73759420193446,
+    "r": 24.698015776504686,
+    "r0": 24.416454186416328,
+    "r1": 24.98329780600917,
+    "az": 269.9214147414695,
+    "feature": "engraved-letter roof (0.6 mm deep)"
+   }
+  ],
+  "nose": [
+   {
+    "area": 246.84129602675057,
+    "width": 1.6242184128752093,
+    "max_ang": 90.0,
+    "z0": 260.0,
+    "z1": 260.0,
+    "r": 24.196352702757892,
+    "r0": 23.916566624578337,
+    "r1": 24.45796092198893,
+    "az": 27.484288795005035,
+    "feature": "nose seating ledge (short overhang, anchored on its inner edge)"
+   }
+  ]
+ },
+ "thin": {
+  "pad": [
+   {
+    "z": 25.300000000000004,
+    "area": 1.440422565312325,
+    "r": 13.432960088990882,
+    "az": 133.160029767448,
+    "feature": "thread ridge (crest / fade)"
+   }
+  ],
+  "core": [
+   {
+    "z": 14.499999999999996,
+    "area": 0.718363613603562,
+    "r": 15.405660061203264,
+    "az": 358.5763214528511,
+    "feature": "thread ridge (crest / fade)"
+   },
+   {
+    "z": 14.899999999999997,
+    "area": 11.09983041447579,
+    "r": 13.834920706874655,
+    "az": 352.57438628560635,
+    "feature": "thread ridge (crest / fade)"
+   },
+   {
+    "z": 188.90000000000015,
+    "area": 0.4186466560313391,
+    "r": 24.77322996053924,
+    "az": 267.22964049783866,
+    "feature": "letter edge (0.6 mm relief)"
+   },
+   {
+    "z": 237.30000000000018,
+    "area": 0.4172536554944191,
+    "r": 24.770022623429462,
+    "az": 268.10283615534695,
+    "feature": "letter edge (0.6 mm relief)"
+   },
+   {
+    "z": 240.1000000000002,
+    "area": 0.4161966917953729,
+    "r": 24.77999444709979,
+    "az": 265.0293222848966,
+    "feature": "letter edge (0.6 mm relief)"
+   }
+  ],
+  "nose": []
+ },
+ "bbox": {
+  "pad": [
+   150.0,
+   150.0,
+   26.0
+  ],
+  "pad_fits": {
+   "Bambu Lab H2C": true,
+   "Bambu Lab X1C / P1S / P2S / A1 (256 class)": true,
+   "Bambu Lab A1 mini": true
+  },
+  "core": [
+   137.8,
+   119.4,
+   246.0
+  ],
+  "core_fits": {
+   "Bambu Lab H2C": true,
+   "Bambu Lab X1C / P1S / P2S / A1 (256 class)": true,
+   "Bambu Lab A1 mini": false
+  },
+  "nose": [
+   50.0,
+   50.0,
+   109.7
+  ],
+  "nose_fits": {
+   "Bambu Lab H2C": true,
+   "Bambu Lab X1C / P1S / P2S / A1 (256 class)": true,
+   "Bambu Lab A1 mini": true
+  }
+ },
+ "joints": {
+  "pad": {
+   "ok": true,
+   "label": "pad -> core",
+   "theta": 265.0,
+   "window": 52.5,
+   "sign": -1,
+   "path": [
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0
+    ],
+    [
+     7.0,
+     0.0
+    ],
+    [
+     7.5,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     9.0,
+     0.0
+    ],
+    [
+     9.5,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     10.5,
+     0.0
+    ],
+    [
+     11.0,
+     0.0
+    ],
+    [
+     11.5,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     12.5,
+     0.0
+    ]
+   ],
+   "thread_gap": 0.16603776068239753,
+   "min_vol": 0.0,
+   "max_vol": 199.60451367251667
+  },
+  "nose": {
+   "ok": true,
+   "label": "nose -> core",
+   "theta": 47.5,
+   "window": 52.5,
+   "sign": 1,
+   "path": [
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0
+    ],
+    [
+     4.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0
+    ],
+    [
+     7.0,
+     0.0
+    ],
+    [
+     7.5,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     9.0,
+     0.0
+    ],
+    [
+     9.5,
+     0.0
+    ],
+    [
+     10.0,
+     0.0
+    ],
+    [
+     10.5,
+     0.0
+    ],
+    [
+     11.0,
+     0.0
+    ],
+    [
+     11.5,
+     0.0
+    ],
+    [
+     12.0,
+     0.0
+    ],
+    [
+     12.5,
+     0.0
+    ]
+   ],
+   "thread_gap": 0.16674520000437923,
+   "min_vol": 0.0,
+   "max_vol": 180.52989212730566
+  },
+  "numbers": {
+   "pad": {
+    "male": [
+     15.2,
+     25.7
+    ],
+    "female": [
+     14.2,
+     27.599999999999998
+    ],
+    "engaged": 10.5,
+    "end_gap": 2.0
+   },
+   "nose": {
+    "male": [
+     239.42426406871192,
+     249.92426406871192
+    ],
+    "female": [
+     236.95000000000002,
+     249.20000000000002
+    ],
+    "engaged": 9.775735931288096,
+    "end_gap": 1.9742640687119035,
+    "seat_clear": 0.3
+   }
+  }
+ },
+ "headphones": [
+  {
+   "size": "S compact",
+   "xb": 41.5,
+   "zs": 240.59226768399395,
+   "band_from": 26.5,
+   "band_to": 56.5,
+   "contact": 144,
+   "r_in": 79.96206684729809,
+   "gaps": {
+    "slider_-1": 55.2064330075845,
+    "yoke_-1": 38.531200802187044,
+    "shell_-1": 43.30905444229647,
+    "pad_-1": 31.215157945328173,
+    "slider_1": 55.2064330075845,
+    "yoke_1": 38.531200802187044,
+    "shell_1": 43.30905444229647,
+    "pad_1": 31.215157945328173,
+    "band (|y|>30)": 14.108242043965465
+   },
+   "min_gap": 31.215157945328173,
+   "mass": 0.22,
+   "cup_bottom": 62.59226768399395
+  },
+  {
+   "size": "M typical",
+   "xb": 45.0,
+   "zs": 241.11680609595953,
+   "band_from": 26.0,
+   "band_to": 64.0,
+   "contact": 128,
+   "r_in": 87.8623982680171,
+   "gaps": {
+    "slider_-1": 60.0,
+    "yoke_-1": 42.074086592724434,
+    "shell_-1": 35.763538788197856,
+    "pad_-1": 30.439695771733014,
+    "slider_1": 60.0,
+    "yoke_1": 42.074086592724434,
+    "shell_1": 35.763538788197856,
+    "pad_1": 30.439695771733007,
+    "band (|y|>30)": 14.176241945575102
+   },
+   "min_gap": 30.439695771733007,
+   "mass": 0.3,
+   "cup_bottom": 43.11680609595953
+  },
+  {
+   "size": "L studio",
+   "xb": 50.5,
+   "zs": 245.0183985376549,
+   "band_from": 25.5,
+   "band_to": 75.5,
+   "contact": 11,
+   "r_in": 97.25438380025201,
+   "gaps": {
+    "slider_-1": 60.0,
+    "yoke_-1": 46.33822558544367,
+    "shell_-1": 24.21752455066437,
+    "pad_-1": 12.32114748914229,
+    "slider_1": 60.0,
+    "yoke_1": 46.33822558544367,
+    "shell_1": 24.21752455066437,
+    "pad_1": 12.32114748914229,
+    "band (|y|>30)": 14.373368861965766
+   },
+   "min_gap": 12.32114748914229,
+   "mass": 0.45,
+   "cup_bottom": 20.01839853765489
+  }
+ ],
+ "mass": {
+  "pad": {
+   "g": 177.52318450826408,
+   "com": [
+    0.003081154564365939,
+    0.0016900980790998858,
+    7.349615865909527
+   ],
+   "infill": 0.4,
+   "solid_g": 312.7019415493045,
+   "shell_cm3": 70.48710737707299,
+   "inner_cm3": 181.6918777433338
+  },
+  "core": {
+   "g": 226.75132136094766,
+   "com": [
+    8.17235067944569,
+    -0.025622310763367306,
+    137.64331332952682
+   ],
+   "infill": 0.15,
+   "solid_g": 677.6487493592597,
+   "shell_cm3": 118.69450565185835,
+   "inner_cm3": 427.7964212507705
+  },
+  "nose": {
+   "g": 45.10536066975537,
+   "com": [
+    -0.010961753296262849,
+    0.005052413149927066,
+    282.6144246701762
+   ],
+   "infill": 0.15,
+   "solid_g": 141.59971571195268,
+   "shell_cm3": 22.642697640381844,
+   "inner_cm3": 91.55062148216065
+  }
+ },
+ "stability": {
+  "empty": {
+   "toward the hook (+x)": {
+    "at_saddle_N": 1.264422784233147,
+    "at_nose_N": 0.8895892316718047,
+    "lever_mm": 70.27621966245147
+   },
+   "away from the hook (-x)": {
+    "at_saddle_N": 1.4128144262711997,
+    "at_nose_N": 0.9939907091469273,
+    "lever_mm": 78.52378033754854
+   },
+   "sideways (y)": {
+    "at_saddle_N": 1.338830083774048,
+    "at_nose_N": 0.941938756889755,
+    "lever_mm": 74.4117539095645
+   }
+  },
+  "M headphones": {
+   "toward the hook (+x)": {
+    "at_saddle_N": 1.6175562652958062,
+    "at_nose_N": 1.1380375719052844,
+    "lever_mm": 53.9122012970104
+   },
+   "away from the hook (-x)": {
+    "at_saddle_N": 2.8469687677297535,
+    "at_nose_N": 2.0029951929522833,
+    "lever_mm": 94.88779870298961
+   },
+   "sideways (y)": {
+    "at_saddle_N": 2.2324739950346544,
+    "at_nose_N": 1.570665168909173,
+    "lever_mm": 74.40704845505898
+   }
+  },
+  "L headphones": {
+   "toward the hook (+x)": {
+    "at_saddle_N": 1.695029426957512,
+    "at_nose_N": 1.1925440955279356,
+    "lever_mm": 47.07212134478142
+   },
+   "away from the hook (-x)": {
+    "at_saddle_N": 3.6631395173286547,
+    "at_nose_N": 2.577215081349051,
+    "lever_mm": 101.72787865521859
+   },
+   "sideways (y)": {
+    "at_saddle_N": 2.6792959506649585,
+    "at_nose_N": 1.8850283749188823,
+    "lever_mm": 74.40587290254977
+   }
+  }
+ },
+ "x_load": 75.0,
+ "strength": [
+  {
+   "where": "arm + rib at x = 33 mm",
+   "M": 840.0,
+   "depth": 83.13757720312853,
+   "A": 954.6557115998901,
+   "I": 568729.2442495078,
+   "sigma_solid": 0.08065902382004485,
+   "sigma_walls": 0.20289978852414828,
+   "limit": 30.0,
+   "note": "stress along the arm, in the plane of the layers"
+  },
+  {
+   "where": "arm + rib at x = 65 mm",
+   "M": 200.0,
+   "depth": 48.90097693940439,
+   "A": 716.6209246160452,
+   "I": 115763.7719276622,
+   "sigma_solid": 0.056324007570732165,
+   "sigma_walls": 0.12620402465978675,
+   "limit": 30.0,
+   "note": "stress along the arm, in the plane of the layers"
+  },
+  {
+   "where": "body tube below the rib (walls only, rib ignored)",
+   "M": 1500.0,
+   "depth": 50.0,
+   "A": null,
+   "I": 74520.30346573607,
+   "sigma_solid": null,
+   "sigma_walls": 0.5032185626732216,
+   "limit": 10.0,
+   "note": "vertical stress: pulls layers apart"
+  },
+  {
+   "where": "pad spigot root in tension (walls only, pivot on the bell edge)",
+   "M": 1500.0,
+   "depth": null,
+   "A": 134.6913867929473,
+   "I": null,
+   "sigma_solid": null,
+   "sigma_walls": 0.48631308182167565,
+   "limit": 10.0,
+   "note": "tension 66 N across layers; ignores the fin foot under the hook, which helps"
+  },
+  {
+   "where": "pad thread ridges in shear",
+   "M": null,
+   "depth": null,
+   "A": 471.7101369365074,
+   "I": null,
+   "sigma_solid": null,
+   "sigma_walls": 0.1388610892093892,
+   "limit": 10.0,
+   "note": "half the engaged cylinder carries the shear"
+  }
+ ],
+ "summary": {
+  "height": 348.25831365461625,
+  "footprint": [
+   176.70518414279192,
+   149.98834387214623
+  ],
+  "saddle_top": 240.0,
+  "saddle_w": 32.0,
+  "reach": 76.71075935693696,
+  "mass_g": 449.3798665389671,
+  "solid_cm3": {
+   "pad": 252.2059752514723,
+   "core": 546.555269492964,
+   "nose": 114.27073629205354
+  },
+  "ext_cm3": {
+   "pad": 143.1638584744065,
+   "core": 182.86396883947393,
+   "nose": 36.37529086270594
+  },
+  "time_h": [
+   7.190538059059254,
+   12.583441603353695
+  ],
+  "theta": {
+   "pad": 265.0,
+   "nose": 47.5
+  },
+  "build_s": 200.4498472213745
+ },
+ "files": [
+  [
+   "models/stl/SH05_A_Pad.stl",
+   "Pad, in print orientation"
+  ],
+  [
+   "models/stl/SH05_B_Core.stl",
+   "Core, in print orientation"
+  ],
+  [
+   "models/stl/SH05_C_Nose.stl",
+   "Nose, in print orientation"
+  ],
+  [
+   "models/stl/SH05_T_Thread_Plug.stl",
+   "Thread coupon: male plug"
+  ],
+  [
+   "models/stl/SH05_T_Thread_Ring_1_tight.stl",
+   "Thread coupon ring, radial clearance 0.25 mm (1 notch(es))"
+  ],
+  [
+   "models/stl/SH05_T_Thread_Ring_2_standard.stl",
+   "Thread coupon ring, radial clearance 0.35 mm (2 notch(es))"
+  ],
+  [
+   "models/stl/SH05_T_Thread_Ring_3_loose.stl",
+   "Thread coupon ring, radial clearance 0.45 mm (3 notch(es))"
+  ],
+  [
+   "models/SH05_Assembly.stl",
+   "Assembled stand, three separate bodies (preview only)"
+  ],
+  [
+   "models/step/SH05_A_Pad.step",
+   "Pad, editable solid (print orientation)"
+  ],
+  [
+   "models/step/SH05_B_Core.step",
+   "Core, editable solid (print orientation)"
+  ],
+  [
+   "models/step/SH05_C_Nose.step",
+   "Nose, editable solid (print orientation)"
+  ],
+  [
+   "models/step/SH05_Assembly.step",
+   "Assembly: three named, coloured solids, threads phased"
+  ],
+  [
+   "models/3mf/SH05_plate_1_core.3mf",
+   "Plate 1: the core (white)"
+  ],
+  [
+   "models/3mf/SH05_plate_2_pad_nose.3mf",
+   "Plate 2: pad (graphite) + nose (orange)"
+  ],
+  [
+   "models/3mf/SH05_thread_test_first.3mf",
+   "Print first: thread plug + 3 rings"
+  ]
+ ]
+}

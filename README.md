@@ -2,6 +2,32 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Odd Layer SH-05 SKYHOOK
+
+[![SKYHOOK SH-05](skyhook/renders/01_hero.png)](skyhook/)
+
+A **rocket-shaped headphone stand** for the desk. The rocket stands upright on a heavy Ø150
+graphite launch pad and has an orange ogive nose and three raked landing-leg fins. One fin, the
+"spine", runs up the body and sweeps out at 47° into the hook. Its saddle is 32 mm wide and gently
+crowned, so the headband rests on a broad, smooth surface. Because every layer of the arm has
+the fin under it, the hook prints upright with no supports. The headband always comes to rest
+inside the pad, so hanging weight cannot tip the stand. There are three printed parts (pad, core,
+nose) joined by one coarse 4 mm-pitch thread. It needs no glue, no hardware and no supports, and
+has a thread-test coupon. The parts are exact B-rep solids (build123d), with editable STEP, STL,
+3MF, a Blender project and renders. The generator also runs 45 checks:
+- re-reading every exported file
+- overhangs, wall thickness and build volume
+- both threads screwed in and out along the helix
+- S / M / L headphones checked for clearance against the stand
+- stability and strength hand calculations
+
+CAD-validated only: not yet printed.
+
+- Generator: [`skyhook/skyhook.py`](skyhook/skyhook.py) + [`skyhook/sh/`](skyhook/sh)
+- Design notes, assembly, print settings, physical test plan: [`skyhook/README.md`](skyhook/README.md)
+- Validation report: [`skyhook/models/SH05_validation_report.md`](skyhook/models/SH05_validation_report.md)
+- Print files: [`skyhook/models/`](skyhook/models/)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)
