@@ -80,26 +80,57 @@
     gameSpeed: 1,
   };
 
+  // Browser storage can be missing or throw (sandboxed frames, some private
+  // modes, full quota). Everything goes through `ls`, which falls back to an
+  // in-memory map so the game still runs; saves then last for this visit only.
+  const mem = new Map();
+  let persistent = false;
+  try {
+    const k = PREFIX + 'probe';
+    window.localStorage.setItem(k, '1');
+    persistent = window.localStorage.getItem(k) === '1';
+    window.localStorage.removeItem(k);
+  } catch (e) { persistent = false; }
+  const ls = {
+    getItem(k) {
+      if (persistent) { try { return window.localStorage.getItem(k); } catch (e) { /* fall through */ } }
+      return mem.has(k) ? mem.get(k) : null;
+    },
+    setItem(k, v) {
+      mem.set(k, String(v));
+      if (persistent) window.localStorage.setItem(k, String(v)); // may throw (quota): callers catch
+    },
+    removeItem(k) {
+      mem.delete(k);
+      if (persistent) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+    },
+  };
+
   const Store = (PG.Store = {
     SLOTS,
+    get persistent() { return persistent; },
+    // In-memory copy of everything saved this visit (used when the page is
+    // reloaded by its host and browser storage is unavailable).
+    dumpMem() { const o = {}; mem.forEach((v, k) => { o[k] = v; }); return o; },
+    restoreMem(o) { Object.keys(o || {}).forEach((k) => { if (k.startsWith(PREFIX) && typeof o[k] === 'string' && !mem.has(k)) mem.set(k, o[k]); }); },
     compress, decompress,
     settings: Object.assign({}, defaults),
     loadSettings() {
       try {
-        const s = JSON.parse(localStorage.getItem(PREFIX + 'settings') || '{}');
+        const s = JSON.parse(ls.getItem(PREFIX + 'settings') || '{}');
         Store.settings = Object.assign({}, defaults, s);
       } catch (e) { Store.settings = Object.assign({}, defaults); }
       return Store.settings;
     },
     saveSettings() {
-      try { localStorage.setItem(PREFIX + 'settings', JSON.stringify(Store.settings)); } catch (e) { /* ignore */ }
+      try { ls.setItem(PREFIX + 'settings', JSON.stringify(Store.settings)); } catch (e) { /* ignore */ }
     },
     saveLeague(slot, league) {
       league.savedAt = Date.now();
       const json = JSON.stringify(league);
       const meta = Store.slotMeta();
       try {
-        localStorage.setItem(PREFIX + 'slot' + slot, compress(json));
+        ls.setItem(PREFIX + 'slot' + slot, compress(json));
         const t = league.teams[league.userTid];
         meta[slot] = {
           team: t.city + ' ' + t.name, abbr: t.abbr, c1: t.c1, c2: t.c2,
@@ -107,8 +138,8 @@
           rec: t.rec.w + '-' + t.rec.l + (t.rec.t ? '-' + t.rec.t : ''),
           titles: league.userTitles || 0, savedAt: league.savedAt,
         };
-        localStorage.setItem(PREFIX + 'meta', JSON.stringify(meta));
-        localStorage.setItem(PREFIX + 'lastSlot', String(slot));
+        ls.setItem(PREFIX + 'meta', JSON.stringify(meta));
+        ls.setItem(PREFIX + 'lastSlot', String(slot));
         return true;
       } catch (e) {
         console.error('Save failed', e);
@@ -116,21 +147,23 @@
       }
     },
     loadLeague(slot) {
-      const raw = localStorage.getItem(PREFIX + 'slot' + slot);
+      let raw = null;
+      try { raw = ls.getItem(PREFIX + 'slot' + slot); } catch (e) { raw = null; }
       if (!raw) return null;
       try { return JSON.parse(decompress(raw)); } catch (e) { console.error('Load failed', e); return null; }
     },
     deleteSlot(slot) {
-      localStorage.removeItem(PREFIX + 'slot' + slot);
+      ls.removeItem(PREFIX + 'slot' + slot);
       const meta = Store.slotMeta();
       delete meta[slot];
-      localStorage.setItem(PREFIX + 'meta', JSON.stringify(meta));
+      try { ls.setItem(PREFIX + 'meta', JSON.stringify(meta)); } catch (e) { /* ignore */ }
     },
     slotMeta() {
-      try { return JSON.parse(localStorage.getItem(PREFIX + 'meta') || '{}'); } catch (e) { return {}; }
+      try { return JSON.parse(ls.getItem(PREFIX + 'meta') || '{}'); } catch (e) { return {}; }
     },
     lastSlot() {
-      const s = parseInt(localStorage.getItem(PREFIX + 'lastSlot') || '0', 10);
+      let s = 0;
+      try { s = parseInt(ls.getItem(PREFIX + 'lastSlot') || '0', 10); } catch (e) { s = 0; }
       return Store.slotMeta()[s] ? s : null;
     },
   });

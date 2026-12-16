@@ -45,16 +45,24 @@
       // Ad boards along the far wall.
       const ads = [['PIXEL COLA', '#c8102e', '#f4f0e6'], ['TURBO TIRES', '#14224e', '#ffd23f'], ['8-BIT BURGERS', '#ffb81c', '#7a1f2b'],
         ['GRID GEAR', '#22252b', '#9bc53d'], ['MEGA MART', '#2f6fde', '#f4f0e6'], ['ZAP ENERGY', '#9b59d0', '#ffd23f'], ['LUCKY LANES', '#1d6b44', '#f4f0e6']];
+      // The boards are drawn later as their own unscaled band (see drawWorld):
+      // squeezing 1-pixel lettering through the perspective drops columns and
+      // garbles the names, so the texture only gets the dark backing here.
       const adTop = 0, adH = ty(-4.1) - adTop;
       g.fillStyle = '#15182b'; g.fillRect(0, adTop, tw, adH);
-      let ax = 0, ai = 0;
-      while (ax < tw) {
-        const [txt, bg, fg] = ads[ai % ads.length];
-        const w = F.width(txt) + 24;
-        g.fillStyle = bg; g.fillRect(ax + 1, adTop + 1, w - 2, adH - 2);
-        F.draw(g, txt, ax + w / 2, adTop + Math.max(1, Math.floor((adH - 7) / 2)), fg, 1, 'center');
-        ax += w; ai++;
-      }
+      const widths = ads.map(([txt]) => F.width(txt) + 24);
+      const band = document.createElement('canvas');
+      band.width = U.sum(widths, (w) => w); band.height = adH;
+      const bg2 = band.getContext('2d');
+      bg2.fillStyle = '#15182b'; bg2.fillRect(0, 0, band.width, adH);
+      let ax = 0;
+      ads.forEach(([txt, bg, fg], i) => {
+        const w = widths[i];
+        bg2.fillStyle = bg; bg2.fillRect(ax + 1, 1, w - 2, adH - 2);
+        F.draw(bg2, txt, ax + Math.floor((w - F.width(txt)) / 2), Math.max(1, Math.floor((adH - 7) / 2)), fg, 1);
+        ax += w;
+      });
+      R.adBand = band;
       // Field stripes (5-yard mowing pattern) and end zones.
       const y0 = ty(0), y1 = ty(FW);
       for (let x = 0; x < 100; x += 5) {
@@ -193,6 +201,14 @@
           const sw = (2 * half) * PXX;
           ctx.drawImage(R.tex, sx, r - TEX_ROW0, sw, 1, 0, r, W, 1);
         }
+      }
+      // Ad boards: a 1:1 band that scrolls at the far wall's perspective speed.
+      if (R.adBand) {
+        const band = R.adBand, bw = band.width;
+        const s = R.persp((TEX_ROW0 + band.height / 2 - FIELD_TOP) / PXY);
+        const base = W / 2 - (cx - TEX_X0) * PXX * s;
+        let x = Math.round(((base % bw) + bw) % bw) - bw;
+        for (; x < W; x += bw) ctx.drawImage(band, x, TEX_ROW0);
       }
     },
 

@@ -266,6 +266,7 @@
     // ================= SNAP =================
     snap() {
       if (this.phase !== 'pre') return;
+      I.clearTaps(); // the tap that snapped the ball must not count as a throw or juke
       this.phase = 'live';
       this.tl = 0;
       const b = this.ball;
@@ -355,7 +356,15 @@
           this.crossed = true; this.carrier = qb; this.ctrl = qb; this.aim = null;
           this.say('QB SCRAMBLE');
           this.toPursuit();
-        } else this.updateAim();
+        } else {
+          this.updateAim();
+          // A quick tap or click on (or near) a receiver throws him a lead pass.
+          const tap = I.tap();
+          if (tap && this.canThrow()) {
+            const r = this.receiverAt(tap.x, tap.y);
+            if (r) { const [lx, ly] = this.leadPoint(r); const a = this.clampThrow(lx, ly); this.throwTo(a.x, a.y); }
+          }
+        }
         return;
       }
       if (this.kind === 'offense' && this.isRun && !this.handed) return; // AI handoff in progress
@@ -432,6 +441,21 @@
       c.dvx = c.vx; c.dvy = c.vy;
       c.dir = Math.sign(c.vx) || c.dir;
       PG.Audio.play('dive');
+    }
+
+    // Receiver under a screen point (logical px): the sprite box, generously padded for fingers.
+    receiverAt(px, py) {
+      let best = null, bd = 1e9;
+      for (const k of ELIG) {
+        const e = this.recv[k];
+        if (e.down || e.job === 'pblock') continue;
+        const [sx, sy] = R.project(e.x, e.y);
+        const dx = px - sx, dy = py - (sy - 11);
+        if (Math.abs(dx) > 16 || dy < -24 || dy > 16) continue;
+        const d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = e; }
+      }
+      return best;
     }
 
     // ---- aiming & throwing ----
@@ -1084,9 +1108,9 @@
         if (e.down || b.attempted.has(e) || e.eng) continue;
         if (e.team === 'user' && !(e.key && ELIG.includes(e.key))) continue;
         if (e.team === 'user' && e.job === 'pblock') continue;
-        // Near the line only a lineman's raised hands can get to the ball.
-        if (early && (e.team === 'user' || b.z > 2.5)) continue;
-        const reach = early ? 0.55 : 0.85 + (e.r('hnd') > 80 ? 0.2 : 0) + (e.diveT > 0 ? 0.5 : 0);
+        // Near the line only a lineman's raised hands in front of the QB can get to the ball.
+        if (early && (e.team === 'user' || b.z > 2.35 || e.x < b.sx + 0.3)) continue;
+        const reach = early ? 0.45 : 0.85 + (e.r('hnd') > 80 ? 0.2 : 0) + (e.diveT > 0 ? 0.5 : 0);
         const d = U.dist(e.x, e.y, b.x, b.y);
         // Wait for the ball's closest approach before playing it.
         const prev = b.near ? b.near.get(e) : undefined;
@@ -1099,11 +1123,11 @@
         b.attempted.add(e);
         const near = d / reach;
         if (e.team === 'user') {
-          let p = 0.46 + e.r('hnd') * 0.0052;
+          let p = 0.62 + e.r('hnd') * 0.0042;
           const def = this.nearestOpp(e);
           const dd = def ? U.dist(def.x, def.y, e.x, e.y) : 9;
           if (dd < 1.3) p -= 0.28 * (1 - dd / 1.3);
-          p -= near * 0.14;
+          p -= near * 0.1;
           if (b.tipped) p -= 0.2;
           if (b.z > 2.6) p -= 0.12;
           if (U.chance(U.clamp(p, 0.12, 0.97))) { this.catchBy(e); return; }
@@ -1117,7 +1141,7 @@
           if (b.tipped) pInt *= 1.5;
           if (early) pInt *= 0.25;
           let pBreak = (0.11 + e.r('cov') * 0.0016) * (1 - near * 0.5);
-          if (early) pBreak = 0.16 + e.r('rsh') * 0.001;
+          if (early) pBreak = 0.05 + e.r('rsh') * 0.0006;
           const r = Math.random();
           if (r < pInt) { this.intercept(e); return; }
           if (r < pInt + pBreak) { this.deflect(b, early ? 'BATTED DOWN' : 'BROKEN UP', e); return; }

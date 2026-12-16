@@ -26,6 +26,7 @@
       window.addEventListener('keyup', (e) => { I.keys.delete(e.code); I.released.add(e.code); });
       window.addEventListener('blur', () => { I.keys.clear(); I.ptr.down = false; });
       const toLogical = (e) => {
+        if (PG.App && PG.App.toLogical && PG.App.scale) return PG.App.toLogical(e.clientX, e.clientY);
         const r = canvas.getBoundingClientRect();
         return [(e.clientX - r.left) / r.width * PG.Render.W, (e.clientY - r.top) / r.height * PG.Render.H];
       };
@@ -110,7 +111,8 @@
       const move = (e) => {
         if (e.pointerId !== jid) return;
         const R = 18 * scale();
-        let dx = (e.clientX - cx) / R, dy = (e.clientY - cy) / R;
+        let [dx, dy] = PG.App && PG.App.toLocalDelta ? PG.App.toLocalDelta(e.clientX - cx, e.clientY - cy) : [e.clientX - cx, e.clientY - cy];
+        dx /= R; dy /= R;
         const m = Math.hypot(dx, dy);
         if (m > 1) { dx /= m; dy /= m; }
         I.joy.dx = dx; I.joy.dy = dy;

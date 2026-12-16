@@ -691,7 +691,8 @@
       }
       if (this.mode === 'live' && this.play && this.play.canThrow() && !this.play.aim && this.firstPlays <= 3) {
         const mode = PG.Store.settings.aimMode;
-        R.tag(ctx, mode === 'pull' ? 'DRAG BACK TO AIM, RELEASE TO THROW (OR KEYS 1-5)' : 'HOLD ON A TARGET, RELEASE TO THROW (OR KEYS 1-5)', R.W / 2, 22, '#9bc53d');
+        const keys = I.useTouch() ? '' : ' (OR KEYS 1-5)';
+        R.tag(ctx, (mode === 'pull' ? 'TAP A RECEIVER TO THROW, OR DRAG BACK TO AIM' : 'TAP A RECEIVER, OR HOLD ON A SPOT AND RELEASE') + keys, R.W / 2, 22, '#9bc53d');
       }
       if (this.mode === 'live' && this.play && this.play.carrier && this.play.carrier === this.play.ctrl && this.play.carrier.team === 'user' && this.firstPlays <= 2 && this.play.tl - (this.play.catchT || 0) < 2.5) {
         R.tag(ctx, I.useTouch() ? 'JOYSTICK TO STEER - JUKE / DIVE BUTTONS' : 'W/S STEER - SHIFT SPRINT - SPACE JUKE - F DIVE', R.W / 2, 22, '#9bc53d');

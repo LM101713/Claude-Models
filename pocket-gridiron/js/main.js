@@ -38,18 +38,45 @@
     },
 
     resize() {
-      const w = window.innerWidth, h = window.innerHeight;
+      // Fit inside the safe area so a notch or home bar never covers the HUD.
+      const cs = getComputedStyle(document.documentElement);
+      const inset = (n) => parseFloat(cs.getPropertyValue(n)) || 0;
+      let sl = inset('--sal'), sr = inset('--sar'), st = inset('--sat'), sb = inset('--sab');
+      const vw = window.innerWidth, vh = window.innerHeight;
+      // A phone held upright (or an app that will not rotate) gets the whole
+      // game turned sideways to fill the screen: turn the phone to play.
+      const touchDevice = navigator.maxTouchPoints > 0 || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+      App.rot = touchDevice && vh > vw * 1.1;
+      let aw = vw, ah = vh;
+      const app = document.getElementById('app');
+      if (App.rot) {
+        aw = vh; ah = vw;
+        [sl, sr, st, sb] = [st, sb, sr, sl];
+        Object.assign(app.style, { right: 'auto', bottom: 'auto', width: aw + 'px', height: ah + 'px', transformOrigin: '0 0', transform: 'translate(' + vw + 'px,0) rotate(90deg)' });
+      } else {
+        Object.assign(app.style, { right: '', bottom: '', width: '', height: '', transformOrigin: '', transform: '' });
+      }
+      App.vw = vw;
+      const w = Math.max(100, aw - sl - sr), h = Math.max(60, ah - st - sb);
       let s = Math.min(w / R.W, h / R.H);
       if (s >= 2) s = Math.floor(s * 4) / 4; // keep pixels even on big screens
       App.scale = s;
       const cw = Math.round(R.W * s), ch = Math.round(R.H * s);
-      const left = Math.round((w - cw) / 2), top = Math.round((h - ch) / 2);
+      const left = Math.round(sl + (w - cw) / 2), top = Math.round(st + (h - ch) / 2);
+      App.cLeft = left; App.cTop = top;
       Object.assign(App.canvas.style, { width: cw + 'px', height: ch + 'px', left: left + 'px', top: top + 'px' });
       Object.assign(App.ui.style, { left: left + 'px', top: top + 'px' });
       document.documentElement.style.setProperty('--s', s);
-      const rot = document.getElementById('rotate');
-      if (rot) rot.classList.toggle('on', h > w * 1.1);
     },
+
+    // Screen (client) point to logical 480x270 canvas pixels, honoring the sideways mode.
+    toLogical(clientX, clientY) {
+      const lx = App.rot ? clientY : clientX;
+      const ly = App.rot ? App.vw - clientX : clientY;
+      return [(lx - App.cLeft) / App.scale, (ly - App.cTop) / App.scale];
+    },
+    // A screen-space drag vector in the game's own axes.
+    toLocalDelta(dx, dy) { return App.rot ? [dy, -dx] : [dx, dy]; },
 
     frame(now) {
       requestAnimationFrame(App.frame);
@@ -167,5 +194,15 @@
     },
   });
 
-  window.addEventListener('load', () => App.init());
+  window.addEventListener('load', () => {
+    // When hosted as a claude.ai artifact, a new version reloads the page; with
+    // browser storage blocked, hand the in-memory saves across that reload.
+    const hot = window.claude && window.claude.hot;
+    const start = (data) => {
+      if (data && data.pg && !PG.Store.persistent) PG.Store.restoreMem(data.pg);
+      App.init();
+      if (hot && hot.snapshot) hot.snapshot(() => (PG.Store.persistent ? {} : { pg: PG.Store.dumpMem() }));
+    };
+    if (hot && hot.ready) hot.ready(start); else start(hot && hot.data ? hot.data : {});
+  });
 })();

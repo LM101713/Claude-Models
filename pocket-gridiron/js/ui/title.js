@@ -33,7 +33,8 @@
       anySave ? UI.btn('LOAD GAME', () => UI.go('slots', 'load')) : null,
       UI.btn('SETTINGS', () => UI.go('settings', 'title')),
       UI.btn('HOW TO PLAY', () => UI.controlsHelp()));
-    return h('div', { class: 'screen clear' }, menu, h('div', { class: 'title-foot' }, 'SAVES ARE STORED IN THIS BROWSER \u2022 V1.0'));
+    return h('div', { class: 'screen clear' }, menu, h('div', { class: 'title-foot' + (PG.Store.persistent ? '' : ' red') },
+      PG.Store.persistent ? 'SAVES ARE STORED IN THIS BROWSER \u2022 V1.1' : 'THIS BROWSER BLOCKS SAVING: PROGRESS LASTS UNTIL YOU CLOSE THE PAGE'));
   });
 
   // ---------- save slots ----------

@@ -17,15 +17,18 @@ the file system. You can also serve the folder with any static server, for examp
 python3 -m http.server 8000
 ```
 
-Then browse to `http://localhost:8000/`. On a phone, turn the device sideways.
+Then browse to `http://localhost:8000/`. On a phone, play with the phone turned sideways. If the
+browser or app keeps the page upright, the game turns itself sideways to fill the screen, so just
+rotate the phone. If the browser blocks storage (some private modes and embedded viewers), the
+title screen says so, and progress lasts until the page is closed.
 
 ## What's in it
 
 **On the field** (you play offense, as in a classic pocket football game):
 
-- Snap, then drag back from the quarterback to aim. A dotted arc previews the throw and a ring
-  shows how accurate it will be under pressure. Release to throw, or press 1-5 to hit a
-  labelled receiver.
+- Snap, then tap or click a receiver to throw him a leading pass. To place the ball yourself,
+  drag back from the quarterback: a dotted arc previews the throw and a ring shows how accurate
+  it will be under pressure. Release to throw. Keys 1-5 hit the labelled receivers.
 - Five eligible receivers run real route trees, with 10 pass plays and several run plays.
   Toggle between pass and run, or reroll the play, before the snap.
 - Defenders play man, zone and deep coverage. They read the quarterback, break on the ball,
@@ -73,7 +76,7 @@ Then browse to `http://localhost:8000/`. On a phone, turn the device sideways.
 | Action | Mouse / keyboard | Touch |
 | --- | --- | --- |
 | Snap | Click the field, Space or Enter | Tap the field or SNAP |
-| Pass | Drag back from the QB and release, or keys 1-5 | Drag back and release |
+| Pass | Click a receiver, drag back and release, or keys 1-5 | Tap a receiver, or drag back and release |
 | Move | Arrows / WASD | Joystick |
 | Sprint | Shift | SPRINT button |
 | Juke | Space / J | JUKE button |
