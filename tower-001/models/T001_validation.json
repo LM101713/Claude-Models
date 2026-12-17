@@ -5,12 +5,12 @@
    "watertight": true,
    "winding": true,
    "bodies": 1,
-   "volume_cm3": 232.78572681511534,
-   "euler": -20
+   "volume_cm3": 201.53169747416527,
+   "euler": -18
   },
   "bbox": {
    "x": 243.0,
-   "y": 201.26237921249265,
+   "y": 201.26237921249268,
    "z": 95.50000000000001,
    "zmin": -2.1094237467877974e-14
   },
@@ -97,107 +97,107 @@
     ],
     [
      -4.313636363636364,
-     0.0021949878877022834
+     0.004389975775405564
     ],
     [
      -4.147727272727273,
-     0.06467611311443197
+     0.12935222622885967
     ],
     [
      -3.9818181818181824,
-     0.215194943260826
+     0.4303898865216643
     ],
     [
      -3.8159090909090914,
-     0.4563854008742084
+     0.9127708017484184
     ],
     [
      -3.6500000000000004,
-     0.7643006183323656
+     1.5286012366647403
     ],
     [
      -3.4840909090909093,
-     1.0803021183770938
+     2.160604236754226
     ],
     [
      -3.3181818181818183,
-     1.3865401219951623
+     2.773080243990282
     ],
     [
      -3.1522727272727273,
-     1.5485467705847564
+     3.0970935411695044
     ],
     [
      -2.9863636363636363,
-     1.5625798108773883
+     3.1251596217547832
     ],
     [
      -2.820454545454546,
-     1.5625800857872845
+     3.125160171574559
     ],
     [
      -2.654545454545455,
-     1.5625800857872933
+     3.1251601715745645
     ],
     [
      -2.488636363636364,
-     1.5625800857872898
+     3.12516017157457
     ],
     [
      -2.322727272727273,
-     1.562580085787288
+     3.1251601715745627
     ],
     [
      -2.156818181818182,
-     1.5625800857872973
+     3.1251601715745765
     ],
     [
      -1.9909090909090912,
-     1.5625800857872827
+     3.1251601715745565
     ],
     [
      -1.8250000000000002,
-     1.5625800857872978
+     3.125160171574582
     ],
     [
      -1.6590909090909092,
-     1.5625800857872942
+     3.125160171574589
     ],
     [
      -1.4931818181818182,
-     1.5625800857872854
+     3.1251601715745747
     ],
     [
      -1.3272727272727272,
-     1.5616802191516976
+     3.1233604383033953
     ],
     [
      -1.1613636363636362,
-     1.5032504723719844
+     3.006500944743937
     ],
     [
      -0.995454545454546,
-     1.3478004452402943
+     2.6956008904805753
     ],
     [
      -0.829545454545455,
-     1.0992429690940722
+     2.1984859381881177
     ],
     [
      -0.663636363636364,
-     0.7848029912849498
+     1.5696059825699094
     ],
     [
      -0.497727272727273,
-     0.4703603815549493
+     0.9407207631098915
     ],
     [
      -0.331818181818182,
-     0.1723278825320731
+     0.34465576506414275
     ],
     [
      -0.165909090909091,
-     0.013727140047713915
+     0.027454280095425637
     ],
     [
      0.0,
@@ -206,16 +206,16 @@
    ],
    "slide_interference_bbox": [
     -111.0,
-    100.41,
+    100.57,
     92.0,
     111.0,
-    101.66,
+    101.82,
     94.6
    ],
    "slide_free_without_detent_mm3": null,
    "uplift_play_mm": 0.4833812713623047,
-   "lateral_play_mm": 0.15420913696289062,
-   "free_forward_before_click_mm": 0.10564613342285156,
+   "lateral_play_mm": 0.15087509155273438,
+   "free_forward_before_click_mm": 0.10398674011230469,
    "free_backward_mm": 2.6702880859375e-05
   },
   "spools": [
@@ -506,11 +506,215 @@
    "gap_to_module_above_while_tilted": 2.8669772860212532,
    "max_interference_with_module_above_mm3": 0.0
   },
+  "containment": [
+   {
+    "D": 194.0,
+    "W": 60.0,
+    "at": "lips",
+    "side_shift_mm": 3.29437255859375,
+    "stopped_by_x": [
+     71.61,
+     73.54
+    ],
+    "stopped_at_z": [
+     6.02,
+     7.98
+    ],
+    "ring_covered_margin_mm": 20.047243137148683
+   },
+   {
+    "D": 194.0,
+    "W": 60.0,
+    "at": "back",
+    "side_shift_mm": 9.91241455078125,
+    "stopped_by_x": [
+     106.5,
+     106.83
+    ],
+    "stopped_at_z": [
+     62.28,
+     66.02
+    ],
+    "ring_covered_margin_mm": 34.28076670927605
+   },
+   {
+    "D": 194.0,
+    "W": 78.0,
+    "at": "lips",
+    "side_shift_mm": 3.29437255859375,
+    "stopped_by_x": [
+     71.61,
+     73.54
+    ],
+    "stopped_at_z": [
+     6.02,
+     7.98
+    ],
+    "ring_covered_margin_mm": 20.047243137148683
+   },
+   {
+    "D": 194.0,
+    "W": 78.0,
+    "at": "back",
+    "side_shift_mm": 9.50164794921875,
+    "stopped_by_x": [
+     106.5,
+     106.8
+    ],
+    "stopped_at_z": [
+     67.32,
+     84.02
+    ],
+    "ring_covered_margin_mm": 34.66881965145174
+   },
+   {
+    "D": 210.0,
+    "W": 60.0,
+    "at": "lips",
+    "side_shift_mm": 1.50360107421875,
+    "stopped_by_x": [
+     106.5,
+     106.8
+    ],
+    "stopped_at_z": [
+     55.06,
+     66.02
+    ],
+    "ring_covered_margin_mm": 39.29689970547575
+   },
+   {
+    "D": 210.0,
+    "W": 60.0,
+    "at": "back",
+    "side_shift_mm": 1.52313232421875,
+    "stopped_by_x": [
+     106.5,
+     106.81
+    ],
+    "stopped_at_z": [
+     57.13,
+     66.02
+    ],
+    "ring_covered_margin_mm": 41.27961282928071
+   },
+   {
+    "D": 210.0,
+    "W": 78.0,
+    "at": "lips",
+    "side_shift_mm": 1.50177001953125,
+    "stopped_by_x": [
+     106.5,
+     106.8
+    ],
+    "stopped_at_z": [
+     55.09,
+     81.6
+    ],
+    "ring_covered_margin_mm": 39.29710423233348
+   },
+   {
+    "D": 210.0,
+    "W": 78.0,
+    "at": "back",
+    "side_shift_mm": 1.50177001953125,
+    "stopped_by_x": [
+     106.5,
+     106.8
+    ],
+    "stopped_at_z": [
+     57.47,
+     84.02
+    ],
+    "ring_covered_margin_mm": 41.282429945246264
+   }
+  ],
+  "assembly": {
+   "n": 4,
+   "steps": [
+    {
+     "module": 0,
+     "spool": "210 x 78 on the lips",
+     "spool_load_mm3": 0.0
+    },
+    {
+     "module": 1,
+     "drop_max_mm3": 0.0,
+     "slide_max_mm3": 3.1251601715745836,
+     "slide_contact_bbox": [
+      -111.0,
+      100.57,
+      92.0,
+      111.0,
+      101.82,
+      94.6
+     ],
+     "slide_contact_is_click_only": true,
+     "locked_mm3": 0.0,
+     "bears_on_module_below": true,
+     "spool": "194 x 60 on the back",
+     "spool_load_mm3": 0.0
+    },
+    {
+     "module": 2,
+     "drop_max_mm3": 0.0,
+     "slide_max_mm3": 3.125160171574579,
+     "slide_contact_bbox": [
+      -111.0,
+      100.57,
+      184.0,
+      111.0,
+      101.82,
+      186.6
+     ],
+     "slide_contact_is_click_only": true,
+     "locked_mm3": 0.0,
+     "bears_on_module_below": true,
+     "spool": "200 x 67 on the lips",
+     "spool_load_mm3": 0.0
+    },
+    {
+     "module": 3,
+     "drop_max_mm3": 0.0,
+     "slide_max_mm3": 3.125160171574579,
+     "slide_contact_bbox": [
+      -111.0,
+      100.57,
+      276.0,
+      111.0,
+      101.82,
+      278.6
+     ],
+     "slide_contact_is_click_only": true,
+     "locked_mm3": 0.0,
+     "bears_on_module_below": true,
+     "spool": "206.5 x 75 on the back",
+     "spool_load_mm3": 0.0
+    }
+   ],
+   "final_worst_mm3": 0.0,
+   "tower_size_mm": [
+    243.0,
+    201.26,
+    371.5
+   ]
+  },
   "print": {
    "text_pocket_overhang_area_mm2": 10.099275627932066,
    "sloped_overhang_area_mm2": 0.0,
    "bridges": [
     {
+     "z": 4.4,
+     "span": 10.0,
+     "length": 19.880083015283887,
+     "area": 198.80083015283887
+    },
+    {
+     "z": 4.4,
+     "span": 10.0,
+     "length": 19.880083015283887,
+     "area": 198.80083015283887
+    },
+    {
      "z": 3.9,
      "span": 7.900000000000006,
      "length": 14.200000000000001,
@@ -533,30 +737,6 @@
      "span": 7.900000000000006,
      "length": 14.200000000000017,
      "area": 112.18000000000022
-    },
-    {
-     "z": 4.4,
-     "span": 6.799999999999997,
-     "length": 19.8800830152839,
-     "area": 90.46056450393046
-    },
-    {
-     "z": 4.4,
-     "span": 6.799999999999997,
-     "length": 19.8800830152839,
-     "area": 90.46056450393039
-    },
-    {
-     "z": 3.5999999999999996,
-     "span": 3.5999999999999943,
-     "length": 11.58999999999999,
-     "area": 41.7239999999999
-    },
-    {
-     "z": 3.5999999999999996,
-     "span": 3.5999999999999943,
-     "length": 11.58999999999999,
-     "area": 41.7239999999999
     },
     {
      "z": 4.8,
@@ -581,28 +761,40 @@
      "span": 0.5,
      "length": 2.0999999999999943,
      "area": 1.0499999999999972
+    },
+    {
+     "z": 2.0,
+     "span": 0.5,
+     "length": 1.2999999999999972,
+     "area": 0.6499999999999986
+    },
+    {
+     "z": 4.3999999999999995,
+     "span": 0.5,
+     "length": 0.7999999999999972,
+     "area": 0.3999999999999986
     }
    ],
-   "bridge_count": 36,
-   "max_bridge_span_mm": 7.900000000000006,
+   "bridge_count": 34,
+   "max_bridge_span_mm": 10.0,
    "steepest_sloped_face_from_vertical_deg": 86.25000000000027,
-   "wall_p0_5": 1.5999999999999996,
-   "wall_p2": 2.0,
-   "wall_median": 4.466874245865421,
-   "thin_points": 7,
+   "wall_p0_5": 1.2000000000000028,
+   "wall_p2": 2.200000000000003,
+   "wall_median": 7.0,
+   "thin_points": 18,
    "thin_bbox": [
     [
-     -111.00598167829123,
-     2.6220703111830503,
+     -117.40730049940717,
+     0.578482967351988,
      0.0
     ],
     [
-     117.24142095859006,
-     189.4735808304009,
-     82.16996849581915
+     117.34987047959693,
+     188.85338495970146,
+     25.34512821419514
     ]
    ],
-   "bed_contact_mm2": 8530.265205049789
+   "bed_contact_mm2": 9151.019889020417
   }
  },
  "coupons": {
@@ -610,10 +802,10 @@
    "key_clear": 0.15,
    "locked_mm3": 0.0,
    "drop_mm3": 0.0,
-   "slide_max_mm3": 0.7812923892963294,
+   "slide_max_mm3": 1.5625842373235062,
    "uplift_mm": 0.29001617431640625,
    "lateral_mm": 0.1500091552734375,
-   "fwd_before_click_mm": 0.10796356201171875,
+   "fwd_before_click_mm": 0.10562896728515625,
    "back_mm": 1.52587890625e-05,
    "solids": [
     1,
@@ -624,10 +816,10 @@
    "key_clear": 0.25,
    "locked_mm3": 0.0,
    "drop_mm3": 0.0,
-   "slide_max_mm3": 0.7812923892963294,
+   "slide_max_mm3": 1.5625842373235062,
    "uplift_mm": 0.48332977294921875,
-   "lateral_mm": 0.2500152587890625,
-   "fwd_before_click_mm": 0.10796356201171875,
+   "lateral_mm": 0.1541900634765625,
+   "fwd_before_click_mm": 0.10562896728515625,
    "back_mm": 1.52587890625e-05,
    "solids": [
     1,
@@ -638,10 +830,10 @@
    "key_clear": 0.35,
    "locked_mm3": 0.0,
    "drop_mm3": 0.0,
-   "slide_max_mm3": 0.7812923892963294,
+   "slide_max_mm3": 1.5625842373235062,
    "uplift_mm": 0.6766891479492188,
-   "lateral_mm": 0.3000030517578125,
-   "fwd_before_click_mm": 0.10796356201171875,
+   "lateral_mm": 0.1541900634765625,
+   "fwd_before_click_mm": 0.10562896728515625,
    "back_mm": 1.52587890625e-05,
    "solids": [
     1,
@@ -656,11 +848,14 @@
    "reach": 15.0,
    "deflection": 0.39999999999999997,
    "spring_force_N": 2.7258880000000008,
+   "arms_per_side": 2,
    "peak_strain_pct": 0.5866666666666667,
-   "hold_per_side_N": 8.241959190799145,
-   "hold_total_N": 16.48391838159829,
-   "entry_per_side_N": 3.451479265903416,
-   "entry_total_N": 6.902958531806832,
+   "hold_per_arm_N": 8.241959190799145,
+   "hold_per_side_N": 16.48391838159829,
+   "hold_total_N": 32.96783676319658,
+   "entry_per_side_N": 6.902958531806832,
+   "entry_total_N": 13.805917063613665,
+   "net_side_force_on_post_N": 0.0,
    "mu": 0.3,
    "E_MPa": 2400.0
   },
@@ -676,79 +871,86 @@
     "axis": "side",
     "height_mm": 92.0,
     "lever_mm": 121.5,
-    "push_at_top_N": 18.34512652173913
+    "push_at_top_N": 17.619613043478264
    },
    {
     "n": 1,
     "axis": "front",
     "height_mm": 92.0,
-    "lever_mm": 82.78434521993115,
-    "push_at_top_N": 12.499500305176683
+    "lever_mm": 82.04947515696522,
+    "push_at_top_N": 11.898600845153991
    },
    {
     "n": 4,
     "axis": "side",
     "height_mm": 368.0,
     "lever_mm": 121.5,
-    "push_at_top_N": 18.34512652173913
+    "push_at_top_N": 17.619613043478264
    },
    {
     "n": 4,
     "axis": "front",
     "height_mm": 368.0,
-    "lever_mm": 82.78434521993115,
-    "push_at_top_N": 12.499500305176683
+    "lever_mm": 82.04947515696522,
+    "push_at_top_N": 11.898600845153991
    },
    {
     "n": 6,
     "axis": "side",
     "height_mm": 552.0,
     "lever_mm": 121.5,
-    "push_at_top_N": 18.34512652173913
+    "push_at_top_N": 17.61961304347826
    },
    {
     "n": 6,
     "axis": "front",
     "height_mm": 552.0,
-    "lever_mm": 82.78434521993115,
-    "push_at_top_N": 12.499500305176682
+    "lever_mm": 82.04947515696522,
+    "push_at_top_N": 11.898600845153993
    },
    {
     "n": 8,
     "axis": "side",
     "height_mm": 736.0,
     "lever_mm": 121.5,
-    "push_at_top_N": 18.34512652173913
+    "push_at_top_N": 17.619613043478264
    },
    {
     "n": 8,
     "axis": "front",
     "height_mm": 736.0,
-    "lever_mm": 82.78434521993115,
-    "push_at_top_N": 12.499500305176683
+    "lever_mm": 82.04947515696522,
+    "push_at_top_N": 11.898600845153991
    },
    {
     "n": 10,
     "axis": "side",
     "height_mm": 920.0,
     "lever_mm": 121.5,
-    "push_at_top_N": 18.345126521739132
+    "push_at_top_N": 17.619613043478264
    },
    {
     "n": 10,
     "axis": "front",
     "height_mm": 920.0,
-    "lever_mm": 82.78434521993115,
-    "push_at_top_N": 12.499500305176685
+    "lever_mm": 82.04947515696522,
+    "push_at_top_N": 11.898600845153993
    }
   ],
+  "spool_pull": {
+   "pull_typical_N": 13.225982142857141,
+   "pull_upper_bound_N": 22.773214285714282,
+   "top_module_resists_N": 36.97031676319658,
+   "margin_upper_bound": 1.623412325522629,
+   "note": "hand calculation, mu = 0.3 PLA on PLA; needs a physical test"
+  },
   "tip_note": "Push needed at the top is the same for any number of full modules (weight and height both scale with n); what grows with height is how easily the top gets pushed or pulled. Empty upper modules lower it."
  },
  "checks": [
   [
    "Mesh watertight, one body, consistent winding",
    true,
-   "watertight=True, bodies=1, volume 232.8 cm3"
+   "watertight=True, bodies=1, volume 201.5 cm3"
   ],
   [
    "Fits a 256 x 256 x 256 plate (A1, P1S, X1C, P2S) with 5 mm margin",
@@ -773,7 +975,7 @@
   [
    "Slide to lock: the only contact is the detent click",
    true,
-   "only at the detent nubs (bbox x -111.0..111.0, y 100.4..101.7, z 92.0..94.6)"
+   "only at the detent nubs (bbox x -111.0..111.0, y 100.6..101.8, z 92.0..94.6)"
   ],
   [
    "Locked module cannot lift off (keys hook)",
@@ -793,7 +995,7 @@
   [
    "Detent engages within 0.5 mm of locked",
    true,
-   "0.11 mm of free play before the click"
+   "0.10 mm of free play before the click"
   ],
   [
    "Spools 194-210 dia x 60-78 wide: no interference (module or the one above)",
@@ -804,6 +1006,21 @@
    "Every spool is held by the lips (rim bears on lips before leaving)",
    true,
    "rim protrudes 17.7-20.9 mm when pulled to the lips"
+  ],
+  [
+   "Spools cannot slide out sideways: the A-frames stop them while they still stand on the ring",
+   true,
+   "sideways travel before contact 1.5-9.9 mm; ring still covered by >= 20 mm"
+  ],
+  [
+   "4 modules assemble in order (drop, slide, click) with a spool in each one below",
+   true,
+   "worst drop 0.0000 mm3, worst locked 0.0000 mm3, slide contact only at the clicks: True"
+  ],
+  [
+   "Finished 4-module tower with 4 spools: no two bodies overlap",
+   true,
+   "worst pair 0.0000 mm3 over every module and spool pair; 243 x 201 x 371.5 mm"
   ],
   [
    "Widest, largest spool tilts out under the module above",
@@ -818,22 +1035,27 @@
   [
    "Every bridge spans <= 10 mm",
    true,
-   "widest 7.90 mm, 36 bridge faces"
+   "widest 10.00 mm, 34 bridge faces"
   ],
   [
    "Walls >= 1.2 mm (0.5th percentile of ray samples)",
    true,
-   "p0.5 1.60 mm, p2 2.00 mm, median 4.47 mm"
+   "p0.5 1.20 mm, p2 2.20 mm, median 7.00 mm"
   ],
   [
    "Detent arm strain <= 1.5 % (PLA yields near 2.5 %)",
    true,
-   "0.59 %, hold 16 N per module"
+   "0.59 %, 2 arms per side, calculated hold 33 N per module"
+  ],
+  [
+   "Calc: yanking a spool out does not unclick the top module",
+   true,
+   "pull 13-23 N vs 37 N (hand calc, needs a physical test)"
   ],
   [
    "Fit coupons (-0.1 / 0 / +0.1) reproduce the joint: drop, slide, stop, click, hook",
    true,
-   "tight: lift 0.29 / side 0.15 mm, std: lift 0.48 / side 0.25 mm, loose: lift 0.68 / side 0.30 mm"
+   "tight: lift 0.29 / side 0.15 mm, std: lift 0.48 / side 0.15 mm, loose: lift 0.68 / side 0.15 mm"
   ],
   [
    "Design checks in Params.check()",

@@ -80,6 +80,10 @@ class Scene:
 
 def main(only=None):
     P = tw.Params()
+    # optional overrides for trying variants: T001_SET="rib_d=11,knee_h=20"
+    import os
+    if os.environ.get("T001_SET"):
+        tw.parse_overrides(P, os.environ["T001_SET"].split(","), None)
     D = P.d()
     H, Dp, a, y_mid = D["H"], D["D"], D["a"], D["y_mid"]
     module, info = tw.make_module(P)
@@ -107,18 +111,18 @@ def main(only=None):
         s.add(fi, "filament", FIL["orange"])
         s.write()
 
-    # 02 empty module, from above, to show the floor and the trusses
+    # 02 empty module, from above, to show the floor and the A-frames
     if want("empty"):
         s = Scene("empty", cam={"dir": [0.85, -1.25, 1.55], "fov": 20, "pad": 0.78})
         s.add(mod, "graphite")
         s.write()
 
-    # 03 stack of three (illustrates the system; base and top are stage 2)
+    # 03 tower of four (illustrates the system; base and top are stage 2)
     if want("stack"):
-        s = Scene("stack", cam={"dir": [1.0, -1.6, 0.62], "fov": 20, "pad": 0.80, "dz": 22})
-        cols = ["teal", "white", "orange"]
-        ws = [67.0, 64.0, 67.0]
-        for k in range(3):
+        s = Scene("stack", cam={"dir": [1.0, -1.6, 0.55], "fov": 20, "pad": 0.84, "dz": 28})
+        cols = ["teal", "white", "orange", "black"]
+        ws = [67.0, 64.0, 67.0, 60.0]
+        for k in range(4):
             T = trimesh.transformations.translation_matrix((0, 0, k * H))
             s.add(mod.copy().apply_transform(T), "graphite")
             yc = yc_lip if k != 1 else yc_back

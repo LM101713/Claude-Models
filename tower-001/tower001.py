@@ -65,15 +65,15 @@ class Params:
     lip_h: float = 4.0             # lip height above the floor plane
     lip_ramp_deg: float = 45.0     # inner face of the lip (the spool rides up it to come out)
     lip_end_chamfer: float = 4.0   # plan-view chamfer on the inner end of each lip
-    curb_h: float = 5.0            # rear curb height above the floor plane (the rear stop)
-    curb_t: float = 4.0            # rear curb thickness
+    curb_h: float = 5.0            # rear stop height above the floor plane (under the rear window)
+    curb_t: float = 4.0            # rear stop thickness
 
     # ---- floor -------------------------------------------------------------------------
     floor_d: float = 6.0           # depth of every floor member; the spool sits at z = floor_d
     front_t: float = 9.0           # front beam depth (y)
     rear_t: float = 7.0            # rear beam depth (y)
-    rail_t: float = 11.0           # side rail width (x) at the detent pad; the cheek is flush with its outer face
-    rail_w: float = 6.0            # side rail width (x) away from the pad
+    rail_t: float = 11.0           # side rail outer face at a + rail_t (flush with the A-frame ribs)
+    rail_w: float = 6.0            # side rail width (x); a pad at mid-depth widens it inward for the click
     ring_r: float = 50.0           # mean radius of the support ring (cores are 80-105 mm)
     ring_w: float = 4.5
     spoke_w: float = 3.2
@@ -84,17 +84,21 @@ class Params:
     pillar_chamfer: float = 1.0    # inner vertical pillar edges
     pillar_chamfer_out: float = 2.5  # outer vertical pillar edges (the light-catching edge)
     edge_chamfer: float = 0.5      # top edges and every bed edge that shows (hides elephant foot)
-    cheek_t: float = 2.0           # side cheek web (shear panel), flush with the rail outer face
-    cheek_chord_w: float = 5.0     # top chord width (x) along the cheek top; carries the module above
-    cheek_rim_w: float = 4.0       # stiffening rim around each window, in-plane width
-    cheek_rim_t: float = 2.5       # rim depth inward from the web (total edge depth = cheek_t + this)
-    win_slope: float = 50.0        # window flanks, deg from horizontal (>= 45: prints without support)
-    win_sill: float = 0.0          # window bottom above the floor plane (0: on the rail top)
-    win_head: float = 7.0          # solid web between the side window apex and the top chord
-    rear_win_gap: float = 16.0     # rear web between its two windows, at the sill
-    rear_win_margin: float = 10.0  # rear window base corner to the pillar
-    chord_min_slope: float = 47.0  # chord / boss undersides at least this steep (deg from horizontal)
-    apex_relief: float = 0.2       # chord and boss tops sit this far below the pillar tops
+    # each side and the rear carry one A-frame: two ribs that stand on the floor beam and meet
+    # in an apex node at the top. The open triangle between them is the TOWER 001 window.
+    rib_w: float = 5.5             # rib width in the wall plane
+    rib_d: float = 11.0            # side rib depth, inward from the rail face; = rail_t puts the rib
+                                   # inner faces flush with the pillars. Deeper than rail_w: pads carry the feet
+    rib_d_rear: float = 7.0        # rear rib depth, inward from the back face (<= rear_t)
+    knee_h: float = 20.0           # knee gusset from each side rib foot into the pillar, its height on the
+                                   # pillar above the floor (0 = none); the top slopes down at 45 deg.
+                                   # It anchors the rib feet in the pillars instead of the thin rail.
+    rib_chamfer: float = 0.8       # outer edges of the ribs and the window
+    win_slope: float = 50.0        # window flanks and ribs, deg from horizontal (>= 45: no support)
+    win_h: float = 74.0            # window height, floor plane to apex
+    node_w: float = 10.0           # apex node width; its top carries the module above
+    boss_end: float = 1.2          # post boss (only when rib_d < rail_t): square ends above its V underside
+    apex_relief: float = 0.2       # node tops sit this far below the pillar tops
 
     # ---- stacking key (drop-and-slide dovetail) ---------------------------------------
     key_len: float = 6.5           # along y
@@ -124,7 +128,8 @@ class Params:
     det_arm_reach: float = 15.0    # root of the arm to the nub peak
     det_slit: float = 1.0          # gap that frees the arm (>= 1.0: survives elephant foot)
     det_gap_top: float = 0.8       # air gap above the arm (bridge sag allowance)
-    det_wall: float = 1.2          # minimum wall around the cavity
+    det_wall: float = 1.2          # minimum wall around the cavity (inner side)
+    det_outer_wall: float = 3.0    # wall between the outer slit and the rail face (wordmark side)
 
     # ---- wordmark ----------------------------------------------------------------------
     brand_left: str = "ODD LAYER"
@@ -157,10 +162,18 @@ class Params:
         rear_key0 = self.stop_wall                                  # rear key starts here
         rear_win = (rear_key0 + dov_end, rear_key0 + dov_end + L + self.window_extra)
         s_nom = dov_end + self.window_extra / 2                     # nominal drop offset
+        # click fork, x measured outward from the pillar inner face plane (x = a):
+        # inner wall | slit | arm | slot (post) | arm | slit | outer wall | rail face
+        post_off = (self.rail_t - self.det_outer_wall - self.det_slit - self.det_arm_t
+                    - self.det_clear - self.det_post_x / 2)
+        pad_in = post_off - (self.det_post_x / 2 + self.det_clear + self.det_arm_t
+                             + self.det_slit + self.det_wall)
+        win_hw = self.win_h / math.tan(math.radians(self.win_slope))  # window half-base
         return dict(R=R, a=a, y_l=y_l, yc_front=yc_front, y_rear_in=y_rear_in, D=D, H=H,
                     y_mid=y_mid, W=2 * (a + self.pillar_x), dov_end=dov_end, win=win,
                     rear_key0=rear_key0, rear_win=rear_win, s_nom=s_nom,
-                    s_min=dov_end, s_max=dov_end + self.window_extra)
+                    s_min=dov_end, s_max=dov_end + self.window_extra,
+                    post_off=post_off, pad_in=pad_in, win_hw=win_hw)
 
     def check(self):
         D = self.d()
@@ -173,14 +186,25 @@ class Params:
             msgs.append("keyway lips thinner than 2.0 mm: widen pillar_x or narrow the key")
         if self.top_clear < self.lip_h + 3:
             msgs.append("top_clear must exceed lip_h + 3 so the widest spool can be tilted out")
-        need = 2 * self.det_wall + self.det_post_x + 2 * self.det_clear + self.det_arm_t + self.det_slit
-        if need > self.rail_t + 1e-6:
-            msgs.append(f"rail_t {self.rail_t} too narrow for the detent ({need:.1f})")
+        if D["post_off"] - self.det_post_x / 2 < 0.5 or D["post_off"] + self.det_post_x / 2 > self.rail_t - 0.5:
+            msgs.append("detent post does not sit on the apex node (move it with det_outer_wall)")
+        if self.det_outer_wall - self.text_depth < 2.0:
+            msgs.append("less than 2 mm of wall between the wordmark and the click slit")
         z_cav = self.det_post_h + self.apex_relief + 0.4 + self.det_gap_top
         if z_cav > self.floor_d - 1.2 + 1e-6:
             msgs.append(f"detent cavity ({z_cav:.1f}) leaves less than 1.2 mm of rail above it")
-        if self.cheek_chord_w > self.rail_w or self.cheek_t + self.cheek_rim_t > self.rail_w:
-            msgs.append("cheek chord / rim wider than the narrow rail below them")
+        if self.rib_d > self.rail_t + 1e-6:
+            msgs.append("side ribs reach inside the pillar plane (rib_d > rail_t)")
+        if self.rib_d_rear > self.rear_t + 1e-6:
+            msgs.append("rear ribs deeper than the rear beam they stand on")
+        if self.win_slope < 45:
+            msgs.append("window flanks flatter than 45 deg need support")
+        H = D["H"]
+        z_out = self.floor_d + self.win_h + self.rib_w / math.cos(math.radians(self.win_slope))
+        if z_out > H - self.apex_relief - 1.0:
+            msgs.append(f"A-frame apex ({z_out:.1f}) reaches the top: lower win_h or narrow rib_w")
+        if D["y_mid"] - D["win_hw"] - self.rib_w / math.sin(math.radians(self.win_slope)) < self.pillar_y + 3:
+            msgs.append("side A-frame feet run into the pillars: lower win_h or steepen win_slope")
         return msgs
 
 
@@ -258,6 +282,39 @@ def chamfered_pillar(x0, x1, y0, y1, z0, z1, cv, ch, cv_out=None, outer_x=None):
     b = chamfer(vert, cv)
     tb = [e for e in b.edges() if abs(e.center().Z - z0) < 1e-6 or abs(e.center().Z - z1) < 1e-6]
     return chamfer(tb, ch)
+
+
+def a_frame_profile(P, uc, z0, zt):
+    """Outline (u along the wall, v = z) of one A-frame and its window, as shapely polygons.
+    The window is the triangle base 2*hw on the floor plane z0, apex win_h above it; the ribs
+    are rib_w wide around its flanks; the apex node is node_w wide with a flat top at zt and
+    its bottom buried 0.5 mm in the ribs. The rib feet sink 0.5 mm into the beam below."""
+    from shapely.geometry import Polygon as SP, box as sbox
+    th = math.radians(P.win_slope)
+    hw = P.win_h / math.tan(th)
+    za = z0 + P.win_h
+    win = SP([(uc - hw, z0), (uc + hw, z0), (uc, za)])
+    outer = win.buffer(P.rib_w, join_style=2, mitre_limit=20)
+    frame = outer.difference(win).difference(sbox(uc - hw, z0 - 60, uc + hw, z0))
+    nw = P.node_w / 2
+    z_edge = za + P.rib_w / math.cos(th) - nw * math.tan(th)       # rib outer edge at u = uc +- nw
+    node = sbox(uc - nw, z_edge - 0.5, uc + nw, zt)
+    shape = frame.union(node).intersection(sbox(uc - 500, z0 - 0.5, uc + 500, zt))
+    shape = shape.simplify(1e-6)
+    return shape, win
+
+
+def chamfer_face_edges(solid, pick, c):
+    """Chamfer the edges of `solid` whose centre satisfies pick(center). If OpenCascade refuses,
+    the edges are left sharp and a warning is printed (the geometry checks still run on it)."""
+    edges = [e for e in solid.edges() if pick(e.center())]
+    if not edges or c <= 0:
+        return solid
+    try:
+        return chamfer(edges, c)
+    except Exception as ex:  # pragma: no cover
+        print(f"  WARNING: chamfer of {len(edges)} edges failed ({ex}); left sharp")
+        return solid
 
 
 # ======================================================================================
@@ -407,58 +464,67 @@ def detent_post(P: Params, xc, yc, z0):
 
 
 def detent_geometry(P: Params, side, D):
-    """Cavity tools and the nub for the flexure click in the bottom of one side rail.
+    """Cavity tools and nubs for the flexure click in the bottom of one side rail.
     side = +1 (right, +x) or -1 (left). Returns (cutters, adders, info).
+
+    The click is a FORK: the post of the module below runs in a slot between two flexure arms,
+    and both arms carry a nub. The two nubs squeeze the post from opposite sides, so the post
+    and the apex it stands on see no net sideways force: the click force comes only from the
+    arms, however much the frame under the post flexes. (A one-sided arm pushes the post
+    sideways, and a frame softer than the arm takes the deflection instead of the arm.)
+
     In module coordinates the post of the module BELOW sits at y_mid when locked; during the
-    drop it is s further back. The arm is the outboard wall of the slot, rooted behind the
-    slot, with its free end at the front; the nub on it sits just behind the locked post."""
+    drop it is s further back. Each arm is rooted behind the slot, with its free end at the
+    front; the nubs sit just behind the locked post."""
     a, y_mid = D["a"], D["y_mid"]
     sx = 1 if side > 0 else -1
-    # x layout from the inner face outward: wall | slot | arm | slit | wall
-    x_in = a + P.det_wall
-    x_s0, x_s1 = x_in, x_in + P.det_post_x + 2 * P.det_clear
-    x_a0, x_a1 = x_s1, x_s1 + P.det_arm_t
-    x_t0, x_t1 = x_a1, x_a1 + P.det_slit
-    post_xc = (x_s0 + x_s1) / 2
+    pc = a + D["post_off"]                                   # post centre (|x|)
+    c, t, sl = P.det_clear, P.det_arm_t, P.det_slit
+    x_s0, x_s1 = pc - P.det_post_x / 2 - c, pc + P.det_post_x / 2 + c   # slot
+    x_ai, x_ao = (x_s0 - t, x_s0), (x_s1, x_s1 + t)                     # inner / outer arm
+    x_ti, x_to = (x_ai[0] - sl, x_ai[0]), (x_ao[1], x_ao[1] + sl)       # inner / outer slit
+    x_pad = (x_ti[0] - P.det_wall, a + P.rail_t)                         # pad, inner face to rail face
     hp = P.det_post_y / 2
     h_slot = P.det_post_h + P.apex_relief + 0.4             # cavity height above z = 0
-    y_s0 = y_mid - hp - P.det_clear                          # slot front end (locked pocket)
+    y_s0 = y_mid - hp - c                                    # slot front end (locked pocket)
     y_s1 = y_mid + hp + D["s_max"] + 0.6                     # slot rear end (drop position)
     # nub, in plan: p = protrusion off the arm face (into the slot). The hold ramp crosses the
     # post's face line (p = det_clear) det_gap_y behind the locked post, so the module can move
-    # forward det_gap_y before it meets the click. If print error closes that gap the ramp
-    # preloads the module back against its hard stop instead.
-    i, cx = P.det_interf, P.det_clear
+    # forward det_gap_y before it meets the click. If print error closes that gap the ramps
+    # preload the module back against its hard stop instead.
+    i = P.det_interf
     kh, ke = 1 / math.tan(math.radians(P.det_ramp_hold)), 1 / math.tan(math.radians(P.det_ramp_entry))
-    y_hold0 = y_mid + hp + P.det_gap_y - cx * kh            # hold ramp at p = 0
+    y_hold0 = y_mid + hp + P.det_gap_y - c * kh             # hold ramp at p = 0
     nub_y0 = y_hold0 - 0.3 * kh                              # buried start (p = -0.3)
     y_top0 = y_hold0 + i * kh
     y_top1 = y_top0 + P.det_nub_flat
     nub_y1 = y_top1 + (i + 0.3) * ke
     nub_peak = (y_top0 + y_top1) / 2
-    y_root = nub_peak + P.det_arm_reach                      # arm root (behind the slot)
-    y_free = y_s0 - P.det_slit                               # front gap frees the arm end
+    y_root = nub_peak + P.det_arm_reach                      # arm roots (behind the slot)
+    y_free = y_s0 - sl                                       # front gap frees the arm ends
     z_top = h_slot + P.det_gap_top
 
     def X(x0, x1):
         return (sx * x0, sx * x1) if sx > 0 else (sx * x1, sx * x0)
     cut = []
-    cut.append(box(*X(x_s0, x_s1), y_s0, y_s1, -1.0, h_slot))                  # slot
-    cut.append(box(*X(x_a0, x_t1), y_free, y_root, h_slot - 0.01, z_top))     # air over arm
-    cut.append(box(*X(x_t0, x_t1), y_free, y_root, -1.0, z_top))               # slit
-    # gap at the free end; it overlaps the slot by 0.6 so the arm tip and the wall in front of
-    # it never share an edge (a shared edge is non-manifold and fuses in the slicer)
-    cut.append(box(*X(x_a0 - 0.6, x_t1), y_free, y_s0, -1.0, z_top))
+    cut.append(box(*X(x_s0, x_s1), y_s0, y_s1, -1.0, h_slot))                   # slot
+    cut.append(box(*X(x_ti[0], x_to[1]), y_free, y_root, h_slot - 0.01, z_top))  # air over both arms
+    for xa, xb in (x_ti, x_to):                                                  # slits
+        cut.append(box(*X(xa, xb), y_free, y_root, -1.0, z_top))
+    # gap at the free ends, across both arms and the slot (no edge is shared with a wall)
+    cut.append(box(*X(x_ti[0], x_to[1]), y_free, y_s0, -1.0, z_top))
     cut.append(box(*X(x_s0, x_s1), y_s1 - 0.01, y_root, -1.0, z_top))          # slot tail (clear)
-    # nub: asymmetric trapezoid in plan on the arm face
-    pts = [(x_a0 + 0.3, nub_y0), (x_a0 - i, y_top0), (x_a0 - i, y_top1), (x_a0 + 0.3, nub_y1)]
-    if sx < 0:
-        pts = [(-x, y) for x, y in pts]
-    nub = prism_xy(pts, 0.0, h_slot - 0.01)
-    info = dict(post_xc=sx * post_xc, y_slot=(y_s0, y_s1), y_root=y_root, y_free=y_free,
+    nubs = []
+    for face, d in ((x_s1, -1), (x_s0, +1)):        # outer arm face looks inward, inner arm outward
+        pts = [(face - d * 0.3, nub_y0), (face + d * i, y_top0), (face + d * i, y_top1), (face - d * 0.3, nub_y1)]
+        if sx < 0:
+            pts = [(-x, y) for x, y in pts]
+        nubs.append(prism_xy(pts, 0.0, h_slot - 0.01))
+    info = dict(post_xc=sx * pc, y_slot=(y_s0, y_s1), y_root=y_root, y_free=y_free,
                 nub_peak=nub_peak, nub_y=(nub_y0, nub_y1), arm_len=y_root - y_free, reach=P.det_arm_reach,
-                h_slot=h_slot, z_top=z_top, x_layout=(x_s0, x_s1, x_a0, x_a1, x_t0, x_t1))
-    return cut, [nub], info
+                h_slot=h_slot, z_top=z_top, x_slot=(x_s0, x_s1), x_arms=(x_ai, x_ao),
+                x_slits=(x_ti, x_to), x_pad=x_pad, arms=2)
+    return cut, nubs, info
 
 
 # ======================================================================================
@@ -479,16 +545,15 @@ def make_module(P: Params, log=print, wordmark=True):
             parts.append(chamfered_pillar(x0, x1, y0, y0 + py, 0, H, P.pillar_chamfer, e,
                                           cv_out=P.pillar_chamfer_out, outer_x=(x1 if sx > 0 else x0)))
 
-    # ---- side rails (bottom chord of each side cheek) ----------------------------------
-    # rail_w wide along its length (the cheek and the chord above sit on its outer part);
-    # rail_t wide over a pad at mid-depth that houses the detent arm of this module and
-    # sits on the detent post of the module below.
+    # ---- side rails (the floor beam each A-frame stands on) ----------------------------
+    # rail_w wide along its length; a pad at mid-depth widens it inward (at floor level, under
+    # the spool) to house the click fork of this module over the post of the module below.
     _, _, dinfo = detent_geometry(P, +1, D)
     pad_half = max(dinfo["y_root"] - y_mid, y_mid - dinfo["y_free"]) + P.det_wall + 2.0
     for sx in (-1, 1):
         xo = sx * (a + P.rail_t)
         for xi, y0, y1 in ((sx * (a + P.rail_t - P.rail_w), py - 1, Dp - py + 1),
-                           (sx * a, y_mid - pad_half, y_mid + pad_half)):
+                           (sx * dinfo["x_pad"][0], y_mid - pad_half, y_mid + pad_half)):
             prof = [(xi, 0), (xo - sx * e, 0), (xo, e), (xo, fd), (xi, fd)]
             parts.append(prism_xz(prof, y0, y1))
 
@@ -511,7 +576,8 @@ def make_module(P: Params, log=print, wordmark=True):
     # ---- rear beam + curb --------------------------------------------------------------
     rt = P.rear_t
     parts.append(prism_yz([(Dp - rt, 0), (Dp - e, 0), (Dp, e), (Dp, fd), (Dp - rt, fd)], -a - 1, a + 1))
-    parts.append(box(-a - 1, a + 1, Dp - rt, Dp - rt + P.curb_t + 0.5, fd - 0.5, fd + P.curb_h))
+    cx = D["win_hw"] + P.curb_h / math.tan(math.radians(P.win_slope)) + 1.0
+    parts.append(box(-cx, cx, Dp - rt, Dp - rt + P.curb_t + 0.5, fd - 0.5, fd + P.curb_h))
 
     # ---- support ring + spokes ---------------------------------------------------------
     ri, ro = P.ring_r - P.ring_w / 2, P.ring_r + P.ring_w / 2
@@ -531,81 +597,55 @@ def make_module(P: Params, log=print, wordmark=True):
                (p1[0] - nx * w, p1[1] - ny * w), (p0[0] - nx * w, p0[1] - ny * w)]
         parts.append(prism_xy(pts, 0, fd))
 
-    # ---- cheeks: side and rear shear webs with triangular windows ----------------------
-    # Each web is 2 mm, flush with the outer face below it. Window flanks are >= 45 deg so the
-    # top of every window closes in a point and nothing bridges. A rim stiffens each window
-    # edge on the inside, a chord with a chamfered underside runs along the top, and the top
-    # of the chord is the bearing surface for the module above (apex_relief below the pillars).
-    from shapely.geometry import Polygon as _Poly
+    # ---- A-frames: one per side and one at the rear -----------------------------------
+    # Two ribs stand on the floor beam and meet in an apex node; the open triangle between them
+    # is the window. Ribs and window flanks are win_slope (>= 45 deg), so every downward face
+    # prints without support and the window closes in a point. The node's flat top, apex_relief
+    # below the pillar tops, carries the module above at mid-span; on the sides it also carries
+    # the click post (on a boss with a V underside that reaches inward over the post).
     zt = H - P.apex_relief
-    tmin = math.tan(math.radians(P.chord_min_slope))
-    ts = math.tan(math.radians(P.win_slope))
-    ct, cw, rw, rt_ = P.cheek_t, P.cheek_chord_w, P.cheek_rim_w, P.cheek_rim_t
-    chord_h = 1.5 + (cw - ct) * tmin
-    z_w0 = fd + P.win_sill
-    truss = dict(chord_h=chord_h)
-
-    def web_2d(u0, u1, wins):
-        """(outline, rim polygon) in the web plane (u along the web, v = z)."""
-        out = _Poly([(u0, fd - 0.5), (u1, fd - 0.5), (u1, zt), (u0, zt)])
-        rim = None
-        for w in wins:
-            # mitre_limit 1.5 bevels the rim's apex tip instead of running it into the chord
-            r = _Poly(w).buffer(rw, join_style=2, mitre_limit=1.5).difference(_Poly(w))
-            rim = r if rim is None else rim.union(r)
-        return rim.intersection(out)
-
-    def rim_solids(rim, prism, lo, hi):
-        geoms = getattr(rim, "geoms", [rim])
-        out = []
-        for g in geoms:
-            s = prism(list(g.exterior.coords)[:-1], lo, hi)
-            for h in g.interiors:
-                s = s - prism(list(h.coords)[:-1], lo - 1, hi + 1)
-            out.append(s)
-        return out
-
-    def X(u, v):
-        return min(u, v), max(u, v)
-
-    # side cheeks: one window each, apex at mid-depth
-    z_w1 = zt - chord_h - P.win_head
-    hw = (z_w1 - z_w0) / ts
-    side_win = [(y_mid - hw, z_w0), (y_mid + hw, z_w0), (y_mid, z_w1)]
-    side_rim = web_2d(py - 1, Dp - py + 1, [side_win])
-    z_boss = z_w1 + 2.0
-    r_boss = (zt - 1.2 - z_boss) / ts                       # V underside, then 1.2 mm square ends
+    th = math.radians(P.win_slope)
+    nw = P.node_w / 2
+    frame = {}
+    prof, win = a_frame_profile(P, y_mid, fd, zt)
+    # rib feet, outer edge on the floor plane, and the knee gussets (pillar face to rib foot)
+    hw, s_th = D["win_hw"], math.sin(th)
+    u_feet = [(y_mid - hw - P.rib_w / s_th, y_mid - hw), (y_mid + hw, y_mid + hw + P.rib_w / s_th)]
+    if P.knee_h > 0:
+        from shapely.geometry import Polygon as SP
+        c_th = 1 / math.tan(th)
+        u0 = u_feet[0][0]
+        zp = fd + P.knee_h
+        zk = (zp - u0 + py + fd * c_th) / (1 + c_th)          # where the 45 deg top meets the rib
+        uk = u0 + (zk - fd) * c_th
+        knee = SP([(py - 0.5, fd - 0.5), (u0 + 1.0, fd - 0.5), (uk + 1.0, zk), (uk, zk), (py - 0.5, zp)])
+        knee_r = SP([(Dp - u, z) for u, z in knee.exterior.coords])
+        prof = prof.union(knee).union(knee_r).simplify(1e-6)
+        u_feet = [(py - 1.0, u_feet[0][1]), (u_feet[1][0], Dp - py + 1.0)]
     for sx in (-1, 1):
-        xo = sx * (a + P.rail_t)                             # outer face of rail and cheek
-        web = prism_yz([(py - 1, fd - 0.5), (Dp - py + 1, fd - 0.5), (Dp - py + 1, zt), (py - 1, zt)],
-                       *X(xo, xo - sx * ct))
-        parts.append(web - prism_yz(side_win, *X(xo + sx, xo - sx * (ct + rt_ + 1))))
-        parts += rim_solids(side_rim, prism_yz, *X(xo - sx * (ct - 0.1), xo - sx * (ct + rt_)))
-        parts.append(prism_xz([(xo, zt), (xo - sx * cw, zt), (xo - sx * cw, zt - 1.5),
-                               (xo - sx * ct, zt - chord_h), (xo, zt - chord_h)], py - 1, Dp - py + 1))
-        # apex boss over the window: full rail width, V underside; carries the detent post
-        parts.append(prism_yz([(y_mid - r_boss, zt), (y_mid - r_boss, zt - 1.2), (y_mid, z_boss),
-                               (y_mid + r_boss, zt - 1.2), (y_mid + r_boss, zt)], *X(sx * a, xo)))
-    truss["side_window"] = dict(y0=y_mid - hw, y1=y_mid + hw, z0=z_w0, z1=z_w1)
-    truss["side_pad_len"] = 2 * r_boss
-
-    # rear cheek: two windows sized to leave a centre post and corner webs, apexes on the same
-    # line as the side windows (so their flanks are steeper than the sides')
-    hb = (a - P.rear_win_margin - P.rear_win_gap / 2) / 2
-    zr1 = z_w1
-    rear_wins = []
-    for sx in (-1, 1):
-        xc = sx * (P.rear_win_gap / 2 + hb)
-        rear_wins.append([(xc - hb, z_w0), (xc + hb, z_w0), (xc, zr1)])
-    rear_rim = web_2d(-a - 1, a + 1, rear_wins)
-    web = prism_xz([(-a - 1, fd - 0.5), (a + 1, fd - 0.5), (a + 1, zt), (-a - 1, zt)], Dp - ct, Dp)
-    for w in rear_wins:
-        web = web - prism_xz(w, Dp - ct - rt_ - 1, Dp + 1)
-    parts.append(web)
-    parts += rim_solids(rear_rim, prism_xz, Dp - ct - rt_, Dp - ct + 0.1)
-    parts.append(prism_yz([(Dp, zt), (Dp - cw, zt), (Dp - cw, zt - 1.5), (Dp - ct, zt - chord_h),
-                           (Dp, zt - chord_h)], -a - 1, a + 1))
-    truss["rear_windows"] = dict(half_base=hb, z1=zr1, slope=math.degrees(math.atan((zr1 - z_w0) / hb)), centres=(-(P.rear_win_gap / 2 + hb), P.rear_win_gap / 2 + hb))
+        xo = sx * (a + P.rail_t)
+        xi = xo - sx * P.rib_d
+        f = prism_yz(list(prof.exterior.coords)[:-1], min(xo, xi), max(xo, xi))
+        parts.append(chamfer_face_edges(f, lambda c: abs(c.X - xo) < 1e-6 and c.Z > fd + 0.3, P.rib_chamfer))
+        if P.rib_d > P.rail_w + 1e-6:
+            # the ribs are deeper than the rail: a pad under each foot carries the inner part
+            xr = xo - sx * P.rail_w
+            for u_a, u_b in u_feet:
+                parts.append(box(*sorted((xi, xr + sx * 0.5)), u_a - 1.0, u_b + 1.0, 0, fd))
+        if abs(P.rail_t - P.rib_d) > 1e-6:
+            # post boss over the node, reaching inward to the pillar plane
+            boss = [(y_mid - nw, zt), (y_mid - nw, zt - P.boss_end), (y_mid, zt - P.boss_end - nw * math.tan(th)),
+                    (y_mid + nw, zt - P.boss_end), (y_mid + nw, zt)]
+            parts.append(prism_yz(boss, *sorted((sx * a, xi + sx * 0.2))))
+    wb = win.bounds
+    frame["side_window"] = dict(y0=wb[0], y1=wb[2], z0=wb[1], z1=wb[3])
+    prof_r, win_r = a_frame_profile(P, 0.0, fd, zt)
+    f = prism_xz(list(prof_r.exterior.coords)[:-1], Dp - P.rib_d_rear, Dp)
+    parts.append(chamfer_face_edges(f, lambda c: abs(c.Y - Dp) < 1e-6 and c.Z > fd + 0.3, P.rib_chamfer))
+    wb = win_r.bounds
+    frame["rear_window"] = dict(x0=wb[0], x1=wb[2], z0=wb[1], z1=wb[3])
+    frame["rib_area_side_mm2"] = prof.area
+    frame["rib_area_rear_mm2"] = prof_r.area
 
     # ---- stacking keys on the pillar tops ---------------------------------------------
     for sx in (-1, 1):
@@ -651,14 +691,14 @@ def make_module(P: Params, log=print, wordmark=True):
     if len(sol) != 1:
         log(f"  WARNING: module has {len(sol)} solids")
     log(f"  module built in {time.time() - t0:.1f} s, volume {body.volume / 1000:.1f} cm3")
-    return body, dict(det=det_info, truss=truss)
+    return body, dict(det=det_info, frame=frame)
 
 
 # ======================================================================================
 # FIT COUPON: the key and the click, printed small, before the 3-hour module
 # ======================================================================================
 def make_coupon(P: Params, clear_delta=0.0):
-    """A = a pillar top (key) + a detent post; B = a pillar bottom (keyway) + a detent slot.
+    """A = a pillar top (key) + a detent post; B = a pillar bottom (keyway) + the click fork.
     Uses the REAR pillar's layout (stop wall, dovetail run, drop window), so one coupon tests the
     drop, the slide, the hard stop, the hook and the click. The post sits beside the key.
     clear_delta changes the keyway clearance only (B), to test -0.1 / 0 / +0.1."""
@@ -678,14 +718,14 @@ def make_coupon(P: Params, clear_delta=0.0):
     B = chamfered_pillar(-px / 2, px / 2, 0, py, 0, hB, Q.pillar_chamfer, Q.edge_chamfer)
     # the module's detent cavity, re-centred on this post; build it with a fake 'a'
     Dd = dict(D)
-    Dd["a"] = post_x - (Q.det_wall + Q.det_post_x / 2 + Q.det_clear)
+    Dd["a"] = post_x - D["post_off"]
     Dd["y_mid"] = post_y
     cut, add, info = detent_geometry(Q, +1, Dd)
-    x_lo = info["x_layout"][0] - Q.det_wall
-    x_hi = info["x_layout"][5] + Q.det_wall
+    x_lo = min(px / 2 - 0.5, info["x_pad"][0])
+    x_hi = info["x_pad"][1]
     y_lo = info["y_free"] - Q.det_wall - 1.0
     y_hi = info["y_root"] + 3.0
-    B = B.fuse(box(px / 2 - 0.5, x_hi, min(y_lo, 0), max(y_hi, py), 0, 6.0))
+    B = B.fuse(box(x_lo, x_hi, min(y_lo, 0), max(y_hi, py), 0, 6.0))
     B = B.cut(*keyway_cutter(Q, 0.0, D["rear_key0"], D["rear_key0"] + D["dov_end"], *D["rear_win"]))
     B = B.cut(*cut).fuse(*add).clean()
     return A, B, info
@@ -850,8 +890,99 @@ def validate(P: Params, module, quick=False, log=print):
     log(f"  removal tilt {math.degrees(th):.2f} deg, top rises {top_rise:.1f} mm, "
         f"interference with module above {worst:.3f} mm3")
 
+    out["containment"] = spool_containment(P, M, log)
+    out["assembly"] = validate_assembly(P, M, 4, log)
+
     # --- 3. printability on the mesh ---------------------------------------------------
     out["print"] = printability(mesh, P)
+    return out
+
+
+def spool_containment(P: Params, M, log=print):
+    """How far each spool can slide sideways before the frame stops it, and whether it is still
+    standing on the support ring there (so it cannot drop off the floor or out through a side)."""
+    D = P.d()
+    inter = lambda A, B: mvol(A ^ B)
+    out = []
+    for Dd in (P.spool_d_min, P.spool_d_max):
+        R = Dd / 2
+        for W in (60.0, P.spool_w_max):
+            for tag, yc in (("lips", D["y_l"] + math.sqrt(R ** 2 - P.lip_x ** 2)), ("back", D["y_rear_in"] - R)):
+                S = spool_envelope(Dd, W, yc, P.floor_d + 0.02)
+                lo, hi = 0.0, 40.0
+                if inter(S.translate((hi, 0, 0)), M) < 1e-3:
+                    shift = None                         # not stopped within 40 mm
+                else:
+                    for _ in range(16):
+                        mid = (lo + hi) / 2
+                        if inter(S.translate((mid, 0, 0)), M) > 1e-3:
+                            hi = mid
+                        else:
+                            lo = mid
+                    shift = (lo + hi) / 2
+                    hit = mbox(S.translate((hi + 0.3, 0, 0)) ^ M)
+                off = math.hypot(shift or 40.0, yc - D["y_mid"])
+                out.append(dict(D=Dd, W=W, at=tag, side_shift_mm=shift,
+                                stopped_by_x=(hit[0], hit[3]) if shift is not None else None,
+                                stopped_at_z=(hit[2], hit[5]) if shift is not None else None,
+                                ring_covered_margin_mm=R - off - (P.ring_r + P.ring_w / 2)))
+    worst = max((o["side_shift_mm"] or 99) for o in out)
+    log(f"  spool containment: largest sideways shift before contact {worst:.1f} mm")
+    return out
+
+
+def validate_assembly(P: Params, M, n=4, log=print):
+    """Build an n-module tower the way a user does: module k is lowered at the drop offset onto
+    modules 0..k-1 (each already holding a spool), slid back until it clicks, then gets its own
+    spool. Every step is checked against everything already in place."""
+    import numpy as np
+    D = P.d()
+    H, s = D["H"], D["s_nom"]
+    inter = lambda A, B: mvol(A ^ B)
+    R_lip = lambda R: D["y_l"] + math.sqrt(R ** 2 - P.lip_x ** 2)
+    spec = [(P.spool_d_max, P.spool_w_max, "lips"), (P.spool_d_min, 60.0, "back"),
+            (200.0, P.spool_w_ref, "lips"), (206.5, 75.0, "back")]
+    mods, spools, steps = [], [], []
+    for k in range(n):
+        mk = lambda dy=0.0, dz=0.0: M.translate((0, dy, k * H + dz))
+        step = dict(module=k)
+        if mods:
+            below = mods[0]
+            for X in mods[1:] + spools:
+                below = below + X
+            step["drop_max_mm3"] = max(inter(below, mk(-s, dz)) for dz in np.linspace(14, 0, 15))
+            slide = [(float(dy), inter(below, mk(dy))) for dy in np.linspace(-s, 0, 23)]
+            step["slide_max_mm3"] = max(v for _, v in slide)
+            dyw = max(slide, key=lambda t: t[1])[0]
+            bb = mbox(below ^ mk(dyw)) if step["slide_max_mm3"] > 1e-3 else None
+            # the only contact allowed while sliding: the click nubs of module k on the posts of k-1
+            step["slide_contact_bbox"] = bb
+            step["slide_contact_is_click_only"] = bb is None or (
+                min(abs(bb[0]), abs(bb[3])) > D["a"] and bb[1] > D["y_mid"] - 15 and bb[4] < D["y_mid"] + 25
+                and bb[2] > k * H - 1 and bb[5] < k * H + P.det_post_h + 1)
+            step["locked_mm3"] = inter(below, mk())
+            step["bears_on_module_below"] = inter(mods[-1], mk(dz=-0.05)) > 0.01   # seated, not floating
+        mods.append(mk())
+        Dd, W, at = spec[k % len(spec)]
+        yc = R_lip(Dd / 2) if at == "lips" else D["y_rear_in"] - Dd / 2
+        sp = spool_envelope(Dd, W, yc, k * H + P.floor_d + 0.02)
+        step["spool"] = f"{Dd:g} x {W:g} on the {at}"
+        step["spool_load_mm3"] = max(inter(sp, X) for X in mods)
+        spools.append(sp)
+        steps.append(step)
+    # the finished tower: every pair of bodies
+    worst = 0.0
+    for i, A in enumerate(mods):
+        for B in mods[i + 1:] + spools:
+            worst = max(worst, inter(A, B))
+    tower = mods[0]
+    for X in mods[1:]:
+        tower = tower + X
+    bb = mbox(tower)
+    out = dict(n=n, steps=steps, final_worst_mm3=worst,
+               tower_size_mm=(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]))
+    log(f"  assembly of {n}: worst drop {max(t.get('drop_max_mm3', 0) for t in steps):.4f} mm3, "
+        f"final worst {worst:.4f} mm3, tower {out['tower_size_mm'][2]:.1f} mm tall")
     return out
 
 
@@ -951,6 +1082,12 @@ def printability(mesh, P, overhang_deg=45.0):
 # ======================================================================================
 # mechanics (hand calculations, documented in ENGINEERING.md)
 # ======================================================================================
+# slicer estimates for the module (PrusaSlicer 2.7 with a Bambu-like 0.2 mm profile: 2 walls,
+# 15 % grid, 5 top / 3 bottom layers, PLA 1.24 g/cm3). Update after re-slicing.
+MODULE_MASS_KG = 0.110
+PRINT_TIME_NOTE = "≈4 h 10 min (slicer estimate)"
+
+
 def mechanics(P: Params, det_info, n_modules=(1, 4, 6, 8, 10), E=2400.0):
     D = P.d()
     out = {}
@@ -966,10 +1103,14 @@ def mechanics(P: Params, det_info, n_modules=(1, 4, 6, 8, 10), E=2400.0):
     def push(deg):          # force along the slide to ride a ramp against the arm (wedge + friction)
         tn = math.tan(math.radians(deg))
         return F * (tn + mu) / (1 - mu * tn)
-    out["detent"] = dict(arm_t=t, arm_h=h, reach=L, deflection=d, spring_force_N=F,
-                         peak_strain_pct=strain * 100, hold_per_side_N=push(P.det_ramp_hold),
-                         hold_total_N=2 * push(P.det_ramp_hold), entry_per_side_N=push(P.det_ramp_entry),
-                         entry_total_N=2 * push(P.det_ramp_entry), mu=mu, E_MPa=E)
+    arms = det_info[1].get("arms", 1)        # arms per side: the fork squeezes the post from both sides
+    out["detent"] = dict(arm_t=t, arm_h=h, reach=L, deflection=d, spring_force_N=F, arms_per_side=arms,
+                         peak_strain_pct=strain * 100, hold_per_arm_N=push(P.det_ramp_hold),
+                         hold_per_side_N=arms * push(P.det_ramp_hold),
+                         hold_total_N=2 * arms * push(P.det_ramp_hold),
+                         entry_per_side_N=arms * push(P.det_ramp_entry),
+                         entry_total_N=2 * arms * push(P.det_ramp_entry),
+                         net_side_force_on_post_N=0.0 if arms == 2 else F, mu=mu, E_MPa=E)
     # key: uplift capacity per key, shear of the two keyway lips (layer-direction shear)
     lip = (P.pillar_x - P.key_b1 - 2 * P.key_clear) / 2
     tau = 8.0   # MPa, conservative interlayer shear for PLA
@@ -980,7 +1121,7 @@ def mechanics(P: Params, det_info, n_modules=(1, 4, 6, 8, 10), E=2400.0):
     # Module mass from the slicer estimate; spool 1.25 kg (1 kg filament + a plastic spool).
     # Forward: the spools sit forward of the module centre (on the lips), which shortens the
     # lever about the front edge; the 200 mm spool's centre on the lips is used.
-    m_mod, m_sp = 0.166, 1.25
+    m_mod, m_sp = MODULE_MASS_KG, 1.25
     yc = D["y_l"] + math.sqrt(100.0 ** 2 - P.lip_x ** 2)
     lever_front = (m_mod * D["y_mid"] + m_sp * yc) / (m_mod + m_sp)
     tip = []
@@ -990,6 +1131,20 @@ def mechanics(P: Params, det_info, n_modules=(1, 4, 6, 8, 10), E=2400.0):
         for axis, lever in (("side", D["W"] / 2), ("front", lever_front)):
             tip.append(dict(n=n, axis=axis, height_mm=Ht, lever_mm=lever, push_at_top_N=Wt * lever / Ht))
     out["tip"] = tip
+    # pulling a spool straight out without lifting it: its rim rides up the 45 deg lips. Upper
+    # bound: the whole spool weight on the ramp; typical: half (it pivots on its rear edge).
+    # The pull reaches the joint under that module, where the clicks and the friction from the
+    # weight on the joint resist. Worst case: the top module (nothing above it).
+    g = 9.81
+    tl = math.tan(math.radians(P.lip_ramp_deg))
+    ramp = (tl + mu) / (1 - mu * tl)
+    pull_typ = 0.5 * m_sp * g * ramp + mu * 0.5 * m_sp * g
+    pull_max = m_sp * g * ramp
+    hold_top = out["detent"]["hold_total_N"] + mu * (m_mod + m_sp) * g
+    out["spool_pull"] = dict(pull_typical_N=pull_typ, pull_upper_bound_N=pull_max,
+                             top_module_resists_N=hold_top,
+                             margin_upper_bound=hold_top / pull_max,
+                             note="hand calculation, mu = 0.3 PLA on PLA; needs a physical test")
     out["tip_note"] = ("Push needed at the top is the same for any number of full modules (weight and "
                        "height both scale with n); what grows with height is how easily the top gets "
                        "pushed or pulled. Empty upper modules lower it.")
@@ -1163,6 +1318,25 @@ def build_checks(P: Params, rep):
     retained = all(s["play_y"] >= 0 and s["D"] / 2 > P.lip_x + 5 for s in sp)
     C.append(("Every spool is held by the lips (rim bears on lips before leaving)", retained,
               f"rim protrudes {min(s['protrusion_front'] for s in sp):.1f}-{max(s['protrusion_front'] for s in sp):.1f} mm when pulled to the lips"))
+    ct = v["containment"]
+    ok = all(c["side_shift_mm"] is not None and c["side_shift_mm"] < 20 and c["ring_covered_margin_mm"] > 0
+             for c in ct)
+    C.append(("Spools cannot slide out sideways: the A-frames stop them while they still stand on the ring", ok,
+              f"sideways travel before contact {min(c['side_shift_mm'] or 99 for c in ct):.1f}-"
+              f"{max(c['side_shift_mm'] or 99 for c in ct):.1f} mm; ring still covered by "
+              f">= {min(c['ring_covered_margin_mm'] for c in ct):.0f} mm"))
+    asm = v["assembly"]
+    st4 = asm["steps"][1:]
+    ok = all(t["drop_max_mm3"] < 0.01 and t["locked_mm3"] < 0.01 and t["slide_contact_is_click_only"]
+             and t["bears_on_module_below"] for t in st4) and all(t["spool_load_mm3"] < 0.01 for t in asm["steps"])
+    C.append((f"{asm['n']} modules assemble in order (drop, slide, click) with a spool in each one below", ok,
+              f"worst drop {max(t['drop_max_mm3'] for t in st4):.4f} mm3, worst locked "
+              f"{max(t['locked_mm3'] for t in st4):.4f} mm3, slide contact only at the clicks: "
+              f"{all(t['slide_contact_is_click_only'] for t in st4)}"))
+    C.append((f"Finished {asm['n']}-module tower with {asm['n']} spools: no two bodies overlap",
+              asm["final_worst_mm3"] < 0.01,
+              f"worst pair {asm['final_worst_mm3']:.4f} mm3 over every module and spool pair; "
+              f"{asm['tower_size_mm'][0]:.0f} x {asm['tower_size_mm'][1]:.0f} x {asm['tower_size_mm'][2]:.1f} mm"))
     rm = v["removal"]
     C.append(("Widest, largest spool tilts out under the module above", rm["max_interference_with_module_above_mm3"] < 0.01,
               f"tilt {rm['tilt_deg']:.2f} deg, gap left {rm['gap_to_module_above_while_tilted']:.1f} mm"))
@@ -1176,7 +1350,12 @@ def build_checks(P: Params, rep):
               f"p0.5 {pr['wall_p0_5']:.2f} mm, p2 {pr['wall_p2']:.2f} mm, median {pr['wall_median']:.2f} mm"))
     me = rep["mechanics"]
     C.append(("Detent arm strain <= 1.5 % (PLA yields near 2.5 %)", me["detent"]["peak_strain_pct"] <= 1.5,
-              f"{me['detent']['peak_strain_pct']:.2f} %, hold {me['detent']['hold_total_N']:.0f} N per module"))
+              f"{me['detent']['peak_strain_pct']:.2f} %, {me['detent']['arms_per_side']} arms per side, "
+              f"calculated hold {me['detent']['hold_total_N']:.0f} N per module"))
+    sp_ = me["spool_pull"]
+    C.append(("Calc: yanking a spool out does not unclick the top module", sp_["margin_upper_bound"] >= 1.3,
+              f"pull {sp_['pull_typical_N']:.0f}-{sp_['pull_upper_bound_N']:.0f} N vs "
+              f"{sp_['top_module_resists_N']:.0f} N (hand calc, needs a physical test)"))
     cp = rep.get("coupons", {})
     if cp:
         ok = all(c["locked_mm3"] < 1e-3 and c["drop_mm3"] < 1e-3 and c["back_mm"] < 0.01

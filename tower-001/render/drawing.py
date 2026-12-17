@@ -80,8 +80,7 @@ def main():
     W = D["W"]
     module, info = tw.make_module(P, log=lambda *x: None)
     mesh = tw.to_mesh(module, 0.05, 0.3)
-    tr = info["truss"]
-    sw, rw = tr["side_window"], tr["rear_windows"]
+    sw = info["frame"]["side_window"]
 
     fig = plt.figure(figsize=(16.5, 11.7), dpi=150)
     fig.patch.set_facecolor("white")
@@ -97,7 +96,7 @@ def main():
     draw(axF, silhouette(mesh, [0, 2]))
     axF.set_xlim(-W / 2 - 30, W / 2 + 40)
     axF.set_ylim(-60, H + 40)
-    axF.set_title("FRONT  (rear windows seen through the open front)", fontsize=10, loc="left", color=INK)
+    axF.set_title("FRONT  (rear A-frame seen through the open front)", fontsize=10, loc="left", color=INK)
     dim(axF, (-W / 2, 0), (W / 2, 0), -16, f"{W:.1f}")
     dim(axF, (-a, H), (a, H), 14, f"{2 * a:.1f} clear opening (Ø{P.spool_d_max:.0f} + 2 × {P.side_clear})")
     dim(axF, (W / 2, 0), (W / 2, H), -16, f"{H:.1f} pitch")
@@ -113,8 +112,9 @@ def main():
     dim(axS, (0, 0), (Dp, 0), -16, f"{Dp:.1f}")
     dim(axS, (sw["y0"], sw["z0"]), (sw["y1"], sw["z0"]), 9, f"{sw['y1'] - sw['y0']:.1f}", fs=7.5)
     dim(axS, (Dp, sw["z0"]), (Dp, sw["z1"]), -16, f"{sw['z1'] - sw['z0']:.1f}", fs=7.5)
-    note(axS, (ym, sw["z1"]), f"window flanks {P.win_slope:.0f}° (no support)", 18, 24)
-    note(axS, (ym, H - P.apex_relief), "bearing boss + click post", -14, 30)
+    note(axS, (ym + 20, sw["z0"] + 20 * math.tan(math.radians(P.win_slope)) - 8),
+         f"A-frame ribs {P.rib_w:g} × {P.rib_d:g} at {P.win_slope:.0f}° (no support)", 30, -30)
+    note(axS, (ym, H - P.apex_relief), "apex node + click post", -14, 30)
     note(axS, (P.pillar_y / 2, H + P.key_h), "dovetail key", -12, 18)
 
     # ---- TOP (looking down; x right, y up = front at the bottom) ----------------------
@@ -143,9 +143,9 @@ def main():
         ("Module", f"{W:.1f} × {Dp:.1f} × {H:.1f} mm  (+{P.key_h} keys, prints {H + P.key_h:.1f} tall)"),
         ("Pitch", f"{H:.1f} mm per spool  ·  10 modules = {10 * H / 1000:.2f} m"),
         ("Spools", f"Ø{P.spool_d_min:.0f}–{P.spool_d_max:.0f} × up to {P.spool_w_max:.0f} wide, lying flat"),
-        ("Connection", "4 dovetail keys (drop, slide back 7.3, hook) + 2 click detents"),
-        ("Walls", f"{P.cheek_t:.1f} mm shear webs, ▲ windows, apexes on one line"),
-        ("Material", "PLA or PETG · ≈166 g PLA · ≈4 h 40 min (slicer estimate)"),
+        ("Connection", "4 dovetail keys (drop, slide back 7.3, hook) + 2 fork clicks"),
+        ("Walls", f"3 A-frames: {P.rib_w:g} × {P.rib_d:g} mm ribs, open ▲ windows"),
+        ("Material", f"PLA or PETG · ≈{tw.MODULE_MASS_KG * 1000:.0f} g PLA · {tw.PRINT_TIME_NOTE}"),
         ("Supports", "none · floor on the bed, keys up"),
         ("Tolerances", "all clearances UNVERIFIED until the fit coupon is printed"),
     ]

@@ -11,9 +11,9 @@ const outDir = process.env.OUT || path.join(here, "..", "renders");
 fs.mkdirSync(outDir, { recursive: true });
 const JOBS = [
   ["01_hero", "hero", { sub: "M1 SPOOL MODULE  ·  ONE 1 kg SPOOL, LYING FLAT" }],
-  ["02_empty", "empty", { sub: "OPEN FRONT  ·  ▲-WINDOW SHEAR-WEB CHEEKS  ·  RING-AND-SPOKE FLOOR" }],
-  ["03_stack", "stack", { sub: "IDENTICAL MODULES STACK AND LOCK  ·  BASE AND TOP COME IN STAGE 2", h: 1500, w: 1300 }],
-  ["04_connect", "connect", { sub: "DROP, SLIDE BACK 7.3 mm: DOVETAILS HOOK, DETENT CLICKS, FLUSH = LOCKED" }],
+  ["02_empty", "empty", { sub: "OPEN FRONT  ·  ▲ A-FRAME SIDES AND BACK  ·  RING-AND-SPOKE FLOOR" }],
+  ["03_stack", "stack", { sub: "FOUR IDENTICAL MODULES, STACKED AND LOCKED  ·  BASE AND TOP COME IN STAGE 2", h: 1700, w: 1300 }],
+  ["04_connect", "connect", { sub: "DROP, SLIDE BACK 7.3 mm: DOVETAILS HOOK, FORK CLICKS, FLUSH = LOCKED" }],
   ["05_section", "section", { sub: "SECTION ACROSS THE FRONT DOVETAIL, TWO MODULES LOCKED" }],
   ["06_plate", "plate", { sub: "PRINTS AS ONE PART, FLOOR DOWN, NO SUPPORTS  ·  256 mm PLATE" }],
   ["07_envelope", "envelope", { sub: "TOP VIEW  ·  Ø194 (TEAL) AND Ø210 (RED) SPOOLS ON THE LIPS", w: 1300, h: 1300 }],
