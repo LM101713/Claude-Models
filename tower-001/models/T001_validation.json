@@ -1,0 +1,844 @@
+{
+ "param_msgs": [],
+ "validation": {
+  "mesh": {
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 232.78572681511534,
+   "euler": -20
+  },
+  "bbox": {
+   "x": 243.0,
+   "y": 201.26237921249265,
+   "z": 95.50000000000001,
+   "zmin": -2.1094237467877974e-14
+  },
+  "stack": {
+   "locked_interference_mm3": 0.0,
+   "drop_offset_mm": 7.300000000000001,
+   "drop_window_range_mm": [
+    6.9,
+    7.7
+   ],
+   "drop_path_max_interference_mm3": 0.0,
+   "slide_profile": [
+    [
+     -7.300000000000001,
+     0.0
+    ],
+    [
+     -7.13409090909091,
+     0.0
+    ],
+    [
+     -6.968181818181819,
+     0.0
+    ],
+    [
+     -6.802272727272728,
+     0.0
+    ],
+    [
+     -6.636363636363637,
+     0.0
+    ],
+    [
+     -6.470454545454546,
+     0.0
+    ],
+    [
+     -6.304545454545455,
+     0.0
+    ],
+    [
+     -6.138636363636365,
+     0.0
+    ],
+    [
+     -5.9727272727272736,
+     0.0
+    ],
+    [
+     -5.8068181818181825,
+     0.0
+    ],
+    [
+     -5.6409090909090915,
+     0.0
+    ],
+    [
+     -5.4750000000000005,
+     0.0
+    ],
+    [
+     -5.3090909090909095,
+     0.0
+    ],
+    [
+     -5.1431818181818185,
+     0.0
+    ],
+    [
+     -4.977272727272728,
+     0.0
+    ],
+    [
+     -4.811363636363637,
+     0.0
+    ],
+    [
+     -4.645454545454546,
+     0.0
+    ],
+    [
+     -4.479545454545455,
+     0.0
+    ],
+    [
+     -4.313636363636364,
+     0.0021949878877022834
+    ],
+    [
+     -4.147727272727273,
+     0.06467611311443197
+    ],
+    [
+     -3.9818181818181824,
+     0.215194943260826
+    ],
+    [
+     -3.8159090909090914,
+     0.4563854008742084
+    ],
+    [
+     -3.6500000000000004,
+     0.7643006183323656
+    ],
+    [
+     -3.4840909090909093,
+     1.0803021183770938
+    ],
+    [
+     -3.3181818181818183,
+     1.3865401219951623
+    ],
+    [
+     -3.1522727272727273,
+     1.5485467705847564
+    ],
+    [
+     -2.9863636363636363,
+     1.5625798108773883
+    ],
+    [
+     -2.820454545454546,
+     1.5625800857872845
+    ],
+    [
+     -2.654545454545455,
+     1.5625800857872933
+    ],
+    [
+     -2.488636363636364,
+     1.5625800857872898
+    ],
+    [
+     -2.322727272727273,
+     1.562580085787288
+    ],
+    [
+     -2.156818181818182,
+     1.5625800857872973
+    ],
+    [
+     -1.9909090909090912,
+     1.5625800857872827
+    ],
+    [
+     -1.8250000000000002,
+     1.5625800857872978
+    ],
+    [
+     -1.6590909090909092,
+     1.5625800857872942
+    ],
+    [
+     -1.4931818181818182,
+     1.5625800857872854
+    ],
+    [
+     -1.3272727272727272,
+     1.5616802191516976
+    ],
+    [
+     -1.1613636363636362,
+     1.5032504723719844
+    ],
+    [
+     -0.995454545454546,
+     1.3478004452402943
+    ],
+    [
+     -0.829545454545455,
+     1.0992429690940722
+    ],
+    [
+     -0.663636363636364,
+     0.7848029912849498
+    ],
+    [
+     -0.497727272727273,
+     0.4703603815549493
+    ],
+    [
+     -0.331818181818182,
+     0.1723278825320731
+    ],
+    [
+     -0.165909090909091,
+     0.013727140047713915
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "slide_interference_bbox": [
+    -111.0,
+    100.41,
+    92.0,
+    111.0,
+    101.66,
+    94.6
+   ],
+   "slide_free_without_detent_mm3": null,
+   "uplift_play_mm": 0.4833812713623047,
+   "lateral_play_mm": 0.15420913696289062,
+   "free_forward_before_click_mm": 0.10564613342285156,
+   "free_backward_mm": 2.6702880859375e-05
+  },
+  "spools": [
+   {
+    "D": 194.0,
+    "W": 60.0,
+    "yc_on_lips": 76.14908785679818,
+    "yc_pushed_back": 97.26237921249265,
+    "play_y": 21.11329135569447,
+    "protrusion_front": 20.850912143201825,
+    "side_clear": 9.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 26.0
+   },
+   {
+    "D": 194.0,
+    "W": 67.0,
+    "yc_on_lips": 76.14908785679818,
+    "yc_pushed_back": 97.26237921249265,
+    "play_y": 21.11329135569447,
+    "protrusion_front": 20.850912143201825,
+    "side_clear": 9.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 19.0
+   },
+   {
+    "D": 194.0,
+    "W": 75.0,
+    "yc_on_lips": 76.14908785679818,
+    "yc_pushed_back": 97.26237921249265,
+    "play_y": 21.11329135569447,
+    "protrusion_front": 20.850912143201825,
+    "side_clear": 9.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 11.0
+   },
+   {
+    "D": 194.0,
+    "W": 78.0,
+    "yc_on_lips": 76.14908785679818,
+    "yc_pushed_back": 97.26237921249265,
+    "play_y": 21.11329135569447,
+    "protrusion_front": 20.850912143201825,
+    "side_clear": 9.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 8.0
+   },
+   {
+    "D": 200.0,
+    "W": 60.0,
+    "yc_on_lips": 80.4142842854285,
+    "yc_pushed_back": 94.26237921249265,
+    "play_y": 13.848094927064153,
+    "protrusion_front": 19.585715714571506,
+    "side_clear": 6.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 26.0
+   },
+   {
+    "D": 200.0,
+    "W": 67.0,
+    "yc_on_lips": 80.4142842854285,
+    "yc_pushed_back": 94.26237921249265,
+    "play_y": 13.848094927064153,
+    "protrusion_front": 19.585715714571506,
+    "side_clear": 6.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 19.0
+   },
+   {
+    "D": 200.0,
+    "W": 75.0,
+    "yc_on_lips": 80.4142842854285,
+    "yc_pushed_back": 94.26237921249265,
+    "play_y": 13.848094927064153,
+    "protrusion_front": 19.585715714571506,
+    "side_clear": 6.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 11.0
+   },
+   {
+    "D": 200.0,
+    "W": 78.0,
+    "yc_on_lips": 80.4142842854285,
+    "yc_pushed_back": 94.26237921249265,
+    "play_y": 13.848094927064153,
+    "protrusion_front": 19.585715714571506,
+    "side_clear": 6.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 8.0
+   },
+   {
+    "D": 203.0,
+    "W": 60.0,
+    "yc_on_lips": 82.5,
+    "yc_pushed_back": 92.76237921249265,
+    "play_y": 10.262379212492647,
+    "protrusion_front": 19.0,
+    "side_clear": 5.0,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 26.0
+   },
+   {
+    "D": 203.0,
+    "W": 67.0,
+    "yc_on_lips": 82.5,
+    "yc_pushed_back": 92.76237921249265,
+    "play_y": 10.262379212492647,
+    "protrusion_front": 19.0,
+    "side_clear": 5.0,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 19.0
+   },
+   {
+    "D": 203.0,
+    "W": 75.0,
+    "yc_on_lips": 82.5,
+    "yc_pushed_back": 92.76237921249265,
+    "play_y": 10.262379212492647,
+    "protrusion_front": 19.0,
+    "side_clear": 5.0,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 11.0
+   },
+   {
+    "D": 203.0,
+    "W": 78.0,
+    "yc_on_lips": 82.5,
+    "yc_pushed_back": 92.76237921249265,
+    "play_y": 10.262379212492647,
+    "protrusion_front": 19.0,
+    "side_clear": 5.0,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 8.0
+   },
+   {
+    "D": 206.5,
+    "W": 60.0,
+    "yc_on_lips": 84.89836954770504,
+    "yc_pushed_back": 91.01237921249265,
+    "play_y": 6.114009664787602,
+    "protrusion_front": 18.351630452294955,
+    "side_clear": 3.25,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 26.0
+   },
+   {
+    "D": 206.5,
+    "W": 67.0,
+    "yc_on_lips": 84.89836954770504,
+    "yc_pushed_back": 91.01237921249265,
+    "play_y": 6.114009664787602,
+    "protrusion_front": 18.351630452294955,
+    "side_clear": 3.25,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 19.0
+   },
+   {
+    "D": 206.5,
+    "W": 75.0,
+    "yc_on_lips": 84.89836954770504,
+    "yc_pushed_back": 91.01237921249265,
+    "play_y": 6.114009664787602,
+    "protrusion_front": 18.351630452294955,
+    "side_clear": 3.25,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 11.0
+   },
+   {
+    "D": 206.5,
+    "W": 78.0,
+    "yc_on_lips": 84.89836954770504,
+    "yc_pushed_back": 91.01237921249265,
+    "play_y": 6.114009664787602,
+    "protrusion_front": 18.351630452294955,
+    "side_clear": 3.25,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 8.0
+   },
+   {
+    "D": 210.0,
+    "W": 60.0,
+    "yc_on_lips": 87.26237921249263,
+    "yc_pushed_back": 89.26237921249265,
+    "play_y": 2.000000000000014,
+    "protrusion_front": 17.737620787507367,
+    "side_clear": 1.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 26.0
+   },
+   {
+    "D": 210.0,
+    "W": 67.0,
+    "yc_on_lips": 87.26237921249263,
+    "yc_pushed_back": 89.26237921249265,
+    "play_y": 2.000000000000014,
+    "protrusion_front": 17.737620787507367,
+    "side_clear": 1.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 19.0
+   },
+   {
+    "D": 210.0,
+    "W": 75.0,
+    "yc_on_lips": 87.26237921249263,
+    "yc_pushed_back": 89.26237921249265,
+    "play_y": 2.000000000000014,
+    "protrusion_front": 17.737620787507367,
+    "side_clear": 1.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 11.0
+   },
+   {
+    "D": 210.0,
+    "W": 78.0,
+    "yc_on_lips": 87.26237921249263,
+    "yc_pushed_back": 89.26237921249265,
+    "play_y": 2.000000000000014,
+    "protrusion_front": 17.737620787507367,
+    "side_clear": 1.5,
+    "int_module_lips": 0.0,
+    "int_upper_lips": 0.0,
+    "int_module_back": 0.0,
+    "int_upper_back": 0.0,
+    "top_gap": 8.0
+   }
+  ],
+  "removal": {
+   "tilt_deg": 1.4070368705422154,
+   "top_edge_rise_mm": 5.133022713978747,
+   "gap_to_module_above_while_tilted": 2.8669772860212532,
+   "max_interference_with_module_above_mm3": 0.0
+  },
+  "print": {
+   "text_pocket_overhang_area_mm2": 10.099275627932066,
+   "sloped_overhang_area_mm2": 0.0,
+   "bridges": [
+    {
+     "z": 3.9,
+     "span": 7.900000000000006,
+     "length": 14.200000000000001,
+     "area": 112.18000000000009
+    },
+    {
+     "z": 3.9,
+     "span": 7.900000000000006,
+     "length": 14.200000000000001,
+     "area": 112.18000000000009
+    },
+    {
+     "z": 3.9,
+     "span": 7.900000000000006,
+     "length": 14.200000000000017,
+     "area": 112.18000000000022
+    },
+    {
+     "z": 3.9,
+     "span": 7.900000000000006,
+     "length": 14.200000000000017,
+     "area": 112.18000000000022
+    },
+    {
+     "z": 4.4,
+     "span": 6.799999999999997,
+     "length": 19.8800830152839,
+     "area": 90.46056450393046
+    },
+    {
+     "z": 4.4,
+     "span": 6.799999999999997,
+     "length": 19.8800830152839,
+     "area": 90.46056450393039
+    },
+    {
+     "z": 3.5999999999999996,
+     "span": 3.5999999999999943,
+     "length": 11.58999999999999,
+     "area": 41.7239999999999
+    },
+    {
+     "z": 3.5999999999999996,
+     "span": 3.5999999999999943,
+     "length": 11.58999999999999,
+     "area": 41.7239999999999
+    },
+    {
+     "z": 4.8,
+     "span": 0.5,
+     "length": 1.3842173851260924,
+     "area": 0.6921086925630462
+    },
+    {
+     "z": 3.3999999999999995,
+     "span": 0.5,
+     "length": 0.9939999999999998,
+     "area": 0.4969999999999999
+    },
+    {
+     "z": 2.0,
+     "span": 0.5,
+     "length": 1.2999999999999972,
+     "area": 0.6499999999999986
+    },
+    {
+     "z": 4.8,
+     "span": 0.5,
+     "length": 2.0999999999999943,
+     "area": 1.0499999999999972
+    }
+   ],
+   "bridge_count": 36,
+   "max_bridge_span_mm": 7.900000000000006,
+   "steepest_sloped_face_from_vertical_deg": 86.25000000000027,
+   "wall_p0_5": 1.5999999999999996,
+   "wall_p2": 2.0,
+   "wall_median": 4.466874245865421,
+   "thin_points": 7,
+   "thin_bbox": [
+    [
+     -111.00598167829123,
+     2.6220703111830503,
+     0.0
+    ],
+    [
+     117.24142095859006,
+     189.4735808304009,
+     82.16996849581915
+    ]
+   ],
+   "bed_contact_mm2": 8530.265205049789
+  }
+ },
+ "coupons": {
+  "tight": {
+   "key_clear": 0.15,
+   "locked_mm3": 0.0,
+   "drop_mm3": 0.0,
+   "slide_max_mm3": 0.7812923892963294,
+   "uplift_mm": 0.29001617431640625,
+   "lateral_mm": 0.1500091552734375,
+   "fwd_before_click_mm": 0.10796356201171875,
+   "back_mm": 1.52587890625e-05,
+   "solids": [
+    1,
+    1
+   ]
+  },
+  "std": {
+   "key_clear": 0.25,
+   "locked_mm3": 0.0,
+   "drop_mm3": 0.0,
+   "slide_max_mm3": 0.7812923892963294,
+   "uplift_mm": 0.48332977294921875,
+   "lateral_mm": 0.2500152587890625,
+   "fwd_before_click_mm": 0.10796356201171875,
+   "back_mm": 1.52587890625e-05,
+   "solids": [
+    1,
+    1
+   ]
+  },
+  "loose": {
+   "key_clear": 0.35,
+   "locked_mm3": 0.0,
+   "drop_mm3": 0.0,
+   "slide_max_mm3": 0.7812923892963294,
+   "uplift_mm": 0.6766891479492188,
+   "lateral_mm": 0.3000030517578125,
+   "fwd_before_click_mm": 0.10796356201171875,
+   "back_mm": 1.52587890625e-05,
+   "solids": [
+    1,
+    1
+   ]
+  }
+ },
+ "mechanics": {
+  "detent": {
+   "arm_t": 2.2,
+   "arm_h": 3.6,
+   "reach": 15.0,
+   "deflection": 0.39999999999999997,
+   "spring_force_N": 2.7258880000000008,
+   "peak_strain_pct": 0.5866666666666667,
+   "hold_per_side_N": 8.241959190799145,
+   "hold_total_N": 16.48391838159829,
+   "entry_per_side_N": 3.451479265903416,
+   "entry_total_N": 6.902958531806832,
+   "mu": 0.3,
+   "E_MPa": 2400.0
+  },
+  "key": {
+   "lip_min_mm": 3.55,
+   "uplift_per_key_N": 369.2,
+   "flank_deg": 27.34987578006988,
+   "engagement_per_side_mm": 1.25
+  },
+  "tip": [
+   {
+    "n": 1,
+    "axis": "side",
+    "height_mm": 92.0,
+    "lever_mm": 121.5,
+    "push_at_top_N": 18.34512652173913
+   },
+   {
+    "n": 1,
+    "axis": "front",
+    "height_mm": 92.0,
+    "lever_mm": 82.78434521993115,
+    "push_at_top_N": 12.499500305176683
+   },
+   {
+    "n": 4,
+    "axis": "side",
+    "height_mm": 368.0,
+    "lever_mm": 121.5,
+    "push_at_top_N": 18.34512652173913
+   },
+   {
+    "n": 4,
+    "axis": "front",
+    "height_mm": 368.0,
+    "lever_mm": 82.78434521993115,
+    "push_at_top_N": 12.499500305176683
+   },
+   {
+    "n": 6,
+    "axis": "side",
+    "height_mm": 552.0,
+    "lever_mm": 121.5,
+    "push_at_top_N": 18.34512652173913
+   },
+   {
+    "n": 6,
+    "axis": "front",
+    "height_mm": 552.0,
+    "lever_mm": 82.78434521993115,
+    "push_at_top_N": 12.499500305176682
+   },
+   {
+    "n": 8,
+    "axis": "side",
+    "height_mm": 736.0,
+    "lever_mm": 121.5,
+    "push_at_top_N": 18.34512652173913
+   },
+   {
+    "n": 8,
+    "axis": "front",
+    "height_mm": 736.0,
+    "lever_mm": 82.78434521993115,
+    "push_at_top_N": 12.499500305176683
+   },
+   {
+    "n": 10,
+    "axis": "side",
+    "height_mm": 920.0,
+    "lever_mm": 121.5,
+    "push_at_top_N": 18.345126521739132
+   },
+   {
+    "n": 10,
+    "axis": "front",
+    "height_mm": 920.0,
+    "lever_mm": 82.78434521993115,
+    "push_at_top_N": 12.499500305176685
+   }
+  ],
+  "tip_note": "Push needed at the top is the same for any number of full modules (weight and height both scale with n); what grows with height is how easily the top gets pushed or pulled. Empty upper modules lower it."
+ },
+ "checks": [
+  [
+   "Mesh watertight, one body, consistent winding",
+   true,
+   "watertight=True, bodies=1, volume 232.8 cm3"
+  ],
+  [
+   "Fits a 256 x 256 x 256 plate (A1, P1S, X1C, P2S) with 5 mm margin",
+   true,
+   "243.0 x 201.3 x 95.5 mm"
+  ],
+  [
+   "Fits the H2C (300 x 320 x 325 using both nozzles)",
+   true,
+   "yes"
+  ],
+  [
+   "Two modules locked: no interference",
+   true,
+   "0.0000 mm3"
+  ],
+  [
+   "Upper module lowers straight down at the drop offset",
+   true,
+   "offset 7.30 mm (window 6.90-7.70)"
+  ],
+  [
+   "Slide to lock: the only contact is the detent click",
+   true,
+   "only at the detent nubs (bbox x -111.0..111.0, y 100.4..101.7, z 92.0..94.6)"
+  ],
+  [
+   "Locked module cannot lift off (keys hook)",
+   true,
+   "uplift play 0.48 mm, then the dovetails bear"
+  ],
+  [
+   "Lateral play at the keys <= 0.35 mm",
+   true,
+   "0.15 mm"
+  ],
+  [
+   "Hard stop going back (no free travel past locked)",
+   true,
+   "0.000 mm"
+  ],
+  [
+   "Detent engages within 0.5 mm of locked",
+   true,
+   "0.11 mm of free play before the click"
+  ],
+  [
+   "Spools 194-210 dia x 60-78 wide: no interference (module or the one above)",
+   true,
+   "worst 0.0000 mm3 over 20 cases"
+  ],
+  [
+   "Every spool is held by the lips (rim bears on lips before leaving)",
+   true,
+   "rim protrudes 17.7-20.9 mm when pulled to the lips"
+  ],
+  [
+   "Widest, largest spool tilts out under the module above",
+   true,
+   "tilt 1.41 deg, gap left 2.9 mm"
+  ],
+  [
+   "No sloped overhang steeper than 45 deg from vertical (outside the 0.5 mm text pockets)",
+   true,
+   "area beyond 45: 0.00 mm2; inside the debossed wordmark (0.5 mm-deep ledges): 10.1 mm2"
+  ],
+  [
+   "Every bridge spans <= 10 mm",
+   true,
+   "widest 7.90 mm, 36 bridge faces"
+  ],
+  [
+   "Walls >= 1.2 mm (0.5th percentile of ray samples)",
+   true,
+   "p0.5 1.60 mm, p2 2.00 mm, median 4.47 mm"
+  ],
+  [
+   "Detent arm strain <= 1.5 % (PLA yields near 2.5 %)",
+   true,
+   "0.59 %, hold 16 N per module"
+  ],
+  [
+   "Fit coupons (-0.1 / 0 / +0.1) reproduce the joint: drop, slide, stop, click, hook",
+   true,
+   "tight: lift 0.29 / side 0.15 mm, std: lift 0.48 / side 0.25 mm, loose: lift 0.68 / side 0.30 mm"
+  ],
+  [
+   "Design checks in Params.check()",
+   true,
+   "none"
+  ]
+ ]
+}

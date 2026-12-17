@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TOWER 001 Studio</title>
+<style>
+html,body{margin:0;background:#15171b;overflow:hidden;font-family:"Inter","DejaVu Sans",sans-serif}
+canvas{display:block}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.lab{position:absolute;color:#e9ecf1;font-weight:600;font-size:21px;letter-spacing:.3px;white-space:nowrap;transform:translate(0,-50%)}
+.lab.left{transform:translate(-100%,-50%)}
+#title{position:absolute;left:46px;top:34px;color:#fff}
+#title .t0{font-size:15px;font-weight:700;letter-spacing:5px;color:#8d95a3}
+#title .t1{font-size:36px;font-weight:800;letter-spacing:7px;margin-top:4px}
+#title .t1 b{color:#ff6a13;font-weight:800}
+#title .t2{font-size:18px;font-weight:500;color:#9aa3b2;margin-top:8px;letter-spacing:1.2px}
+</style>
+<script type="importmap">
+{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<svg id="ov"></svg>
+<div id="title"><div class="t0">ODD LAYER</div><div class="t1">TOWER <b>001</b></div><div class="t2" id="sub"></div></div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get("w") || 1600), H = +(q.get("h") || 1200);
+document.getElementById("sub").textContent = q.get("sub") || "";
+if (q.get("title") === "0") document.getElementById("title").style.display = "none";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+scene.background = new THREE.Color("#15171b");
+
+function mat(kind, color) {
+  if (kind === "graphite") return new THREE.MeshPhysicalMaterial({ color: "#2e3035", roughness: 0.62, metalness: 0.0,
+                                       clearcoat: 0.12, clearcoatRoughness: 0.6, sheen: 0.25, sheenColor: new THREE.Color("#5a5f69") });
+  if (kind === "graphite_hi") return new THREE.MeshPhysicalMaterial({ color: "#3c3f46", roughness: 0.6, clearcoat: 0.1 });
+  if (kind === "spool") return new THREE.MeshPhysicalMaterial({ color: "#c9ccd2", roughness: 0.32, transparent: true, opacity: 0.82, clearcoat: 0.4 });
+  if (kind === "filament") return new THREE.MeshPhysicalMaterial({ color: new THREE.Color(color || "#ff6a13"), roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.25 });
+  if (kind === "plate") return new THREE.MeshStandardMaterial({ color: "#1c1d20", roughness: 0.85 });
+  return new THREE.MeshStandardMaterial({ color: color || "#888" });
+}
+
+async function main() {
+  const meta = await (await fetch(q.get("meta"))).json();
+  if (meta.noshadow) renderer.shadowMap.enabled = false;
+  const cam0 = meta.cam || {};
+  const gltf = await new GLTFLoader().loadAsync(q.get("glb"));
+  const root = new THREE.Group();
+  const model = gltf.scene;
+  const byName = {};
+  for (const prt of meta.parts) byName[prt.name] = prt;
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const prt = byName[o.name] || byName[o.parent && o.parent.name];
+    o.geometry = o.geometry.toNonIndexed(); o.geometry.computeVertexNormals();
+    o.material = mat(prt ? prt.kind : "x", prt ? prt.color : null); o.material.side = THREE.DoubleSide;
+    o.castShadow = o.receiveShadow = true;
+  });
+  root.add(model);
+  scene.add(root);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const span = Math.max(size.x, size.y, size.z) * 4;
+  // floor
+  const floorZ = box.min.z - 0.3;
+  const fc = document.createElement("canvas"); fc.width = fc.height = 1024;
+  const g2 = fc.getContext("2d"); const grd = g2.createRadialGradient(512, 512, 10, 512, 512, 512);
+  grd.addColorStop(0, "#3b3f48"); grd.addColorStop(0.45, "#23262c"); grd.addColorStop(1, "#15171b");
+  g2.fillStyle = grd; g2.fillRect(0, 0, 1024, 1024);
+  const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(span, span), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.92 }));
+  floor.position.set(ctr.x, ctr.y, floorZ); floor.receiveShadow = true; scene.add(floor);
+  if (meta.plate) {   // a build plate with a 256 mm outline
+    const s = meta.plate;
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(s + 14, s + 14, 2), mat("plate"));
+    pl.position.set(0, 0, floorZ - 1.0 + 0.01); pl.receiveShadow = true; scene.add(pl);
+    const lg = new THREE.EdgesGeometry(new THREE.PlaneGeometry(s, s));
+    const ln = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: "#ff6a13" }));
+    ln.position.set(0, 0, floorZ + 0.1); scene.add(ln);
+    floor.position.z -= 2.1;
+  }
+  // lights
+  const key = new THREE.DirectionalLight("#ffffff", 2.5);
+  key.position.set(ctr.x - span * 0.45, ctr.y - span * 0.55, ctr.z + span * 0.95); key.target.position.copy(ctr);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  const sc = span * 0.42; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 0.1, far: span * 4 });
+  key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight("#ffb27a", 0.85); rim.position.set(ctr.x + span, ctr.y + span * 0.8, ctr.z + span * 0.35); scene.add(rim);
+  const fill = new THREE.DirectionalLight("#a8bde0", 0.55); fill.position.set(ctr.x + span, ctr.y - span, ctr.z + span * 0.2); scene.add(fill);
+  // camera
+  const fov = cam0.fov || 20, pad = cam0.pad || 0.8;
+  const dir = new THREE.Vector3(...(cam0.dir || [1, -1.4, 0.8])).normalize();
+  const aim = cam0.target ? new THREE.Vector3(...cam0.target) : ctr.clone();
+  if (cam0.dz) aim.z += cam0.dz;
+  const rad = size.length() / 2;
+  let cam;
+  if (cam0.ortho) {
+    const half = rad * pad;
+    cam = new THREE.OrthographicCamera(-half * W / H, half * W / H, half, -half, 1, 5000);
+    cam.up.set(0, 1, 0);
+    cam.position.copy(aim).addScaledVector(dir, 2000);
+  } else {
+    cam = new THREE.PerspectiveCamera(fov, W / H, 1, 8000);
+    const dist = rad * pad / Math.sin(THREE.MathUtils.degToRad(fov / 2)) * (W > H ? 1 : H / W);
+    cam.position.copy(aim).addScaledVector(dir, dist);
+  }
+  cam.lookAt(aim);
+  renderer.render(scene, cam);
+  // labels: [text, [x,y,z], [dx,dy] screen offset]
+  const ov = document.getElementById("ov"); ov.setAttribute("width", W); ov.setAttribute("height", H);
+  const proj = v => { const w = new THREE.Vector3(...v).project(cam); return [(w.x + 1) / 2 * W, (1 - w.y) / 2 * H]; };
+  if (q.get("labels") !== "0") for (const [txt, at, off] of (meta.labels || [])) {
+    const from = proj(at), to = [from[0] + off[0], from[1] + off[1]];
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    ln.setAttribute("d", `M${from[0]},${from[1]} L${to[0]},${to[1]}`); ln.setAttribute("stroke", "#ff6a13");
+    ln.setAttribute("stroke-width", "2"); ln.setAttribute("fill", "none"); ov.appendChild(ln);
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", from[0]); dot.setAttribute("cy", from[1]); dot.setAttribute("r", 4.5); dot.setAttribute("fill", "#ff6a13"); ov.appendChild(dot);
+    const d = document.createElement("div"); const left = off[0] < 0; d.className = "lab" + (left ? " left" : ""); d.textContent = txt;
+    d.style.left = (to[0] + (left ? -10 : 10)) + "px"; d.style.top = to[1] + "px"; document.body.appendChild(d);
+  }
+  document.title = "done";
+}
+main().catch(e => { document.title = "error " + e; console.error(e); });
+</script>
+</body>
+</html>

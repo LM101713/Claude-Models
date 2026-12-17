@@ -1,0 +1,10 @@
+{
+  "name": "tower001-render",
+  "private": true,
+  "type": "module",
+  "description": "three.js render studio for ODD LAYER TOWER 001",
+  "dependencies": {
+    "playwright-core": "^1.55.0",
+    "three": "0.170.0"
+  }
+}
