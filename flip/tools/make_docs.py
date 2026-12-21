@@ -175,7 +175,7 @@ def fig_drawing(M):
     dim(ax, (P.W / 2, 0), (xw, zw), f"{zw:.1f}", 84, True)
     dim(ax, (P.W / 2, 0), (D.WING_PINS[0][0], D.WING_PINS[0][1]), f"{D.WING_PINS[0][1]:.1f}", 93, True)
     dim(ax, (0, 65), (D.WING_PINS[0][0], 48), f"{P.XW_IN}", 71, False, 7.5)
-    ax.annotate(f"entry slot {2 * D.SLOT_H:.1f} high:\npasses the pin only when\nthe arm is level", (16, zw), (3, 6), fontsize=8,
+    ax.annotate(f"entry slot {2 * D.SLOT_H:.1f} high:\npasses the pin only when\nthe arm is level", (7, zw), (3, 6), fontsize=8,
                 arrowprops=dict(arrowstyle="-", lw=0.7, color=INK))
     ax.set_title("Shell: pin seats in the back wall", loc="left", fontsize=10.5, fontweight="bold")
     ax.set_xlim(-6, 100), ax.set_ylim(-4, 77), blank(ax)
