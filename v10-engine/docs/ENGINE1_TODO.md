@@ -1,7 +1,7 @@
 # Engine #1: things to come back to
 
 Checked off by hand as they get done. Claude keeps this list up to date.
-**The short version, in build order with every print: `docs/ENGINE1_WHATS_LEFT.md`.**
+**The short version, in build order with every print: `docs/ENGINE1_WHATS_LEFT.md`. The whole road to 50: `docs/ROADMAP_TO_50.md`.**
 
 ## Before the MOTOR drives the engine (hand-turning is fine without these)
 
