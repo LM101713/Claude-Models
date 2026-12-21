@@ -1,0 +1,78 @@
+{
+ "parts": {
+  "FL05_A_Base": {
+   "grams": 87.25,
+   "minutes": 139.1,
+   "layers": 160,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_B_Shell_x2": {
+   "grams": 56.56,
+   "minutes": 71.0,
+   "layers": 325,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_C_Lid_x2": {
+   "grams": 16.89,
+   "minutes": 23.8,
+   "layers": 41,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_D_Tray_Grid": {
+   "grams": 39.24,
+   "minutes": 72.8,
+   "layers": 141,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_E_Tray_Lanes": {
+   "grams": 33.29,
+   "minutes": 49.0,
+   "layers": 141,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_F_Arm_Loose_x8_alt": {
+   "grams": 1.37,
+   "minutes": 3.2,
+   "layers": 22,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_F_Arm_Snug_x8_alt": {
+   "grams": 1.44,
+   "minutes": 3.4,
+   "layers": 23,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_F_Arm_x8": {
+   "grams": 1.43,
+   "minutes": 3.4,
+   "layers": 23,
+   "warning": "",
+   "support_blocks": 0
+  },
+  "FL05_T_Fit_Coupon": {
+   "grams": 4.32,
+   "minutes": 15.2,
+   "layers": 109,
+   "warning": "",
+   "support_blocks": 0
+  }
+ },
+ "set_grams": 318,
+ "set_hours": 8.0,
+ "quantities": {
+  "FL05_A_Base": 1,
+  "FL05_B_Shell_x2": 2,
+  "FL05_C_Lid_x2": 2,
+  "FL05_D_Tray_Grid": 1,
+  "FL05_E_Tray_Lanes": 1,
+  "FL05_F_Arm_x8": 8
+ },
+ "note": "PrusaSlicer 2.7, 0.2 mm layers, 3 walls (arms 4 walls and a 3 mm brim), 15 % infill, PLA, supports off, P1S-like speeds"
+}

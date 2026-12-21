@@ -1,0 +1,1340 @@
+{
+ "checks": [
+  {
+   "group": "Files",
+   "check": "Every STL is one closed, single-shell solid",
+   "ok": true,
+   "detail": "9 files, faults: none"
+  },
+  {
+   "group": "Files",
+   "check": "Every STL sits on the bed (z = 0) in its print orientation",
+   "ok": true,
+   "detail": "lowest point 0.000 in all files"
+  },
+  {
+   "group": "Motion",
+   "check": "One half opens fully, the other shut or open",
+   "ok": true,
+   "detail": "91 positions x 2, every 1 deg, all 13 bodies: overlaps none"
+  },
+  {
+   "group": "Motion",
+   "check": "Both halves opening together",
+   "ok": true,
+   "detail": "91 positions: overlaps none"
+  },
+  {
+   "group": "Motion",
+   "check": "Lid turns freely to its stop, past vertical",
+   "ok": true,
+   "detail": "free from 0 to 103 deg, then rests against the shell rim (Shell_R / Lid_R)"
+  },
+  {
+   "group": "Motion",
+   "check": "No collision when a half hangs on its full joint play",
+   "ok": true,
+   "detail": "airborne between 126 and 50 deg with tilt up to 3.5 deg, no contact. Outside that range the desk or base rim carries the half and limits the tilt"
+  },
+  {
+   "group": "Clearance",
+   "check": "Measured gaps match the design",
+   "ok": true,
+   "detail": "Base / Arm_R_Inner_B 0.25; Base / Arm_R_Outer_B 0.25; Shell_R / Arm_R_Inner_B 0.25; Shell_R / Arm_R_Outer_B 0.25; Tray_R / Arm_R_Inner_B 0.40; Shell_L / Base 1.00; Tray_L / Base 1.40; Arm_R_Inner_B / Arm_R_Outer_B 20.00; Shell_R / Lid_R 0.23; Tray_R / Lid_R 0.30"
+  },
+  {
+   "group": "Clearance",
+   "check": "Seam between the closed halves",
+   "ok": true,
+   "detail": "0.25 mm (V-key flanks included)"
+  },
+  {
+   "group": "Assembly",
+   "check": "Arm pushes straight into the base when level",
+   "ok": true,
+   "detail": "both pivots, 12 mm insertion path, largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Outer arm, then inner arm, swing up into the working range",
+   "ok": true,
+   "detail": "largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Lug stops the arm pulling out at every other angle",
+   "ok": true,
+   "detail": "pulled 1.2 mm outwards at 150, 135, 90, 45, 20 and 0 deg: blocked, least overlap 2.0 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Shell slides onto its four pins with the arms level",
+   "ok": true,
+   "detail": "35 mm path, largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Shell swings from the entry position into the working range",
+   "ok": true,
+   "detail": "0 to 45 deg, largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Pins cannot leave the shell anywhere in the working range",
+   "ok": true,
+   "detail": "shell pushed 4.5 mm in 8 directions at 45..135 deg: always blocked, easiest way out still cuts 11 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "The fitted tray blocks the way back to the entry angle",
+   "ok": true,
+   "detail": "tray meets the base rim at 42.5 deg if the box is lifted by its base; entry angle is 0 deg"
+  },
+  {
+   "group": "Assembly",
+   "check": "Lid drops on and lifts off at 50 deg",
+   "ok": true,
+   "detail": "85 deg from horizontal, largest overlap 0.001 mm3"
+  },
+  {
+   "group": "Assembly",
+   "check": "Lid is captive when shut and when open",
+   "ok": true,
+   "detail": "pushed 5.5 mm in 24 directions: blocked; easiest way out cuts 15.5 mm3 at 0 deg, 2.5 mm3 at 15 deg, 13.7 mm3 at 85 deg, 18.9 mm3 at 100 deg"
+  },
+  {
+   "group": "Assembly",
+   "check": "Trays lift straight out with the lid open",
+   "ok": true,
+   "detail": "both trays, 45 mm lift, largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Variation",
+   "check": "A free-turning arm exists for tight and accurate printers",
+   "ok": true,
+   "detail": "radial gap if holes print 0 / 0.1 / 0.2 mm under on radius: Snug 0.15/0.05/-0.05; Standard 0.25/0.15/0.05; Loose 0.35/0.25/0.15"
+  },
+  {
+   "group": "Variation",
+   "check": "Arm Snug fits base and shell",
+   "ok": true,
+   "detail": "largest overlap 0.000 mm3"
+  },
+  {
+   "group": "Variation",
+   "check": "Arm Loose fits base and shell",
+   "ok": true,
+   "detail": "largest overlap 0.000 mm3"
+  }
+ ],
+ "files": {
+  "Arm": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 1178.898600742333,
+   "size": [
+    53.67,
+    10.8,
+    4.6
+   ],
+   "bed_mm2": 219.0
+  },
+  "Base": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 96617.04300996191,
+   "size": [
+    143.6,
+    94.0,
+    32.0
+   ],
+   "bed_mm2": 13207.0
+  },
+  "Shell": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 48224.54511446892,
+   "size": [
+    76.0,
+    110.0,
+    65.0
+   ],
+   "bed_mm2": 584.0
+  },
+  "Tray_Grid": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 33151.43460780955,
+   "size": [
+    59.6,
+    102.6,
+    28.3
+   ],
+   "bed_mm2": 5436.0
+  },
+  "Tray_Lanes": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 28161.596336004488,
+   "size": [
+    59.6,
+    102.6,
+    28.3
+   ],
+   "bed_mm2": 5436.0
+  },
+  "Lid": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 20509.70122501961,
+   "size": [
+    69.2,
+    102.4,
+    8.2
+   ],
+   "bed_mm2": 6588.0
+  },
+  "Arm_Snug": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 1189.1446245028335,
+   "size": [
+    53.87,
+    10.8,
+    4.6
+   ],
+   "bed_mm2": 222.0
+  },
+  "Arm_Loose": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 1120.2366527873335,
+   "size": [
+    53.47,
+    10.8,
+    4.4
+   ],
+   "bed_mm2": 218.0
+  },
+  "Fit_Coupon": {
+   "open_edges": 0,
+   "nonmanifold": 0,
+   "shells": 1,
+   "volume": 3407.295223290959,
+   "size": [
+    24.0,
+    28.0,
+    21.8
+   ],
+   "bed_mm2": 668.0
+  }
+ },
+ "tilt": [
+  {
+   "theta": 134.0,
+   "sign": 1,
+   "tilt": -4.52,
+   "foot": -4.36,
+   "hits": {
+    "Shell_R / Base": 3365.695,
+    "Tray_R / Base": 370.737
+   }
+  },
+  {
+   "theta": 134.0,
+   "sign": -1,
+   "tilt": 3.75,
+   "foot": 0.01,
+   "hits": {}
+  },
+  {
+   "theta": 132.0,
+   "sign": 1,
+   "tilt": -4.2,
+   "foot": -2.87,
+   "hits": {
+    "Shell_R / Base": 675.668,
+    "Tray_R / Base": 41.979
+   }
+  },
+  {
+   "theta": 132.0,
+   "sign": -1,
+   "tilt": 3.57,
+   "foot": 1.11,
+   "hits": {}
+  },
+  {
+   "theta": 130.0,
+   "sign": 1,
+   "tilt": -3.93,
+   "foot": -1.49,
+   "hits": {}
+  },
+  {
+   "theta": 130.0,
+   "sign": -1,
+   "tilt": 3.42,
+   "foot": 2.17,
+   "hits": {}
+  },
+  {
+   "theta": 128.0,
+   "sign": 1,
+   "tilt": -3.71,
+   "foot": -0.19,
+   "hits": {}
+  },
+  {
+   "theta": 128.0,
+   "sign": -1,
+   "tilt": 3.28,
+   "foot": 3.19,
+   "hits": {}
+  },
+  {
+   "theta": 126.0,
+   "sign": 1,
+   "tilt": -3.51,
+   "foot": 1.03,
+   "hits": {}
+  },
+  {
+   "theta": 126.0,
+   "sign": -1,
+   "tilt": 3.15,
+   "foot": 4.17,
+   "hits": {}
+  },
+  {
+   "theta": 124.0,
+   "sign": 1,
+   "tilt": -3.34,
+   "foot": 2.17,
+   "hits": {}
+  },
+  {
+   "theta": 124.0,
+   "sign": -1,
+   "tilt": 3.04,
+   "foot": 5.09,
+   "hits": {}
+  },
+  {
+   "theta": 122.0,
+   "sign": 1,
+   "tilt": -3.19,
+   "foot": 3.24,
+   "hits": {}
+  },
+  {
+   "theta": 122.0,
+   "sign": -1,
+   "tilt": 2.93,
+   "foot": 5.98,
+   "hits": {}
+  },
+  {
+   "theta": 120.0,
+   "sign": 1,
+   "tilt": -3.06,
+   "foot": 4.24,
+   "hits": {}
+  },
+  {
+   "theta": 120.0,
+   "sign": -1,
+   "tilt": 2.84,
+   "foot": 6.81,
+   "hits": {}
+  },
+  {
+   "theta": 118.0,
+   "sign": 1,
+   "tilt": -2.94,
+   "foot": 5.17,
+   "hits": {}
+  },
+  {
+   "theta": 118.0,
+   "sign": -1,
+   "tilt": 2.75,
+   "foot": 7.59,
+   "hits": {}
+  },
+  {
+   "theta": 116.0,
+   "sign": 1,
+   "tilt": -2.84,
+   "foot": 6.04,
+   "hits": {}
+  },
+  {
+   "theta": 116.0,
+   "sign": -1,
+   "tilt": 2.67,
+   "foot": 8.33,
+   "hits": {}
+  },
+  {
+   "theta": 114.0,
+   "sign": 1,
+   "tilt": -2.75,
+   "foot": 6.84,
+   "hits": {}
+  },
+  {
+   "theta": 114.0,
+   "sign": -1,
+   "tilt": 2.6,
+   "foot": 9.01,
+   "hits": {}
+  },
+  {
+   "theta": 112.0,
+   "sign": 1,
+   "tilt": -2.66,
+   "foot": 7.58,
+   "hits": {}
+  },
+  {
+   "theta": 112.0,
+   "sign": -1,
+   "tilt": 2.54,
+   "foot": 9.65,
+   "hits": {}
+  },
+  {
+   "theta": 110.0,
+   "sign": 1,
+   "tilt": -2.59,
+   "foot": 8.26,
+   "hits": {}
+  },
+  {
+   "theta": 110.0,
+   "sign": -1,
+   "tilt": 2.48,
+   "foot": 10.23,
+   "hits": {}
+  },
+  {
+   "theta": 108.0,
+   "sign": 1,
+   "tilt": -2.52,
+   "foot": 8.87,
+   "hits": {}
+  },
+  {
+   "theta": 108.0,
+   "sign": -1,
+   "tilt": 2.43,
+   "foot": 10.75,
+   "hits": {}
+  },
+  {
+   "theta": 106.0,
+   "sign": 1,
+   "tilt": -2.46,
+   "foot": 9.43,
+   "hits": {}
+  },
+  {
+   "theta": 106.0,
+   "sign": -1,
+   "tilt": 2.38,
+   "foot": 11.23,
+   "hits": {}
+  },
+  {
+   "theta": 104.0,
+   "sign": 1,
+   "tilt": -2.4,
+   "foot": 9.92,
+   "hits": {}
+  },
+  {
+   "theta": 104.0,
+   "sign": -1,
+   "tilt": 2.33,
+   "foot": 11.65,
+   "hits": {}
+  },
+  {
+   "theta": 102.0,
+   "sign": 1,
+   "tilt": -2.36,
+   "foot": 10.34,
+   "hits": {}
+  },
+  {
+   "theta": 102.0,
+   "sign": -1,
+   "tilt": 2.29,
+   "foot": 12.01,
+   "hits": {}
+  },
+  {
+   "theta": 100.0,
+   "sign": 1,
+   "tilt": -2.31,
+   "foot": 10.71,
+   "hits": {}
+  },
+  {
+   "theta": 100.0,
+   "sign": -1,
+   "tilt": 2.26,
+   "foot": 12.32,
+   "hits": {}
+  },
+  {
+   "theta": 98.0,
+   "sign": 1,
+   "tilt": -2.27,
+   "foot": 11.01,
+   "hits": {}
+  },
+  {
+   "theta": 98.0,
+   "sign": -1,
+   "tilt": 2.22,
+   "foot": 12.57,
+   "hits": {}
+  },
+  {
+   "theta": 96.0,
+   "sign": 1,
+   "tilt": -2.24,
+   "foot": 11.26,
+   "hits": {}
+  },
+  {
+   "theta": 96.0,
+   "sign": -1,
+   "tilt": 2.19,
+   "foot": 12.77,
+   "hits": {}
+  },
+  {
+   "theta": 94.0,
+   "sign": 1,
+   "tilt": -2.2,
+   "foot": 11.44,
+   "hits": {}
+  },
+  {
+   "theta": 94.0,
+   "sign": -1,
+   "tilt": 2.17,
+   "foot": 12.91,
+   "hits": {}
+  },
+  {
+   "theta": 92.0,
+   "sign": 1,
+   "tilt": -2.18,
+   "foot": 11.55,
+   "hits": {}
+  },
+  {
+   "theta": 92.0,
+   "sign": -1,
+   "tilt": 2.15,
+   "foot": 13.0,
+   "hits": {}
+  },
+  {
+   "theta": 90.0,
+   "sign": 1,
+   "tilt": -2.15,
+   "foot": 11.61,
+   "hits": {}
+  },
+  {
+   "theta": 90.0,
+   "sign": -1,
+   "tilt": 2.13,
+   "foot": 13.03,
+   "hits": {}
+  },
+  {
+   "theta": 88.0,
+   "sign": 1,
+   "tilt": -2.13,
+   "foot": 11.61,
+   "hits": {}
+  },
+  {
+   "theta": 88.0,
+   "sign": -1,
+   "tilt": 2.11,
+   "foot": 13.0,
+   "hits": {}
+  },
+  {
+   "theta": 86.0,
+   "sign": 1,
+   "tilt": -2.11,
+   "foot": 11.54,
+   "hits": {}
+  },
+  {
+   "theta": 86.0,
+   "sign": -1,
+   "tilt": 2.09,
+   "foot": 12.92,
+   "hits": {}
+  },
+  {
+   "theta": 84.0,
+   "sign": 1,
+   "tilt": -2.1,
+   "foot": 11.42,
+   "hits": {}
+  },
+  {
+   "theta": 84.0,
+   "sign": -1,
+   "tilt": 2.08,
+   "foot": 12.78,
+   "hits": {}
+  },
+  {
+   "theta": 82.0,
+   "sign": 1,
+   "tilt": -2.08,
+   "foot": 11.23,
+   "hits": {}
+  },
+  {
+   "theta": 82.0,
+   "sign": -1,
+   "tilt": 2.07,
+   "foot": 12.58,
+   "hits": {}
+  },
+  {
+   "theta": 80.0,
+   "sign": 1,
+   "tilt": -2.07,
+   "foot": 10.99,
+   "hits": {}
+  },
+  {
+   "theta": 80.0,
+   "sign": -1,
+   "tilt": 2.07,
+   "foot": 12.33,
+   "hits": {}
+  },
+  {
+   "theta": 78.0,
+   "sign": 1,
+   "tilt": -2.07,
+   "foot": 10.68,
+   "hits": {}
+  },
+  {
+   "theta": 78.0,
+   "sign": -1,
+   "tilt": 2.06,
+   "foot": 12.02,
+   "hits": {}
+  },
+  {
+   "theta": 76.0,
+   "sign": 1,
+   "tilt": -2.06,
+   "foot": 10.32,
+   "hits": {}
+  },
+  {
+   "theta": 76.0,
+   "sign": -1,
+   "tilt": 2.06,
+   "foot": 11.66,
+   "hits": {}
+  },
+  {
+   "theta": 74.0,
+   "sign": 1,
+   "tilt": -2.06,
+   "foot": 9.89,
+   "hits": {}
+  },
+  {
+   "theta": 74.0,
+   "sign": -1,
+   "tilt": 2.06,
+   "foot": 11.24,
+   "hits": {}
+  },
+  {
+   "theta": 72.0,
+   "sign": 1,
+   "tilt": -2.06,
+   "foot": 9.41,
+   "hits": {}
+  },
+  {
+   "theta": 72.0,
+   "sign": -1,
+   "tilt": 2.06,
+   "foot": 10.77,
+   "hits": {}
+  },
+  {
+   "theta": 70.0,
+   "sign": 1,
+   "tilt": -2.06,
+   "foot": 8.87,
+   "hits": {}
+  },
+  {
+   "theta": 70.0,
+   "sign": -1,
+   "tilt": 2.07,
+   "foot": 10.25,
+   "hits": {}
+  },
+  {
+   "theta": 68.0,
+   "sign": 1,
+   "tilt": -2.07,
+   "foot": 8.27,
+   "hits": {}
+  },
+  {
+   "theta": 68.0,
+   "sign": -1,
+   "tilt": 2.08,
+   "foot": 9.67,
+   "hits": {}
+  },
+  {
+   "theta": 66.0,
+   "sign": 1,
+   "tilt": -2.08,
+   "foot": 7.62,
+   "hits": {}
+  },
+  {
+   "theta": 66.0,
+   "sign": -1,
+   "tilt": 2.09,
+   "foot": 9.04,
+   "hits": {}
+  },
+  {
+   "theta": 64.0,
+   "sign": 1,
+   "tilt": -2.09,
+   "foot": 6.91,
+   "hits": {}
+  },
+  {
+   "theta": 64.0,
+   "sign": -1,
+   "tilt": 2.1,
+   "foot": 8.36,
+   "hits": {}
+  },
+  {
+   "theta": 62.0,
+   "sign": 1,
+   "tilt": -2.1,
+   "foot": 6.15,
+   "hits": {}
+  },
+  {
+   "theta": 62.0,
+   "sign": -1,
+   "tilt": 2.12,
+   "foot": 7.62,
+   "hits": {}
+  },
+  {
+   "theta": 60.0,
+   "sign": 1,
+   "tilt": -2.12,
+   "foot": 5.33,
+   "hits": {}
+  },
+  {
+   "theta": 60.0,
+   "sign": -1,
+   "tilt": 2.14,
+   "foot": 6.84,
+   "hits": {}
+  },
+  {
+   "theta": 58.0,
+   "sign": 1,
+   "tilt": -2.14,
+   "foot": 4.46,
+   "hits": {}
+  },
+  {
+   "theta": 58.0,
+   "sign": -1,
+   "tilt": 2.16,
+   "foot": 6.01,
+   "hits": {}
+  },
+  {
+   "theta": 56.0,
+   "sign": 1,
+   "tilt": -2.16,
+   "foot": 3.53,
+   "hits": {}
+  },
+  {
+   "theta": 56.0,
+   "sign": -1,
+   "tilt": 2.19,
+   "foot": 5.13,
+   "hits": {}
+  },
+  {
+   "theta": 54.0,
+   "sign": 1,
+   "tilt": -2.19,
+   "foot": 2.56,
+   "hits": {}
+  },
+  {
+   "theta": 54.0,
+   "sign": -1,
+   "tilt": 2.21,
+   "foot": 4.21,
+   "hits": {}
+  },
+  {
+   "theta": 52.0,
+   "sign": 1,
+   "tilt": -2.22,
+   "foot": 1.54,
+   "hits": {}
+  },
+  {
+   "theta": 52.0,
+   "sign": -1,
+   "tilt": 2.25,
+   "foot": 3.23,
+   "hits": {}
+  },
+  {
+   "theta": 50.0,
+   "sign": 1,
+   "tilt": -2.25,
+   "foot": 0.46,
+   "hits": {}
+  },
+  {
+   "theta": 50.0,
+   "sign": -1,
+   "tilt": 2.28,
+   "foot": 2.22,
+   "hits": {}
+  },
+  {
+   "theta": 48.0,
+   "sign": 1,
+   "tilt": -2.29,
+   "foot": -0.66,
+   "hits": {}
+  },
+  {
+   "theta": 48.0,
+   "sign": -1,
+   "tilt": 2.32,
+   "foot": 1.16,
+   "hits": {}
+  },
+  {
+   "theta": 46.0,
+   "sign": 1,
+   "tilt": -2.33,
+   "foot": -1.83,
+   "hits": {}
+  },
+  {
+   "theta": 46.0,
+   "sign": -1,
+   "tilt": 2.37,
+   "foot": 0.06,
+   "hits": {}
+  }
+ ],
+ "gaps": {
+  "Base / Arm_R_Inner_B": [
+   0.246,
+   0.25
+  ],
+  "Base / Arm_R_Outer_B": [
+   0.246,
+   0.25
+  ],
+  "Shell_R / Arm_R_Inner_B": [
+   0.246,
+   0.25
+  ],
+  "Shell_R / Arm_R_Outer_B": [
+   0.246,
+   0.25
+  ],
+  "Tray_R / Arm_R_Inner_B": [
+   0.4,
+   0.4
+  ],
+  "Shell_L / Base": [
+   1.0,
+   1.0
+  ],
+  "Tray_L / Base": [
+   1.4,
+   1.0
+  ],
+  "Arm_R_Inner_B / Arm_R_Outer_B": [
+   20.0,
+   3.0
+  ],
+  "Shell_R / Lid_R": [
+   0.234,
+   0.25
+  ],
+  "Tray_R / Lid_R": [
+   0.3,
+   0.3
+  ]
+ },
+ "play": {
+  "Snug": [
+   0.15,
+   0.05,
+   -0.05
+  ],
+  "Standard": [
+   0.25,
+   0.15,
+   0.05
+  ],
+  "Loose": [
+   0.35,
+   0.25,
+   0.15
+  ]
+ },
+ "overhangs": {
+  "Arm": {
+   "total": 3.1,
+   "layers": [
+    [
+     0.1,
+     3.1
+    ]
+   ]
+  },
+  "Base": {
+   "total": 296.6,
+   "layers": [
+    [
+     10.2,
+     17.2
+    ],
+    [
+     10.4,
+     3.1
+    ],
+    [
+     10.5,
+     3.1
+    ],
+    [
+     10.6,
+     3.1
+    ],
+    [
+     10.7,
+     3.1
+    ],
+    [
+     10.8,
+     3.1
+    ],
+    [
+     10.9,
+     3.1
+    ],
+    [
+     11.0,
+     6.3
+    ],
+    [
+     11.1,
+     3.1
+    ],
+    [
+     11.2,
+     3.1
+    ],
+    [
+     11.3,
+     9.4
+    ],
+    [
+     11.4,
+     15.7
+    ],
+    [
+     11.6,
+     4.1
+    ],
+    [
+     11.7,
+     4.1
+    ],
+    [
+     11.9,
+     4.1
+    ],
+    [
+     12.0,
+     4.1
+    ],
+    [
+     12.2,
+     4.1
+    ],
+    [
+     12.3,
+     4.1
+    ],
+    [
+     12.4,
+     4.1
+    ],
+    [
+     12.5,
+     4.1
+    ],
+    [
+     12.7,
+     8.3
+    ],
+    [
+     12.8,
+     4.1
+    ],
+    [
+     12.9,
+     4.1
+    ],
+    [
+     13.0,
+     12.4
+    ],
+    [
+     13.1,
+     12.4
+    ],
+    [
+     17.6,
+     17.2
+    ],
+    [
+     17.8,
+     3.1
+    ],
+    [
+     17.9,
+     3.1
+    ],
+    [
+     18.0,
+     3.1
+    ],
+    [
+     18.1,
+     3.1
+    ],
+    [
+     18.2,
+     3.1
+    ],
+    [
+     18.3,
+     3.1
+    ],
+    [
+     18.4,
+     6.3
+    ],
+    [
+     18.5,
+     3.1
+    ],
+    [
+     18.6,
+     3.1
+    ],
+    [
+     18.7,
+     9.4
+    ],
+    [
+     18.8,
+     15.7
+    ],
+    [
+     19.0,
+     4.1
+    ],
+    [
+     19.1,
+     4.1
+    ],
+    [
+     19.3,
+     4.1
+    ],
+    [
+     19.4,
+     4.1
+    ],
+    [
+     19.6,
+     4.1
+    ],
+    [
+     19.7,
+     4.1
+    ],
+    [
+     19.8,
+     4.1
+    ],
+    [
+     19.9,
+     4.1
+    ],
+    [
+     20.1,
+     8.3
+    ],
+    [
+     20.2,
+     4.1
+    ],
+    [
+     20.3,
+     8.3
+    ],
+    [
+     20.4,
+     8.3
+    ],
+    [
+     20.5,
+     12.4
+    ]
+   ]
+  },
+  "Shell": {
+   "total": 178.8,
+   "layers": [
+    [
+     1.3,
+     4.6
+    ],
+    [
+     1.4,
+     3.3
+    ],
+    [
+     1.5,
+     2.5
+    ],
+    [
+     17.0,
+     23.4
+    ],
+    [
+     19.8,
+     3.3
+    ],
+    [
+     20.1,
+     5.3
+    ],
+    [
+     20.2,
+     2.7
+    ],
+    [
+     20.5,
+     4.0
+    ],
+    [
+     20.6,
+     7.4
+    ],
+    [
+     26.9,
+     61.0
+    ],
+    [
+     27.2,
+     3.3
+    ],
+    [
+     27.5,
+     5.3
+    ],
+    [
+     27.6,
+     2.7
+    ],
+    [
+     27.9,
+     4.0
+    ],
+    [
+     28.0,
+     7.4
+    ],
+    [
+     56.3,
+     2.1
+    ],
+    [
+     59.3,
+     5.4
+    ]
+   ]
+  },
+  "Tray_Grid": {
+   "total": 0.0,
+   "layers": []
+  },
+  "Tray_Lanes": {
+   "total": 0.0,
+   "layers": []
+  },
+  "Lid": {
+   "total": 42.1,
+   "layers": [
+    [
+     0.1,
+     4.7
+    ],
+    [
+     0.3,
+     3.0
+    ],
+    [
+     0.4,
+     2.3
+    ],
+    [
+     0.5,
+     2.3
+    ],
+    [
+     0.6,
+     2.3
+    ],
+    [
+     6.0,
+     2.9
+    ],
+    [
+     6.3,
+     2.9
+    ],
+    [
+     6.4,
+     2.9
+    ],
+    [
+     6.5,
+     5.9
+    ],
+    [
+     6.6,
+     6.3
+    ]
+   ]
+  },
+  "Arm_Snug": {
+   "total": 3.1,
+   "layers": [
+    [
+     0.1,
+     3.1
+    ]
+   ]
+  },
+  "Arm_Loose": {
+   "total": 3.1,
+   "layers": [
+    [
+     0.1,
+     3.1
+    ]
+   ]
+  },
+  "Fit_Coupon": {
+   "total": 52.9,
+   "layers": [
+    [
+     12.5,
+     2.6
+    ],
+    [
+     13.0,
+     3.8
+    ],
+    [
+     14.4,
+     4.3
+    ],
+    [
+     15.5,
+     2.4
+    ],
+    [
+     15.6,
+     3.9
+    ],
+    [
+     16.9,
+     2.1
+    ],
+    [
+     17.2,
+     3.1
+    ],
+    [
+     17.3,
+     3.1
+    ]
+   ]
+  }
+ },
+ "lid_stop": 103.0,
+ "airborne": [
+  126.0,
+  50.0
+ ],
+ "tilt_max": 3.51
+}
