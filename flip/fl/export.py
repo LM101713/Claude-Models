@@ -33,6 +33,13 @@ def write_stl(path, v, t, name="FL-05 THE FLIP"):
         f.write(rec.tobytes())
 
 
+def _entry(name):
+    """Fixed timestamp, so the same geometry always gives the same file."""
+    i = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+    i.compress_type = zipfile.ZIP_DEFLATED
+    return i
+
+
 def write_3mf(path, objects, title="FL-05 THE FLIP", centre=(128.0, 128.0)):
     """objects: [(name, vertices, triangles)] already placed on the bed around the origin."""
     res, items = [], []
@@ -56,6 +63,6 @@ def write_3mf(path, objects, title="FL-05 THE FLIP", centre=(128.0, 128.0)):
             '<Relationship Target="/3D/3dmodel.model" Id="rel0" '
             'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", ct)
-        z.writestr("_rels/.rels", rels)
-        z.writestr("3D/3dmodel.model", model)
+        z.writestr(_entry("[Content_Types].xml"), ct)
+        z.writestr(_entry("_rels/.rels"), rels)
+        z.writestr(_entry("3D/3dmodel.model"), model)
