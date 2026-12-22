@@ -114,11 +114,11 @@ def crush_x(d_nom, x0, x1, y, z, fit, entry="both", phase=0.0):
     return cut
 
 
-def crush_z(d_nom, z0, z1, x, y, fit, entry="both", phase=0.0):
-    """Crush-rib hole cutter along Z (see crush_x)."""
+def crush_z(d_nom, z0, z1, x, y, fit, entry="both", phase=0.0, lead=None):
+    """Crush-rib hole cutter along Z (see crush_x). lead: rib-free entry length, default CRUSH_LEAD."""
     n, bore, rr, cr = crush_params(d_nom, fit)
     cut = cyl_z(bore / 2, z0, z1, x, y)
-    lead = C.CRUSH_LEAD
+    lead = C.CRUSH_LEAD if lead is None else lead
     r0 = z0 + (lead if entry in ("lo", "both") else -0.1)
     r1 = z1 - (lead if entry in ("hi", "both") else -0.1)
     for i in range(n):

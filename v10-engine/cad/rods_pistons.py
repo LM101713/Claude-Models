@@ -71,7 +71,7 @@ def piston():
     body = body.fuse(lug)
     # two bushings, pressed in from each end of the lug
     body = body.cut(crush_z(C.BUSHING["od"], C.LUG_BOTTOM - 0.01, C.LUG_TOP + 0.01, 0, C.RAIL_OFFSET,
-                            "bushing_5", entry="both", phase=45.0))
+                            "bushing_lug", entry="both", phase=45.0, lead=C.LUG_BUSHING_LEAD))
     # wrist-pin hole (light press in both bosses)
     # wrist-pin hole: crush ribs in both bosses, plain clearance through the middle
     for s_ in (-1, 1):
