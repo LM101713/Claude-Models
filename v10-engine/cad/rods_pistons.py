@@ -76,7 +76,8 @@ def piston():
     # wrist-pin hole: crush ribs in both bosses, plain clearance through the middle
     for s_ in (-1, 1):
         lo, hi = sorted((s_ * (C.ROD_BODY_W / 2 + C.PISTON_BOSS_GAP), s_ * (rp + 0.5)))
-        body = body.cut(crush_x(C.WRIST_PIN["d"], lo, hi, 0, 0, "pin_3", entry="both", phase=90.0))
+        body = body.cut(crush_x(C.WRIST_PIN["d"], lo, hi, 0, 0,
+                                "pin_3_lock" if getattr(C, "PISTON_PIN_LOCK", None) else "pin_3", entry="both", phase=90.0))
     # wrist-pin lock screws: self-tap pilot up through each boss, across the pin bore
     pl = getattr(C, "PISTON_PIN_LOCK", None)
     if pl:

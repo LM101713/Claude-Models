@@ -57,6 +57,7 @@ CRUSH = {
     "bearing_686": (6, 0.30),   # 686 big-end bearing into con-rod
     "bushing_5":   (8, 0.02),   # 3x5x4 bronze bushing into rod small end / piston lug (T4e rod-ring ladder, 2026-11-19: 0.01 loose, 0.02 right, 0.03+ too tight; 0.05 needed a hammer in the real rods)
     "bushing_lug": (8, 0.00),   # the same bushing into the PISTON lug (D124: with the rods' 0.02 it needed a screw press on engine #1's PLA pistons, 2026-12-22; UNTESTED until the next piston print)
+    "pin_3_lock":  (3, -0.12),  # the same wrist pin in pistons WITH the lock screws (D125): the screws hold it, so the hole may be a slip fit. -0.05 still had to be reamed on engine #1 (2026-12-22). UNTESTED until the next piston print
     "pin_3":       (3, -0.05),  # 3 mm wrist pin into piston bosses (T4f real-boss ladder at 0.16 layers, 2026-11-23: station 3 = -0.05 best; 0.10 from the flat T4d bar was too tight in the real pistons)
     "dpin_6":      (2, 0.40),   # D-flat crankpin end: 2 ribs push the flat home (T5, 2026-11-14: 0.30 wobbled, 0.40 firm)
     "magnet_6":    (4, 0.25),   # 6x3 magnet pockets
