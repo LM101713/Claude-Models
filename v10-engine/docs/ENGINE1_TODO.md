@@ -73,6 +73,8 @@ size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lo
 
 - [x] 2026-12-15: rev B sent to JLCPCB (5 boards, 2 assembled, $10 parts-selection service paid, BOM + CPL + assembly note uploaded).
 - [x] 2026-12-17: JLCPCB matched C1 ERA50V220M10X13, C2 ERA25V470M8X12, C3/C5/C6 178MU0002, C4 178MU0008, F1 H30-200 (2 A 30 V, 5.1 mm), R* MF0207FTE52, U3/U3B PM254-1-08-Z-8.5: all checked OK. D2, D3, Q1 were missing from their list: asked them by reply (sent 2026-12-17). Pay only after D2 (P6KE18A, not CA), D3, Q1 are confirmed.
+- [x] 2026-12-21: matching finished, parts-selection order XZ2026121601942 is in the cart. All 18 parts matched and checked (D2 P6KE18A C151208, D3 1N5817 C2935162, Q1 2N3904 C54426189, U4 K7805M-1000R3 C5369649).
+- [ ] **DO NOT PAY until fixed** (asked JLCPCB by email 2026-12-21, Part Placement preview): D1 band is on the wrong side (must be at K, right); J3 HALL looks turned 180 deg; U1/U1B drawn off their holes; C1, R3, R6 not drawn; U4 pin order to be confirmed (1 Vin, 2 GND, 3 Vout); "Confirm Parts Placement" is No and must be Yes. If there is no real answer by 2026-12-28: move the order to another assembler (PCBWay).
 - [ ] (old) Their part picks arrive by email in 1-2 business days: screenshot to Claude **before paying for the boards** (check D2 = P6KE18A not CA, C1 50 V, F1 >= 30 V, U4 5 V pin order, female sockets).
 - [x] TMC2209: the one in hand already has its pins soldered (2026-12-15); no new driver needed.
 - [ ] Buy a 5.5 x 2.1 mm female DC jack with wires (replaces the loose jack on the power lead). Check + / - with the meter before joining.
