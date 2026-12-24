@@ -2,6 +2,18 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Odd Layer TICK (concept stage)
+
+[![TICK, concept B CALIBRE](tick/renders/01_calibre_hero.png)](tick/CONCEPT_STUDY.md)
+
+A pocket **thumb fidget where three controls share one ticking wheel**. Roll the wheel, press a key
+that clicks it on by exactly one tick, or slide a selector that changes how hard it ticks: FREE, SOFT
+or HARD. This is the recommended one of three concepts. The key, pawl and spring are modelled, but
+nothing has been printed and there are no print files yet.
+
+- Reference critique, three concepts, comparison, open risks: [`tick/CONCEPT_STUDY.md`](tick/CONCEPT_STUDY.md)
+- Models and concept geometry: [`tick/concepts/`](tick/concepts/)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)

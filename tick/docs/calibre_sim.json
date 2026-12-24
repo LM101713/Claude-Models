@@ -1,0 +1,51 @@
+{
+ "allowable_strain_%": {
+  "1e+03": 0.64,
+  "1e+04": 0.421,
+  "1e+05": 0.277,
+  "1e+06": 0.182
+ },
+ "tick_lift_mm": 0.704,
+ "FREE": {
+  "wheel_advance_ticks": 0.274,
+  "advance_at_full_press": 0.806,
+  "peak_press_N": 1.19,
+  "min_return_N": 0.0,
+  "spin_peak_N": 0.0,
+  "leaf_strain_pct": 0.0,
+  "leaf_parked_pct": 0.0,
+  "leaf_k": 0.0,
+  "foot_lift": 0.0,
+  "finger_strain_pct": 0.0,
+  "key_spring_strain_pct": 0.28,
+  "worst_overlap": 0.0
+ },
+ "SOFT": {
+  "wheel_advance_ticks": 1.0,
+  "advance_at_full_press": 1.0,
+  "peak_press_N": 2.94,
+  "min_return_N": 0.0,
+  "spin_peak_N": 0.93,
+  "leaf_strain_pct": 0.408,
+  "leaf_parked_pct": 0.239,
+  "leaf_k": 3.1,
+  "foot_lift": 0.44,
+  "finger_strain_pct": 0.345,
+  "key_spring_strain_pct": 0.28,
+  "worst_overlap": 0.004
+ },
+ "HARD": {
+  "wheel_advance_ticks": 1.0,
+  "advance_at_full_press": 1.0,
+  "peak_press_N": 5.28,
+  "min_return_N": 0.0,
+  "spin_peak_N": 1.89,
+  "leaf_strain_pct": 0.43,
+  "leaf_parked_pct": 0.24,
+  "leaf_k": 6.57,
+  "foot_lift": 0.61,
+  "finger_strain_pct": 0.345,
+  "key_spring_strain_pct": 0.28,
+  "worst_overlap": 0.007
+ }
+}
