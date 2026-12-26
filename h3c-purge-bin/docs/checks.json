@@ -1,0 +1,110 @@
+{
+ "interference_mm3": {
+  "spine+hood": 0.0,
+  "spine+canister": 0.0,
+  "hood+canister": 0.0,
+  "hood+cap": 0.0,
+  "canister+cap": 0.0,
+  "spine+key_L": 0.0,
+  "spine+key_R": 0.0,
+  "spine+cap": 0.0
+ },
+ "canister_path_max_mm3": 0.0,
+ "canister_pull_blocked_mm3": 39.1,
+ "dock_path_max_mm3": 0.0,
+ "dock_pull_blocked_mm3": 56.7,
+ "collar_side_play_mm": 0.5,
+ "keepout": {
+  "left ventilation grille": {
+   "covered_pct": 0.0,
+   "gap_mm": 8.5
+  },
+  "right ventilation grille": {
+   "covered_pct": 0.0,
+   "gap_mm": 11.2
+  },
+  "service panel": {
+   "covered_pct": 0.0,
+   "gap_mm": 24.3
+  },
+  "power switch and inlet": {
+   "covered_pct": 0.0,
+   "gap_mm": 94.1
+  },
+  "rating label": {
+   "covered_pct": 0.0,
+   "gap_mm": 9.5
+  },
+  "air-vent warning label": {
+   "covered_pct": 0.0,
+   "gap_mm": 11.5
+  }
+ },
+ "size_mm": [
+  158.2,
+  369.2,
+  64.0
+ ],
+ "projection_mm": 64.0,
+ "rear_clearance_mm": 100.0,
+ "pull_needed_mm": 4.0,
+ "capacity_to_inlet_l": 0.6,
+ "slide_deg": 45,
+ "passage_mm": [
+  27.0,
+  73.0
+ ],
+ "outlet_open_pct": 90,
+ "print": {
+  "spine": {
+   "solid_cm3": 80.2,
+   "mass_g_solid": 102,
+   "height_mm": 10.5,
+   "unsupported_mm2": 0.0,
+   "widest_mm": 0.0
+  },
+  "hood": {
+   "solid_cm3": 83.8,
+   "mass_g_solid": 106,
+   "height_mm": 41.0,
+   "unsupported_mm2": 16.5,
+   "widest_mm": 2.4
+  },
+  "canister": {
+   "solid_cm3": 136.0,
+   "mass_g_solid": 173,
+   "height_mm": 232.2,
+   "unsupported_mm2": 81.9,
+   "widest_mm": 1.0
+  },
+  "cap": {
+   "solid_cm3": 33.2,
+   "mass_g_solid": 42,
+   "height_mm": 11.6,
+   "unsupported_mm2": 0.0,
+   "widest_mm": 0.0
+  },
+  "key_L": {
+   "solid_cm3": 0.8,
+   "mass_g_solid": 1,
+   "height_mm": 8.0,
+   "unsupported_mm2": 0.0,
+   "widest_mm": 0.0
+  },
+  "key_R": {
+   "solid_cm3": 0.8,
+   "mass_g_solid": 1,
+   "height_mm": 8.0,
+   "unsupported_mm2": 0.0,
+   "widest_mm": 0.0
+  }
+ },
+ "statics": {
+  "waste_g": 180,
+  "canister_g": 215,
+  "load_N": 3.87,
+  "twist_Nmm": 175,
+  "collar_side_force_N": 1.8,
+  "key_shear_MPa": 0.25
+ }
+}
