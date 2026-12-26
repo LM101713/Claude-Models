@@ -42,6 +42,9 @@ python -m sidestep.pack models/easy makerworld    # 3MF plates
 
 ## The hanging version
 
+**Superseded.** Its parts were built for a 45 mm wide outlet opening. Closer photos suggest about 43.6 mm, so the collar may be
+too wide: rebuild it before printing. Sidestep Easy above already allows for this.
+
 **Status: concept.** Every fit below is checked in CAD against a model of the panel. Nothing has
 been printed or tried on a printer. Measure the items in
 [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md) before printing anything but a test piece.

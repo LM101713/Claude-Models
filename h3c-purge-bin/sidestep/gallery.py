@@ -1,4 +1,4 @@
-"""MakerWorld gallery, 4:3. python -m sidestep.gallery <stl_dir> <out_dir> <shot> [scale] [samples] [bin colour] [hood colour]
+"""MakerWorld gallery, 4:3. python -m sidestep.gallery <work_dir, or models/easy for parts and fit> <out_dir> <shot> [scale] [samples] [bin colour] [hood colour]
 
 The parts are the exact print files; colours are single-filament prints. Purge is modelled as loose coils."""
 import random
@@ -60,16 +60,16 @@ def main(d, out, name, scale=1.0, samples=64, b=LIGHT, h=LIGHT, tag=""):
     elif name == "vents":
         add(d, "bin"); K.studio(front=260)
         S.camera((80, -125, 2400), (80, -125, 0), ortho=600); ev = .8
-    elif name == "parts":
-        obs = [add(d, "hood", (-70, -60, 0)), add(d, "bin", (50, 0, 0))]
-        K.studio("D9DADB", fill=.3, key=560, rim=360, side=330, top=420, sheen=420, floor=E.desk)
-        c = S.camera((560, 260, -1080), (30, -160, 25), lens=80); K.frame(c, obs, w, ht, .1); ev = 1.2
-        S.area("back key", (700, 500, -900), (30, -150, 0), 600, 700)
-    elif name == "fit":
-        obs = [add(d, "fit_test")]
-        K.studio("D9DADB", fill=.3, key=560, rim=360, side=330, top=420, sheen=420, floor=E.foot - 2)
-        c = S.camera((420, 330, -900), (0, 0, 10), lens=90); K.frame(c, obs, w, ht, .16); ev = 1.2
-        S.area("back key", (700, 500, -900), (0, 0, 0), 600, 700)
+    elif name in ("parts", "fit"):                         # as they lie on the print plate; d = the release folder
+        def lay(n, x, z, turn=0):
+            o = S.add_stl(n, f"{d}/{n}.stl", S.MAT["hood"])
+            c = [(min(v.co[i] for v in o.data.vertices) + max(v.co[i] for v in o.data.vertices)) / 2 for i in (0, 1)]
+            o.matrix_world = S.Matrix.Translation(S.wp(x, 0, z)) @ S.Matrix.Rotation(turn, 4, "Z") @ S.Matrix.Scale(S.K, 4) @ S.Matrix.Translation((-c[0], -c[1], 0))
+            return o
+        obs = [lay("hood", -70, 20, 0.0), lay("bin", 72, -30, 0.35)] if name == "parts" else [lay("fit_test", 0, 0, 0.9)]
+        K.studio(BG, fill=.25, key=700, rim=300, side=300, top=300, sheen=300, floor=0)
+        c = S.camera((-330, 620, 900), (0, 90, 0), lens=80); K.frame(c, obs, w, ht, .08 if name == "parts" else .17)
+        c.data.shift_y += .03; ev = 1.1
     S.render(f"{out}/{name}{tag}.png", int(w * scale), int(ht * scale), samples, exposure=ev)
 
 

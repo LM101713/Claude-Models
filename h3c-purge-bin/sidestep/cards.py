@@ -69,21 +69,14 @@ def main(src, out):
     text(d, (W - 60, y + 30), "The hood stays\non the printer", 46, w="-Medium", anchor="ra", gap=1.34)
     save(im, "04-empty-it")
 
-    for n, o, a, b in (("inside", "05-inside", "The slide reaches into the bin", None),
-                       ("parts", "06-two-parts", "Two parts, one plate, no supports", "About 244 g"),
-                       ("fit", "07-fit-test", "Print this first: 26 g fit test", "Push it into the outlet. If it holds, print the rest"),
+    for n, o, a, b in (("inside", "05-inside", None, None),
+                       ("parts", "06-two-parts", "Two parts\nOne plate\nNo supports", "About 244 g"),
+                       ("fit", "07-fit-test", "Print this first", "26 g fit test. Push it into the outlet.\nIf it holds, print the rest."),
                        ("cover_graphite", "08-graphite", None, None)):
-        im = op(n)
+        im = op(n); d = ImageDraw.Draw(im)
         if a:
-            im2 = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(im2)
-            top = 220 if b else 160
-            c = im.crop((0, top, W, H)) if n in ("parts", "fit") else im.crop((0, 0, W, H - top))
-            im2.paste(c, (0, top))
-            fits(d, a, 74, "Display-Bold", W - 100)
-            text(d, (50, 40), a, 74, INK, "Display-Bold")
-            if b:
-                text(d, (50, 138), b, 44, SOFT, "-Medium")
-            im = im2
+            y = text(d, (80, 80), a, 90, w="Display-Bold", gap=1.08)
+            text(d, (80, y + 26), b, 46, w="-Medium", gap=1.34)
         save(im, o)
 
 

@@ -37,5 +37,5 @@ Take the three photos during this step.
 | Clear opening | works from 42 to 46.5 mm wide | rim read off owner photos |
 | Depth inside the outlet | 10 mm | owner photos show it is deeper than the rim; no published number |
 | Desk to panel | bin works from 30 mm lower to 14 mm higher | read off photos |
-| Grip of the springs | 3 to 8 N, against 0.4 N trying to tip the hood out | calculated, friction 0.3 |
+| Grip of the springs | 8 N in a 42 mm opening, 3 N at 45 mm, about 1 N at 46.5 mm, against 0.4 N trying to tip the hood out | calculated, friction 0.3 |
 | Purge path | 480 of 480 simulated lumps reached the bin | rigid lumps up to 28 mm. Soft, sticky or stringy purge is not simulated |

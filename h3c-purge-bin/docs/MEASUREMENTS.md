@@ -29,7 +29,7 @@ Calipers and ten minutes. The first six decide whether it hangs and holds. The r
 | 3 | Hook slots: opening height, and the shape of the recess floor | 9.0 ± 1.5 | PHOTO | hook height, 5.5 mm drop |
 | 4 | Hook slots: inner and outer edge, both sides | 25.5 / 36.6 ± 1.2 from centre | PHOTO | 8 mm key width and position |
 | 5 | Hook slots: height of the lower lip below the outlet centre | 72.8 ± 1.6 | PHOTO | height of everything |
-| 6 | Outlet: clear opening inside the liner rim, corner radius, usable depth | 45 x 115, r 6.5, depth over 4.5 | 3RD + PHOTO | collar, which stops the twist |
+| 6 | Outlet: clear opening inside the liner rim, corner radius, usable depth | 43.6 x 113.6, r 5.8, depth over 4.5. Re-read from closer photos on 26 December 2026; it was 45 x 115 | 3RD + PHOTO | plug of the Easy version; collar of the hanging version |
 | 7 | Left grille: right edge and top edge | 25.6 ± 1.6, -130.4 ± 2.4 | PHOTO | left side of the canister, 10.6 mm away |
 | 8 | Right grille: left edge | 127.4 ± 2.4 | PHOTO | right side of the canister, 11.2 mm away |
 | 9 | Screw heads under the spine: how far they stand out | flush to 1 | PHOTO | relief pockets, 1 mm stand-off |
