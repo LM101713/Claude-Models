@@ -7,6 +7,28 @@ grille. A slanted hood closes over the purge outlet. A 45° slide inside it move
 sideways into a canister that sits in the one clear strip of the panel, between the grilles.
 Lift the canister 12.5 mm, pull, and empty it.
 
+## Start here: Sidestep Easy (two parts, no hooks)
+
+[![Sidestep Easy, bin pulled out](renders/easy_pull.jpg)](renders/easy_pull.jpg)
+
+The simpler version, and the one to print. The hood pushes into the purge outlet and is held by two
+spring fingers. The bin stands on the desk behind the printer. To empty it, pull it out, tip it, push it back.
+
+| | |
+|---|---|
+| Parts | hood, bin (0.8 L, open top) |
+| Print | [`models/easy/`](models/easy/), already turned the right way: 0.2 mm layers, 6 walls, 15 % infill, no supports, brim on the bin |
+| First print | `easy_fit_test.stl`, up to 20 g. It should push into the outlet, stay put, and pull out by hand |
+| Bin choice | `easy_bin.stl` has the Bambu Lab mark, `easy_bin_plain.stl` does not |
+| If the fit is off | change `fit` (clearance) or `bump` (grip) in [`sidestep/easy.py`](sidestep/easy.py) and rebuild |
+| Desk height | the bin still works if the panel sits up to 30 mm higher or 13 mm lower than modelled |
+
+Needs a flat surface behind the printer, about 75 mm deep. The outlet's inner depth (10 mm used), its clear
+opening (45 x 115 mm) and the grip of the fingers are not verified on a real H3C.
+Checks: [`docs/easy-checks.json`](docs/easy-checks.json).
+
+## The hanging version
+
 **Status: concept.** Every fit below is checked in CAD against a model of the panel. Nothing has
 been printed or tried on a printer. Measure the items in
 [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md) before printing anything but a test piece.

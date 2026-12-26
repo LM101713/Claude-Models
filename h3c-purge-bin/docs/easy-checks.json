@@ -1,0 +1,62 @@
+{
+ "hood_vs_bin_mm3": 0.0,
+ "bin_vs_printer_mm3": 0.0,
+ "bin_pull_out_mm3": 0.0,
+ "bin_height_tolerance_mm": [
+  -30,
+  13
+ ],
+ "hood_push_in_without_bumps_mm3": 0.13,
+ "bump_press_mm": 0.6,
+ "finger_strain_pct": 0.28,
+ "finger_force_N_each": 3.29,
+ "pull_out_grip_N": 1.97,
+ "tip_out_force_N": 0.52,
+ "keepout": {
+  "left ventilation grille": [
+   0.0,
+   8.5
+  ],
+  "right ventilation grille": [
+   0.0,
+   11.2
+  ],
+  "service panel": [
+   0.0,
+   29.3
+  ],
+  "power switch and inlet": [
+   0.0,
+   94.1
+  ],
+  "rating label": [
+   0.0,
+   9.5
+  ],
+  "air-vent warning label": [
+   0.0,
+   11.5
+  ]
+ },
+ "depth_mm": 74.0,
+ "capacity_l": 0.82,
+ "passage_mm": [
+  35.0,
+  51.6
+ ],
+ "print_hood": {
+  "solid_g_pla": 136.13,
+  "unsupported_mm2": 3.02,
+  "widest_mm": 1.16
+ },
+ "print_bin": {
+  "solid_g_pla": 248.89,
+  "unsupported_mm2": 83.78,
+  "widest_mm": 1.0
+ },
+ "print_fit_test": {
+  "solid_g_pla": 19.51,
+  "unsupported_mm2": 0.0,
+  "widest_mm": 0.0
+ }
+}
