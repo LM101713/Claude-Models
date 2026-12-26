@@ -164,31 +164,28 @@ def pill():
     return hood(chute(P.hood_l, 74, 37.5, 24), lambda o, b: roll(o, b, 20)), bin_(plan(35), rim0=-52, slope=0, foot=lambda o, b: roll(o, b, 9))
 
 
-def grooved(o, pitch, depth, w):
-    """V grooves all the way round an outline, evenly spaced along it."""
-    seg = np.linalg.norm(np.roll(o, -1, 0) - o, axis=1)
-    s = np.concatenate([[0], np.cumsum(seg)]); tot = s[-1]
-    n = round(tot / pitch); p = tot / n
-    c = np.vstack([o, o[:1]])
-    at = lambda u: np.array([np.interp(u % tot, s, c[:, k]) for k in (0, 1)])
-    pts = []
-    for i in range(n):
-        u = i * p
-        a, m, b = at(u - w / 2), at(u), at(u + w / 2)
-        nrm = np.array([-(b - a)[1], (b - a)[0]]); nrm /= np.linalg.norm(nrm)
-        pts += [a, m + nrm * depth, b] + [at(u + w / 2 + (p - w) * f) for f in (.25, .5, .75)]
-    return np.array(pts)
+def fluted(o, pitch, depth, seg=10):
+    """Soft vertical flutes, evenly spaced along an outline. Smooth on purpose: the nozzle brakes at every sharp
+    groove corner, and V grooves took 2.5 times as long to print."""
+    ln = np.linalg.norm(np.roll(o, -1, 0) - o, axis=1)
+    s = np.concatenate([[0], np.cumsum(ln)]); tot = s[-1]
+    n = round(tot / pitch); c = np.vstack([o, o[:1]])
+    at = lambda u: np.stack([np.interp(u % tot, s, c[:, k]) for k in (0, 1)], 1)
+    u = np.arange(n * seg) / (n * seg) * tot
+    d = at(u + .3) - at(u - .3)
+    nrm = np.stack([-d[:, 1], d[:, 0]], 1) / np.linalg.norm(d, axis=1)[:, None]
+    return at(u) + nrm * (depth / 2 * (1 - np.cos(2 * np.pi * u * n / tot)))[:, None]
 
 
 def slat():
-    pitch, dep, w = 6.4, 1.0, 2.0
-    o = plan(15)
-    b = bin_(grooved(o, pitch, dep, w), rim0=-50, slope=0, foot=lambda o, b: bevel(o, b, 1.2), inner=inset(o, 2.0), bead=1.0)
-    x = P.hood_r - pitch * .65
+    pitch, dep = 8.0, 1.0
+    g = fluted(plan(15), pitch, dep)                           # the wall follows the flutes: three plain loops per layer
+    b = bin_(g, rim0=-50, slope=0, foot=lambda o, b: bevel(o, b, .8), wall=1.3, inner=inset(g, 1.3), bead=.9)
     cuts = []
+    x = P.hood_r - pitch * .65
     while x > P.hood_l + 5:                                    # 45 deg V on the bed side: closes itself, nothing bridges
         cuts.append(ex([(x - dep - .3, P.hood_z + .3), (x, P.hood_z - dep), (x + dep + .3, P.hood_z + .3)], -200, 120).transform(XZ)); x -= pitch
-    return hood(chute(P.hood_l, 72, 15, 12, 6), lambda o, b: roll(o, b, 5), face=2.2, cuts=cuts), b
+    return hood(chute(P.hood_l, 72, 15, 12, 6), lambda o, b: roll(o, b, 5), face=2.0, cuts=cuts), b
 
 
 def facet():

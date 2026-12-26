@@ -70,9 +70,9 @@ def main(src, out):
     save(im, "04-empty-it")
 
     for n, o, a, b in (("inside", "05-inside", None, None),
-                       ("parts", "06-two-parts", "Two parts\nOne plate\nNo supports", "About 244 g"),
+                       ("parts", "06-two-parts", "Two parts\nOne plate\nNo supports", "About 215 g"),
                        ("fit", "07-fit-test", "Print this first", "26 g fit test. Push it into the outlet.\nIf it holds, print the rest."),
-                       ("cover_graphite", "08-graphite", None, None)):
+                       ("cover_light", "08-light-grey", None, None)):
         im = op(n); d = ImageDraw.Draw(im)
         if a:
             y = text(d, (80, 80), a, 90, w="Display-Bold", gap=1.08)

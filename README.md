@@ -9,7 +9,7 @@
 A **purge bin for the back of the H3C** that leaves both ventilation grilles open. A hood pushes into the
 purge outlet, and a slide inside it moves the purge sideways into a bin standing in the one clear strip
 between the grilles. Pull the bin out, tip it, slide it back. Two parts on one plate, no hardware, no
-supports, about 244 g. The panel was mapped from owner photographs, so print the 26 g fit test first.
+supports, about 215 g. The panel was mapped from owner photographs, so print the 26 g fit test first.
 Independent design, not affiliated with Bambu Lab. Checked in CAD, a slicer and a drop simulation: not yet printed.
 
 - Print files and MakerWorld listing: [`h3c-purge-bin/makerworld/`](h3c-purge-bin/makerworld/)

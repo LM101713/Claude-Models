@@ -7,7 +7,7 @@ grille. A slanted hood closes over the purge outlet. A 45° slide inside it move
 sideways into a canister that sits in the one clear strip of the panel, between the grilles.
 Lift the canister 12.5 mm, pull, and empty it.
 
-## Start here: Sidestep Easy (two parts, no hooks)
+## Start here: Sidestep Easy (two parts, no hooks, fluted)
 
 [![Sidestep Easy on the H3C](makerworld/images/01-cover.jpg)](makerworld/images/01-cover.jpg)
 
@@ -17,27 +17,29 @@ on the desk, in the clear strip between the grilles. To empty it, pull it straig
 | | |
 |---|---|
 | Print first | [`makerworld/1-fit-test-print-first.3mf`](makerworld/1-fit-test-print-first.3mf), 26 g. It should push into the outlet, stay put, and pull out by hand |
-| Then print | [`makerworld/2-sidestep.3mf`](makerworld/2-sidestep.3mf), hood and bin on one plate, about 244 g |
+| Then print | [`makerworld/2-sidestep.3mf`](makerworld/2-sidestep.3mf), hood and bin on one plate, about 215 g |
 | Settings | 0.2 mm layers (0.28 mm is quicker), 3 walls, 15 % infill, no supports, 5 mm brim on the bin |
-| Time | 6 h 54 m at 0.2 mm, 5 h 6 m at 0.28 mm, estimated in PrusaSlicer |
+| Time | 6 h 12 m at 0.2 mm, 4 h 44 m at 0.28 mm, estimated in PrusaSlicer |
 | Capacity | 0.9 L below the notch |
 | Space needed | 74 mm behind the printer, on the same flat surface it stands on |
 | Outlet it fits | 42 to 46.5 mm clear width, at least 10 mm deep |
-| Left grille / right grille | 0 % covered, 8.5 mm / 11.2 mm clear |
+| Left grille / right grille | 0 % covered, 10.6 mm / 11.2 mm clear |
 
 **Not printed yet.** The fit in the outlet, PLA in the printer's exhaust heat, and stringy purge still need a real
 test: [`makerworld/PRINT_TEST.md`](makerworld/PRINT_TEST.md).
 
+- Other looks that were tried: [`looks/looks.jpg`](looks/looks.jpg)
 - MakerWorld title, description, tags and photo list: [`makerworld/MAKERWORLD_LISTING.md`](makerworld/MAKERWORLD_LISTING.md)
-- Single parts as STL and STEP: [`models/easy/`](models/easy/). `bin_with_mark` carries the Bambu Lab logo and is not for upload
-- CAD checks: [`docs/easy-checks.json`](docs/easy-checks.json). Purge drop simulation: [`docs/easy-purge-sim.txt`](docs/easy-purge-sim.txt)
+- Single parts as STL: [`models/slat/`](models/slat/)
+- The earlier plain version, with STEP: [`models/easy/`](models/easy/). Its `bin_with_mark` carries the Bambu Lab logo and is not for upload
+- CAD checks: [`docs/slat-checks.json`](docs/slat-checks.json). Purge drop simulation: [`docs/slat-purge-sim.txt`](docs/slat-purge-sim.txt)
 
 ```
-python -m sidestep.easy build work models/easy    # parts
-python -m sidestep.easy check work                # collisions, fit range, vents, capacity
-python -m sidestep.layers models/easy/bin.stl     # overhangs, layer by layer
-python -m sidestep.purge_sim 6 20                 # random purge lumps through the path
-python -m sidestep.pack models/easy makerworld    # 3MF plates
+python -m sidestep.easy build work rel            # plug, fit test and the plain version
+python -m sidestep.looks build work slat          # the fluted hood and bin, installed and print orientation
+python -m sidestep.easy check <dir>               # collisions, fit range, vents: hood.stl, bin.stl, fit_test.stl as installed
+python -m sidestep.layers models/slat/bin.stl     # overhangs, layer by layer
+python -m sidestep.pack models/slat makerworld    # 3MF plates
 ```
 
 ## The hanging version

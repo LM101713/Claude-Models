@@ -14,7 +14,7 @@ Print `1-fit-test-print-first.3mf` as it lies. With the printer idle, push it in
 | Stops before 10 mm | Something inside is shallower than expected | Lower `plug_in` to the depth it reached, but not below 7 mm |
 
 If it doesn't fit, measure the clear width, height and depth of the outlet. Those three numbers settle it: change the values above and
-run `python -m sidestep.easy build work models/easy`, then `python -m sidestep.pack models/easy makerworld`, or give them to Claude.
+rebuild the parts (see the project README), or give them to Claude.
 
 ## 2. The real thing
 
