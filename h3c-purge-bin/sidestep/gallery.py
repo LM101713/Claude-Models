@@ -20,13 +20,18 @@ def colours(b, h):
     S.MAT["hood"] = S.material("hood", h, 0.5, bump=(0.55, 0.030), bevel=0.35, rough_var=0.05)
 
 
-def purge(top, n, off=(0, 0, 0), seed=4):
+def purge(top, n, off=(0, 0, 0), seed=4, R=13):
     """Loose heap in the bin with its surface at height `top`."""
     rnd = random.Random(seed)
     for i in range(n):
         r = rnd.uniform(4.0, 7.5)
         x = rnd.uniform(P.can_l() + E.wall + r + 1, P.can_r() - E.wall - r - 1)
         z = rnd.uniform(E.z0 + E.wall + r + 1, E.z1 - E.wall - r - 1)
+        for cx, s in ((P.can_l() + R, -1), (P.can_r() - R, 1)):     # stay inside rounded front corners
+            dx, dz = x - cx, z - (E.z1 - R)
+            q, m = (dx * dx + dz * dz) ** .5, max(R - E.wall - r - 1, 0)
+            if dx * s > 0 and dz > 0 and q > m:
+                x, z = cx + dx * m / q, E.z1 - R + dz * m / q
         y = top - 0.8 * r - (i % 4) * 7 + rnd.uniform(-2, 2) - 6 * abs(x - 40) / 40
         K.wad(1000 * seed + i, x + off[0], y + off[1], z + off[2], r, rnd.uniform(3.5, 6), PURGE[i % len(PURGE)])
 
