@@ -37,26 +37,29 @@ def add(d, n, off=(0, 0, 0), rot=None):
     return o
 
 
-def main(d, out, name, scale=1.0, samples=64, b=LIGHT, h=DARK, tag=""):
+def main(d, out, name, scale=1.0, samples=64, b=LIGHT, h=LIGHT, tag=""):
     S.reset(); S.materials(); S.product_materials(False); colours(b, h)
     w, ht, ev = 1920, 1440, .85
-    if name in ("cover", "cover_open", "pull", "vents", "inside"):
-        S.build_printer(cord=True); add(d, "hood")
-    if name == "cover":                                    # in place, tight
-        add(d, "bin"); K.studio()
-        S.camera((-560, 330, 1050), (52, -112, 20), lens=78, fstop=11, focus=(50, -110, 60))
-    elif name == "cover_open":                             # slid out, purge showing
-        o = (6, 0, 96); add(d, "bin", o); purge(-132, 90, o); K.studio()
-        S.camera((-560, 420, 900), (44, -128, 50), lens=72, fstop=13, focus=(40, -120, 110))
-    elif name == "pull":
-        o = (0, 0, 130); add(d, "bin", o); purge(-150, 70, o); K.studio()
-        S.camera((-640, 270, 1150), (50, -160, 60), lens=66, fstop=10, focus=(50, -130, 90))
-    elif name == "inside":                                 # the slide's lip over the bin
-        add(d, "bin"); purge(-170, 70); K.studio(fill=.4)
-        S.camera((420, 420, 700), (50, -110, 30), lens=100, fstop=11, focus=(50, -90, 40))
+    BG = "7E838A"
+    if name in ("cover", "open", "vents", "inside", "step1", "step2", "step3"):
+        S.build_printer(cord=True); add(d, "hood", (0, 0, 75 if name == "step1" else 0))
+    if name == "cover":                                    # in place; room for a title on the right
+        add(d, "bin"); K.studio(BG, fill=.25)
+        S.camera((-520, 250, 1150), (92, -122, 20), lens=73, fstop=11, focus=(40, -110, 60))
+    elif name == "open":                                   # slid out, purge showing through the inlet notch
+        o = (0, 0, 88); add(d, "bin", o); purge(-136, 120, o); K.studio(BG, fill=.25)
+        S.camera((-690, 480, 880), (56, -128, 56), lens=80, fstop=14, focus=(30, -110, 90))
+    elif name == "inside":                                 # looking down into the bin under the hood
+        add(d, "bin"); purge(-136, 120); K.studio(BG, fill=.4)
+        S.camera((330, 760, 520), (44, -78, 34), lens=108, fstop=16, focus=(60, -80, 40))
+    elif name.startswith("step"):
+        if name != "step1":
+            add(d, "bin", (0, 0, 95 if name == "step2" else 0))
+        K.studio(BG, fill=.25); w, ht = 1000, 1500
+        S.camera((-620, 230, 1080), (40, -118, 40), lens=84, fstop=14, focus=(30, -100, 70))
     elif name == "vents":
         add(d, "bin"); K.studio(front=260)
-        S.camera((80, -130, 2400), (80, -130, 0), ortho=580); ev = .8
+        S.camera((80, -125, 2400), (80, -125, 0), ortho=600); ev = .8
     elif name == "parts":
         obs = [add(d, "hood", (-70, -60, 0)), add(d, "bin", (50, 0, 0))]
         K.studio("D9DADB", fill=.3, key=560, rim=360, side=330, top=420, sheen=420, floor=E.desk)
@@ -73,4 +76,4 @@ def main(d, out, name, scale=1.0, samples=64, b=LIGHT, h=DARK, tag=""):
 if __name__ == "__main__":
     d, out, name, *a = sys.argv[1:]
     a += [None] * (5 - len(a))
-    main(d, out, name, float(a[0] or 1), int(a[1] or 64), a[2] or LIGHT, a[3] or DARK, a[4] or "")
+    main(d, out, name, float(a[0] or 1), int(a[1] or 64), a[2] or LIGHT, a[3] or LIGHT, a[4] or "")

@@ -9,23 +9,36 @@ Lift the canister 12.5 mm, pull, and empty it.
 
 ## Start here: Sidestep Easy (two parts, no hooks)
 
-[![Sidestep Easy, bin pulled out](renders/easy_pull.jpg)](renders/easy_pull.jpg)
+[![Sidestep Easy on the H3C](makerworld/images/01-cover.jpg)](makerworld/images/01-cover.jpg)
 
-The simpler version, and the one to print. The hood pushes into the purge outlet and is held by two
-spring fingers. The bin stands on the desk behind the printer. To empty it, pull it out, tip it, push it back.
+The version to print. The hood pushes into the purge outlet and four long springs hold it there. The bin stands
+on the desk, in the clear strip between the grilles. To empty it, pull it straight back, tip it, slide it back.
 
 | | |
 |---|---|
-| Parts | hood, bin (0.8 L, open top) |
-| Print | [`models/easy/`](models/easy/), already turned the right way: 0.2 mm layers, 6 walls, 15 % infill, no supports, brim on the bin |
-| First print | `easy_fit_test.stl`, up to 20 g. It should push into the outlet, stay put, and pull out by hand |
-| Bin choice | `easy_bin.stl` has the Bambu Lab mark, `easy_bin_plain.stl` does not |
-| If the fit is off | change `fit` (clearance) or `bump` (grip) in [`sidestep/easy.py`](sidestep/easy.py) and rebuild |
-| Desk height | the bin still works if the panel sits up to 30 mm higher or 13 mm lower than modelled |
+| Print first | [`makerworld/1-fit-test-print-first.3mf`](makerworld/1-fit-test-print-first.3mf), 26 g. It should push into the outlet, stay put, and pull out by hand |
+| Then print | [`makerworld/2-sidestep.3mf`](makerworld/2-sidestep.3mf), hood and bin on one plate, about 244 g |
+| Settings | 0.2 mm layers (0.28 mm is quicker), 3 walls, 15 % infill, no supports, 5 mm brim on the bin |
+| Time | 6 h 54 m at 0.2 mm, 5 h 6 m at 0.28 mm, estimated in PrusaSlicer |
+| Capacity | 0.9 L below the notch |
+| Space needed | 74 mm behind the printer, on the same flat surface it stands on |
+| Outlet it fits | 42 to 46.5 mm clear width, at least 10 mm deep |
+| Left grille / right grille | 0 % covered, 8.5 mm / 11.2 mm clear |
 
-Needs a flat surface behind the printer, about 75 mm deep. The outlet's inner depth (10 mm used), its clear
-opening (45 x 115 mm) and the grip of the fingers are not verified on a real H3C.
-Checks: [`docs/easy-checks.json`](docs/easy-checks.json).
+**Not printed yet.** The fit in the outlet, PLA in the printer's exhaust heat, and stringy purge still need a real
+test: [`makerworld/PRINT_TEST.md`](makerworld/PRINT_TEST.md).
+
+- MakerWorld title, description, tags and photo list: [`makerworld/MAKERWORLD_LISTING.md`](makerworld/MAKERWORLD_LISTING.md)
+- Single parts as STL and STEP: [`models/easy/`](models/easy/). `bin_with_mark` carries the Bambu Lab logo and is not for upload
+- CAD checks: [`docs/easy-checks.json`](docs/easy-checks.json). Purge drop simulation: [`docs/easy-purge-sim.txt`](docs/easy-purge-sim.txt)
+
+```
+python -m sidestep.easy build work models/easy    # parts
+python -m sidestep.easy check work                # collisions, fit range, vents, capacity
+python -m sidestep.layers models/easy/bin.stl     # overhangs, layer by layer
+python -m sidestep.purge_sim 6 20                 # random purge lumps through the path
+python -m sidestep.pack models/easy makerworld    # 3MF plates
+```
 
 ## The hanging version
 

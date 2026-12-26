@@ -2,20 +2,18 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
-## Sidestep, a purge bin concept for the Bambu Lab H3C
+## Sidestep, a purge bin for the Bambu Lab H3C
 
-[![Sidestep installed on an H3C](h3c-purge-bin/renders/01_installed.jpg)](h3c-purge-bin/)
+[![Sidestep on an H3C](h3c-purge-bin/makerworld/images/01-cover.jpg)](h3c-purge-bin/)
 
-A **purge bin for the back of the H3C** that leaves both ventilation grilles open. A slanted hood
-closes over the purge outlet, and a 45° slide inside it moves the purge sideways into a canister
-hanging in the one clear strip between the grilles. Lift it 12.5 mm, pull, and empty it. It has six
-printed parts, no hardware and no supports. The panel was mapped from owner photographs, so the
-hook slots and a few other dimensions must be measured on a real machine first. Independent
-concept, not affiliated with Bambu Lab. CAD-checked only: not yet printed.
+A **purge bin for the back of the H3C** that leaves both ventilation grilles open. A hood pushes into the
+purge outlet, and a slide inside it moves the purge sideways into a bin standing in the one clear strip
+between the grilles. Pull the bin out, tip it, slide it back. Two parts on one plate, no hardware, no
+supports, about 244 g. The panel was mapped from owner photographs, so print the 26 g fit test first.
+Independent design, not affiliated with Bambu Lab. Checked in CAD, a slicer and a drop simulation: not yet printed.
 
-- Presentation: [`h3c-purge-bin/docs/sidestep-concept.pdf`](h3c-purge-bin/docs/sidestep-concept.pdf)
-- Mechanism, print settings, rejected directions, open questions: [`h3c-purge-bin/README.md`](h3c-purge-bin/README.md)
-- What to measure before printing: [`h3c-purge-bin/docs/MEASUREMENTS.md`](h3c-purge-bin/docs/MEASUREMENTS.md)
+- Print files and MakerWorld listing: [`h3c-purge-bin/makerworld/`](h3c-purge-bin/makerworld/)
+- Settings, checks, and the earlier hanging concept: [`h3c-purge-bin/README.md`](h3c-purge-bin/README.md)
 - Generator (CadQuery, Blender): [`h3c-purge-bin/sidestep/`](h3c-purge-bin/sidestep/)
 
 ## Odd Layer HF-04 HOLDFAST
