@@ -2,6 +2,22 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Sidestep, a purge bin concept for the Bambu Lab H3C
+
+[![Sidestep installed on an H3C](h3c-purge-bin/renders/01_installed.jpg)](h3c-purge-bin/)
+
+A **purge bin for the back of the H3C** that leaves both ventilation grilles open. A slanted hood
+closes over the purge outlet, and a 45° slide inside it moves the purge sideways into a canister
+hanging in the one clear strip between the grilles. Lift it 12.5 mm, pull, and empty it. It has six
+printed parts, no hardware and no supports. The panel was mapped from owner photographs, so the
+hook slots and a few other dimensions must be measured on a real machine first. Independent
+concept, not affiliated with Bambu Lab. CAD-checked only: not yet printed.
+
+- Presentation: [`h3c-purge-bin/docs/sidestep-concept.pdf`](h3c-purge-bin/docs/sidestep-concept.pdf)
+- Mechanism, print settings, rejected directions, open questions: [`h3c-purge-bin/README.md`](h3c-purge-bin/README.md)
+- What to measure before printing: [`h3c-purge-bin/docs/MEASUREMENTS.md`](h3c-purge-bin/docs/MEASUREMENTS.md)
+- Generator (CadQuery, Blender): [`h3c-purge-bin/sidestep/`](h3c-purge-bin/sidestep/)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)

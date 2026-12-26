@@ -128,7 +128,7 @@ def dock(d):
     S.build_printer(cord=True)
     S.add_product(d, parts=("spine", "hood", "key_L", "key_R"))
     studio(front=120)
-    S.camera((420, 120, 760), (62, -110, 0), lens=78, fstop=9, focus=(70, -130, 5))
+    S.camera((400, -110, 840), (56, -88, 0), lens=72, fstop=9, focus=(70, -130, 5))
     return 1500, 1500, 0.85
 
 

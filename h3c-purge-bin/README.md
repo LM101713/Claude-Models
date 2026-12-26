@@ -38,7 +38,7 @@ needs their permission. `canister(logo=False)` builds the plain version.
 | **Hook keys** (2) | Drop into the two stamped slots under the outlet and carry the weight. They are separate 1 g parts because slot depth and sheet thickness are the two values nobody has published. If they are off, only the keys are reprinted. |
 | **Spine** | Plate that stays on the panel. Its collar enters the outlet and takes the twist caused by the canister hanging to one side. Two keyholes receive the canister. |
 | **Hood** | Snaps over the spine and closes the outlet on every side. The slide is part of it. |
-| **Canister** | Hangs on two dovetail cleats that lock against a straight pull until it is lifted. The inlet is a notch open to the rim, 2.5 mm below the end of the slide, so nothing catches and nothing bridges. |
+| **Canister** | Hangs on two dovetail cleats that lock against a straight pull until it is lifted. The inlet is a notch open to the rim, 2.5 mm below the end of the slide, so there is no upward lip to catch on and nothing bridges. |
 | **Cap** | Closes the canister. Lift it off to empty. |
 
 Every visible diagonal uses 21.54°, the angle of the cut in the right half of the Bambu Lab mark.
