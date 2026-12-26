@@ -1,0 +1,4 @@
+friction 0.2: 120 in the bin, 0 escaped, 0 still in the chute or hood, of 120 []
+friction 0.4: 120 in the bin, 0 escaped, 0 still in the chute or hood, of 120 []
+friction 0.6: 120 in the bin, 0 escaped, 0 still in the chute or hood, of 120 []
+friction 0.8: 120 in the bin, 0 escaped, 0 still in the chute or hood, of 120 []

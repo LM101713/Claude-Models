@@ -22,7 +22,7 @@ SRC = {
     "outlet_h":      (118.0, None, "3RD"),
     "outlet_r":      (8.0, 1.5, "PHOTO"),
     # the chute liner shows as a rim just inside the cut-out, so the clear opening is smaller
-    "outlet_rim":    (1.5, 0.7, "PHOTO"),
+    "outlet_rim":    (2.2, 0.5, "PHOTO"),
     # hook slots stamped in the panel under the outlet
     "hook_y":        (-72.8, 1.6, "PHOTO"),
     "hook_x_in":     (25.5, 1.2, "PHOTO"),
