@@ -84,7 +84,7 @@ PARTS = [
     ("34B_header_plate_B", "plate", 1, "slot3", True, lambda: rx(90), "outboard face up, flat (mirror: the mirrored plate needs the opposite turn)"),
     ("35_collector_A", "collector_A", 1, "slot3", False, lambda: ry(-90), "standing on the open tail"),
     ("35B_collector_B", "collector_B", 1, "slot3", False, lambda: ry(-90), "standing on the open tail"),
-    ("36_intake_lid", "intake_lid", 1, "slot1", False, lambda: rx(180), "top face down"),
+    ("36_intake_lid", "intake_lid", 1, "slot1", False, lambda: Matrix.Identity(4), "open mouth down, supports INSIDE (D128: top-down it stood on its 8 ridge ends)"),
     ("36B_intake_base", "intake_base", 1, "slot1", False, lambda: Matrix.Identity(4), "flange down"),
     ("36C_throttle_body", "throttle", 1, "slot3", False, _throttle_print, "bore face down, spigot up"),
     ("40_oil_pan", "pan", 1, "slot2", False, lambda: rx(180), "top skin down, open floor up"),

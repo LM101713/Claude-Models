@@ -1209,11 +1209,42 @@ def s48_piston_pin_lock():
     return s
 
 
+def crank_all_8(s, m=I4, pistons="new"):
+    """The finished crank with all 8 rods and pistons."""
+    crank_module(s, m, "old")
+    for c in ODD:
+        s.add(f"piston_{c}", pistons, m)
+        s.add([f"bush_lug_{c}_0", f"bush_lug_{c}_1", f"wristpin_{c}"], None, m)
+
+
+def s50_pistons_on_crank():
+    s = Step("50_pistons_on_crank")
+    crank_all_8(s)
+    s.label("Bank A: pistons 2, 4, 6, 8\n(the rear rod of each pair)", wrist(6))
+    s.label("Bank B: pistons 1, 3, 5, 7\n(the front rod of each pair)", wrist(3))
+    s.label("All 8 lugs (little tubes)\npoint to the MIDDLE", wrist(2) + BANK_A @ Vector((0, C.RAIL_OFFSET, C.LUG_TOP)))
+    s.label("FRONT\n(long shaft)", Vector((C.SHAFT_END_X_FRONT + DX, 0, 0)))
+    s.cam = (1.0, -0.35, 0.55)
+    return s
+
+
+def s51_all_8_into_case():
+    s = Step("51_all_8_into_crankcase")
+    s.add("crankcase", "old")
+    crank_all_8(s, T(0, 0, 85.0))
+    s.label("Lower it straight down.\nLong shaft to the FRONT", Vector((0.0, 0.0, 85.0 + C.JOURNAL_R)))
+    s.label("Bank A pistons: this side", wrist(6) + Vector((0, 0, 85.0)))
+    s.label("Bank B pistons: other side", wrist(3) + Vector((0, 0, 85.0)))
+    s.label("01 crankcase", Vector((H, CASE_END_SCREWS[0][0], CASE_END_SCREWS[0][1])))
+    s.cam = (1.0, -0.6, 0.55)
+    return s
+
+
 STEPS = [s00_parts, s01_inserts_case, s02_inserts_bank, s03_inserts_web, s04_rod, s05_piston, s06_piston_on_rod,
          s07_pin_loading, s08_crank_exploded, s09_joint, s10_crank_done, s11_into_case, s12_beam, s13_end_plates,
          s14_bank, s15_rails, s16_head, s17_done, s18_shaft_plug, s19_bank_b, s20_all_eight,
          s30_crankcase_under, s31_beam_faces, s32_bank_under, s33_head_under, s34_segment_faces, s35_end_web_faces, s36_small_parts, s37_hardware,
-         s40_ins_case_end, s41_ins_case_top, s42_ins_beam_side, s43_ins_beam_end, s44_ins_bank, s45_ins_web, s46_ins_knob, s47_beam_in_case, s48_piston_pin_lock]
+         s40_ins_case_end, s41_ins_case_top, s42_ins_beam_side, s43_ins_beam_end, s44_ins_bank, s45_ins_web, s46_ins_knob, s47_beam_in_case, s48_piston_pin_lock, s50_pistons_on_crank, s51_all_8_into_case]
 
 
 def main():

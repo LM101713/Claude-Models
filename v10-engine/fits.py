@@ -62,8 +62,9 @@ CRUSH = {
     "dpin_6":      (2, 0.40),   # D-flat crankpin end: 2 ribs push the flat home (T5, 2026-11-14: 0.30 wobbled, 0.40 firm)
     "magnet_6":    (4, 0.25),   # 6x3 magnet pockets
     "trumpet_14":  (6, 0.25),   # intake trumpet spigot into the head port
+    "collector_14": (6, -0.10), # header pipe spigot into the COLLECTOR (D126: 4 pipes go in at once and the spigots are the weak spot, so slip fit; was trumpet_14). UNTESTED until plate F4
     "coil_10":     (4, 0.25),   # coil-pack shaft into its socket in the head top
-    "rail_3":      (3, 0.05),   # guide-rail ends (valley beam + head): snug and centred
+    "rail_3":      (3, -0.12),  # guide-rail ends (valley beam + head): slip fit, the head caps the rail so nothing has to grip it (D126: was 0.05, tighter than the wrist-pin holes that had to be reamed at -0.05). UNTESTED until the next beam / head print
     "boot_9":      (3, 0.25),
     "ring_75":     (3, 0.15),   # RING_POCKET: steel M06P ring pressed into the bed face of a crank segment (UNTESTED, coupon T14 C)   # V8 spark-plug boot shaft into its head socket (printed in printed)
 }
@@ -134,6 +135,7 @@ MOTOR_BOSS_SLOT_CLEAR = 0.5    # bulkhead slot around the NEMA17 pilot boss, per
 PANEL_EDGE_CLEAR = 0.4         # bottom panel edge to its rabbet, per side
 LOCATOR_DEPTH_CLEAR = 0.5      # bank locator hole deeper than the crankcase locator boss
 PLATE_CLEAR = 0.3              # edition plate to its recess, per side
+LID_TONGUE_CLEAR = 0.35        # V8 intake base tongue inside the lid mouth, per side (the mouth prints on the bed: room for its squished first layer, D128)
 RUNNER_POCKET_CLEAR = 0.5      # V8 intake runner end inside its head pocket, per side
 MOTOR_TENSION_TRAVEL = 3.0     # motor slot travel beyond each belt's nominal position (belt tension)
 

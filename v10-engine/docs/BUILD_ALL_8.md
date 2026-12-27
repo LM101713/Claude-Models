@@ -1,0 +1,157 @@
+# Build the engine with all 8 pistons
+
+For engine #1. This replaces the order in `BUILD_GUIDE.md` parts C to G (that one was for half an engine).
+The order was checked in the computer. It hasn't been built this way yet.
+
+**Do one part at a time. Stop at each ✅ and tell Claude how it went.**
+
+**The big change:** build the crank with **bare rods**. The pistons go on after. It's lighter, easier to
+hold, and you can start before the new pistons are done.
+
+---
+
+## Part 0: get ready (do these first, they save pain later)
+
+**Print:** `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf`. PETG, 0.16 mm, 4 walls, 100 % infill,
+no brim, 50 min. Then super-glue one **3 x 60 steel rod** into the hole in its middle, level with the end.
+Do it now: changing this shaft later means taking the engine apart.
+
+**Heat inserts** (outside or by an open window, 450 °F):
+
+| Part | How many |
+|---|---|
+| each new end web | 3 (so 6) |
+| Bank B, top face | 6 |
+
+**Magnets:** 1 in the little pocket in the **round edge** of each end web. One drop of super glue.
+
+**Loosen the rail holes.** The 8 long rods (rails) slide into small holes. I drew those holes too tight,
+like the piston holes. Fix them now while the parts are loose:
+
+1. Use the **long steel 3 mm reamer**, not the short tungsten one.
+2. **Valley beam:** 8 small holes, 9 mm deep. Turn the reamer **clockwise** with your fingers, going in
+   *and* coming out. Stop when you feel the bottom.
+3. **Head A and Head B:** 4 small holes each in the flat bottom, only 3.5 mm deep. Same thing, gently.
+4. Blow the dust out. Push a rail into all 16 holes. It should go in and come out **with your fingers**.
+
+✅ **Check 0:** a rail fits all 16 holes by hand. Inserts are flat. Magnets are stuck.
+
+---
+
+## Part 1: the crank, with bare rods
+
+![order](img/build/08_crank_order.png)
+
+Write **1 to 8** on the rods. Lay everything on the table, front on the left:
+
+**long shaft, end web, pin 1, 06-90, pin 2, 07-180, pin 3, 08-270, pin 4, end web, short shaft**
+
+| Pin | Front rod | Rear rod |
+|---|---|---|
+| 1 | 1 | 2 |
+| 2 | 3 | 4 |
+| 3 | 5 | 6 |
+| 4 | 7 | 8 |
+
+**Rules for every joint:**
+- The **groove** on every rod faces the **front**.
+- One **ring** on each end of the pin, after the rod. Snap it off the card when you need it.
+- The flat on the pin goes on the flat in the hole.
+- Push straight, by hand or slowly in a clamp with wood. **Never hammer.** Stop when the ring touches.
+- Then the M3 x 8 screw from the other side. Slowly. Stop when the head touches.
+
+**Steps:**
+1. **End web** (insert side down) + **pin 1**, front end in. Screw.
+2. **06-90**, number side up + **pin 2**, front end in. Screw.
+3. **07-180**, number side up + **pin 3**, front end in. Screw.
+4. **08-270**, number side up + **pin 4**, front end in. Screw.
+5. Join them: plain side of **06-90** onto pin 1. Then **07-180** onto pin 2. Then **08-270** onto pin 3.
+   Then the other **end web** onto pin 4. One screw each time.
+6. Shafts: a small plug in each shaft, **long shaft on the front**, short on the rear, 3 screws each.
+   They only fit one way round.
+
+![joint](img/build/09_crank_joint.png)
+
+**Stop after the first joint** and send Claude a photo. A wrong pin is very hard to pull out.
+
+✅ **Check 1:** order is 06, 07, 08 from the front. All 8 rods swing by themselves. Nothing twists.
+
+---
+
+## Part 2: the 8 pistons
+
+Each piston first gets its **2 bushings** in the lug (the little tube on the side), and a rail must slide
+through both.
+
+![pistons on the crank](img/build/50_pistons_on_crank.png)
+
+Put the crank on the table with the **long shaft toward you**.
+
+| Rods | Where they go | Lug |
+|---|---|---|
+| 2, 4, 6, 8 | lean **left** (Bank A) | on the **right** side |
+| 1, 3, 5, 7 | lean **right** (Bank B) | on the **left** side |
+
+**Easy way to remember: all 8 lugs point to the middle.**
+
+For each piston:
+1. Piston over the top of the rod. Check the lug side.
+2. Push the wrist pin through. Middle it: 12 mm in from each side.
+3. Tip the piston to one side, about halfway. Now a straight screwdriver reaches the 2 small holes
+   underneath. **One M3 x 8 in each.** Stop when it touches.
+4. Write the number inside the piston.
+
+✅ **Check 2:** 8 pistons on, 16 screws in, every piston rocks freely, all lugs point to the middle.
+
+---
+
+## Part 3: into the crankcase
+
+![into the case](img/build/51_all_8_into_crankcase.png)
+
+1. Find the **rear** of the crankcase: the small pocket underneath is at the rear.
+2. Lower the crank straight in. Long shaft to the **front**. Ask someone to hold the pistons apart.
+3. Slide the **valley beam** in from the **front**, between the two rows of rods, until it's level at both
+   ends. It can't go in from the top.
+4. An **end plate** on each end, bearing on the shaft. 6 screws each. Do them a little at a time.
+
+![beam](img/build/12_valley_beam.png)
+
+✅ **Check 3:** the crank turns by hand. It slides front to back about half a millimetre (that's right).
+
+---
+
+## Part 4: Bank A, then Bank B
+
+Do all of this for **Bank A** first. Turn the crank and check. Then do the same for **Bank B**.
+
+1. Turn the crank so no piston on that side is at the very top or bottom.
+2. Tip the engine so that side's pistons point **straight up**.
+3. Lower the **bank** over the 4 pistons. Pegs down, windows to the outside. The 2 highest pistons go in
+   first. **Don't push.** If it stops, lift it and wiggle the crank.
+4. 5 screws.
+5. Drop in the **4 rails**. Each goes through the 2 bushings and into the beam. It ends up **3 mm** above
+   the top. One drop of sewing-machine oil on each.
+6. **Turn the crank 2 times by hand.** Look through the windows: no piston may touch a wall.
+7. **Head** on, over the 4 rail ends. 6 screws.
+
+![rails](img/build/15_rails.png)
+
+✅ **Check 4: turn the whole engine 2 full turns by hand.** Smooth, no clicks. **Send a video!**
+
+---
+
+## If something won't go
+
+| Problem | Do this |
+|---|---|
+| A rail stops halfway | Turn the crank a tiny bit. Still stuck? Pull it out and ream that hole again. |
+| The bank won't go down | One lug isn't in its slot. Lift, look from the top, try again. |
+| A rod got stiff after a joint | Tell Claude which pin. Don't push more. |
+| You need to push really hard | **Stop.** That means something is wrong. Send a photo. |
+
+## Parts you need
+
+8 rods with bearings and bushings, 8 pistons with 16 bushings, 8 wrist pins 3 x 20, 4 crankpins size 5,
+8 rings (+ spares on the card), 9 steel rods 3 x 60, 2 magnets, 12 heat inserts.
+**M3 x 8 screws: 66** (8 crank, 6 shafts, 16 pistons, 12 end plates, 10 banks, 12 heads, 2 spare).

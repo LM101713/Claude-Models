@@ -28,7 +28,6 @@ SPEC = {
     "34B": ("34B", ("+y", "-y"), (2.2, 1.8), 1.0),
     "35_": ("35A", ("+z",), (2.5, 2.0), 1.0),             # collector: nose end face (top of the standing print)
     "35B": ("35B", ("+z",), (2.5, 2.0), 1.0),
-    "36_": ("36A", ("+z",), (4.0, 3.0, 2.2), 45.0),       # intake lid: inside the roof (printed upside down)
     "36B": ("36B", ("+z",), (4.0, 3.0, 2.2), 30.0),       # intake base: floor inside
     "40_": ("40", ("+z",), (5.0, 3.5), 70.0),             # pan: inside of the skin (printed skin-down)
     "41_": ("41", ("+z",), (5.0, 3.5), 12.0),             # floor panel: inside face, between the standoffs
@@ -39,7 +38,7 @@ SPEC = {
     "47B": ("47m", ("+y", "-y"), (3.0, 2.2), 1.0),
     "48_": ("48", ("+z",), (4.0, 3.0), 32.0),             # plinth: inside the roof (printed upside down)
 }
-UNLABELLED = ("32_", "36C", "44_", "45_", "45B", "49_", "T11")   # no hidden flat face / purchased / coupons
+UNLABELLED = ("36_", "32_", "36C", "44_", "45_", "45B", "49_", "T11")   # no hidden flat face / purchased / coupons
 
 
 def _patch_offsets(w, h):

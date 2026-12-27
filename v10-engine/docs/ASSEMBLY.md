@@ -154,7 +154,7 @@ the rear end web onto pin 4. Screw each joint.
 ## Stage C: crank into the crankcase
 
 **C1 Hall sensor.** DRV5033 with its lead (`docs/WIRING_GUIDE.md`, plug 3) into the small pocket under
-the **rear** of the crankcase floor, **flat face up** (toward the magnet), a piece of tape to hold it. The pan should trap it in stage F (check on engine #1).
+the **rear** of the crankcase floor, **flat face up** (toward the magnet), a piece of tape to hold it. The pan should trap it in stage E (check on engine #1).
 
 **C2 Crank in.** Lower the crank with its rods and pistons (no end plates yet) into the open top of the crankcase.
 
@@ -164,7 +164,7 @@ the **rear** of the crankcase floor, **flat face up** (toward the magnet), a pie
 **C4 End plates.** One over each main shaft, bearing lip outside, spigot into the case end.
 6 screws each: into the crankcase and the beam. M04 spacer on the front shaft.
 
-- [ ] The crank turns freely by hand, no tight spot. A little end float now is normal (stage F removes it).
+- [ ] The crank turns freely by hand, no tight spot. A little end float now is normal (stage E removes it).
 - [ ] Hall lead not pinched.
 
 ## Stage D: banks, rails, heads
@@ -182,34 +182,42 @@ It stands about **3 mm** above the top face. One drop of oil each.
 
 - [ ] 2 full turns by hand: all 8 pistons smooth and quiet, none touches its bore (look through the windows).
 
-## Stage E: outside parts (draft: not built yet)
+## Stage E: pan and drive (draft: not built yet)
 
-- [ ] **Header flange plates (34 / 34B):** 2 screws each into the head inserts.
-- [ ] **Header primaries (33 / 33B) x8** into the exhaust ports (firm push, crush ribs), then the **collectors (35 / 35B)**.
-- [ ] **Plug boots (32) x8** into the sockets on the heads' outer faces.
-- [ ] **Valve covers (31) x2** onto the heads (magnets), **oil caps (31B)** pressed into the covers.
-- [ ] **Intake base (36B)**, **throttle body (36C)**, **intake lid (36)** (magnets).
-- [ ] **Front cover (43)**, **accessory module (45)** + **alternator body (45B)**, **damper (44)** on the front shaft.
-- [ ] **Bellhousing (42)** on the rear (magnets).
+> **Order changed 2026-12-27 (D128).** The old order put the front cover and damper on before the belt, but the
+> belt and both pulleys sit *under* them. `tools/check_outside_build.py` slides every outside part on in this
+> order in the computer: nothing in the way.
 
-## Stage F: pan, drive, stand (draft: not built yet)
-
-**F1 Motor** into its bulkhead in the pan, 4 screws, snug (0.5 N m); the slots let it slide for belt tension.
+**E1 Motor** into its bulkhead in the pan, 4 screws, snug (0.5 N m); the slots let it slide for belt tension.
 20T pulley on the motor shaft, grub screw on the shaft's flat.
 
-**F2 Pan (40) onto the crankcase,** 4 screws. This traps the hall sensor.
+**E2 Pan (40) onto the crankcase,** from below, 4 screws. This traps the hall sensor.
 
-**F3 Belt** over the 20T pulley, up to the front shaft. **60T pulley** onto the front shaft over the belt:
-push it against the M04 spacer while **pulling the crank forward by its shaft** (this takes out the end float),
-tighten both grub screws on the shaft's flat.
+**E3 Belt and big pulley.** M04 spacer on the front shaft. Belt over the 20T pulley, up to the front shaft.
+**60T pulley** onto the front shaft over the belt: push it against the M04 spacer while **pulling the crank
+forward by its shaft** (this takes out the end float), tighten both grub screws on the shaft's flat.
 
-**F4 Tension:** slide the motor until the belt's long side moves **3 mm under a light finger press** (about 2 N) at the middle. Tighten.
-
-**F5 Stand:** 4 brackets (47 / 47B) to the pan (8 screws) and to the stand plate (46) (8 screws). Controls plinth (48)
-on the stand: DC jack, power switch, speed knob, START button.
+**E4 Tension:** slide the motor until the belt's long side moves **3 mm under a light finger press** (about 2 N) at the middle. Tighten.
 
 - [ ] Belt centred on both pulleys over a full turn, touches nothing.
 - [ ] Crank end float gone (under 0.1 mm by hand).
+- [ ] **Run the engine now** (stages G and H, Test 3), before any cover hides the belt.
+
+## Stage F: outside parts and stand (draft: not built yet)
+
+- [ ] **Board on the pan floor panel, floor panel on** (stage G). It can't go in or out once the stand is on.
+- [ ] **Front cover (43)**, then **accessory module (45)** + **alternator body (45B)**, then the **damper (44)** on the front shaft.
+- [ ] **Bellhousing (42)** on the rear (magnets).
+- [ ] **Header flange plates (34 / 34B):** 2 screws each into the head inserts. These go on **before** the pipes.
+- [ ] **Header primaries (33 / 33B) x8** into the exhaust ports. Try one first. Push on the straight part near the
+      head, never on the far end (the thin end snaps).
+- [ ] **Collectors (35 / 35B)** up onto the 4 pipe ends, from below. They slide on by hand (D126). A tiny drop of
+      gel glue in one socket only if one rattles.
+- [ ] **Stand:** 4 brackets (47 / 47B) to the pan (8 screws) and to the stand plate (46) (8 screws). Controls plinth (48)
+      on the stand: DC jack, power switch, speed knob, START button. The collectors must be on before the brackets.
+- [ ] **Plug boots (32) x8** into the sockets on the heads' outer faces. Straight in, never lever them.
+- [ ] **Valve covers (31) x2** onto the heads (magnets), **oil caps (31B)** pressed into the covers.
+- [ ] **Intake base (36B)** straight down between the heads, **throttle body (36C)** into the lid, **intake lid (36)** (magnets).
 
 ## Stage G: electronics
 

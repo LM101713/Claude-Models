@@ -104,8 +104,18 @@ def intake_base():
     Z0, SPLIT, W = it["sections"][0][0], it["split_z"], it["wall"]
     base = envelope("36B_intake_base", Z0, SPLIT)
     U.boolean(base, envelope("base_inner", Z0 + W, SPLIT + 1.0, W))
-    tongue = envelope("tongue", SPLIT - 0.1, SPLIT + it["tongue_h"], W + P.CLEARANCE)
-    U.boolean(tongue, envelope("tongue_in", SPLIT - 1.0, SPLIT + it["tongue_h"] + 1.0, W + P.CLEARANCE + it["tongue_w"]))
+    # locating tongue (D128): STRAIGHT sides, so the lid drops over it (the flank flares outwards: a tongue that
+    # follows it is wider than the lid's mouth), on a 45 deg root that grows out of the wall (it used to start in
+    # mid-air 0.2 mm beside the wall)
+    w0, l0 = _dim(SPLIT)
+
+    def ring(inset, z):
+        return U.rrect_ring(0, 0, l0 - 2 * inset, w0 - 2 * inset, max(1.0, it["r"] - inset), z, 12)
+    t_out, h_root = W + P.LID_TONGUE_CLEAR, it["tongue_root"]
+    t_in = t_out + it["tongue_w"]
+    tongue = U.loft("tongue", [ring(t_out, SPLIT - 1.0), ring(t_out, SPLIT + it["tongue_h"])])
+    U.boolean(tongue, envelope("tongue_root", SPLIT - h_root, SPLIT, W / 2), "UNION")
+    U.boolean(tongue, U.loft("tongue_in", [ring(t_in - h_root - 1.0, SPLIT - h_root - 1.0), ring(t_in, SPLIT), ring(t_in, SPLIT + it["tongue_h"] + 1.0)]))
     U.boolean(base, tongue, "UNION")
     for bank in ("A", "B"):
         xs = P.BANK_A_CYL_X if bank == "A" else P.BANK_B_CYL_X
@@ -120,7 +130,9 @@ def intake_base():
             ang = math.degrees(math.atan2(up[0], up[1]))                     # tilt of +y' from +z in the yz plane
             U.rot(stub, 'X', -ang)
             U.move(stub, xc, pe[0], pe[1])
-            clip = U.box("stub_clip", -200, 200, -200, 200, Z0 - 20, SPLIT)
+            # |y| limit (D128): shaves the hidden uphill corner of the runner end, so the base drops straight
+            # down between the two heads instead of having to be forced past the pocket edges
+            clip = U.box("stub_clip", -200, 200, -it["stub_y_max"], it["stub_y_max"], Z0 - 20, SPLIT)
             U.boolean(stub, clip, "INTERSECT")
             U.boolean(base, stub, "UNION")
     for x, y in it["magnet_xy"]:
@@ -137,7 +149,8 @@ def throttle_body():
     it = P.INTAKE
     axis, base = tb_axis()
     tb = U.cylinder("36C_throttle_body", it["tb_d"] / 2, -2.0, it["tb_l"], 0, 0)
-    U.bevel_edges(tb, 2.0, 3, lambda c, d: abs(c.z - it["tb_l"]) < 0.3)
+    U.bevel_edges(tb, 1.0, 3, lambda c, d: abs(c.z - it["tb_l"]) < 0.3)          # 1 mm + the 0.6 mm chamfer inside leave a flat
+    #                                                                              rim: 2 + 1.6 left a knife edge 0.3 mm off the bed (D128)
     # cast ring and a throttle-shaft boss on the side
     U.boolean(tb, U.cylinder("tb_ring", it["tb_d"] / 2 + 1.5, it["tb_l"] - 9.0, it["tb_l"] - 6.0, 0, 0), "UNION")
     # square mounting flange at the lid face with four recessed bolts (pockets open towards the bore face)
@@ -149,11 +162,11 @@ def throttle_body():
         for sy in (-1, 1):
             U.boolean(tb, U.cylinder("tb_bolt", 2.0, 2.6, 5.0, sx * hp, sy * hp, segs=6))
     U.boolean(tb, U.cylinder("tb_bore", it["tb_bore"] / 2, it["tb_l"] - it["tb_bore_depth"], it["tb_l"] + 1, 0, 0))
-    U.boolean(tb, U.cylinder("tb_bore_chamfer", it["tb_bore"] / 2 + 0.01, it["tb_l"] - 1.5, it["tb_l"] + 0.05, 0, 0, r2=it["tb_bore"] / 2 + 1.6))
+    U.boolean(tb, U.cylinder("tb_bore_chamfer", it["tb_bore"] / 2 + 0.01, it["tb_l"] - 0.6, it["tb_l"] + 0.05, 0, 0, r2=it["tb_bore"] / 2 + 0.66))
     blade = U.box("blade", -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3, -1.2, 1.2, -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3)
     U.rot(blade, 'X', 90 - it["tb_blade_deg"])
     U.move(blade, 0, 0, it["tb_l"] - it["tb_bore_depth"] / 2)
-    U.boolean(blade, U.cylinder("blade_clip", it["tb_bore"] / 2 + 0.5, it["tb_l"] - it["tb_bore_depth"] - 0.5, it["tb_l"] + 1, 0, 0), "INTERSECT")
+    U.boolean(blade, U.cylinder("blade_clip", it["tb_bore"] / 2 + 0.5, it["tb_l"] - it["tb_bore_depth"] - 0.5, it["tb_l"], 0, 0), "INTERSECT")      # flush with the mouth = the bed face (D128: it stood 1 mm proud)
     U.boolean(tb, blade, "UNION")
     zs = it["tb_l"] - it["tb_bore_depth"] / 2
     U.boolean(tb, U.cylinder("tb_shaft", 1.6, -it["tb_d"] / 2 - 1, it["tb_d"] / 2 + 3.0, 0, zs, "X"), "UNION")

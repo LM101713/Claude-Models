@@ -28,7 +28,7 @@ Times are slicer estimates: the real print can be about 20 % shorter or longer.
 | ✅ | Gauge (fingers 1-5 and 6-10) printed; size = **5** | `docs/CRANK_REBUILD.md` |
 | ❓ | **Crankpins size 5** printed? (file sent 2026-12-06) | |
 | ❓ | **08-270 test:** finger 5's end pushed into both D-holes: firm and no crack? If loose or cracked, reprint it | |
-| ⬜ | Crank rebuild: pins, **rings from the card**, all 8 screws, no glue | `docs/CRANK_REBUILD.md` |
+| ⬜ | **Build it with all 8 pistons: crank, pistons, case, banks, heads** | **`docs/BUILD_ALL_8.md`** |
 | ⬜ | Wrist pins: all 8 still centred (about 12 mm in from each side) | `docs/ENGINE1_TODO.md` |
 | ⬜ | Rod marked "T": bushing too tight. Ream it (3 mm reamer: ❓ did it arrive?) or reprint the rod | |
 | ⬜ | Hall **magnet** glued into the rim pocket of **both** end webs (1 drop of super glue) | `docs/ASSEMBLY.md` |
@@ -91,15 +91,18 @@ and the look, then ASA for the 50.
 
 These files are in **`stl/plates/`** (not `PRINT_THIS_FIRST`).
 
+> **New files 2026-12-27.** `F2`, `F4`, `F5`, `F6` (and `F2t`) were fixed: the old ones would have printed badly
+> or been hard to put together (D126, D128). **Throw away older copies.**
+
 | Plate | What | Printer | Layer | Walls / infill | Brim | Supports | Time |
 |---|---|---|---|---|---|---|---|
-| `F2_covers_boots_tb` | 2 valve covers, 2 oil caps, throttle body | H2S | 0.20 | 3 / 15 % | no brim | none | 4 h 50 |
+| `F2_covers_boots_tb` | 2 valve covers, 2 oil caps, throttle body | H2S | 0.20 | 3 / 15 % | no brim | **yes, tree, on the throttle body only** | 5 h 25 |
 | `F2b_boots` | 8 plug boots, **clear / natural PETG** | A1 mini or H2S | 0.16 | 2 / **0 %** | outer brim only, 3 mm width, 0.2 mm brim-object gap | none | 1 h 50 |
 | `F3_primaries` | 8 header pipes (standing) | H2S | 0.16 | 4 / 15 % | outer brim only, 5 mm width, 0.2 mm brim-object gap | none | 9 h 40 |
 | `F3b_header_plates` | 2 header flange plates | H2S | 0.20 | 3 / 20 % | no brim | none | 1 h 10 |
 | `F4_collectors` | 2 collectors (211 mm tall: **not** the A1 mini) | H2S | 0.16 | 3 / 10 % | no brim | none | 4 h 25 |
-| `F5_intake_lid` | intake lid | H2S | 0.20 | 3 / 15 % | no brim | none | 5 h 25 |
-| `F6_intake_base` | intake base | H2S | 0.20 | 3 / 15 % | no brim | **yes: tree supports, hidden underside** | 2 h 50 |
+| `F5_intake_lid` | intake lid (**open side down** now) | H2S | 0.20 | 3 / 15 % | no brim | **yes: tree, hidden inside** | 5 h 45 |
+| `F6_intake_base` | intake base | H2S | 0.20 | 3 / 15 % | no brim | **yes: tree, hidden underside** | 3 h |
 | `F8_bell_damper` | bellhousing + damper | H2S | 0.20 | 3 / 15 % (damper: 4 / 25 %) | no brim | none | 2 h 40 |
 | `F9_front` | front cover, accessory module, alternator | H2S | 0.20 | 3 / 15 % | no brim | **yes, on the accessory module only** | 3 h 35 |
 | `F10_stand_plate` | stand plate (300 x 240 mm) | **H2S** | 0.20 | 4 / 15 % | no brim | none | 6 h 25 |
@@ -108,10 +111,13 @@ These files are in **`stl/plates/`** (not `PRINT_THIS_FIRST`).
 Optional: `PRINT_THIS_FIRST/NEXT_F2t_valve_cover_test...` (1 valve cover + 1 oil cap, 2 h) is a
 look test for the 50's metal covers. For engine #1, `F2` already has both covers: skip F2t.
 
-Stage C printing: about **46 hours** on the H2S (a bit less if the A1 mini does the boots).
+Stage C printing: about **47 hours** on the H2S (a bit less if the A1 mini does the boots).
 
-**Supports on F6 and F9:** the intake base's floor and the accessory module's belt band hang in the
-air on their hidden undersides (decision D58). Turn supports **on** (tree, auto) for those parts only.
+**Supports on F2, F5, F6 and F9** (tree, auto), only for the parts named in the table. Everything else: supports
+**off**. To do it for one part: click the part, **Objects**, then **Support**.
+
+**Try these fits before the long prints** (2 minutes): push the coupon **T11d** (the short 14 mm peg) into each of the
+4 pipe holes on the side of Head A and Head B. Firm by hand = good. Needs a hammer = tell Claude before printing F3.
 
 Then: rubber feet, the finish (sanding, primer, paint: `docs/FINISH_PLAN.md`), and the photos and
 video for Scott.
@@ -139,5 +145,5 @@ Already in hand (from your messages): Loctite 222, sewing-machine oil, 1N5822 an
 |---|---|
 | A | 20 min (more only if crank pieces fail the finger test) |
 | B | 12 h |
-| C | 46 h |
-| **All** | **about 58 hours**, mostly on the H2S |
+| C | 47 h |
+| **All** | **about 59 hours**, mostly on the H2S |

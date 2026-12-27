@@ -368,7 +368,7 @@ def collector(bank):
         cone_l = (C.EXH_PRIMARY_D - C.EXH_SPIGOT_D) / 2                      # conical seat for the pipe's spigot cone
         seat = cq.Solid.makeCone(C.EXH_PRIMARY_D / 2 + C.CLEARANCE, C.EXH_SPIGOT_D / 2 + C.CLEARANCE, cone_l + 0.3,
                                  cq.Vector(0, 0, -0.3), cq.Vector(0, 0, -1))
-        sock = crush_z(C.EXH_SPIGOT_D, -(C.EXH_SPIGOT_L + cone_l + 0.5), -cone_l + 0.01, 0, 0, "trumpet_14", entry="hi")
+        sock = crush_z(C.EXH_SPIGOT_D, -(C.EXH_SPIGOT_L + cone_l + 0.5), -cone_l + 0.01, 0, 0, "collector_14", entry="hi")
         cut = _rotate_vec(cb.fuse(seat).fuse(sock), (0, 0, -1), g["t3"]).translate(mouth)   # along the pipe end
         tube = tube.cut(cut)
     out = safe_clean(tube)

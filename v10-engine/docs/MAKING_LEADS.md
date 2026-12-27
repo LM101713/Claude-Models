@@ -75,6 +75,9 @@ Then push the red socket onto the back of the button until it clicks.
 
 ## Lead 3: the hall sensor (most careful)
 
+**Mark pin 1 on the new factory board, not on board #2.** Its HALL plug may be soldered on turned round
+(`docs/BOARD_DAY.md`). Pin 1 is always the end that says **3V**.
+
 ![hall](img/wiring/03_hall.png)
 
 ![hall legs](img/wiring/08_hall_legs.png)

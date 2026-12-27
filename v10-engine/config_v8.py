@@ -86,7 +86,9 @@ CYL_PITCH = 50.0                      # cylinder spacing along one bank (= 3 LED
 PISTON_DIA = 44.0                     # visual "bore" of the model (same piston as the V10)
 # PISTON_RADIAL_CLEARANCE: see fits.py
 BORE_DIA = PISTON_DIA + 2 * PISTON_RADIAL_CLEARANCE
-WINDOWS = True                        # cut-away windows in the bank sides (False = solid block)
+# Cut-away windows in the bank sides. Engine #1: ON (they are how the piston clearance is checked).
+# The 50: closed (D112), files made by tools/closed_banks.py. V8_WINDOWS=0 switches them off for one run.
+WINDOWS = _os.environ.get("V8_WINDOWS", "") != "0"
 
 # Throw centres along X (throw 1 at the front / +X)
 THROW_X = [((N_THROWS - 1) / 2 - k) * CYL_PITCH for k in range(N_THROWS)]
@@ -431,7 +433,8 @@ VC_MAGNET_Y = -7.0              # cover magnets: 4 along this line in the head t
 INTAKE = dict(                  # ENGINE frame - low, wide single-plane plenum (STYLE_ai_04/05), two printed pieces
     sections=[(92.0, 70.0, 160.0), (100.0, 84.0, 170.0), (112.0, 112.0, 180.0), (152.0, 156.0, 188.0)],   # outer envelope (z, width y, length x)
     r=18.0, top_fillet=10.0, wall=3.0, split_z=118.0,                                 # lid above split_z, base below
-    tongue_w=1.5, tongue_h=3.0,                                                       # base tongue inside the lid wall
+    tongue_w=1.5, tongue_h=3.0, tongue_root=4.0,                                      # base tongue inside the lid wall, on a 45 deg root this deep (D128)
+    stub_y_max=53.2,                                                                  # hidden runner ends stop at this |y|, so the base drops straight in (D128)
     magnet_xy=[(70.0, 34.0), (70.0, -34.0), (-70.0, 34.0), (-70.0, -34.0)], pillar_r=4.8,   # 4 x 6x3 lid magnets
     rib_pitch=40.0, rib_t=3.0,                                                        # roof stiffening ribs inside the lid
     runner_w=22.0, runner_h=16.0, runner_r=5.0, port_depth=3.0, port_z=20.0,         # stubs into the head pockets

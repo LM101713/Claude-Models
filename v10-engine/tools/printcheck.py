@@ -144,6 +144,9 @@ MAX_BRIDGE = 25.0        # mm, bridges longer than this are reported
 MIN_REGION_AREA = 3.0    # mm2, ignore tiny facets (hole tops, text)
 
 
+SUPPORTS = ("36_", "36B", "36C", "45_")      # sliced with supports (D58, D128), so their hours and grams include them
+
+
 def settings_for(name):
     for row in SETTINGS:
         if name.startswith(row[0]):
@@ -164,7 +167,10 @@ def slice_part(path, name):
                "--filament-density", str(dens), "--filament-cost", str(cost),
                "--max-volumetric-speed", str(mvs),
                "--brim-width", str(brim), "--brim-separation", "0.1", "--infill-every-layers", str(combine_for(name)),
-               "--center", "160,160", "--output", out, path]
+               "--center", "160,160", "--output", out]
+        if name.startswith(SUPPORTS):
+            cmd += ["--support-material", "--support-material-auto", "--support-material-style", "organic"]
+        cmd.append(path)
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
         log = p.stdout + p.stderr
         warn = ""

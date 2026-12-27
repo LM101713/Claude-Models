@@ -220,6 +220,8 @@ are on the right.
 
 # PART C: The crankshaft
 
+> **Building all 8 pistons? Use `docs/BUILD_ALL_8.md` instead of parts C to G.** The pictures here are still right.
+
 The crank is built from short pieces held together by the 4 crankpins. Once a pin is
 pressed into a segment it is very hard to get out, so **check the order and the
 direction before every press.**

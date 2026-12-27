@@ -117,7 +117,7 @@ def collector(bank):
         from mathutils import Matrix
         rotq = Vector((0, 0, -1)).rotation_difference(t3)             # local -Z (into the socket) -> pipe end direction
         M = Matrix.Translation(mouth) @ rotq.to_matrix().to_4x4()
-        bore = P.crush["trumpet_14"]
+        bore = P.crush["collector_14"]
         # 136 segments (not 128): with 128 the saddle generator lines graze body ring vertices and leave a pinched vertex
         cb = U.cylinder("saddle", P.EXH_PRIMARY_D / 2 + P.CLEARANCE, -0.3, r1 + 2.0, 0, 0, segs=136)
         # conical seat: small end a touch wider than the crush bore so no two surfaces coincide
@@ -142,8 +142,8 @@ def collector(bank):
         d_ax, e1 = Rm @ Vector((0, 0, 1)), Rm @ Vector((1, 0, 0))
         hw = math.degrees(math.asin(bore["rib_r"] / bore["rib_centre_r"])) + 2.0
         sectors = [(F.sector_angle(d_ax, e1, off), hw) for off in offsets]
-        F.note(col, "trumpet_14 bore", "bore", bore["bore"] / 2, mouth, d_ax, depth0 - 0.05, -(cone_l + 0.3) + 0.05, e1, sectors)
-        F.note(col, "trumpet_14 rib tip", "tip", bore["rib_centre_r"] - bore["rib_r"], mouth, d_ax, depth0 + 0.2 - 0.05, -(cone_l + 0.3) - 0.2 + 0.05, e1,
+        F.note(col, "collector_14 bore", "bore", bore["bore"] / 2, mouth, d_ax, depth0 - 0.05, -(cone_l + 0.3) + 0.05, e1, sectors)
+        F.note(col, "collector_14 rib tip", "tip", bore["rib_centre_r"] - bore["rib_r"], mouth, d_ax, depth0 + 0.2 - 0.05, -(cone_l + 0.3) - 0.2 + 0.05, e1,
                [(a_, 1.0) for a_, _ in sectors])
     # open tail bore LAST: the rearmost socket's crush ribs reach into it and would be left floating otherwise
     U.boolean(col, U.cylinder("tail_bore", r1 - P.EXH_TAIL_WALL, x_rear - 1, x_rear + 30.0, yc, zt - r1, "X"))

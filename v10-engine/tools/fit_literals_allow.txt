@@ -155,8 +155,8 @@ skin/block.py: [(x - 3.2, YO + 0.3, z0 + 4.0), (x + 3.2, YO + 0.3, z0 + 4.0), (x
 skin/block.py: lip = U.box("deck_lip", X0 + 6, X1 - 6, YO - 1.5, YO + 0.3, z1 - 4.0, z1 - 0.05)
 skin/block.py: lip = U.box("rail_lip", -h + 6, h - 6, min(yw - sgn * 0.3, yw + sgn * 2.0), max(yw - sgn * 0.3, yw + sgn * 2.0), z_floor, z_floor + 5.0)
 skin/block.py: rib_x = list(P.bank_between_x) + [P.BANK_A_CYL_X[0] + 22.0, P.BANK_A_CYL_X[-1] - 22.0]
-skin/exhaust.py: F.note(col, "trumpet_14 bore", "bore", bore["bore"] / 2, mouth, d_ax, depth0 - 0.05, -(cone_l + 0.3) + 0.05, e1, sectors)
-skin/exhaust.py: F.note(col, "trumpet_14 rib tip", "tip", bore["rib_centre_r"] - bore["rib_r"], mouth, d_ax, depth0 + 0.2 - 0.05, -(cone_l + 0.3) - 0.2 + 0.05, e1,
+skin/exhaust.py: F.note(col, "collector_14 bore", "bore", bore["bore"] / 2, mouth, d_ax, depth0 - 0.05, -(cone_l + 0.3) + 0.05, e1, sectors)
+skin/exhaust.py: F.note(col, "collector_14 rib tip", "tip", bore["rib_centre_r"] - bore["rib_r"], mouth, d_ax, depth0 + 0.2 - 0.05, -(cone_l + 0.3) - 0.2 + 0.05, e1,
 skin/exhaust.py: U.boolean(col, U.cylinder("tail_bore", r1 - P.EXH_TAIL_WALL, x_rear - 1, x_rear + 30.0, yc, zt - r1, "X"))
 skin/exhaust.py: U.boolean(pipe, along("sp_col", g["p3"] - g["t3"] * 0.3, g["t3"], L_sp + cone_l + 0.3, r_sp), "UNION")
 skin/exhaust.py: U.boolean(pipe, along("sp_cone", g["p3"] - g["t3"] * 0.3, g["t3"], cone_l + 0.3, P.EXH_PRIMARY_D / 2 - 0.05, r_sp), "UNION")
@@ -190,7 +190,7 @@ skin/front.py: hw = math.degrees(math.asin(c["rib_r"] / c["rib_centre_r"])) + 2.
 skin/front.py: px0 = X1 + 0.3
 skin/front.py: px0, px1 = X1 + 0.3, X1 + 0.3 + t
 skin/front.py: sl = U.box("alt_slot", ab["x0"] - 1, ab["x0"] + 2.0, -1.2, 1.2, ab["r"] * 0.45, ab["r"] * 0.8)
-skin/heads.py: F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 + 1.0, cx, cy, entry="hi")
+skin/heads.py: F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 - pd + P.CRUSH_LEAD / 2, cx, cy, entry="hi")
 skin/heads.py: F.cut_magnet(head, TOP - 1.0, -1, xc, P.VC_MAGNET_Y)
 skin/heads.py: U.bevel_edges(rib, 0.6, 2, lambda c, dd: abs(dd.x) > 0.9 and c.z > z1 - 0.5)
 skin/heads.py: U.bevel_edges(rim, 0.8, 2, lambda c, dd: abs(c.z - (z0 + 1.0 + rh)) < 0.3)
@@ -221,13 +221,13 @@ skin/intake.py: L = (SPLIT + 2.0 - pe[1]) / up[1]
 skin/intake.py: U.bevel_edges(crown, 2.5, 3, lambda c, d: abs(c.z - (ZTOP + 7.0)) < 0.3)
 skin/intake.py: U.boolean(base, U.cylinder("harness", 6.0, Z0 - 1, Z0 + W + 1, -40.0, 0.0))
 skin/intake.py: U.boolean(base, envelope("base_inner", Z0 + W, SPLIT + 1.0, W))
-skin/intake.py: U.boolean(blade, U.cylinder("blade_clip", it["tb_bore"] / 2 + 0.5, it["tb_l"] - it["tb_bore_depth"] - 0.5, it["tb_l"] + 1, 0, 0), "INTERSECT")
+skin/intake.py: U.boolean(blade, U.cylinder("blade_clip", it["tb_bore"] / 2 + 0.5, it["tb_l"] - it["tb_bore_depth"] - 0.5, it["tb_l"], 0, 0), "INTERSECT")
 skin/intake.py: U.boolean(lid, envelope("lid_inner", SPLIT - 1.0, ZTOP - W, W))
 skin/intake.py: U.boolean(ridge, U.box("ridge_clip", -300, 300, -300, 300, SPLIT + 0.05, ZTOP + 50), "INTERSECT")
 skin/intake.py: U.boolean(tb, U.cylinder("tb_ring", it["tb_d"] / 2 + 1.5, it["tb_l"] - 9.0, it["tb_l"] - 6.0, 0, 0), "UNION")
 skin/intake.py: U.boolean(tb, U.cylinder("tb_shaft", 1.6, -it["tb_d"] / 2 - 1, it["tb_d"] / 2 + 3.0, 0, zs, "X"), "UNION")
 skin/intake.py: U.boolean(tb, U.cylinder("tb_shaft_boss", 4.0, it["tb_d"] / 2 - 2.0, it["tb_d"] / 2 + 2.5, 0, zs, "X"), "UNION")
-skin/intake.py: U.boolean(tongue, envelope("tongue_in", SPLIT - 1.0, SPLIT + it["tongue_h"] + 1.0, W + P.CLEARANCE + it["tongue_w"]))
+skin/intake.py: U.boolean(tongue, U.loft("tongue_in", [ring(t_in - h_root - 1.0, SPLIT - h_root - 1.0), ring(t_in, SPLIT), ring(t_in, SPLIT + it["tongue_h"] + 1.0)]))
 skin/intake.py: blade = U.box("blade", -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3, -1.2, 1.2, -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3)
 skin/intake.py: cl = _dim(ZTOP)[1] - 24.0
 skin/intake.py: crown = U.loft("crown", [U.rrect_ring(xc_mid, 0, cl, cw, 10.0, ZTOP - 0.5), U.rrect_ring(xc_mid, 0, cl - 6.0, cw - 5.0, 8.0, ZTOP + 7.0)])
@@ -241,6 +241,7 @@ skin/intake.py: rail = U.cylinder("rail", it["rail_r"], min(xs) - 12.0, max(xs) 
 skin/intake.py: ridge = U.loft_along("ridge", path, lambda f: (it["runner_w"] * (0.8 + 0.3 * f), it["runner_h"] * (0.9 + 0.7 * f), it["runner_r"]), up=(1, 0, 0))
 skin/intake.py: sock_len = it["tb_spigot_l"] + 0.5
 skin/intake.py: tb = U.cylinder("36C_throttle_body", it["tb_d"] / 2, -2.0, it["tb_l"], 0, 0)
+skin/intake.py: tongue = U.loft("tongue", [ring(t_out, SPLIT - 1.0), ring(t_out, SPLIT + it["tongue_h"])])
 skin/intake.py: yl, zl = P.BLOCK_Y_VALLEY - it["port_depth"] + 0.5, P.DECK_DIST + it["port_z"]
 skin/pan.py: U.boolean(bell, U.cylinder("bell_bolt", 2.2, x0 - 1, x0 + 1.5, y, z, "X"))
 skin/pan.py: U.boolean(bell, U.cylinder("bell_boss_hex", 2.2, x0 - 1, x0 + 2.0, y, z, "X", segs=6))

@@ -6,7 +6,7 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | Part | Material | Layer | Walls | Infill | Brim | Time (h) | Filament (g) | Cost ($) | Long bridges | Big overhangs | Ring ceilings | Slicer warnings |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01_crankcase | ASA | 0.2 | 4 | 15% | - | 5.19 | 195 | 4.89 | - | 280.2mm2, 280.2mm2 | - | Low bed adhesion |
-| 02_valley_beam | ASA | 0.28 | 4 | 15% | - | 1.38 | 48 | 1.20 | - | - | - | - |
+| 02_valley_beam | ASA | 0.28 | 4 | 15% | - | 1.38 | 48 | 1.19 | - | - | - | - |
 | 03_cylinder_bank | ASA | 0.2 | 4 | 15% | - | 4.66 | 156 | 3.89 | - | - | 5 | - |
 | 04_end_plate | ASA | 0.28 | 4 | 15% | - | 0.97 | 31 | 0.78 | - | - | - | - |
 | 05_crank_end_web | ASA | 0.16 | 5 | 40% | - | 0.69 | 11 | 0.28 | - | - | - | - |
@@ -18,17 +18,17 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | 30B_cylinder_head_B | ASA | 0.2 | 4 | 15% | - | 4.72 | 146 | 3.65 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 30_cylinder_head_A | ASA | 0.2 | 4 | 15% | - | 4.72 | 146 | 3.65 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 31B_oil_cap | ASA | 0.2 | 3 | 15% | - | 0.13 | 2 | 0.06 | - | 60.4mm2 | - | - |
-| 31_valve_cover | ASA | 0.2 | 3 | 15% | - | 1.99 | 68 | 1.70 | - | 365.0mm2 | 3 | Floating object part, Floating bridge anchors, Low bed adhesion, Long bridging extrusions |
+| 31_valve_cover | ASA | 0.2 | 3 | 15% | - | 2.04 | 67 | 1.68 | - | 365.0mm2 | 1 | Floating bridge anchors, Long bridging extrusions |
 | 32_plug_boot | PETG | 0.16 | 2 | 0% | 3 | 0.23 | 1 | 0.02 | - | - | - | - |
 | 33B_header_primary_B | ASA | 0.16 | 4 | 15% | 5 | 1.21 | 18 | 0.46 | - | - | - | Low bed adhesion |
 | 33_header_primary_A | ASA | 0.16 | 4 | 15% | 5 | 1.21 | 18 | 0.46 | - | - | - | Low bed adhesion |
 | 34B_header_plate_B | ASA | 0.2 | 3 | 20% | - | 0.62 | 16 | 0.41 | - | - | - | - |
 | 34_header_plate_A | ASA | 0.2 | 3 | 20% | - | 0.61 | 16 | 0.41 | - | - | - | - |
-| 35B_collector_B | ASA | 0.16 | 3 | 10% | - | 2.26 | 54 | 1.36 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
-| 35_collector_A | ASA | 0.16 | 3 | 10% | - | 2.19 | 52 | 1.31 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
-| 36B_intake_base | ASA | 0.2 | 3 | 15% | - | 2.84 | 90 | 2.25 | - | 1394.1mm2, 1394.1mm2, 740.1mm2, 740.1mm2 | - | Floating bridge anchors |
-| 36C_throttle_body | ASA | 0.2 | 3 | 15% | - | 0.60 | 20 | 0.51 | - | 97.0mm2, 76.7mm2, 47.8mm2 | 2 | Floating object part, Floating bridge anchors, Low bed adhesion, Loose extrusions, Long bridging extrusions |
-| 36_intake_lid | ASA | 0.2 | 3 | 15% | - | 5.36 | 181 | 4.52 | 37.9mm, 26.0mm | 1030.3mm2, 538.2mm2, 538.2mm2, 419.7mm2, 419.7mm2, 419.7mm2, 419.7mm2, 419.7mm2, 419.7mm2, 419.7mm2, 419.7mm2, 52.7mm2, 52.7mm2, 51.5mm2, 51.5mm2, 50.2mm2, 50.2mm2 | - | Floating object part, Collapsing overhang, Low bed adhesion, Long bridging extrusions |
+| 35B_collector_B | ASA | 0.16 | 3 | 10% | - | 2.25 | 54 | 1.36 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
+| 35_collector_A | ASA | 0.16 | 3 | 10% | - | 2.18 | 52 | 1.31 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
+| 36B_intake_base | ASA | 0.2 | 3 | 15% | - | 2.96 | 91 | 2.28 | - | 1480.4mm2, 1480.4mm2, 740.1mm2, 740.1mm2 | - | - |
+| 36C_throttle_body | ASA | 0.2 | 3 | 15% | - | 1.12 | 26 | 0.64 | - | 97.0mm2, 69.1mm2, 47.8mm2 | 2 | - |
+| 36_intake_lid | ASA | 0.2 | 3 | 15% | - | 5.74 | 184 | 4.60 | 34.8mm, 34.8mm, 33.4mm, 33.4mm, 33.4mm | 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2 | - | - |
 | 40_oil_pan | ASA | 0.2 | 4 | 15% | - | 9.28 | 335 | 8.37 | - | - | - | Floating bridge anchors, Long bridging extrusions |
 | 41_pan_floor_panel | ASA | 0.28 | 3 | 15% | - | 1.68 | 54 | 1.36 | - | - | - | - |
 | 42_bellhousing | ASA | 0.2 | 3 | 15% | - | 1.90 | 60 | 1.51 | - | 439.0mm2, 52.6mm2, 51.5mm2 | - | Long bridging extrusions |

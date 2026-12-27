@@ -12,6 +12,8 @@ Steps:
   core        tools/export_core_meshes.py   CAD moving core -> skin/core/*.stl (renders + checks)
   skin        tools/skin_blender.py         Blender library -> skin/*.stl, parts.json, SKIN_PRINT_REPORT.md (strict)
   check       tools/skin_check.py           mesh interference, motor travel, 15 deg sweep -> SKIN_CHECK_REPORT.md
+  outside     tools/check_outside_build.py  every outside part slides on in the documented order (D128)
+  islands     tools/check_islands.py        nothing big starts printing in mid-air (D128)
   printcheck  tools/printcheck.py           slicer estimates + overhang / bridge check on skin + core STLs
   plates      tools/plates.py               plate 3MFs + PLATES.md
   printfiles  tools/refresh_print_files.py  copies the plates into PRINT_THIS_FIRST/NEXT_* (never stale again)
@@ -37,6 +39,8 @@ STEPS = [
     ("core", [PY, "tools/export_core_meshes.py"]),
     ("skin", [PY, "tools/skin_blender.py", "--build", "--export", "--check", "--strict"]),
     ("check", [PY, "tools/skin_check.py", "--step", "15"]),
+    ("outside", [PY, "tools/check_outside_build.py"]),          # outside parts slide on in the ASSEMBLY.md order (D128)
+    ("islands", [PY, "tools/check_islands.py", "--stage-c"]),   # nothing big starts printing in mid-air (D128)
     ("printcheck", [PY, "tools/printcheck.py"]),
     ("plates", [PY, "tools/plates.py"]),
     ("printfiles", [PY, "tools/refresh_print_files.py"]),      # PRINT_THIS_FIRST/NEXT_* = the plates just built

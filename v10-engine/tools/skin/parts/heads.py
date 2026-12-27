@@ -145,7 +145,9 @@ def valve_cover():
     # 0.01 above it; with fins the cut MAKES the floor, so it goes to the exact height (0.01 high put
     # the cap 0.01 mm into the cover: caught by skin_check, 2026-11-29)
     U.boolean(cover, U.cylinder("cap_seat", vc["cap_d"] / 2 + 0.5, z1 - pd + (0.0 if vc.get("fins") else 0.01), z1 + 1.0, cx, cy))
-    F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 + 1.0, cx, cy, entry="hi")
+    # ribs end below the cap's floor (D128): run up to z1 + 1 they stood 0.2 mm proud of the top plane, and the top
+    # is the bed face, so the whole cover would have printed standing on 3 dots
+    F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 - pd + P.CRUSH_LEAD / 2, cx, cy, entry="hi")
     # magnet pillars down to the head
     outer = U.rrect_prism("vc_outer", xm, ym, x1 - x0, y1 - y0, vc["r"], z0, z1)
     bx = P.bank_between_x

@@ -69,13 +69,22 @@ bearings, the bronze bushings, wrist pins, screws, magnets. Reprint: M1 crank pi
 size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lock-screw holes:
 16 x M3 x 8). Build with `docs/CRANK_REBUILD.md` from "assemble", skipping the gauge steps.
 
+## Next up (2026-12-27): `docs/BUILD_ALL_8.md`
+
+- [ ] 1 test piston from the new file: bushing drops halfway in, wrist pin slides through. Then the other 7.
+- [ ] Ream the 16 rail holes (valley beam 8, Head A 4, Head B 4) with the long steel 3 mm reamer (D126).
+- [ ] Print `NEXT_M1d_front_shaft_steel_core` and glue a 3 x 60 rod in, before the crank goes in the case.
+- [ ] Crank with bare rods, then pistons, case, beam, end plates, Bank A, Bank B, rails, heads. 2 turns by hand.
+- [ ] Stage C plates changed today (D128): don't print any older copy of F2, F2t, F4, F5 or F6.
+
 ## Controller board rev B
 
 - [x] 2026-12-15: rev B sent to JLCPCB (5 boards, 2 assembled, $10 parts-selection service paid, BOM + CPL + assembly note uploaded).
 - [x] 2026-12-17: JLCPCB matched C1 ERA50V220M10X13, C2 ERA25V470M8X12, C3/C5/C6 178MU0002, C4 178MU0008, F1 H30-200 (2 A 30 V, 5.1 mm), R* MF0207FTE52, U3/U3B PM254-1-08-Z-8.5: all checked OK. D2, D3, Q1 were missing from their list: asked them by reply (sent 2026-12-17). Pay only after D2 (P6KE18A, not CA), D3, Q1 are confirmed.
 - [x] 2026-12-21: matching finished, parts-selection order XZ2026121601942 is in the cart. All 18 parts matched and checked (D2 P6KE18A C151208, D3 1N5817 C2935162, Q1 2N3904 C54426189, U4 K7805M-1000R3 C5369649).
 - [x] 2026-12-22: rev B **ordered and paid** (5 boards, 2 assembled, UPS Express Saver DDP, $91.67 shown at checkout before any tax).
-- [x] 2026-12-27: JLCPCB says the boards are packed and waiting for UPS pickup. **No placement picture was seen here before they shipped**, so check it by eye when they arrive.
+- [x] 2026-12-27: JLCPCB says the boards are packed and waiting for UPS pickup. Placement picture seen 2026-12-27, after they were packed: titled "Corrected Part Placement", but **D1 (+ at the K end) and J3 HALL (slots at the bottom) are still drawn turned round**; D2, D3, C1, C2, Q1, U4, J1, J2, J6, J7, J8 are right; U1/U1B are drawn beside their holes (through-hole parts, they can only be soldered in the holes). Not known if they fixed it by hand.
+- [ ] **On arrival: follow `docs/BOARD_DAY.md`** (photos, look, meter with no power, then power).
 - [ ] **On arrival, BEFORE any power** (photo of each assembled board to Claude): D1 band on the right, at K; D2 and D3 bands at BAND; C1 and C2 stripe on the white half; J3 HALL slots at the SLOTS line like J6; U1/U1B in their holes; U4 in its box; U2 and the 4 test holes empty.
 - [ ] When the boards arrive: meter check with empty sockets first (12V hole 11 to 12.5, 5V hole 4.9 to 5.1). U4's pin order was only confirmed from Mornsun's datasheet; the fitted part is YLPTEC's.
 - [ ] (old) Their part picks arrive by email in 1-2 business days: screenshot to Claude **before paying for the boards** (check D2 = P6KE18A not CA, C1 50 V, F1 >= 30 V, U4 5 V pin order, female sockets).
