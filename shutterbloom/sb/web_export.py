@@ -8,7 +8,7 @@ import numpy as np
 
 from . import export as E
 from . import geom as G
-from .params import COL, HUB_H, SEAT, T_DISC, THR_LEN, TIP_H
+from .params import COL, SEAT, T_DISC, THR_LEN, TIP_H
 
 Q = 0.002  # mm per int16 step
 
@@ -51,26 +51,30 @@ def pack(m, tol):
     return dict(q=Q, pos=b(p), nrm=b(n), idx=b(i.astype(it)), wide=it is np.uint32)
 
 
-def solid_pack(m):
-    """The printable blank, for building an STL in the browser (positions + indices only)."""
-    v, t = E.arrays(m.simplify(0.004))
-    p = np.round(v / 0.001).astype(np.int32)
+def solid_pack(m, tol=0.004):
+    """A printable solid (positions + indices), which the page turns back into an STL."""
+    v, t = E.arrays(m.simplify(tol))
     b = lambda a: base64.b64encode(a.tobytes()).decode()
-    return dict(q=0.001, pos=b(p.astype(np.int32)), idx=b(t.astype(np.uint32)))
+    return dict(q=0.001, pos=b(np.round(v / 0.001).astype(np.int32)), idx=b(t.astype(np.uint32)))
 
 
-def write(folder, phys):
-    folder.mkdir(parents=True, exist_ok=True)
+def write(folder, phys, reels, foot_print):
+    """view/: what the page draws. print/: what it saves as STL."""
+    view, prn = folder / "view", folder / "print"
+    view.mkdir(parents=True, exist_ok=True)
+    prn.mkdir(exist_ok=True)
     foot = G.foot_seated().trim_by_plane((0, 0, -1), -(TIP_H + 0.1))
     zt = TIP_H + SEAT + THR_LEN
-    jobs = {n: (r["fn"](cut=False), r["swaps"], 0.02 if n == "bloom" else 0.006) for n, r in G.REELS.items()}
-    jobs["blank"] = (G.reel_blank(cut=False), G.REELS["colony"]["swaps"], 0.006)
+    jobs = {n: (r["fn"](cut=False), r["swaps"], 0.012) for n, r in G.REELS.items() if n != "bloom"}
+    jobs["bloom"] = (G.reel_bloom(cut=False, nu=8, nv=6), G.REELS["bloom"]["swaps"], 0.03)
+    jobs["blank"] = (G.reel_blank(cut=False), G.REELS["colony"]["swaps"], 0.012)
+    dump = lambda path, d: path.write_text(json.dumps([d]))
     for n, (m, swaps, tol) in jobs.items():
         print(n)
         q = phys.get(n) or phys["colony"]
-        d = dict(name=n, z0=G.reel_z(), bands=[[COL[c], round(z, 3)] for c, z in swaps],
-                 phys={k: q[k] for k in ("mass_g", "I3", "I1", "rpm_crit", "tip_over_deg")}, mesh=pack(m, tol))
-        (folder / f"{n}.json").write_text(json.dumps([d]))
-    (folder / "foot.json").write_text(json.dumps([dict(name="foot", flip=round(zt, 3), mesh=pack(foot, 0.01))]))
-    (folder / "blank_print.json").write_text(json.dumps([dict(
-        name="blank_print", top=T_DISC, hub=HUB_H, mesh=solid_pack(G.reel_blank()))]))
+        dump(view / f"{n}.json", dict(
+            name=n, z0=round(G.reel_z(), 4), bands=[[COL[c], round(z, 3)] for c, z in swaps],
+            phys={k: q[k] for k in ("mass_g", "I3", "I1", "rpm_crit", "tip_over_deg")}, mesh=pack(m, tol)))
+    dump(view / "foot.json", dict(name="foot", flip=round(zt, 3), mesh=pack(foot, 0.012)))
+    for n, m in {**reels, "blank": G.reel_blank(), "foot": foot_print}.items():
+        dump(prn / f"{n}.json", dict(name=n, top=T_DISC, mesh=solid_pack(m)))

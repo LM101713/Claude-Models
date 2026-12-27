@@ -285,13 +285,13 @@ def petal(t, nu=18, nv=12):
     return m
 
 
-def reel_bloom(cut=True):
+def reel_bloom(cut=True, nu=18, nv=12):
     rr = np.linspace(0, R - CH_TOP, 60)
     pts = [(0, 0), (R - CH_BED, 0), (R, CH_BED), (R, 2.6 - 0.2)] + [(r, float(dome_z(r))) for r in rr[::-1]]
     body = revolve(pts)
     ps = []
     for k in range(BLOOM_N):
-        ps.append(petal(k / (BLOOM_N - 1)).rotate((0, 0, k * GOLDEN)))
+        ps.append(petal(k / (BLOOM_N - 1), nu, nv).rotate((0, 0, k * GOLDEN)))
     keep = revolve([(0, -1), (R, -1), (R, 40), (0, 40)])
     z0 = float(dome_z(0)) + 1.0
     m = (body + (union(ps) ^ keep)) + stem(z0, STEM_ABOVE)

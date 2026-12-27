@@ -7,7 +7,10 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from . import geom as G
-from .params import COL, R, TIP_H
+from .bands import split
+from .params import COL, SEAT, THR_LEN, TIP_H
+
+MATS = {}
 
 
 def lin(h):
@@ -20,6 +23,7 @@ def lin(h):
 
 def reset(w, h, samples, blue="2F6FE4", exposure=0.0):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    MATS.clear()
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -92,34 +96,29 @@ def mesh_object(name, m, mat, smooth=32):
     return ob
 
 
-def colour_split(m, swaps):
-    """Cut a reel into its colour bands, exactly as filament swaps by height print it."""
-    out = []
-    zs = [z for _, z in swaps] + [1e3]
-    for (c, _), z0, z1 in zip(swaps, zs, zs[1:]):
-        p = m
-        if z0 > 0:
-            p = p.trim_by_plane((0, 0, 1), z0)
-        if z1 < 900:
-            p = p.trim_by_plane((0, 0, -1), -z1)
-        out.append((c, p))
-    return out
+def foot_bands(foot_print, swaps):
+    """The foot's colour stripes: it is printed thread down beside its reel, so the filament
+    changes cut it at the same heights, upside down."""
+    zt = TIP_H + SEAT + THR_LEN
+    return [(c, p.translate((0, 0, -zt)).rotate((180, 0, 0))) for c, p in split(foot_print, swaps)]
 
 
-def add_top(name, reel, swaps, foot, foot_col="charcoal", loc=(0, 0), mats=None):
-    """A whole top standing on its tip. Returns the empty that spins it."""
-    mats = mats if mats is not None else {}
+def add_top(name, reel, swaps, foot_print, loc=(0, 0), spin=0.0, lean=0.0, lean_dir=0.0, foot=True, mats=None):
+    """A whole top standing on its tip (lean > 0 rests it on its rim)."""
+    mats = mats if mats is not None else MATS
     for c in COL:
         if c not in mats:
             mats[c] = material("PLA_" + c, COL[c], 0.50 if c == "charcoal" else 0.40)
     e = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(e)
-    for c, p in colour_split(reel, swaps):
-        o = mesh_object(f"{name}_{c}", p.translate((0, 0, TIP_H)), mats[c])
-        o.parent = e
-    o = mesh_object(name + "_foot", foot, mats[foot_col])
-    o.parent = e
-    e.location = (*loc, 0)
+    parts = [(c, p.translate((0, 0, G.reel_z()))) for c, p in split(reel, swaps)]
+    if foot:
+        parts += foot_bands(foot_print, swaps)
+    for i, (c, p) in enumerate(parts):
+        mesh_object(f"{name}_{i}_{c}", p, mats[c]).parent = e
+    a, d = math.radians(lean), math.radians(lean_dir)
+    e.matrix_world = (Matrix.Translation((*loc, 0)) @ Matrix.Rotation(d, 4, "Z") @ Matrix.Rotation(a, 4, "Y")
+                      @ Matrix.Rotation(-d, 4, "Z") @ Matrix.Rotation(math.radians(spin), 4, "Z"))
     return e
 
 

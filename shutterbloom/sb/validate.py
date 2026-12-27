@@ -98,7 +98,7 @@ def illusion(rep, name, tris, target):
     rep.add(abs(peak - target) <= 1.0 and val > 0.5,
             f"{t}: consecutive 30 fps frames line up at the design speed",
             f"best match at {peak:.2f} deg/frame = {C.angle_to_rpm(peak):.0f} rpm (design {target:.2f}); "
-            f"match {val:.2f} there, {typical:.2f} at a typical speed")
+            f"measured in 0.25 deg steps; match {val:.2f} there, {typical:.2f} at a typical speed")
     return a, c, H, rr
 
 

@@ -96,10 +96,10 @@ def main():
 
     if args.web:
         from sb import web_export
-        web_export.write(HERE / "web" / "reels", phys)
+        web_export.write(HERE / "web", phys, reels, foot_p)
     if args.render:
         from sb import stills
-        stills.render_all(HERE / "renders", foot, reels)
+        stills.render_all(HERE / "renders", reels, foot_p)
     bad = [r for r in rep.rows if not r[0]]
     print(f"\n{len(rep.rows) - len(bad)} / {len(rep.rows)} checks pass")
     sys.exit(1 if bad else 0)
