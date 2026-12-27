@@ -1,7 +1,6 @@
 # MakerWorld listing
 
 Not ready to publish: it needs a real print, real photos and a real clip first.
-Fill in anything in [brackets] from the print.
 
 ## Title
 
@@ -40,17 +39,10 @@ All three screw onto the same little foot, so you only need to print the foot on
 3. Go out in direct sun. This matters most. In a dim room it stays a blur, even on camera.
 4. Flick it clockwise, film from above, and keep filming as it slows down.
 
-Still blurry? You need more light, or a camera app that lets you set the shutter to 1/2000 or faster.
+Still blurry? You need more light, or a faster shutter. The free Blackmagic Camera app lets you set it:
+30 fps, shutter 1/2000 or faster.
 
 Flick it the other way and everything runs backwards. The T. rexes moonwalk.
-
-Mine spins for about [measured time] seconds.
-
-If you print one, post your video. I want to see which top you picked, and tell me what animal
-should get the next one.
-
-*The idea of animating a spinning print with a camera comes from John Edmark's Blooms sculptures.
-Go look them up, they're beautiful. The reels here are new artwork, made with AI-written code.*
 
 ## Tags
 
