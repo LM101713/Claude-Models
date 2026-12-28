@@ -1,0 +1,164 @@
+{
+ "parts": [
+  {
+   "name": "bank_A",
+   "file": "bank_A_closed.stl",
+   "kind": "static",
+   "partno": "03",
+   "title": "cylinder bank (closed)",
+   "print": "stl/production50/03_cylinder_bank_CLOSED.stl",
+   "qty": 1,
+   "group": "block"
+  },
+  {
+   "name": "bank_B",
+   "file": "bank_B_closed.stl",
+   "kind": "static",
+   "partno": "03",
+   "title": "cylinder bank (closed)",
+   "print": "stl/production50/03_cylinder_bank_CLOSED.stl",
+   "qty": 1,
+   "group": "block"
+  },
+  {
+   "name": "head_A",
+   "file": "skin/assembly/head_A.stl",
+   "kind": "static",
+   "partno": "30",
+   "title": "cylinder head A",
+   "qty": 1,
+   "print": "skin/30_cylinder_head_A.stl",
+   "group": "block"
+  },
+  {
+   "name": "head_B",
+   "file": "skin/assembly/head_B.stl",
+   "kind": "static",
+   "partno": "30B",
+   "title": "cylinder head B",
+   "qty": 1,
+   "print": "skin/30B_cylinder_head_B.stl",
+   "group": "block"
+  },
+  {
+   "name": "end_plate_front",
+   "file": "skin/core/end_plate_front.stl",
+   "kind": "static",
+   "partno": "04",
+   "title": "end plate",
+   "qty": 1,
+   "print": "stl/04_end_plate.stl",
+   "group": "block"
+  },
+  {
+   "name": "end_plate_rear",
+   "file": "skin/core/end_plate_rear.stl",
+   "kind": "static",
+   "partno": "04",
+   "title": "end plate",
+   "qty": 1,
+   "print": "stl/04_end_plate.stl",
+   "group": "block"
+  },
+  {
+   "name": "bearing608_front",
+   "file": "skin/core/bearing608_front.stl",
+   "kind": "static",
+   "partno": "H",
+   "title": "608 bearing",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "bearing608_rear",
+   "file": "skin/core/bearing608_rear.stl",
+   "kind": "static",
+   "partno": "H",
+   "title": "608 bearing",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_1",
+   "file": "skin/core/rail_1.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_2",
+   "file": "skin/core/rail_2.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_3",
+   "file": "skin/core/rail_3.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_4",
+   "file": "skin/core/rail_4.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_5",
+   "file": "skin/core/rail_5.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_6",
+   "file": "skin/core/rail_6.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_7",
+   "file": "skin/core/rail_7.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  },
+  {
+   "name": "rail_8",
+   "file": "skin/core/rail_8.stl",
+   "kind": "static",
+   "partno": "M03",
+   "title": "3 x 60 rail",
+   "qty": 1,
+   "print": null,
+   "group": "steel"
+  }
+ ]
+}
