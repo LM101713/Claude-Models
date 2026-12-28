@@ -46,6 +46,8 @@ hollow, so test how hard you can squeeze it before recommending it to anyone.
 
 ![Texture bands](renders/zones.png)
 
+These pictures predate a 0.1 mm trim to the soft and micro spikes. The difference is too small to see.
+
 ## What was checked
 
 Measured by `check.py` on the exported files, re-read from disk (`models/checks.json`):

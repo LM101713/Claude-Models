@@ -53,7 +53,7 @@ def main(shot, k=1.0):
     if shot == "hero":
         S.studio(*s(1600, 1200, 44))
         put("Triangle_Fidget_Stick", RED, (-46, 4), 14, 2.1, .9); put("Pentagon_Fidget_Stick", S.BLUE, (46, 4), 8, 2.1, .9)
-        S.shoot(out, (0, 0, 24), (0, -1, .62), 196)
+        S.shoot(out, (0, 0, 29), (0, -1, .62), 184)
     elif shot in ("triangle", "pentagon"):
         n, c = ("Triangle_Fidget", RED) if shot == "triangle" else ("Pentagon_Fidget", S.BLUE)
         S.studio(*s(1600, 1200, 44)); put(n, c, (0, 0), 16, 2.1, .9); S.shoot(out, (0, 0, 9), (0, -1, .8), 122)
