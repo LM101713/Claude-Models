@@ -71,6 +71,6 @@ Steps are in `docs/WIRING_GUIDE.md`.
 ## If D1 or J3 is turned round
 
 - **D1:** your parents write to JLCPCB with the photo (it's their mistake: the board says K and BAND).
-  Try the other soldered board. Claude helps with a fix if both are wrong.
+  Try the other soldered board. Both wrong? `docs/D1_FIX.md` shows an easy fix: no holes to clear.
 - **J3:** keep the board! The hall lead isn't made yet. Make it on **this** board: push the empty plug on and
   mark pin 1, at the **3V** end. (`docs/MAKING_LEADS.md` step 1.)
