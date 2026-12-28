@@ -35,4 +35,31 @@ bands · `renders/trio.png` · a photo on the plate · `renders/spin.png`
 
 **Tags:** fidget, sensory, spiky, roller, stim, texture, desk toy, no supports, one piece, silk PLA
 
+## Print profiles on this model
+
+Upload each file as its own print profile. Suggested names:
+
+| Profile name | File |
+|---|---|
+| Keychain, 0.24 mm, A1 | `spikeroll-keychain/profiles/SpikeRoll_Keychain_A1.3mf` |
+| Keychain, 0.24 mm, A1 mini | `spikeroll-keychain/profiles/SpikeRoll_Keychain_A1_mini.3mf` |
+| Keychain, 0.24 mm, P1S | `spikeroll-keychain/profiles/SpikeRoll_Keychain_P1S.3mf` |
+| Mini, 60 mm, A1 | `spikeroll-mini/profiles/SpikeRoll_Mini_A1.3mf` |
+| Mini, 60 mm, A1 mini | `spikeroll-mini/profiles/SpikeRoll_Mini_A1_mini.3mf` |
+| Mini, 60 mm, P1S | `spikeroll-mini/profiles/SpikeRoll_Mini_P1S.3mf` |
+
+Also add the keychain and Mini STL files to the model's own files, so the page and its profiles match.
+**Not confirmed:** whether MakerWorld accepts a different size as a profile of the same model. Its rules pages
+could not be read from here, so check them before uploading.
+
+**Keychain profile description:**
+
+> **SpikeRoll for your keys.** The same three textures, 41 mm tall, with a built-in loop. Prints upright in
+> under 30 minutes with no supports, using about 4 g of PLA. Tips are rounded for pockets. Add your own key ring.
+>
+> PLA softens in a hot car, so don't leave it on the dashboard.
+
+Add to the main description once these are up: "Three sizes: full, Mini and keychain. Pick yours under Print
+Profiles."
+
 **On launch day:** swap the dead "SpikeRoll Pro" link at the top of the V1 description for this model.

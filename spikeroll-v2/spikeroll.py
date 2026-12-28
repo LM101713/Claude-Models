@@ -37,6 +37,7 @@ class Params:
     # lattice
     columns: int = 9              # deep-size columns around; must divide by 3 (one third per band)
     half_rows: int = 9            # half-rows end to end. half_rows == columns gives exactly half a turn
+    divide: tuple = (1, 2, 4)     # deep cell is split 1x1, 2x2, 4x4 for deep, soft, micro
     # spikes, in the order deep, soft, micro
     height: tuple = (3.8, 2.4, 1.15)
     tip_radius: tuple = (0.60, 0.90, 0.35)   # a target: a spike this tall and narrow may cap it (see build.json)
@@ -84,7 +85,7 @@ class Roller:
         P = self.P
         z = P.length / 2 if z is None else z
         b = (self.z_of_v(self.v(z) + .1) - self.z_of_v(self.v(z) - .1)) / .2
-        return PI * float(self.envelope(z)) / P.columns / 2 ** k, float(b) / 2 ** k
+        return PI * float(self.envelope(z)) / P.columns / P.divide[k], float(b) / P.divide[k]
 
     def _solve_eps(self, k):
         """Tip rounding that gives the requested radius: R = s^2 e (sqrt(1+e^2) - e) / h."""
@@ -120,7 +121,7 @@ class Roller:
         knots, depths = [0, w, 1 - w, 1, 2 - w / 2, 2, 3], [m, d, d, s, s, m, m]
         h, depth = np.zeros_like(p), np.zeros_like(p)
         for k in range(3):
-            n, off = 2 ** k, 0.0 if k == 0 else 0.5
+            n = P.divide[k]; off = 0.0 if n % 2 else 0.5      # cell edges always land on the deep cell's edges
             cp = np.round(p * n + off)
             fp, fq = p * n + off - cp, q * n + off - np.round(q * n + off)
             on = zone == k
@@ -215,7 +216,7 @@ class Roller:
         out = []
         for k in range(3):
             a, b = self.cell(k)
-            out.append(dict(zone=ZONES[k], columns_per_band=self.P.columns // 3 * 2 ** k, height_mm=self.P.height[k],
+            out.append(dict(zone=ZONES[k], columns_per_band=self.P.columns // 3 * self.P.divide[k], height_mm=self.P.height[k],
                             tip_spacing_mm=round(float(np.hypot(a, b)), 1), base_width_mm=round(2 * a * b / float(np.hypot(a, b)), 1),
                             tip_radius_mm=round(min(self.P.tip_radius[k], .46 * (a * b) ** 2 / (a * a + b * b) / self.P.height[k]), 2)))
         return out

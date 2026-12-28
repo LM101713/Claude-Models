@@ -26,6 +26,17 @@ Checked in CAD and in the slicer: not yet printed.
 - Print files: [`spikeroll-mini/profiles/`](spikeroll-mini/profiles/)
 - Settings, checks, test list: [`spikeroll-mini/README.md`](spikeroll-mini/README.md)
 
+## Odd Layer SpikeRoll Keychain
+
+[![SpikeRoll Keychain](spikeroll-keychain/renders/hero.png)](spikeroll-keychain/)
+
+The **keyring SpikeRoll**: 41 mm tall with a built-in loop, blunt tips, no supports, under 30 minutes and about
+4 g. Ready-made Bambu Studio projects for the A1, A1 mini and P1S. Checked in CAD and in the slicer: not yet
+printed, and the loop's strength is an estimate.
+
+- Print files: [`spikeroll-keychain/profiles/`](spikeroll-keychain/profiles/)
+- Settings, checks, test list: [`spikeroll-keychain/README.md`](spikeroll-keychain/README.md)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)

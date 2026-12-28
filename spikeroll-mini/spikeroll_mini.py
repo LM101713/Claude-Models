@@ -41,7 +41,7 @@ MINI = Params(
 )
 
 
-def step(path):
+def step(path, mesh=None):
     """Faceted STEP on a coarse grid, for adding a keyring hole and the like in Fusion 360."""
     from dataclasses import replace
     from OCP.BRep import BRep_Builder
@@ -49,7 +49,7 @@ def step(path):
     from OCP.gp import gp_Pnt
     from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
     from OCP.TopoDS import TopoDS
-    V, F, _ = Roller(replace(MINI, quality=4)).mesh()
+    V, F = mesh or Roller(replace(MINI, quality=4)).mesh()[:2]
     P = [gp_Pnt(*map(float, v)) for v in V]
     sew = BRepBuilderAPI_Sewing(1e-4)
     for a, b, c in F:

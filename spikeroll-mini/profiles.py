@@ -31,26 +31,26 @@ def flat(root, kind, name):
     return j
 
 
-def job(bs, key, tmp, changes=CHANGES, out=None):
+def job(bs, key, tmp, changes=CHANGES, out=None, stl=f"{HERE}/models/SpikeRoll_Mini.stl", title="SpikeRoll Mini"):
     root = f"{bs}/share/BambuStudio/profiles/BBL"; machine, process, filament = PRINTERS[key]
     tag = f"{tmp}/{key}"; os.makedirs(tag, exist_ok=True)
     m, p, f = flat(root, "machine", machine), flat(root, "process", process), flat(root, "filament", filament)
     assert machine in p["compatible_printers"] and machine in f["compatible_printers"], key
     for k, v in changes.items(): p[k] = [v] * len(p[k]) if isinstance(p.get(k), list) else v
     # saved as a user preset built on the stock one, so Bambu Studio keeps and shows the changes
-    p.update({"from": "User", "inherits": process, "name": f"SpikeRoll Mini 0.20mm @{key}", "print_settings_id": f"SpikeRoll Mini 0.20mm @{key}"})
+    p.update({"from": "User", "inherits": process, "name": f"{title} @{key}", "print_settings_id": f"{title} @{key}"})
     for n, j in (("m", m), ("p", p), ("f", f)): json.dump(j, open(f"{tag}/{n}.json", "w"))
     m.setdefault("nozzle_volume_type", ["Standard"])     # P1S presets also carry high-flow values
     json.dump(m, open(f"{tag}/m.json", "w")); out = f"{tag}/{out or 'out.3mf'}"
     r = subprocess.run(["xvfb-run", "-a", f"{bs}/bin/bambu-studio", "--debug", "2", "--load-settings", f"{tag}/m.json;{tag}/p.json", "--load-filaments", f"{tag}/f.json",
-                        "--arrange", "1", "--orient", "0", "--slice", "0", "--outputdir", tag, "--export-3mf", os.path.basename(out), f"{HERE}/models/SpikeRoll_Mini.stl"],
+                        "--arrange", "1", "--orient", "0", "--slice", "0", "--outputdir", tag, "--export-3mf", os.path.basename(out), stl],
                        capture_output=True, text=True, timeout=400)
     return r, out
 
 
-def mark(src, dst):
+def mark(src, dst, changes=CHANGES):
     """Record which settings differ from the stock preset. Bambu Studio reads this list when it opens a project."""
-    changed = ";".join(sorted(k for k in CHANGES if k != "curr_bed_type"))
+    changed = ";".join(sorted(k for k in changes if k != "curr_bed_type"))
     with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as b:
         for i in a.infolist():
             d = a.read(i)
@@ -66,13 +66,18 @@ def read(path):
                 warnings=re.findall(r"<warning ([^>]*)/>", info), gcode=any(n.endswith(".gcode") for n in names))
 
 
-if __name__ == "__main__":
-    bs = sys.argv[1]; tmp = tempfile.mkdtemp(); os.makedirs(f"{HERE}/profiles", exist_ok=True)
+def run(bs, folder, name, title, changes=CHANGES):
+    """Slice folder/models/name.stl for every printer into folder/profiles."""
+    tmp = tempfile.mkdtemp(); os.makedirs(f"{folder}/profiles", exist_ok=True)
 
     def go(k):
-        r, out = job(bs, k, tmp)
+        r, out = job(bs, k, tmp, changes, stl=f"{folder}/models/{name}.stl", title=title)
         if not os.path.exists(out): raise SystemExit(f"{k}: {(r.stdout + r.stderr)[-1500:]}")
-        final = f"{HERE}/profiles/SpikeRoll_Mini_{k}.3mf"; mark(out, final)
+        final = f"{folder}/profiles/{name}_{k}.3mf"; mark(out, final, changes)
         return k, read(final)
     with ThreadPoolExecutor(3) as ex: res = dict(ex.map(go, PRINTERS))
-    json.dump(res, open(f"{HERE}/profiles/estimates.json", "w"), indent=1); print(json.dumps(res, indent=1))
+    json.dump(res, open(f"{folder}/profiles/estimates.json", "w"), indent=1); print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    run(sys.argv[1], HERE, "SpikeRoll_Mini", "SpikeRoll Mini")
