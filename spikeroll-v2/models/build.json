@@ -1,0 +1,122 @@
+{
+ "SpikeRoll_V2": {
+  "params": {
+   "length": 76.0,
+   "end_diameter": 36.0,
+   "waist_diameter": 30.0,
+   "end_band": 15.0,
+   "columns": 9,
+   "half_rows": 9,
+   "height": [
+    3.8,
+    2.4,
+    1.15
+   ],
+   "tip_radius": [
+    0.6,
+    0.9,
+    0.35
+   ],
+   "ridge": [
+    10.0,
+    2.8,
+    10.0
+   ],
+   "rim_height": 1.8,
+   "rim_diameter": 31.6,
+   "bed_chamfer": 0.6,
+   "dish_diameter": 24.0,
+   "dish_depth": 2.8,
+   "socket_diameter": 11.0,
+   "quality": 24
+  },
+  "triangles": 199584,
+  "spikes": [
+   {
+    "zone": "deep",
+    "columns_per_band": 3,
+    "height_mm": 3.8,
+    "tip_spacing_mm": 9.0,
+    "base_width_mm": 8.5,
+    "tip_radius_mm": 0.6
+   },
+   {
+    "zone": "soft",
+    "columns_per_band": 6,
+    "height_mm": 2.4,
+    "tip_spacing_mm": 4.5,
+    "base_width_mm": 4.3,
+    "tip_radius_mm": 0.87
+   },
+   {
+    "zone": "micro",
+    "columns_per_band": 12,
+    "height_mm": 1.15,
+    "tip_spacing_mm": 2.3,
+    "base_width_mm": 2.1,
+    "tip_radius_mm": 0.35
+   }
+  ],
+  "blender_had_to_repair_mesh": false
+ },
+ "SpikeRoll_V2_straight": {
+  "params": {
+   "length": 76.0,
+   "end_diameter": 36.0,
+   "waist_diameter": 36.0,
+   "end_band": 15.0,
+   "columns": 9,
+   "half_rows": 9,
+   "height": [
+    3.8,
+    2.4,
+    1.15
+   ],
+   "tip_radius": [
+    0.6,
+    0.9,
+    0.35
+   ],
+   "ridge": [
+    10.0,
+    2.8,
+    10.0
+   ],
+   "rim_height": 1.8,
+   "rim_diameter": 31.6,
+   "bed_chamfer": 0.6,
+   "dish_diameter": 24.0,
+   "dish_depth": 2.8,
+   "socket_diameter": 11.0,
+   "quality": 24
+  },
+  "triangles": 199584,
+  "spikes": [
+   {
+    "zone": "deep",
+    "columns_per_band": 3,
+    "height_mm": 3.8,
+    "tip_spacing_mm": 10.5,
+    "base_width_mm": 10.1,
+    "tip_radius_mm": 0.6
+   },
+   {
+    "zone": "soft",
+    "columns_per_band": 6,
+    "height_mm": 2.4,
+    "tip_spacing_mm": 5.3,
+    "base_width_mm": 5.0,
+    "tip_radius_mm": 0.9
+   },
+   {
+    "zone": "micro",
+    "columns_per_band": 12,
+    "height_mm": 1.15,
+    "tip_spacing_mm": 2.6,
+    "base_width_mm": 2.5,
+    "tip_radius_mm": 0.35
+   }
+  ],
+  "blender_had_to_repair_mesh": false
+ }
+}

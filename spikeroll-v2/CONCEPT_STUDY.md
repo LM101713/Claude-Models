@@ -1,7 +1,8 @@
 # SpikeRoll V2: concept study
 
-Second generation of the Odd Layer Spikey Roller. **Status: three concepts modelled, Cascade
-recommended, waiting for a direction to be picked.** Nothing here is a release file yet.
+Second generation of the Odd Layer Spikey Roller. **Outcome: Swirl was chosen** and
+developed into the finished model described in [`README.md`](README.md), with a waisted body added.
+Cascade was the original recommendation. The figures below describe the concepts, not the final part.
 
 ![V1 rebuild, Cascade, Swirl, Tri-Face](concepts/img/lineup.jpg)
 

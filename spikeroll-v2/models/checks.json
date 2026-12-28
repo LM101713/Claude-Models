@@ -1,0 +1,90 @@
+{
+ "SpikeRoll_V2": {
+  "watertight": true,
+  "consistent_winding": true,
+  "shells": 1,
+  "manifold_library_status": "No error",
+  "degenerate_faces": 0,
+  "side_surface_folds": 0,
+  "stl_and_3mf_volume_match": true,
+  "triangles": 199584,
+  "size_mm": [
+   36.0,
+   36.0,
+   76.0
+  ],
+  "volume_cm3": 58.7,
+  "lowest_z": 0.0,
+  "steepest_overhang_deg": 47.6,
+  "side_area_over_45_pct": 0.1,
+  "bed_contact_mm2": 631,
+  "layers": 380,
+  "regions_per_layer_max": 1,
+  "max_sideways_growth_mm": 0.221,
+  "max_tip_loss_mm": 0.12,
+  "rolling": {
+   "ripple_mm": 0.32,
+   "end_height_mm": [
+    17.95,
+    17.95
+   ],
+   "tilt_max_mm": 0.31
+  },
+  "slicer_estimates": {
+   "2 walls, 10% gyroid": {
+    "grams": 18.9,
+    "minutes": 64,
+    "warnings": []
+   },
+   "2 walls, 15% gyroid": {
+    "grams": 21.9,
+    "minutes": 70,
+    "warnings": []
+   },
+   "3 walls, 10% lightning": {
+    "grams": 16.4,
+    "minutes": 63,
+    "warnings": []
+   }
+  }
+ },
+ "SpikeRoll_V2_straight": {
+  "watertight": true,
+  "consistent_winding": true,
+  "shells": 1,
+  "manifold_library_status": "No error",
+  "degenerate_faces": 0,
+  "side_surface_folds": 0,
+  "stl_and_3mf_volume_match": true,
+  "triangles": 199584,
+  "size_mm": [
+   36.0,
+   36.0,
+   76.0
+  ],
+  "volume_cm3": 65.0,
+  "lowest_z": 0.0,
+  "steepest_overhang_deg": 45.0,
+  "side_area_over_45_pct": 0.0,
+  "bed_contact_mm2": 631,
+  "layers": 380,
+  "regions_per_layer_max": 1,
+  "max_sideways_growth_mm": 0.2,
+  "max_tip_loss_mm": 0.07,
+  "rolling": {
+   "ripple_mm": 0.27,
+   "end_height_mm": [
+    17.98,
+    17.98
+   ],
+   "tilt_max_mm": 0.27
+  },
+  "slicer_estimates": {
+   "2 walls, 10% gyroid": {
+    "grams": 19.8,
+    "minutes": 65,
+    "warnings": []
+   }
+  }
+ }
+}
