@@ -1,0 +1,92 @@
+{
+ "v1": {
+  "watertight": true,
+  "shells": 1,
+  "volume_cm3": 60.5,
+  "size_mm": [
+   34.8,
+   34.8,
+   80.0
+  ],
+  "steepest_overhang_deg": 41.4,
+  "overhang_p99_deg": 41.4,
+  "area_over_45_pct": 0.0,
+  "infill_15": {
+   "grams": 22.5,
+   "minutes": 66
+  },
+  "warnings": [],
+  "infill_8": {
+   "grams": 18.2,
+   "minutes": 62
+  }
+ },
+ "cascade": {
+  "watertight": true,
+  "shells": 1,
+  "volume_cm3": 54.6,
+  "size_mm": [
+   36.9,
+   36.9,
+   76.0
+  ],
+  "steepest_overhang_deg": 52.6,
+  "overhang_p99_deg": 42.3,
+  "area_over_45_pct": 0.42,
+  "infill_15": {
+   "grams": 21.6,
+   "minutes": 66
+  },
+  "warnings": [],
+  "infill_8": {
+   "grams": 17.6,
+   "minutes": 62
+  }
+ },
+ "swirl": {
+  "watertight": true,
+  "shells": 1,
+  "volume_cm3": 64.7,
+  "size_mm": [
+   36.0,
+   36.0,
+   76.0
+  ],
+  "steepest_overhang_deg": 46.3,
+  "overhang_p99_deg": 42.0,
+  "area_over_45_pct": 0.0,
+  "infill_15": {
+   "grams": 23.4,
+   "minutes": 67
+  },
+  "warnings": [],
+  "infill_8": {
+   "grams": 18.7,
+   "minutes": 62
+  }
+ },
+ "triface": {
+  "watertight": true,
+  "shells": 1,
+  "volume_cm3": 62.6,
+  "size_mm": [
+   36.0,
+   36.0,
+   76.0
+  ],
+  "steepest_overhang_deg": 55.8,
+  "overhang_p99_deg": 45.2,
+  "area_over_45_pct": 1.07,
+  "infill_15": {
+   "grams": 23.6,
+   "minutes": 68
+  },
+  "warnings": [
+   "print warning: Detected print stability issues:"
+  ],
+  "infill_8": {
+   "grams": 18.8,
+   "minutes": 63
+  }
+ }
+}

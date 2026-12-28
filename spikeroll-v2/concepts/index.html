@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SpikeRoll V2 concepts</title>
+<meta name="claude:search" content="Concept study for SpikeRoll V2, a 3D-printed spiky sensory roller. Compares three designs, Cascade, Swirl and Tri-Face, with renders, unrolled texture maps, slicer estimates and risks, and recommends Cascade. Blue and orange product page with large renders.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f2b);--ink:light-dark(#12163f,#eceeff);--soft:light-dark(#eceefb,#171b45);--line:light-dark(#cfd4f3,#343a78);--blue:#2433c0;--or:#ff6a13;--hot:light-dark(#c24600,#ff8b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.blue{background:var(--blue);color:#fff}.tint{background:var(--soft)}
+h1{font-size:clamp(34px,6.4vw,54px);line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,4.6vw,40px);line-height:1.1;margin:0 0 14px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}img{max-width:100%;display:block;height:auto}
+.hero{padding-bottom:0}.hero .in{display:grid;gap:26px}.hero p{font-size:19px}
+.hero img{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);height:clamp(240px,57vw,820px);object-fit:cover;object-position:50% 50%}
+.four{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:26px}
+.four b.n{display:block;font-size:40px;line-height:1;font-weight:700;color:var(--hot);margin-bottom:8px}
+.four p{margin:0}
+.v1{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}.v1 img{border-radius:14px;width:100%;max-height:560px;object-fit:cover}
+figure{margin:0}figcaption{font-size:15px;margin-top:8px}
+.wide img{border-radius:14px;width:100%}
+.names{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:600;font-size:clamp(13px,2.4vw,18px);margin-top:10px}
+.c{display:grid;gap:22px;align-items:start}.c .h p{margin:0}.c dl{margin:0}
+.c img.r{border-radius:14px;width:100%}
+.map{position:relative;border-radius:12px;overflow:hidden}.map img{width:100%;aspect-ratio:5/3;object-fit:cover}
+.palm{position:absolute;inset-block:0;left:37%;width:25%;border:3px solid #fff;box-shadow:0 0 0 999px rgba(8,10,40,.52)}
+.palm span{position:absolute;left:5px;right:5px;bottom:6px;text-align:center;color:#fff;font-weight:600;font-size:14px;line-height:1.25;background:#0c0f2be0;border-radius:7px;padding:3px 4px}
+dl{margin:18px 0 0;display:grid;gap:12px}dt{font-weight:600}dd{margin:0;max-width:62ch}
+.pick{display:inline-block;background:var(--or);color:#1a0a00;font-weight:600;border-radius:99px;padding:3px 13px;font-size:15px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:start;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+td.a{font-weight:600;color:var(--hot)}
+.split{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:24px 0 8px;max-width:760px}.split svg{width:100%;display:block}
+.split div{font-size:15px;line-height:1.35}.split b{display:block;font-size:18px}
+ul{margin:0;padding-left:20px}li{margin-bottom:9px;max-width:62ch}
+.three{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.blue a{color:#fff}.small{font-size:15px}
+@media(min-width:860px){.c{grid-template:'r h' auto 'r d' 1fr 'm d' auto/1.12fr 1fr;gap:22px 48px}.c .r{grid-area:r}.c .h{grid-area:h}.c .map{grid-area:m}.c dl{grid-area:d}.v1{grid-template-columns:330px 1fr;gap:52px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.6em}.stack td::before{content:attr(data-l);float:inline-start;width:6.2em;margin-inline-start:-6.6em;font-weight:400;color:var(--ink);opacity:.8}.stack td:first-child{padding-left:0;font-weight:600;font-size:17px}.stack td:first-child::before{content:none}}
+</style></head><body>
+
+<header class="band blue hero"><div class="in">
+<div><h1>Build Cascade: big spikes that split into smaller ones</h1>
+<p>Three V2 directions, modelled as real geometry and test-sliced. Cascade is the one to build: a waisted body whose deep spikes split into four soft ones, then again into micro. It still reads as your Spikey Roller, and it gets all three textures into one thumbnail.</p></div>
+<img src="img/hero_cascade.jpg" alt="Render of the Cascade roller lying on its side, deep spikes at one end, soft in the waist, micro at the other end">
+</div></header>
+
+<section class="band"><div class="in v1">
+<img src="img/v1_photo.jpg" alt="Your photo of the printed V1 roller in blue silk filament">
+<div><h2>What V1 gets right, and where it stops</h2>
+<p>V1 is 12 stacked rings of about 20 sharp, square pyramids on a straight tube. The crisp facets catching silk filament are the whole appeal, so they stay. What it lacks is any change: every spot on it feels the same, and the shape is the same straight tube as nearly every spiky roller I looked at.</p>
+<div class="four">
+<div><b class="n">4.9★</b><p>From 49 ratings: 45 five-star, four 4-star. The base idea works.</p></div>
+<div><b class="n">“sharper”</b><p>One 4-star review asks for “maybe a bit sharper”, another mentions “a few flaws when printing”. None I read asks for softer.</p></div>
+<div><b class="n">1,808</b><p>prints for V1. The top spiky roller I found, by BitingChaos, has about 21,000 at 13 g and 54 minutes. Quick and light matters.</p></div>
+<div><b class="n">160</b><p>prints for the ring-segmented multi-texture roller I found. You were right to rule out decorative rings.</p></div>
+</div></div>
+</div></section>
+
+<section class="band tint"><div class="in wide">
+<h2>Same family, three different ideas</h2>
+<img src="img/lineup.jpg" alt="Four rollers side by side: V1, Cascade, Swirl and Tri-Face">
+<div class="names"><span>V1*</span><span>Cascade</span><span>Swirl</span><span>Tri-Face</span></div>
+<p class="small" style="margin-top:14px">*V1 rebuilt from your photo, so its dimensions are estimates. All three V2 bodies are 76 mm long.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Where the textures sit decides how it feels</h2>
+<p>Each map below is the roller’s surface unrolled flat: dark blue is deep, orange is soft, pale blue is micro. The bright strip is what your palm touches at one moment. Rolling slides that strip sideways.</p>
+</div></section>
+
+<main id="list"></main>
+
+<section class="band tint"><div class="in">
+<h2>Side by side</h2>
+<table class="stack" id="cmp"><thead><tr><th>Concept</th><th>Filament</th><th>Print time</th><th>Overhangs</th><th>Looks like V1</th><th>Main risk</th></tr></thead><tbody></tbody></table>
+<p class="small" style="margin-top:16px">Filament and time are estimates from PrusaSlicer with Bambu-like speeds, 2 walls and 8% infill. As a check, the same setup at 15% infill puts the V1 rebuild at 22.5 g and 66 min; its MakerWorld profile says 21 g and 74 min. So expect real prints to take roughly 10% longer.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How Cascade works</h2>
+<p>Every spike sits on a diamond. At a zone change, that diamond divides into four smaller diamonds whose edges line up exactly. The textures meet in a zigzag, with no ring, step or gap, and the spike tips all follow one smooth waisted curve.</p>
+<div class="split" id="split"></div>
+<div class="scroll"><p class="small">V1 for comparison: tips roughly 5.5 mm apart around the body, all the same height.</p></div>
+<div class="three" style="margin-top:30px">
+<div><h3>Starting dimensions</h3><ul>
+<li>76 mm long, 37 mm across the ends, 30 mm at the waist</li>
+<li>Prints standing up, deep end on the bed, no supports</li>
+<li>Thumb dish on top and a cone-shaped finger socket underneath, so you can pinch it end to end and spin it</li>
+<li>Smooth rounded rim at both ends, small chamfer at the bed</li></ul></div>
+<div><h3>Why your waisted shape is right</h3><ul>
+<li>It cradles round things: a finger, a thumb, a forearm</li>
+<li>On a desk it rests on its two ends, so it should roll straight</li>
+<li>A narrower middle saves plastic without shrinking the foot it prints on</li>
+<li>The cost: pressed between flat palms, the waist touches more lightly. That is why the soft zone goes there</li></ul></div>
+</div></div></section>
+
+<section class="band blue"><div class="in">
+<h2>Where I’d depart from the brief</h2>
+<div class="three">
+<div><h3>Keep one zone properly spiky</h3><p>Rounding everything would give up what people print these for. Soft tips get a 0.8 mm radius. Deep tips get about 0.6 mm: strong, but not needles.</p></div>
+<div><h3>Order the zones by size</h3><p>Deep, soft, micro, rather than A, B, C. Each step halves the spike, which is what makes the clean split possible.</p></div>
+<div><h3>Aim for the top of the weight range</h3><p>At this size, 10–12 g would mean one thin wall. Two walls give about 17–18 g and an hour. Small layers have to cool, so height sets the time: a 72 mm version of an earlier draft came in at 16.4 g and 59 min.</p></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>What is proven and what isn’t</h2>
+<div class="three">
+<div><h3>Measured on the models</h3><ul id="ver"></ul></div>
+<div><h3>Estimated</h3><ul>
+<li>Filament weight and print time, from PrusaSlicer rather than Bambu Studio</li>
+<li>All V1 dimensions, read from one photo</li>
+<li>That a palm feels the deep tips one by one and blurs the micro ones, based on typical touch sensitivity</li></ul></div>
+<div><h3>Only a print can tell</h3><ul>
+<li>Whether deep is satisfying or too much, and whether the waist feels good in your hand</li>
+<li>Bed grip: the finger socket reduces contact, and the slicer raised a bed-grip warning on Tri-Face, though not on Cascade</li>
+<li>Tip crispness and stringing in silk filament</li></ul></div>
+</div></div></section>
+
+<section class="band tint"><div class="in">
+<h2>Two things to fix on the V1 listing</h2>
+<div class="three">
+<div><h3>The first link looks dead</h3><p>V1’s description opens by sending people to “SpikeRoll Pro”. That listing comes back blank to the public. Point it at V2 on launch day.</p></div>
+<div><h3>V1 is listed as a remix</h3><p>It credits jeelse’s CC0 “spikeroller fidget toy”, and it isn’t marked exclusive the way most of your other models are. V2 is new geometry built from zero, so it can stand as an original.</p></div>
+</div>
+<p class="small" style="margin-top:20px">MakerWorld figures were read on December 28, 2026.</p>
+</div></section>
+
+<script>{
+const D=[
+{k:'cascade',n:'Cascade',pick:1,lead:'Textures run end to end on a waisted body.',img:'img/cascade_stand.jpg',cap:'All three, stacked',
+ d:[['Geometry','Hourglass, 37 to 30 to 37 mm. 8 deep spikes around, then 16 soft, then 32 micro.'],['In the hand','The waist gives fingers and thumb a home, and either end can sit in the palm.'],['Texture','Each finger gets its own texture. Pinch the zone you want, or flip it end for end.'],['Printing','Almost no steep overhangs. The spikes start from a point and widen slowly, so each layer is well supported.'],['Weakness','The feel doesn’t change as you roll; you have to move your hand to change it.']]},
+{k:'swirl',n:'Swirl',lead:'Textures wind around a straight body.',img:'img/swirl.jpg',cap:'A shifting mix',
+ d:[['Geometry','36 mm cylinder. Three diagonal bands, each making a bit over half a turn.'],['In the hand','Same as V1. Every spike reaches the same diameter, so it rolls evenly.'],['Texture','The mix under your hand travels sideways as it rolls, like a slow wave.'],['Printing','As easy as Cascade, and about a gram heavier.'],['Weakness','Your palm always covers all three at once, so they blur together. The silhouette is one more straight tube.']]},
+{k:'triface',n:'Tri-Face',lead:'One texture per side of a rounded triangle.',img:'img/triface.jpg',x:54,cap:'One at a time',
+ d:[['Geometry','A constant-width shape: 36 mm across at any angle, so the gap between two palms never changes.'],['In the hand','Won’t roll off a desk. Turn it a third to choose a texture.'],['Texture','The clearest contrast of the three: deep, soft, micro, repeating as you roll.'],['Printing','The hardest. The corners make the steepest overhangs of the three.'],['Weakness','Furthest from V1, and a photo can’t show all three textures at once.']]}];
+const M=/*M*/{"v1": {"watertight": true, "shells": 1, "volume_cm3": 60.5, "size_mm": [34.8, 34.8, 80.0], "steepest_overhang_deg": 41.4, "overhang_p99_deg": 41.4, "area_over_45_pct": 0.0, "infill_15": {"grams": 22.5, "minutes": 66}, "warnings": [], "infill_8": {"grams": 18.2, "minutes": 62}}, "cascade": {"watertight": true, "shells": 1, "volume_cm3": 54.6, "size_mm": [36.9, 36.9, 76.0], "steepest_overhang_deg": 52.6, "overhang_p99_deg": 42.3, "area_over_45_pct": 0.42, "infill_15": {"grams": 21.6, "minutes": 66}, "warnings": [], "infill_8": {"grams": 17.6, "minutes": 62}}, "swirl": {"watertight": true, "shells": 1, "volume_cm3": 64.7, "size_mm": [36.0, 36.0, 76.0], "steepest_overhang_deg": 46.3, "overhang_p99_deg": 42.0, "area_over_45_pct": 0.0, "infill_15": {"grams": 23.4, "minutes": 67}, "warnings": [], "infill_8": {"grams": 18.7, "minutes": 62}}, "triface": {"watertight": true, "shells": 1, "volume_cm3": 62.6, "size_mm": [36.0, 36.0, 76.0], "steepest_overhang_deg": 55.8, "overhang_p99_deg": 45.2, "area_over_45_pct": 1.07, "infill_15": {"grams": 23.6, "minutes": 68}, "warnings": ["print warning: Detected print stability issues:"], "infill_8": {"grams": 18.8, "minutes": 63}}}/*E*/;
+document.getElementById('list').innerHTML=D.map((c,i)=>`<section class="band ${i%2?'tint':''}" style="padding-top:${i?'':'0'}"><div class="in c"><div class="h">${c.pick?'<span class="pick">Recommended</span>':''}<h2>${c.n}</h2><p>${c.lead}</p></div><img class="r" src="${c.img}" alt="Render of the ${c.n} concept"><div class="map"><img src="img/map_${c.k}.png" alt="Unrolled texture map of ${c.n}"><div class="palm" style="left:${c.x||37}%"><span>${c.cap}</span></div></div><dl>${c.d.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></section>`).join('');
+const X={cascade:['Closest, with a new outline','Waist may feel light between flat palms'],swirl:['Same tube, new pattern','Textures blur into one'],triface:['Least','Corner print quality']};
+document.querySelector('#cmp tbody').innerHTML=D.map(c=>{const m=M[c.k],i=m.infill_8;return`<tr><td class="${c.pick?'a':''}">${c.n}</td><td data-l="Filament">${i.grams} g</td><td data-l="Print time">${i.minutes} min</td><td data-l="Overhangs">${m.area_over_45_pct<.1?'Under 0.1%':m.area_over_45_pct.toFixed(1)+'%'} past 45°, steepest ${Math.round(m.steepest_overhang_deg)}°</td><td data-l="Like V1">${X[c.k][0]}</td><td data-l="Main risk">${X[c.k][1]}</td></tr>`}).join('');
+const S=/*S*/[{"zone": "deep", "columns": 8, "height": 4.0, "tip_spacing": 10.1, "tip_radius": 0.57, "tips_per_cm2": 1.0, "base_width": 10.1}, {"zone": "soft", "columns": 16, "height": 2.4, "tip_spacing": 4.5, "tip_radius": 0.8, "tips_per_cm2": 4.9, "base_width": 4.5}, {"zone": "micro", "columns": 32, "height": 1.15, "tip_spacing": 2.8, "tip_radius": 0.36, "tips_per_cm2": 12.9, "base_width": 2.7}]/*T*/,col=['#2a35c4','#ff6a13','#8fa0f6'],nm=['Deep','Soft','Micro'];
+document.getElementById('split').innerHTML=S.map((z,k)=>{const n=2**k;let g='';for(let i=0;i<n;i++)for(let j=0;j<n;j++){const s=100/n,x=i*s,y=j*s,c=[x+s/2,y+s/2];[[x,y,x+s,y,.28],[x+s,y,x+s,y+s,0],[x+s,y+s,x,y+s,-.3],[x,y+s,x,y,-.12]].forEach(t=>g+=`<path d="M${t[0]} ${t[1]}L${t[2]} ${t[3]}L${c[0]} ${c[1]}Z" fill="${col[k]}"/><path d="M${t[0]} ${t[1]}L${t[2]} ${t[3]}L${c[0]} ${c[1]}Z" fill="${t[4]>0?'#fff':'#000'}" fill-opacity="${Math.abs(t[4])}"/>`)}return`<div><svg viewBox="0 0 146 146" role="img" aria-label="${nm[k]} spike cell"><g transform="translate(73 2) rotate(45)">${g}</g></svg><b>${nm[k]}</b>${z.height} mm tall<br>tips ${z.tip_spacing} mm apart<br>${z.columns} around</div>`}).join('');
+const c=M.cascade;
+document.getElementById('ver').innerHTML=[`All three are single, watertight shells with nothing loose or overlapping`,`Cascade: ${c.volume_cm3} cm³, ${c.size_mm[0]} × ${c.size_mm[1]} × ${c.size_mm[2]} mm`,`${c.area_over_45_pct.toFixed(1)}% of Cascade’s side surface is steeper than 45° (worst spot ${Math.round(c.steepest_overhang_deg)}°). To be fixed in the final model`,`Smallest feature is about 2.7 mm wide at its base, well above your 1.2 mm minimum`].map(t=>`<li>${t}</li>`).join('');
+}</script>
+</body></html>
