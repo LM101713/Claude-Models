@@ -7,18 +7,18 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01_crankcase | ASA | 0.2 | 4 | 15% | - | 5.19 | 195 | 4.89 | - | 280.2mm2, 280.2mm2 | - | Low bed adhesion |
 | 02_valley_beam | ASA | 0.28 | 4 | 15% | - | 1.38 | 48 | 1.19 | - | - | - | - |
-| 03_cylinder_bank | ASA | 0.2 | 4 | 15% | - | 4.66 | 156 | 3.89 | - | - | 5 | - |
+| 03_cylinder_bank | ASA | 0.2 | 4 | 15% | - | 4.67 | 156 | 3.89 | - | - | - | - |
 | 04_end_plate | ASA | 0.28 | 4 | 15% | - | 0.97 | 31 | 0.78 | - | - | - | - |
 | 05_crank_end_web | ASA | 0.16 | 5 | 40% | - | 0.69 | 11 | 0.28 | - | - | - | - |
 | 06_crank_segment_90 | ASA | 0.16 | 5 | 40% | - | 1.75 | 28 | 0.70 | - | - | - | - |
 | 07_crank_segment_180 | ASA | 0.16 | 5 | 40% | - | 1.75 | 28 | 0.69 | - | - | - | - |
 | 08_crank_segment_270 | ASA | 0.16 | 5 | 40% | - | 1.75 | 28 | 0.70 | - | - | - | - |
 | 09_conrod | ASA | 0.12 | 4 | 40% | - | 0.17 | 3 | 0.07 | - | - | - | - |
-| 10_piston | ASA | 0.16 | 4 | 25% | - | 0.56 | 12 | 0.30 | - | - | - | Floating bridge anchors, Long bridging extrusions |
+| 10_piston | ASA | 0.16 | 4 | 25% | - | 0.55 | 12 | 0.30 | - | - | - | Floating bridge anchors, Long bridging extrusions |
 | 30B_cylinder_head_B | ASA | 0.2 | 4 | 15% | - | 4.72 | 146 | 3.65 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 30_cylinder_head_A | ASA | 0.2 | 4 | 15% | - | 4.72 | 146 | 3.65 | - | 71.2mm2, 67.9mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2, 29.1mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 31B_oil_cap | ASA | 0.2 | 3 | 15% | - | 0.13 | 2 | 0.06 | - | 60.4mm2 | - | - |
-| 31_valve_cover | ASA | 0.2 | 3 | 15% | - | 2.04 | 67 | 1.68 | - | 365.0mm2 | 1 | Floating bridge anchors, Long bridging extrusions |
+| 31_valve_cover | ASA | 0.2 | 3 | 15% | - | 2.15 | 68 | 1.71 | - | 365.0mm2 | 1 | Floating bridge anchors, Long bridging extrusions |
 | 32_plug_boot | PETG | 0.16 | 2 | 0% | 3 | 0.23 | 1 | 0.02 | - | - | - | - |
 | 33B_header_primary_B | ASA | 0.16 | 4 | 15% | 5 | 1.21 | 18 | 0.46 | - | - | - | Low bed adhesion |
 | 33_header_primary_A | ASA | 0.16 | 4 | 15% | 5 | 1.21 | 18 | 0.46 | - | - | - | Low bed adhesion |
@@ -27,19 +27,19 @@ Times and grams are PrusaSlicer estimates with an H2S-like motion profile (`tool
 | 35B_collector_B | ASA | 0.16 | 3 | 10% | - | 2.25 | 54 | 1.36 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 35_collector_A | ASA | 0.16 | 3 | 10% | - | 2.18 | 52 | 1.31 | - | 103.6mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 42.3mm2, 26.7mm2, 26.7mm2, 26.4mm2, 26.4mm2, 26.0mm2, 26.0mm2, 25.4mm2, 25.4mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 36B_intake_base | ASA | 0.2 | 3 | 15% | - | 2.96 | 91 | 2.28 | - | 1480.4mm2, 1480.4mm2, 740.1mm2, 740.1mm2 | - | - |
-| 36C_throttle_body | ASA | 0.2 | 3 | 15% | - | 1.12 | 26 | 0.64 | - | 97.0mm2, 69.1mm2, 47.8mm2 | 2 | - |
-| 36_intake_lid | ASA | 0.2 | 3 | 15% | - | 5.74 | 184 | 4.60 | 34.8mm, 34.8mm, 33.4mm, 33.4mm, 33.4mm | 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2 | - | - |
-| 40_oil_pan | ASA | 0.2 | 4 | 15% | - | 9.28 | 335 | 8.37 | - | - | - | Floating bridge anchors, Long bridging extrusions |
-| 41_pan_floor_panel | ASA | 0.28 | 3 | 15% | - | 1.68 | 54 | 1.36 | - | - | - | - |
-| 42_bellhousing | ASA | 0.2 | 3 | 15% | - | 1.90 | 60 | 1.51 | - | 439.0mm2, 52.6mm2, 51.5mm2 | - | Long bridging extrusions |
-| 43_front_cover | ASA | 0.2 | 3 | 15% | - | 1.96 | 64 | 1.60 | - | 50.4mm2, 50.2mm2, 50.1mm2, 50.1mm2, 50.0mm2, 49.5mm2, 49.5mm2, 48.3mm2 | - | Floating bridge anchors, Long bridging extrusions |
+| 36C_throttle_body | ASA | 0.2 | 3 | 15% | - | 1.18 | 26 | 0.66 | - | 97.0mm2, 69.1mm2, 47.8mm2 | 2 | - |
+| 36_intake_lid | ASA | 0.2 | 3 | 15% | - | 5.77 | 185 | 4.62 | 34.8mm, 34.8mm, 33.4mm, 33.4mm, 33.4mm | 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 121.2mm2, 88.1mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 63.0mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 62.8mm2, 54.6mm2 | - | Error: Potentially lost branch!, critical: 1 |
+| 40_oil_pan | ASA | 0.2 | 4 | 15% | - | 9.40 | 338 | 8.44 | - | - | - | Floating bridge anchors, Long bridging extrusions |
+| 41_pan_floor_panel | ASA | 0.28 | 3 | 15% | - | 1.66 | 54 | 1.35 | - | - | - | - |
+| 42_bellhousing | ASA | 0.2 | 3 | 15% | - | 1.92 | 60 | 1.51 | - | 433.4mm2, 52.6mm2, 51.5mm2 | - | Long bridging extrusions |
+| 43_front_cover | ASA | 0.2 | 3 | 15% | - | 2.04 | 67 | 1.67 | - | 52.8mm2, 52.4mm2, 52.3mm2, 52.3mm2, 51.8mm2, 51.7mm2, 51.5mm2, 50.3mm2 | - | Floating bridge anchors, Long bridging extrusions |
 | 44_damper | ASA | 0.2 | 4 | 25% | - | 0.82 | 24 | 0.60 | - | 170.0mm2 | - | - |
 | 45B_alternator_body | ASA | 0.2 | 3 | 15% | - | 0.64 | 19 | 0.48 | - | 218.4mm2 | - | - |
-| 45_accessory_module | ASA | 0.2 | 3 | 15% | - | 1.01 | 33 | 0.81 | - | - | 1 | Floating bridge anchors, Loose extrusions, Long bridging extrusions |
-| 46_stand_plate | ASA | 0.2 | 4 | 15% | - | 6.43 | 220 | 5.51 | - | - | - | - |
-| 47B_bracket_mirror | ASA | 0.2 | 4 | 40% | - | 0.49 | 14 | 0.36 | - | 46.2mm2 | - | - |
-| 47_bracket | ASA | 0.2 | 4 | 40% | - | 0.49 | 14 | 0.36 | - | - | - | - |
-| 48_controls_plinth | ASA | 0.2 | 3 | 15% | - | 0.81 | 29 | 0.72 | - | 322.6mm2 | - | - |
+| 45_accessory_module | ASA | 0.2 | 3 | 15% | - | 1.71 | 39 | 0.97 | - | - | 1 | - |
+| 46_stand_plate | ASA | 0.2 | 4 | 15% | - | 6.30 | 217 | 5.42 | - | - | - | - |
+| 47B_bracket_mirror | ASA | 0.2 | 4 | 40% | - | 0.54 | 16 | 0.41 | - | - | - | - |
+| 47_bracket | ASA | 0.2 | 4 | 40% | - | 0.54 | 16 | 0.41 | - | - | - | - |
+| 48_controls_plinth | ASA | 0.2 | 3 | 15% | - | 0.95 | 26 | 0.66 | - | 322.6mm2 | - | Low bed adhesion |
 | P1R_proto_spacer_ring | PETG | 0.12 | 3 | 100% | - | 0.01 | 0 | 0.00 | - | - | - | - |
 | P1_proto_crankpin | PETG | 0.16 | 4 | 100% | 3 | 0.06 | 1 | 0.02 | - | - | - | - |
 | P2F_proto_main_shaft_front | PETG | 0.16 | 4 | 100% | - | 0.66 | 6 | 0.12 | - | - | 1 | - |

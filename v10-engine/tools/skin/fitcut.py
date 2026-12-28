@@ -93,20 +93,29 @@ def insert_hole(name, z_face, depth_dir, x=0.0, y=0.0, axis="Z"):
     return U.cylinder(name, P.insert_hole / 2, z0, z1, x, y, axis)
 
 
-def screw_cbore(name, z_bottom, z_top, floor, x=0.0, y=0.0, axis="Z"):
-    """M3 clearance hole from z_bottom through, counterbored from z_top down to z_bottom + floor."""
-    clear = U.cylinder(name + "_clear", P.hole["M3_CLEAR"] / 2, z_bottom - 1, z_top + 1, x, y, axis)
+BRIDGE_FILM = 0.25      # one print layer: closes a small hole where a wider one ends as a ceiling on the printer
+
+
+def screw_cbore(name, z_bottom, z_top, floor, x=0.0, y=0.0, axis="Z", film=False):
+    """M3 clearance hole from z_bottom through, counterbored from z_top down to z_bottom + floor.
+    film=True: for parts that print counterbore side DOWN. The seat is then a ceiling with a hole in it and its
+    loops hang in the air; a one-layer film over the small hole gives them something to lie on. The screw
+    pushes through it (D129)."""
     cb = U.cylinder(name + "_cbore", P.hole["M3_CBORE"] / 2, z_bottom + floor, z_top + 1, x, y, axis)
+    if film:
+        return [cb, U.cylinder(name + "_clear", P.hole["M3_CLEAR"] / 2, z_bottom - 1, z_bottom + floor - BRIDGE_FILM, x, y, axis)]
+    clear = U.cylinder(name + "_clear", P.hole["M3_CLEAR"] / 2, z_bottom - 1, z_top + 1, x, y, axis)
     U.boolean(clear, cb, "UNION")
     return clear
 
 
-def cut_magnet(obj, z_face, into_dir, x=0.0, y=0.0, axis="Z"):
-    """6x3 magnet crush pocket opening at z_face, going into the part along into_dir."""
+def cut_magnet(obj, z_face, into_dir, x=0.0, y=0.0, axis="Z", fit="magnet_6"):
+    """6x3 magnet crush pocket opening at z_face, going into the part along into_dir.
+    fit="magnet_6_thin": no squeeze, glued (posts with walls under 1 mm)."""
     depth = P.MAGNET["h"] + P.MAGNET_DEPTH_CLEAR
     if into_dir > 0:
-        return cut_crush(obj, "magnet_6", z_face - 0.5, z_face + depth, x, y, axis, entry="lo")
-    return cut_crush(obj, "magnet_6", z_face - depth, z_face + 0.5, x, y, axis, entry="hi")
+        return cut_crush(obj, fit, z_face - 0.5, z_face + depth, x, y, axis, entry="lo")
+    return cut_crush(obj, fit, z_face - depth, z_face + 0.5, x, y, axis, entry="hi")
 
 
 def cut_crush_M(obj, fit, t0, t1, M, entry="hi"):

@@ -45,9 +45,12 @@ def slider(c, phi):
 
 
 def rod(c, phi):
+    """All 8 rod + piston sets are the same part, so on bank A the rod is turned round (its flute side looks to the
+    rear). Either way the flat side with the stop lip faces the other rod of its crankpin."""
     pin, _, ang = slider(c, phi)
     y, z = polar(R, pin)
-    return shift(rod_x(c) + CRANK_DX, y, z) @ rot_x(ang)
+    m = shift(rod_x(c) + CRANK_DX, y, z) @ rot_x(ang)
+    return m @ rot_z180() if C.cyl_bank(c) == "A" else m
 
 
 def piston(c, phi):

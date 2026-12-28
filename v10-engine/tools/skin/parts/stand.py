@@ -1,10 +1,16 @@
 """46 stand plate, 47 brackets (L/R), 48 controls plinth, 49 edition plate -
-as cad/stand_v8.py from params.json. Engine frame, +X = front."""
+from params.json. Engine frame, +X = front. Since D129 this module leads and cad/stand_v8.py is the old shape:
+no wire channel (the plinth's back is open, the leads lie on top of the plate), the plinth is screwed on from
+below, its names are on the top face, and the brass plate sits on the walnut base, not on the plate's edge."""
 import math
 
 from .. import bpyutil as U
 from .. import fitcut as F
 from ..params import P
+
+
+BRACKET_FILLET = 4.0
+PLINTH_SCREWS = ((131.0, -38.0), (129.0, -93.0))     # x, y: 1.3 mm or more to jack, rocker, pot and START, 1.9 to the rubber foot
 
 
 def _d():
@@ -25,34 +31,36 @@ def bracket_positions():
 
 
 def bracket(sgn=1):
+    """One outline (foot + strut + tab, inner corners rounded) pushed to its width, both sides chamfered; 47B is the mirror."""
+    if sgn < 0:
+        left = bracket(1)
+        right = U.mirror_y(left, "47B_bracket_R")
+        F.FITS[right.name] = [dict(f, p=[f["p"][0], -f["p"][1], f["p"][2]], d=[f["d"][0], -f["d"][1], f["d"][2]]) for f in F.FITS.get(left.name, [])]
+        U.delete(left)
+        return right
+    from shapely.geometry import Polygon, box as rect
+    from shapely.ops import unary_union
     d = _d()
     ST, ZT = d["ST"], d["ZT"]
     t, w = ST["bracket_t"], ST["bracket_w"]
-    yf, y_wall, z_tab = ST["foot_y"], d["SY1"] + 0.2, ST["bracket_tab_z"]
-    name = "47_bracket_L" if sgn > 0 else "47B_bracket_R"
-
-    def prism(nm, pts):
-        return U.prism(nm, [(sgn * y, z) for y, z in pts], -w / 2, w / 2)
-    foot = prism(name, [(yf - 22, ZT), (yf + 20, ZT), (yf + 20, ZT + t), (yf - 22, ZT + t)])
-    hh = ST["bracket_tab_h"] / 2
-    tab = prism("tab", [(y_wall, z_tab - hh), (y_wall + t, z_tab - hh), (y_wall + t, z_tab + hh), (y_wall, z_tab + hh)])
-    A, B = (yf - 14.0, ZT + t / 2), (y_wall + t / 2, z_tab - hh + 2.0)
+    yf, yw, z_tab, hh = ST["foot_y"], d["SY1"] + 0.2, ST["bracket_tab_z"], ST["bracket_tab_h"] / 2
+    A, B = (yf - 14.0, ZT + t / 2), (yw + t / 2, z_tab - hh + 2.0)
     dy, dz = B[0] - A[0], B[1] - A[1]
     L = math.hypot(dy, dz)
     ny, nz = -dz / L * t / 2, dy / L * t / 2
-    strut = prism("strut", [(A[0] + ny, A[1] + nz), (B[0] + ny, B[1] + nz), (B[0] - ny, B[1] - nz), (A[0] - ny, A[1] - nz)])
-    U.boolean(foot, strut, "UNION")
-    U.boolean(foot, tab, "UNION")
-    b = foot
-    # soften the strut's long edges (cast-bracket look, no functional change)
-    U.bevel_edges(b, 1.0, 2, lambda c, dd: abs(dd.x) < 0.1 and abs(dd.y) > 0.2 and abs(dd.z) > 0.2 and abs(abs(c.x) - w / 2) < 0.1)
-    yw = sgn * y_wall
+    strut = Polygon([(A[0] + ny, A[1] + nz), (B[0] + ny, B[1] + nz), (B[0] - ny, B[1] - nz), (A[0] - ny, A[1] - nz)])
+    shape = unary_union([rect(yf - 22, ZT, yf + 20, ZT + t), rect(yw, z_tab - hh, yw + t, z_tab + hh), strut])
+    r = BRACKET_FILLET                                                      # closing: only the inner corners get filled
+    shape = shape.buffer(r, quad_segs=16, join_style="mitre", mitre_limit=20).buffer(-r, quad_segs=16).simplify(0.01)
+    outline = [p for p in shape.exterior.coords][:-1]
+    b = U.prism_chamfered("47_bracket_L", outline, -w / 2, w / 2, 1.0)
     for dx in (-8.0, 8.0):
-        ya, yb = sorted((yw - sgn * 1, yw + sgn * (t + 1)))
-        U.boolean(b, U.cylinder("tab_clear", P.hole["M3_CLEAR"] / 2, ya, yb, dx, z_tab, "Y"))
-        ya, yb = sorted((yw + sgn * (t - P.SCREW_FLOOR + 1.5), yw + sgn * (t + 6)))
-        U.boolean(b, U.cylinder("tab_cbore", P.hole["M3_CBORE"] / 2, ya, yb, dx, z_tab, "Y"))
-        U.boolean(b, U.cylinder("foot_ins", P.insert_hole / 2, ZT - 1, ZT + P.INSERT_DEPTH, dx, sgn * yf))
+        U.boolean(b, U.cylinder("tab_clear", P.hole["M3_CLEAR"] / 2, yw - 1, yw + t + 1, dx, z_tab, "Y"))
+        U.boolean(b, U.cylinder("tab_cbore", P.hole["M3_CBORE"] / 2, yw + t - P.SCREW_FLOOR + 1.5, yw + t + 6, dx, z_tab, "Y"))
+        U.boolean(b, U.cylinder("foot_ins", P.insert_hole / 2, ZT - 1, ZT + P.INSERT_DEPTH, dx, yf))
+    zs = [v.co.z for v in b.data.vertices]
+    if abs(min(zs) - ZT) > 0.05 or abs(max(zs) - (z_tab + hh)) > 0.05:      # the old bevelled version broke at some heights
+        raise SystemExit(f"bracket: z {min(zs):.2f}..{max(zs):.2f}, should be {ZT:.2f}..{z_tab + hh:.2f}")
     U.shade(b)
     return b
 
@@ -75,24 +83,9 @@ def stand_plate():
             ring = U.cylinder("foot_ring", ST["feet_d"] / 2 + 0.5, ZB - 1, ZB + 0.4, x, y)
             U.boolean(ring, U.cylinder("foot_ring_in", ST["feet_d"] / 2 - 0.3, ZB - 2, ZB + 1, x, y))
             U.boolean(pl, ring)
-    ch_w, ch_d = ST["channel_w"], ST["channel_d"]
-    yc = (PL["y"][0] + PL["y"][1]) / 2
-    xm = PL["x0"] + PL["depth"] / 2
-    U.boolean(pl, U.box("channel", -cw / 2 - 1, xm, yc - ch_w / 2, yc + ch_w / 2, ZB - 1, ZB + ch_d))
-    U.boolean(pl, U.box("channel_up", xm - ch_w / 2, xm + ch_w / 2, yc - ch_w / 2, yc + ch_w / 2, ZB - 1, ZT + 1))
-    for dx in (-30.0, 30.0):
-        for sy in (-1, 1):
-            ya, yb = sorted((yc + sy * (ch_w / 2 + 2), yc + sy * (ch_w / 2 + 6)))
-            U.boolean(pl, U.box("tie_slot", dx - 1.5, dx + 1.5, ya, yb, ZB - 1, ZB + ch_d + 2))
-    # edition plate recess on the front edge: floor at X1 - depth, 45 deg flare outwards
-    e = P.EDITION_PLATE
-    zc = (ZT + ZB) / 2
-    w0, h0, r0 = e["w"] + 2 * e["clear"], e["h"] + 2 * e["clear"], e["r"] + e["clear"]
-    x_floor, x_out = X1 - e["depth"], X1 + 0.5
-    grow = (x_out - x_floor)
-    ring0 = [(x_floor, P.edition_y + u, zc + v) for u, v, _ in U.rrect_ring(0, 0, w0, h0, r0, 0)]
-    ring1 = [(x_out, P.edition_y + u, zc + v) for u, v, _ in U.rrect_ring(0, 0, w0 + 2 * grow, h0 + 2 * grow, r0 + grow, 0)]
-    U.boolean(pl, U.loft("edition_recess", [ring0, ring1]))
+    for px, py in PLINTH_SCREWS:                                      # up into the plinth's two pillars, heads sunk
+        U.boolean(pl, U.cylinder("pl_clear", P.hole["M3_CLEAR"] / 2, ZB - 1, ZT + 1, px, py))
+        U.boolean(pl, U.cylinder("pl_cbore", P.hole["M3_CBORE"] / 2, ZB - 1, ZB + ST["t"] - P.SCREW_FLOOR, px, py))
     U.shade(pl)
     return pl
 
@@ -110,8 +103,8 @@ def edition_plate(number=1):
     for text, size, dz in P.edition_texts:
         tm = U.text_mesh("edition_text", text.format(number=number), size, 0.5 * 2)
         # text drawn in XY (+X right, +Y up) -> plate face: right = +Y, up = +Z, normal +X
-        U.rot(tm, 'Z', 90)          # +X -> +Y
-        U.rot(tm, 'X', 90)          # +Y(up) -> +Z
+        U.rot(tm, 'X', 90)          # +Y (up) -> +Z first,
+        U.rot(tm, 'Z', 90)          # then +X -> +Y. The other way round the letters stand edge-on (D129)
         U.move(tm, face - 0.12 + 0.5, P.edition_y, zc + dz)
         U.boolean(plate, tm)
     U.shade(plate)
@@ -135,14 +128,16 @@ def plinth():
         U.boolean(bx, U.cylinder("ctl_hole", dia / 2 + P.HOLE_COMP / 2, x1 - PL["face_t"] - 1, x1 + 1, y, zc, "X"))
         if name == "speed":
             U.boolean(bx, U.cylinder("pot_tab", P.POT_TAB["d"] / 2, x1 - PL["face_t"] - 1, x1 + 1, y + P.POT_TAB["dy"], zc, "X"))
-        tm = U.text_mesh("label", P.plinth_labels[name], 3.6, 0.8 * 2)
-        U.rot(tm, 'Z', -90)         # +X -> -Y (viewer at +X reads left-to-right towards -Y)
-        U.rot(tm, 'X', 90)
-        U.move(tm, x1 - 0.5 + 0.8, y, zc - 13.0)
+        tm = U.text_mesh("label", P.plinth_labels[name], 5.0, 0.5 * 2)
+        U.rot(tm, 'Z', 90)          # read from the front: right = +Y, up = away from you (-X)
+        U.move(tm, x1 - 9.0, y, z1)
         U.boolean(bx, tm)
-    yc = (y0 + y1) / 2
-    xm = (x0 + x1) / 2
-    U.boolean(bx, U.box("wire_exit", xm - ST["channel_w"] / 2, xm + ST["channel_w"] / 2, yc - ST["channel_w"] / 2, yc + ST["channel_w"] / 2, z0 - 1, z0 + w + 1))
+    # open back (it faces the pan, nobody sees it): the START button with its red socket is about 45 mm deep, the box
+    # only 34, and the leads leave this way. Prints top down, so no supports.
+    U.boolean(bx, U.box("open_back", x0 - 1, x0 + w + 0.01, -102.0, -14.0, z0 - 1, z1 - w))
+    for px, py in PLINTH_SCREWS:
+        U.boolean(bx, U.cylinder("scr_pillar", 4.5, z0, z1 - w + 0.1, px, py), "UNION")
+        U.boolean(bx, U.cylinder("scr_ins", P.insert_hole / 2, z0 - 1, z0 + P.INSERT_DEPTH, px, py))
     U.shade(bx)
     return bx
 
@@ -152,8 +147,7 @@ def build_all():
 
 
 def placed(lib):
-    out = [("stand_plate", U.copy(lib["stand_plate"], "stand_plate")), ("plinth", U.copy(lib["plinth"], "plinth")),
-           ("edition_plate", U.copy(lib["edition_plate"], "edition_plate"))]
+    out = [("stand_plate", U.copy(lib["stand_plate"], "stand_plate")), ("plinth", U.copy(lib["plinth"], "plinth"))]   # the brass plate sits on the walnut base
     for x, sgn in bracket_positions():
         b = U.copy(lib["bracket"] if sgn > 0 else lib["bracket_m"], f"bracket_{'R' if sgn < 0 else 'L'}{x:+.0f}")
         U.move(b, x, 0, 0)

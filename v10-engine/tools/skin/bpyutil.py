@@ -98,6 +98,24 @@ def prism(name, pts_yz, x0, x1, col="COL_skin"):
     return from_bmesh(name, bm, col)
 
 
+def prism_chamfered(name, pts_yz, x0, x1, c, col="COL_skin"):
+    """prism() whose outline edges are chamfered by c at both ends. The end outlines are mitred insets of the same
+    polygon, so nothing is left to the bevel tool, which leaves spikes on faces with loose diagonals (D129)."""
+    pts = [tuple(map(float, p)) for p in pts_yz]
+    n = len(pts)
+    area = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n)) / 2
+    if area < 0:
+        pts.reverse()
+    inset = []
+    for i in range(n):
+        (ax, ay), (bx, by), (cx, cy) = pts[i - 1], pts[i], pts[(i + 1) % n]
+        l1, l2 = math.hypot(bx - ax, by - ay), math.hypot(cx - bx, cy - by)
+        n1, n2 = (-(by - ay) / l1, (bx - ax) / l1), (-(cy - by) / l2, (cx - bx) / l2)      # inward normals (ccw polygon)
+        k = c / (1.0 + n1[0] * n2[0] + n1[1] * n2[1])
+        inset.append((bx + k * (n1[0] + n2[0]), by + k * (n1[1] + n2[1])))
+    return loft(name, [[(x, y, z) for y, z in ring] for x, ring in ((x0, inset), (x0 + c, pts), (x1 - c, pts), (x1, inset))], col)
+
+
 def prism_z(name, pts_xy, z0, z1, col="COL_skin"):
     bm = bmesh.new()
     vs = [bm.verts.new((x, y, z0)) for x, y in pts_xy]

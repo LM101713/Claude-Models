@@ -7,6 +7,8 @@ from .. import bpyutil as U
 from .. import fitcut as F
 from ..params import P
 
+TB_BOSS_R = 9.0        # boss behind the throttle-body socket: 0.67 mm clear of the base's tongue (10 would touch it)
+
 
 def _dim(z):
     secs = P.INTAKE["sections"]
@@ -87,7 +89,16 @@ def intake_lid():
     sock_len = it["tb_spigot_l"] + 0.5
     from mathutils import Matrix
     M = Matrix.Translation(base) @ Matrix.Rotation(math.radians(90 - it["tb_tilt"]), 4, 'Y')
+    # D129: a boss behind the 3 mm wall (the ribs of the socket stuck out free inside), the socket, and a wider
+    # mouth outside the seat, because the leaning front face still covered part of it
+    boss = U.cylinder("tb_boss", TB_BOSS_R, -sock_len - 0.5, 0.0, 0, 0)
+    U.transform(boss, M)
+    U.boolean(boss, envelope("boss_clip", SPLIT, ZTOP), "INTERSECT")
+    U.boolean(lid, boss, "UNION")
     F.cut_crush_M(lid, "trumpet_14", -sock_len, 0.5, M, entry="hi")          # 14 mm crush socket for the TB spigot
+    mouth = U.cylinder("tb_mouth", P.crush["trumpet_14"]["bore"] / 2 + 0.8, 0.45, 8.0, 0, 0)
+    U.transform(mouth, M)
+    U.boolean(lid, mouth)
     U.cleanup(lid)
     U.shade(lid)
     return lid
@@ -174,14 +185,18 @@ def throttle_body():
     U.boolean(tb, U.cylinder("tb_shaft_boss", 4.0, it["tb_d"] / 2 - 2.0, it["tb_d"] / 2 + 2.5, 0, zs, "X"), "UNION")
     lever = U.box("tb_lever", it["tb_d"] / 2 + 2.5, it["tb_d"] / 2 + 4.0, -2.0, 2.0, zs - 12.0, zs + 2.0)
     U.boolean(tb, lever, "UNION")
-    spig = U.cylinder("tb_spigot", it["tb_spigot_d"] / 2, -(it["tb_spigot_l"] + 2.0), 0.1, 0, 0)
-    U.boolean(tb, spig, "UNION")
     # place: local +Z -> TB axis (x forward, tilted up), seat on the lid's front face, trim with the lid envelope
     U.rot(tb, 'Y', 90 - it["tb_tilt"])
     U.move(tb, *base)
     # trim with the lid's and the base's own envelopes (same ring sampling, so no slivers between them and the TB)
     U.boolean(tb, envelope("tb_trim_lid", it["split_z"], it["sections"][-1][0]))
     U.boolean(tb, envelope("tb_trim_base", it["sections"][0][0], it["split_z"] + 0.01))
+    # the 14 mm plug goes on AFTER the trims (D129: added before them, the lid shape cut it off again)
+    spig = U.cylinder("tb_spigot", it["tb_spigot_d"] / 2, -it["tb_spigot_l"], 6.0, 0, 0)
+    U.bevel_edges(spig, 0.6, 1, lambda c, d: abs(c.z + it["tb_spigot_l"]) < 0.2 and abs(d.z) < 0.1)
+    U.rot(spig, 'Y', 90 - it["tb_tilt"])
+    U.move(spig, *base)
+    U.boolean(tb, spig, "UNION")
     U.cleanup(tb)
     U.shade(tb)
     return tb

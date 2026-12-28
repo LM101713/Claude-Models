@@ -13,16 +13,16 @@ H3. Sintered bronze bushing - 3x5x4 mm (ID 3, OD 5, length 4), oil-impregnated
     qty: 24 per engine / 1320 for 50
     https://www.amazon.com/s?k=3x5x4+mm+(ID+3
 
-H4. Wrist pin - 3x20 mm dowel pin, stainless, ISO 8734 m6
+H4. Wrist pin - 3x20 mm pin, stainless, h8 or h6 (ISO 2338 h8, or cut from the 3 mm h6 rod of the rails). NOT m6: m6 is a hair over 3 mm and drags in the bronze bushing (D129)
     qty: 8 per engine / 440 for 50
-    https://www.amazon.com/s?k=3x20+mm+dowel+pin
+    https://www.amazon.com/s?k=3x20+mm+pin
 
 H5. Heat-set insert - M3 x 5.7 mm brass, 4.6 mm OD, Ruthex or equal (printed hole 4.05 mm, D87)
-    qty: 74 per engine / 4070 for 50
+    qty: 76 per engine / 4180 for 50
     https://www.amazon.com/s?k=M3+x+5.7+mm+brass
 
 H6. Socket head cap screw - M3 x 8 mm, ISO 4762, A2 stainless - the ONLY screw size in the engine
-    qty: 102 per engine / 5610 for 50
+    qty: 104 per engine / 5720 for 50
     https://www.amazon.com/s?k=M3+x+8+mm
 
 H7. Neodymium disc magnet - 6 x 3 mm N52, nickel plated
@@ -52,6 +52,10 @@ H12. Threadlocker - Vibra-TITE VC-3 (plastic-safe, removable), 1 drop per screw
 H13. Light oil - clock / sewing-machine oil, 1 drop per rail
     qty: 0.01 per engine / 0 for 50
     https://www.amazon.com/s?k=clock+/+sewing-machine+oil
+
+H15. Washer - M3, 7 mm outside, 0.5 mm thick, stainless: under the 4 motor screws, or the heads sink into the slots (D129)
+    qty: 4 per engine / 220 for 50
+    https://www.amazon.com/s?k=M3
 
 H14. Name plate - engraved brass plate for the walnut base, NOT numbered, laser-engraved in the family shop (cut file: tools/presentation/cutfiles.py)
     qty: 1 per engine / 52 for 50
@@ -109,9 +113,9 @@ E15. Board parts set - RXEF200 resettable fuse (2 A hold; 72 V; any 2 A PPTC rat
     qty: 1 per engine / 52 for 50
     https://www.amazon.com/s?k=RXEF200+resettable+fuse
 
-E16. Wire + sleeving set - silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink
+E16. Wire + sleeving set - silicone 20/24/26 AWG for leads of 45 cm (power, knob, START, body ground), 35 cm (motor) and 30 cm (hall); 6 mm braided sleeve, heat-shrink
     qty: 1 per engine / 52 for 50
-    https://www.amazon.com/s?k=silicone+22/26+AWG
+    https://www.amazon.com/s?k=silicone+20/24/26+AWG+for+leads+of+45+cm+(power
 
 E17. Cable ties - 100 mm, small
     qty: 12 per engine / 660 for 50

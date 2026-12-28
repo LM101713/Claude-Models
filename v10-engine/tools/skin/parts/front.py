@@ -67,7 +67,7 @@ def front_cover():
         U.boolean(pil, web, "UNION")
         U.boolean(pil, U.copy(outer, "outer_copy"), "INTERSECT")
         U.boolean(cover, pil, "UNION")
-        F.cut_magnet(cover, X0, 1, y, z, axis="X")
+        F.cut_magnet(cover, X0, 1, y, z, axis="X", fit="magnet_6_thin")
     U.delete(outer)
     for y, z in FC["module_magnets"]:
         U.boolean(cover, U.cylinder("mod_boss", P.COVER_PILLAR_R + 0.5, X1 - w - 5.0, X1 - w + 0.1, y, z, "X"), "UNION")
@@ -95,28 +95,32 @@ def damper():
     # D-bore with two crush ribs opposite the flat (flat faces +Z at crank angle 0), as cad/common.crush_d_x
     c = P.crush["dpin_shaft"]
     flat = P.SHAFT_D / 2 - P.SHAFT_FLAT_DEPTH + 0.05 + P.HOLE_COMP / 2
-    bore = U.cylinder("dbore_cut", c["bore"] / 2, x0 - 1, x1 + 3, 0, 0, "X")
-    U.boolean(bore, U.box("dflat", x0 - 2, x1 + 4, -c["bore"], c["bore"], flat, flat + c["bore"]))
+    # the bore ends where the shaft ends: a 1.7 mm cap stops the damper exactly DAMPER["gap"] in front of the cover (D129)
+    xe = P.SHAFT_END_X_FRONT + P.CRANK_DX
+    bore = U.cylinder("dbore_cut", c["bore"] / 2, x0 - 1, xe, 0, 0, "X")
+    U.boolean(bore, U.box("dflat", x0 - 2, xe + 4, -c["bore"], c["bore"], flat, flat + c["bore"]))
     U.boolean(d, bore)
     lead = P.CRUSH_LEAD
     U.boolean(d, U.cylinder("lead_lo", c["bore"] / 2 + lead + 0.005, x0 - 0.05, x0 + lead + 0.01, 0, 0, "X", r2=c["bore"] / 2 + 0.005))
-    U.boolean(d, U.cylinder("lead_hi", c["bore"] / 2 + 0.005, x1 + DM["hub_h"] - lead - 0.01, x1 + DM["hub_h"] + 0.05, 0, 0, "X", r2=c["bore"] / 2 + lead + 0.005))
     offsets = []
     for a in (180.0 - 55.0, 180.0 + 55.0):
         ry, rz = _polar(c["rib_centre_r"], a)
-        U.boolean(d, U.cylinder("drib", c["rib_r"], x0 + lead + 0.05, x1 + DM["hub_h"] - lead - 0.05, ry, rz, "X", segs=24), "UNION")
+        U.boolean(d, U.cylinder("drib", c["rib_r"], x0 + lead + 0.05, xe - 0.2, ry, rz, "X", segs=24), "UNION")
         offsets.append((0.0, ry, rz))
     # measurement records: the round part of the D (the flat sector, +Z side, is skipped as a wide extra "rib" sector)
     p_ax, d_ax, e1 = (0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)
     hw = math.degrees(math.asin(c["rib_r"] / c["rib_centre_r"])) + 2.0
     sectors = [(F.sector_angle(d_ax, e1, o), hw) for o in offsets]
     flat_hw = math.degrees(math.acos(flat / (c["bore"] / 2))) + 1.0
-    F.note(d, "dpin_shaft bore", "bore", c["bore"] / 2, p_ax, d_ax, x0 + lead + 0.01 - 0.05, x1 + DM["hub_h"] - lead - 0.01 + 0.05, e1,
+    F.note(d, "dpin_shaft bore", "bore", c["bore"] / 2, p_ax, d_ax, x0 + lead + 0.01 - 0.05, xe - 0.05, e1,
            sectors + [(F.sector_angle(d_ax, e1, (0.0, 0.0, 1.0)), flat_hw)])
-    F.note(d, "dpin_shaft rib tip", "tip", c["rib_centre_r"] - c["rib_r"], p_ax, d_ax, x0 + lead + 0.05 - 0.05, x1 + DM["hub_h"] - lead - 0.05 + 0.05, e1,
+    F.note(d, "dpin_shaft rib tip", "tip", c["rib_centre_r"] - c["rib_r"], p_ax, d_ax, x0 + lead + 0.05 - 0.05, xe - 0.25, e1,
            [(a_, 1.0) for a_, _ in sectors])
     U.shade(d)
     return d
+
+
+BAND_BITE = 1.2         # the belt's inner face runs this far inside the pulley rims (the groove floor is at 1.0)
 
 
 def _band_polygon(off):
@@ -175,8 +179,9 @@ def accessory_module():
     U.boolean(mod, U.cylinder("damper_gap", DM["d"] / 2 + 3.0, px0 - 1, px1 + 1, 0, 0, "X"))
     bx0 = X1 + AC["band_x0"]
     band = U.prism("band", _band_polygon(AC["band_t"]), bx0, bx0 + AC["band_w"])
-    # inner face 0.5 mm inside the pulley grooves (not tangent to the pulley rims): the band fuses into the grooves
-    U.boolean(band, U.prism("band_in", _band_polygon(-0.5), bx0 - 1, bx0 + AC["band_w"] + 1))
+    # inner face 1.2 mm inside the pulleys, so the band runs through the groove floor (r - 1.0) and fuses to it all round;
+    # band_gap is measured before this offset: 3.0 - 1.2 = 1.8 mm to the turning damper (D129; it was 0.7)
+    U.boolean(band, U.prism("band_in", _band_polygon(-BAND_BITE), bx0 - 1, bx0 + AC["band_w"] + 1))
     U.boolean(mod, band, "UNION")
     py0, py1 = X1 + AC["pulley_x0"], X1 + AC["pulley_x0"] + AC["pulley_t"]
     for name, (y, z, r) in pul.items():

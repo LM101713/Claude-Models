@@ -9,9 +9,12 @@ a flush cutter, a marker, zip bags, the plate list for one engine.
 1. **Clean the build plate:** wash with dish soap and warm water (or wipe with isopropyl), dry, don't
    touch the printing area with your fingers.
 2. Check the filament: **ASA** in the colour the plate needs, spool not tangled.
-3. Open the plate file and print it **with the settings saved in the file**. Don't change them.
+3. **ASA only: the shrinkage number.** Every ASA roll we use has its own number, written on the roll. In Bambu Studio:
+   filament settings, **Shrinkage (XY)**. Type that number in. No number on the roll? **Stop and ask the builder.**
+   (How the builder finds it: print one block, measure its length, divide by 216.5, times 100.)
+4. Open the plate file and print it **with the settings saved in the file**. Don't change them.
    (Brims are already set in each file: outer brim only, 0.2 mm brim-object gap, width saved per part.)
-4. **Watch the first 2 layers.** They must be flat and stuck down. Plastic curling up, clumping on
+5. **Watch the first 2 layers.** They must be flat and stuck down. Plastic curling up, clumping on
    the nozzle, or spaghetti: **stop the print**, clean the plate, try once more. Fails again: tell the builder.
 
 ## Take a plate off

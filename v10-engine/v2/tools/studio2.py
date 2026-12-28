@@ -1,8 +1,10 @@
 """Picture studio for the looks work (job 5): the same camera and light for before and after.
 
-    python3.13 v2/tools/studio2.py before front34 side      # engine #1's parts as they are
-    python3.13 v2/tools/studio2.py after  front34 side      # with the new looks parts (v2/looks/reg/*.json)
-    options: --size 1600x1200 --samples 96 --quick (small and noisy) --only intake,headers (which new sets)
+    python3.13 v2/tools/studio2.py before   front34 side    # engine #1's parts as they are, today's colours
+    python3.13 v2/tools/studio2.py recolour front34 side    # the same shapes in the new colours
+    python3.13 v2/tools/studio2.py after    front34 side    # the v2 engine with the new looks parts (v2/looks/reg/*.json)
+    options: --engine1 (after: on engine #1 instead of v2) --only intake,headers (which new sets)
+             --size 1600x1200 --samples 96 --quick (small and noisy) --name <file name start>
 
 A scene is a list of engine-frame STLs with a material name. New parts say in their registry entry
 which old parts they replace. Pictures go to v2/renders/looks/<scene>_<view>.png.
@@ -125,7 +127,7 @@ def _asm():
 
 
 # finish of the engine #1 parts that stay, in the new colour scheme (black block, silver heads: docs/FINISH_PLAN.md)
-NEW_FINISH = [("crankcase", "black_cast"), ("bank_", "black_cast"), ("head_", "cast_silver"), ("valve_cover", "black_satin"), ("oil_cap", "machined"),
+NEW_FINISH = [("crankcase", "black_cast"), ("block", "black_cast"), ("bank_", "black_cast"), ("head_", "cast_silver"), ("valve_cover", "black_satin"), ("oil_cap", "machined"),
               ("header_plate", "machined"), ("header_", "stainless"), ("collector", "stainless"), ("boot", "red"), ("intake", "cast_silver"),
               ("throttle", "machined"), ("pan", "cast_silver"), ("bellhousing", "cast_silver"), ("front_cover", "cast_silver"), ("damper", "black_satin"),
               ("accessory", "black_satin"), ("alternator", "cast_silver"), ("stand", "black_satin"), ("bracket", "black_satin"), ("plinth", "black_satin"),
@@ -139,21 +141,34 @@ def new_material(n):
     return "cast_silver"
 
 
-def after(only=None):
+COVERS = ("valve_cover", "oil_cap", "header", "collector", "boot", "intake", "throttle", "front_cover", "accessory", "alternator", "damper", "bellhousing")
+
+
+def base(engine1):
+    """[(name, file)] of the engine the new parts sit on: engine #1, or v2 with the covers it still borrows from engine #1."""
+    core = os.path.join(ROOT, "skin", "core")
+    if engine1:
+        return _asm() + [(n, os.path.join(core, n + ".stl")) for n in ("end_plate_front", "end_plate_rear", "valley_beam")]
+    out = [(n, f) for n, f in _asm() if n.startswith(COVERS)]
+    for f in sorted(glob.glob(os.path.join(ROOT, "v2", "parts", "reg", "*.json"))):
+        for p in json.load(open(f))["parts"]:
+            if p.get("kind") == "static" and not p["name"].startswith(("rail", "elec", "hall", "motor", "belt", "pulley", "spacer", "bearing")):
+                out.append((p["name"], os.path.join(ROOT, p["file"]) if "/" in p["file"] else os.path.join(ROOT, "v2", "parts", "asm", p["file"])))
+    return out
+
+
+def after(only=None, engine1=False, looks=True):
     new, gone = [], []
-    for f in sorted(glob.glob(os.path.join(LOOKS, "reg", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(LOOKS, "reg", "*.json"))) if looks else []:
         if only and os.path.basename(f)[:-5] not in only:
             continue
         d = json.load(open(f))
         gone += d.get("replaces", [])
         for p in d["parts"]:
             if p.get("file"):
-                path = p["file"] if "/" not in p["file"] else os.path.join(ROOT, p["file"])
-                new.append((p["name"], path if os.path.isabs(path) else os.path.join(LOOKS, "asm", path), p.get("mat", "cast_silver")))
-    keep = [(n, f, new_material(n)) for n, f in _asm() if not any(n.startswith(g) for g in gone)]
-    keep += [(n, os.path.join(ROOT, "skin", "core", n + ".stl"), new_material(n)) for n in ("end_plate_front", "end_plate_rear", "valley_beam")
-             if not any(n.startswith(g) for g in gone)]
-    return keep + new
+                path = os.path.join(ROOT, p["file"]) if "/" in p["file"] else os.path.join(LOOKS, "asm", p["file"])
+                new.append((p["name"], path, p.get("mat", "cast_silver")))
+    return [(n, f, new_material(n)) for n, f in base(engine1) if not any(n.startswith(g) for g in gone)] + new
 
 
 def put(name, path, material):
@@ -255,18 +270,19 @@ def shoot(scene_name, items, views, size, samples):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("scene", choices=["before", "after"])
+    ap.add_argument("scene", choices=["before", "recolour", "after"])
     ap.add_argument("views", nargs="+")
     ap.add_argument("--size", default="1600x1200")
     ap.add_argument("--samples", type=int, default=96)
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only")
+    ap.add_argument("--engine1", action="store_true")
     ap.add_argument("--name")
     a = ap.parse_args()
     size = tuple(int(v) for v in a.size.split("x"))
     if a.quick:
         size, a.samples = (800, 600), 16
-    items = before() if a.scene == "before" else after(a.only.split(",") if a.only else None)
+    items = before() if a.scene == "before" else after(None, True, False) if a.scene == "recolour" else after(a.only.split(",") if a.only else None, a.engine1)
     shoot(a.name or a.scene, items, a.views, size, a.samples)
 
 

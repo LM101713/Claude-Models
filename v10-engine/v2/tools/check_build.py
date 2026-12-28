@@ -5,7 +5,7 @@
 
 Works only on the exported meshes: each part is pulled out again along the way it goes in, past
 everything that is already there; screwdrivers are straight steel bars. Hands, wires and wobbly
-starts are not modelled. Steps: crank, plates, pistons, caps, rails, heads, pan, tray, panel.
+starts are not modelled. Steps: crank, plates, rails, pistons, caps, heads, pan, tray, panel.
 Writes v2/docs/BUILD_REPORT.md when every step runs.
 """
 import math
@@ -124,8 +124,8 @@ def _tdc(c):
 
 
 def step_pistons(g):
-    """Piston + rod (no cap) down its bore from the deck, crank turned so that rod stands straight (TDC)."""
-    base = statics(g, "block", "bank_", "end_plate")
+    """Piston + rod (no cap) down its bore from the deck, over its rail, crank turned so that rod stands straight (TDC)."""
+    base = statics(g, "block", "bank_", "end_plate", "rail_")
     for c in range(1, 9):
         phi = _tdc(c)
         psi = math.radians(C.bank_angle(C.cyl_bank(c)))
@@ -163,7 +163,7 @@ def runs(a, step):
 
 
 def step_caps(g):
-    base = statics(g, "block", "end_plate", "bank_")
+    base = statics(g, "block", "end_plate", "bank_", "rail_")
     for c in range(1, 9):
         a = access_angles(g, c)
         say(len(a) >= 4, f"rod {c}: straight {S.DRIVER_M25} mm driver reaches both cap screws at crank {runs(a, 6)} deg ({len(a) * 6} deg of room)")
@@ -183,7 +183,7 @@ def step_rails(g):
     for b in "AB":
         psi = math.radians(C.bank_angle(b))
         cyl = [c for c in range(1, 9) if C.cyl_bank(c) == b]
-        fixed = statics(g, "block", f"bank_{b}") + [p for c in cyl for p in piston_parts(g, c, 40.0)]
+        fixed = statics(g, "block", f"bank_{b}")                      # before the pistons: they slide down over the rails
         mov = [(f"rail_{c}", g["static"][f"rail_{c}"]) for c in cyl]
         h = slide(mov, fixed, (0, math.sin(psi), math.cos(psi)), 70, 3)
         say(not h, f"rails of bank {b} dropped in from the deck: {short(h)}")
@@ -198,7 +198,7 @@ def step_heads(g):
 
 
 def step_pan(g):
-    pan = [(n, s) for n, s in g["static"].items() if n in ("pan", "motor", "pulley_20T", "hall_sensor")]
+    pan = [(n, s) for n, s in g["static"].items() if n in ("pan", "motor", "pulley_20T", "hall_sensor", "hall_holder")]
     for phi in (0, 45, 100, 200, 290):
         fixed = statics(g, "block", "end_plate") + crank_parts(g, phi) + [p for c in range(1, 9) for p in rod_parts(g, c, phi, skip=("bearing686",))]
         h = slide(pan, fixed, (0, 0, -1), 90, 3)
@@ -223,7 +223,7 @@ def step_panel(g):
     say(bool(pan) and not h, f"floor panel drops out through the stand plate: {short(h) if pan else 'no panel registered'}")
 
 
-STEPS = dict(crank=step_crank, plates=step_plates, pistons=step_pistons, caps=step_caps, rails=step_rails, heads=step_heads,
+STEPS = dict(crank=step_crank, plates=step_plates, rails=step_rails, pistons=step_pistons, caps=step_caps, heads=step_heads,
              pan=step_pan, tray=step_tray, panel=step_panel)
 
 

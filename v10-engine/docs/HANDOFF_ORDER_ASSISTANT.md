@@ -41,15 +41,16 @@ way they are), `docs/ENGINE1_TODO.md` (prototype progress).
 | Printed material (prototype #1) | PLA and PETG |
 | Finish | sanded, primed and painted (planned to go to a paint shop). Not started |
 | Base | walnut base + brass name plate, made in the family shop. Plates are NOT numbered (D66) |
-| Motor's job | one NEMA 17 stepper turns the crank through a 3:1 GT2 belt. The crank moves all 8 pistons on their con-rods. Crank speed 20-120 RPM on a knob; soft start and stop; it finds cylinder 1 at the top on power-up (hall sensor + magnet) |
+| Motor's job | one NEMA 17 stepper turns the crank through a 3:1 GT2 belt. The crank moves all 8 pistons on their con-rods. Crank speed 20-120 RPM on a knob; soft start and stop; it finds its position by itself within the first turn (hall sensor + magnet) |
 | Lights | only the LED ring in the START button (shows status and fault codes). No LED strips in the current BOM |
 | Sound | none (D9) |
 | Power | 12 V 2 A wall adapter, ~2 W running |
 | Controls | rocker power switch, speed knob, START button, all on a small plinth at the front-right of the stand |
-| Firmware updates | over WiFi in a service mode (firmware 1.3.0, WiFi off in normal use) or by USB |
+| Firmware updates | over WiFi in an update mode (firmware 1.3.0 and newer, WiFi off in normal use) or by USB |
 
 Printed parts per engine: 70. Machined steel parts: 23. Bought parts: about 30 line items,
-including 102 M3 x 8 screws, 74 heat-set inserts and 44 magnets.
+including 104 M3 x 8 screws, 76 heat-set inserts and 44 magnets. (The 50 are being redesigned in `v2/`: these counts will change.
+**Do not order from this list before the v2 list is out.**)
 
 ## 3. Parts list (BOM), per engine
 
@@ -78,9 +79,9 @@ Option, switched off (D118, D119): if tests pass, the 8 M06 rings become 3 thick
 | H1 | 608ZZ bearing (brand: SKF / NSK / FAG class) | 2 | any | $0.80 | $0.35 | unknown |
 | H2 | 686ZZ bearing, same brand | 8 | any | $0.90 | $0.40 | unknown |
 | H3 | bronze bushing 3x5x4 | 24 | any | $0.20 | $0.08 | unknown |
-| H4 | wrist pin 3 x 20 dowel, stainless | 8 | any | $0.15 | $0.06 | unknown |
-| H5 | heat-set insert M3 x 5.7 | 74 | Ruthex or equal | $0.08 | $0.03 | unknown |
-| H6 | M3 x 8 socket head screw, A2 | 102 | any | $0.06 | $0.03 | unknown |
+| H4 | wrist pin 3 x 20, stainless, **h8 or h6, not m6** (m6 drags in the bushing, D129) | 8 | any | $0.15 | $0.06 | unknown |
+| H5 | heat-set insert M3 x 5.7 | 76 | Ruthex or equal | $0.08 | $0.03 | unknown |
+| H6 | M3 x 8 socket head screw, A2 | 104 | any | $0.06 | $0.03 | unknown |
 | H7 | magnet 6 x 3 N52 | 44 | any | $0.10 | $0.05 | unknown |
 | H8 | GT2 pulley 60T, 8 mm bore | 1 | any | $6.00 | $4.00 | unknown |
 | H9 | GT2 pulley 20T, 5 mm bore | 1 | any | $2.00 | $1.20 | unknown |
@@ -88,6 +89,7 @@ Option, switched off (D118, D119): if tests pass, the 8 M06 rings become 3 thick
 | H11 | rubber feet 20 mm | 8 | any | $0.15 | $0.08 | unknown |
 | H12 | threadlocker Vibra-TITE VC-3 | 0.02 bottle | any | $12.00 | $12.00 | unknown |
 | H13 | light oil | 0.01 bottle | any | $6.00 | $6.00 | unknown |
+| H15 | M3 washer 7 x 0.5 mm, stainless | 4 | any | $0.03 | $0.01 | unknown |
 | H14 | brass name plate (laser-engraved) | 1 | family shop | $12.00 | $5.00 | unknown |
 | E1 | ESP32-DevKitC-32E | 1 | Espressif, via any shop | $10.00 | $9.00 | unknown |
 | E2 | TMC2209 V1.3 stepper driver | 1 | BIGTREETECH | $6.00 | $4.50 | unknown |
@@ -130,7 +132,7 @@ taxes, the printers themselves, and spare printers or repairs (the P1S).
 | Current revision | rev B: designed 2026-12-04 from the board #2 lessons (D116). Design checks pass (0 errors). **Not ordered** |
 | Fab / assembly for the 50 | plan: JLCPCB with through-hole assembly. **No quote yet** (unknown) |
 | Left to test | rev A: first power-up, wiring tests 1-3, the motor turning the engine. Rev B: a 1:1 paper print check, then a small order after engine #1 runs |
-| Firmware | 1.2.0 runs on an ESP32 (tested 2026-11-29). 1.3.0 (adds WiFi updates) builds without errors, uses 69.5 % of flash, and passes a 171-check simulator. Not uploaded to a real ESP32 yet |
+| Firmware | 1.2.0 runs on an ESP32 (tested 2026-11-29). 1.4.0 (adds WiFi updates and the fixes of a hard test round) builds without errors, uses 69.6 % of flash, and passes a 265-check simulator. Not uploaded to a real ESP32 yet |
 
 ## 5. Print data
 
@@ -168,7 +170,7 @@ and when: unknown.
 - Fit test coupons printed and tuned (bearing seats, inserts, pins, magnets).
 - Most of prototype engine #1 printed (in PLA/PETG).
 - Controller board rev A made; board #2 nearly soldered.
-- Firmware 1.2.0 running on an ESP32; 1.3.0 with WiFi updates written and built.
+- Firmware 1.2.0 running on an ESP32; 1.4.0 with WiFi updates written and built.
 - Rev B board designed. Parts list, shopping list, helper job sheets and QC checklist written.
 
 ### Prototyped and being fixed

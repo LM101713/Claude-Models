@@ -84,9 +84,10 @@ stainless screws, ground stainless rails).
 | 608ZZ bearing | big bearings in the end plates | 8 x 22 x 7, metal shields, a known brand (SKF / NSK / FAG class) | 2 | 105 | proven |
 | 686ZZ bearing | small bearings in the rod big ends | 6 x 13 x 5, metal shields, same brand | 8 | 420 | proven |
 | Bronze bushing | rod small ends + piston lugs | 3 x 5 x 4, oil-impregnated | 24 | 1,320 | proven (glued) |
-| Wrist pin | pin joining piston and rod | 3 x 20 dowel, stainless, m6 | 8 | 440 | proven (ream + lock) |
-| Heat-set insert | brass threads melted into the plastic | M3, Ruthex (for a 4.05 mm hole) | 74 | 4,070 | proven (generic inserts) |
-| Screw | the only screw size in the engine | M3 x 8 socket head, A2 stainless | 102 (86 + 16 wrist-pin locks, D97) | 5,610 | proven |
+| Wrist pin | pin joining piston and rod | 3 x 20, stainless, **h8 or h6** (not m6: drags in the bushing, D129) | 8 | 440 | m6 used on engine #1 (ream + lock) |
+| Heat-set insert | brass threads melted into the plastic | M3, Ruthex (for a 4.05 mm hole) | 76 | 4,180 | proven (generic inserts) |
+| Screw | the only screw size in the engine | M3 x 8 socket head, A2 stainless | 104 (86 + 16 wrist-pin locks, D97, + 2 plinth, D129) | 5,720 | proven |
+| Washer | under the 4 motor screws | M3, 7 x 0.5 mm, stainless | 4 | 220 | new (D129) |
 | Magnet | holds the covers on, and the crank-position magnet | 6 x 3 mm N52 disc | 44 | 2,420 | not yet |
 | GT2 pulley 60T | big belt pulley on the crank | 60 teeth, 8 mm bore, 6 mm belt | 1 | 51 | in hand |
 | GT2 pulley 20T | small pulley on the motor | 20 teeth, 5 mm bore | 1 | 51 | fitted |

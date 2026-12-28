@@ -1,0 +1,37 @@
+{
+ "parts": [
+  {
+   "name": "block",
+   "file": "block.stl",
+   "kind": "static",
+   "partno": "01B",
+   "title": "one-piece block (crankcase + valley beam)",
+   "print": "01B_block.stl",
+   "qty": 1,
+   "brim": 5,
+   "note": "open floor on the bed; brim outside only; either end can be the front",
+   "group": "block",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 15,
+   "supports": "none"
+  },
+  {
+   "name": "block_test_slice",
+   "kind": "spare",
+   "partno": "01T",
+   "title": "front 47 mm of the block, to test every new fit first",
+   "print": "01T_block_test_slice.stl",
+   "qty": 1,
+   "brim": 0,
+   "note": "print before the first whole block; not in the engine",
+   "group": "block",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 15,
+   "supports": "none"
+  }
+ ]
+}

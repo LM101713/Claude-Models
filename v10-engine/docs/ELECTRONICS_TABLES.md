@@ -134,7 +134,7 @@
 
 ## Harnesses
 
-**W1 POWER (rear panel)** - to 12 V DC jack (panel), illuminated rocker switch, cut length 250 mm
+**W1 POWER (controls plinth)** - to 12 V DC jack (panel), illuminated rocker switch, cut length 450 mm
 
 | From | To | Colour | AWG | Signal |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@
 | J2-3 | motor red (B+) | red | 24 | coil B |
 | J2-4 | motor blue (B-) | blue | 24 | coil B |
 
-**W3 HALL** - to DRV5033AJQLPG hall switch (TO-92), cut length 200 mm
+**W3 HALL** - to DRV5033AJQLPG hall switch (TO-92), cut length 300 mm
 
 | From | To | Colour | AWG | Signal |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@
 | J5-2 | strip GND pad | black | 24 | ground |
 | J5-3 | strip DIN pad | green | 24 | LED data |
 
-**W6 SPEED KNOB** - to 10 k linear pot, M7 bushing, cut length 250 mm
+**W6 SPEED KNOB** - to 10 k linear pot, M7 bushing, cut length 450 mm
 
 | From | To | Colour | AWG | Signal |
 |---|---|---|---|---|
@@ -184,7 +184,7 @@
 | J6-2 | pot terminal 2 (wiper) | yellow | 26 | speed signal |
 | J6-3 | pot terminal 1 (counter-clockwise end) | black | 26 | ground |
 
-**W7 START** - to 16 mm momentary button, 12 V ring LED, cut length 300 mm
+**W7 START** - to 16 mm momentary button, 12 V ring LED, cut length 450 mm
 
 | From | To | Colour | AWG | Signal |
 |---|---|---|---|---|

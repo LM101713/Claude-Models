@@ -12,19 +12,19 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 
 - [x] **Flash firmware 1.2.0** (done 2026-11-29: real ESP32 build OK, banner + fault 4 as expected) (`docs/FIRMWARE_INSTALL.md`): fault code on the START ring, motor current 400 mA,
       `current` command, `inputs` wiring check.
-- [ ] **Firmware 1.3.0 (WiFi updates, D117)**: builds for the ESP32 (69.5 % of the slot), not uploaded yet. When it goes on: USB upload first, then work through "To check on the first real ESP32" in `docs/FIRMWARE_INSTALL.md` (size, update page, trial and rollback), and set each engine's `otapass`.
+- [ ] **Firmware 1.4.0** (replaces 1.3.0; WiFi updates, D117, and the fixes of a hard test round): builds for the ESP32 (69.6 % of the slot), not uploaded yet. **Put it on before Test 1:** older versions go to sleep when the knob is turned, and hang when USB goes in before the 12 V. USB upload first, then work through "To check on the first real ESP32" in `docs/FIRMWARE_INSTALL.md` (size, update page, trial and rollback), and set each engine's `otapass`.
 - [ ] **Wire it up** (`docs/WIRING_GUIDE.md`): 5 leads, Test 1 on USB only (`inputs`), Test 2 with 12 V and the belt off.
 - [x] End web heat inserts (PETG, 475 F) done 2026-11-29.
 - [ ] **Front shaft:** reprint P2F (it now has a centre hole) and glue a spare 3 x 60 steel rod into it
       with super glue, flush with the free end. The plain printed shaft will crack under belt tension (D98).
-- [ ] **First power-up, direction check:** the crank must turn the same way as in the video, and piston 1 must be at
+- [ ] **First power-up, direction check** (type `home`): the crank must turn the same way as in the video, and piston 1 must be at
       the top when it parks. The firmware cannot tell if a motor coil is plugged in backwards (it runs, but parks half
       a turn off). If it is wrong: type `dir` on the console. Steps: `docs/WIRING_GUIDE.md` Test 3.
 - [ ] **Drag test T2** (string and coins on the hand knob), then set the motor current to 3x what it needs.
 - [ ] Run tests T1 to T10 in `docs/STRESS_TEST.md` and write the numbers down.
 
 - [ ] **Count your parts** against `docs/ENGINE1_PARTS_CHECK.md` (magnets: 44 needed, the first list said 20; rubber feet: 8).
-- [ ] **Print the insert test piece** `NEXT_C2_insert_leadin_test...` and try it (`docs/HEAT_INSERTS.md`), before printing the pan.
+- [ ] **Print the insert test piece** `NEXT_C2_insert_leadin_test...` and try it (`docs/HEAT_INSERTS.md`), before putting the inserts into the pan (the pan is printed, 2026-12-15).
 - [ ] **Pulley spacer:** it prints with the new front shaft (same plate, 2 rings).
 
 ## Still to do on the build
@@ -72,7 +72,7 @@ size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lo
 ## Next up (2026-12-27): `docs/BUILD_ALL_8.md`
 
 - [ ] 1 test piston from the new file: bushing drops halfway in, wrist pin slides through. Then the other 7.
-- [ ] Ream the 16 rail holes (valley beam 8, Head A 4, Head B 4) with the long steel 3 mm reamer (D126).
+- [ ] Ream the 16 rail holes (valley beam 8, Head A 4, Head B 4) with the **short tungsten 3.0 mm** reamer or a 3 mm drill bit in your fingers, **not** the long steel one (D129).
 - [ ] Print `NEXT_M1d_front_shaft_steel_core` and glue a 3 x 60 rod in, before the crank goes in the case.
 - [ ] Crank with bare rods, then pistons, case, beam, end plates, Bank A, Bank B, rails, heads. 2 turns by hand.
 - [ ] Stage C plates changed today (D128): don't print any older copy of F2, F2t, F4, F5 or F6.
@@ -89,7 +89,7 @@ size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lo
 - [ ] When the boards arrive: meter check with empty sockets first (12V hole 11 to 12.5, 5V hole 4.9 to 5.1). U4's pin order was only confirmed from Mornsun's datasheet; the fitted part is YLPTEC's.
 - [ ] (old) Their part picks arrive by email in 1-2 business days: screenshot to Claude **before paying for the boards** (check D2 = P6KE18A not CA, C1 50 V, F1 >= 30 V, U4 5 V pin order, female sockets).
 - [x] TMC2209: the one in hand already has its pins soldered (2026-12-15); no new driver needed.
-- [ ] Buy a 5.5 x 2.1 mm female DC jack with wires (replaces the loose jack on the power lead). Check + / - with the meter before joining.
+- [ ] Keep the DC jack **with the thread and nut** (MEETOOT, 11 mm) for the controls box. A moulded jack on a cable without a thread can't be fixed in the box (D129). A cable jack is fine for the bench.
 
 - [ ] Board #2's fuse F1 is a 16 V kit part (X16 200). Fine on 12 V for engine #1; the 50 get the 72 V RXEF200 from the BOM.
 - [ ] Checked 2026-12-04 against the board file: all 5 XH headers on board #2 face the right way (slotted wall = the side with the notches in the outline).

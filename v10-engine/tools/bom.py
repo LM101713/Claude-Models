@@ -47,7 +47,8 @@ def hardware_counts_v8():
         "controller board standoffs": 4,
         "brackets -> pan": 2 * n_br,
         "brackets -> stand plate": 2 * n_br,
-        "motor -> bulkhead": 4,
+        "controls plinth -> stand plate (from below, D129)": 2,
+        "motor -> bulkhead (with washers H15)": 4,
     }
     inserts = {
         "crankcase (bank ends, end plates, pan)": 2 * len(block.block_end_screws_x()) + 2 * len(block.CASE_END_SCREWS) + len(C.PAN_SCREWS),
@@ -58,6 +59,7 @@ def hardware_counts_v8():
         "pan (panel bosses, bracket bosses)": n_panel + 2 * n_br,
         "floor panel (board standoffs)": 4,
         "bracket feet": 2 * n_br,
+        "controls plinth (D129)": 2,
     }
     magnets = {
         "valve covers (head + cover)": 2 * 2 * 4,
@@ -157,7 +159,7 @@ def purchased(screws, inserts, magnets):
         ("H1", "Ball bearing 608ZZ", "8x22x7 mm, metal shields (ZZ, not 2RS - low drag), a known brand (SKF / NSK / FAG class)", 2, 0.80, 0.35, 5),
         ("H2", "Ball bearing 686ZZ", "6x13x5 mm, metal shields, same brand", 2 * C.N_THROWS, 0.90, 0.40, 5),
         ("H3", "Sintered bronze bushing", "3x5x4 mm (ID 3, OD 5, length 4), oil-impregnated", 3 * C.N_CYL, 0.20, 0.08, 10),
-        ("H4", "Wrist pin", "3x20 mm dowel pin, stainless, ISO 8734 m6", C.N_CYL, 0.15, 0.06, 10),
+        ("H4", "Wrist pin", "3x20 mm pin, stainless, h8 or h6 (ISO 2338 h8, or cut from the 3 mm h6 rod of the rails). NOT m6: m6 is a hair over 3 mm and drags in the bronze bushing (D129)", C.N_CYL, 0.15, 0.06, 10),
         ("H5", "Heat-set insert", f"M3 x 5.7 mm brass, 4.6 mm OD, Ruthex or equal (printed hole {C.INSERT_HOLE_DIA} mm, D87)", i, 0.08, 0.03, 10),
         ("H6", "Socket head cap screw", "M3 x 8 mm, ISO 4762, A2 stainless - the ONLY screw size in the engine", s,
          0.06, 0.025, 10),
@@ -168,6 +170,7 @@ def purchased(screws, inserts, magnets):
         ("H11", "Rubber feet", "20 mm round self-adhesive, 3-5 mm thick", 8, 0.15, 0.08, 10),
         ("H12", "Threadlocker", "Vibra-TITE VC-3 (plastic-safe, removable), 1 drop per screw", 0.02, 12.00, 12.00, 0),
         ("H13", "Light oil", "clock / sewing-machine oil, 1 drop per rail", 0.01, 6.00, 6.00, 0),
+        ("H15", "Washer", "M3, 7 mm outside, 0.5 mm thick, stainless: under the 4 motor screws, or the heads sink into the slots (D129)", 4, 0.03, 0.01, 10),
         ("H14", "Name plate", "engraved brass plate for the walnut base, NOT numbered, laser-engraved in the family "
          "shop (cut file: tools/presentation/cutfiles.py)", 1, 12.00, 5.00, 4),
         # electronics (see docs/ELECTRONICS.md)
@@ -187,7 +190,7 @@ def purchased(screws, inserts, magnets):
         ("E15", "Board parts set", "RXEF200 resettable fuse (2 A hold; 72 V; any 2 A PPTC rated 30 V or more will do; NOT a 16 V type), "
          "1N5822, P6KE18A, 1N5817, 220uF 50V, 470uF 25V, 100nF x2, 10nF, "
          "1k x2, 10k x2, 100k, 2N3904, female headers 2 x 19 + 2 x 8 (list: docs/PCB_GUIDE.md)", 1, 3.50, 2.00, 4),
-        ("E16", "Wire + sleeving set", "silicone 22/26 AWG, 6 mm braided sleeve, heat-shrink", 1,
+        ("E16", "Wire + sleeving set", "silicone 20/24/26 AWG for leads of 45 cm (power, knob, START, body ground), 35 cm (motor) and 30 cm (hall); 6 mm braided sleeve, heat-shrink", 1,
          3.00, 2.00, 4),
         ("E17", "Cable ties", "100 mm, small", 12, 0.02, 0.01, 10),
     ]

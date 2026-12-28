@@ -12,7 +12,10 @@ Times are left blank until engine #1 has been timed. Every stage ends with check
 the next stage until all of them are ticked. Copy them into the engine's QC record (`docs/QC_CHECKLIST.md`).
 
 Part numbers: printed `01`-`48`, machined `M01`-`M06`, bought `H#` / `E#` (`docs/BOM.md`). Every
-screw is the same **M3 x 8** socket head: 102 per engine.
+screw is the same **M3 x 8** socket head: 104 per engine.
+
+> **This guide is for engine #1's design.** The 50 are planned with the new parts in `v2/` (rods with caps, one-piece
+> block, board drawer): `v2/README.md`.
 
 ## Words used here
 
@@ -27,6 +30,7 @@ screw is the same **M3 x 8** socket head: 102 per engine.
 |---|---|
 | Soldering iron with the M3 insert tip, 245 °C | inserts (ASA) |
 | Flat steel block | pressing inserts flush while they cool |
+| M3 washers, 7 mm wide, 4 | under the 4 motor screws |
 | Vise with soft jaws, or a small arbor press | bearings, bushings, crankpins, magnets |
 | 3 mm H8 hand reamer | piston wrist-pin holes |
 | 2.5 mm hex driver, low-torque electric screwdriver or torque driver | all M3 screws |
@@ -58,7 +62,7 @@ Helpers can do this stage: `docs/jobs/JOB_2_PARTS_PREP.md`.
 - [ ] Holes and crush ribs clean: no strings, no elephant foot in bores. Trim with a deburring tool; **never drill a crush-rib hole.**
 - [ ] Brims removed.
 
-### A2 Heat-set inserts (74)
+### A2 Heat-set inserts (76)
 Iron at 245 °C, insert on the tip, let it sink until about 0.5 mm still shows, then press the flat
 steel block on it for 5 s: it ends up flush to 0.2 mm below, and square. The method in full:
 `docs/HEAT_INSERTS.md`. Pictures of every part: `docs/img/build/40` to `46`.
@@ -70,11 +74,12 @@ steel block on it for 5 s: it ends up flush to 0.2 mm below, and square. The met
 | 03 cylinder banks (head screws) | 6 each = 12 |
 | 05 crank end webs (main shafts) | 3 each = 6 |
 | 30 / 30B heads (header flange plates) | 2 each = 4 |
-| 40 pan (floor panel bosses, bracket bosses) | 14 |
+| 40 pan (floor panel bosses, bracket bosses) | 14 (engine #1's printed pan: 12, leave the 2 middle floor holes empty, D129) |
 | 41 floor panel (board standoffs) | 4 |
 | 47 / 47B bracket feet | 2 each = 8 |
+| 48 controls plinth (the 2 pillars) | 2 |
 
-- [ ] All 74 flush or just below, square, no plastic pushed up around them.
+- [ ] All 76 flush or just below, square, no plastic pushed up around them.
 
 ### A3 Magnets (44)
 Magnets only attract one way round. **Fixed parts (heads, intake base, end plates): north pole out.
@@ -89,6 +94,8 @@ Check each one against the reference magnet before pressing it in flush.
 | bellhousing + rear end plate | 6 |
 | accessory module + its cover | 6 |
 | hall magnet, rim pocket of each end web (either way round, 1 drop of super glue) | 2 |
+
+**Front cover and bellhousing:** their 3 magnet posts are thin. The magnet **drops in**: one drop of super glue, don't press.
 
 - [ ] Every cover snaps onto its seat and holds. None push away.
 
@@ -153,8 +160,7 @@ the rear end web onto pin 4. Screw each joint.
 
 ## Stage C: crank into the crankcase
 
-**C1 Hall sensor.** DRV5033 with its lead (`docs/WIRING_GUIDE.md`, plug 3) into the small pocket under
-the **rear** of the crankcase floor, **flat face up** (toward the magnet), a piece of tape to hold it. The pan should trap it in stage E (check on engine #1).
+**C1** (The hall sensor goes in later, at E2. Its legs stick out underneath and would get crushed.)
 
 **C2 Crank in.** Lower the crank with its rods and pistons (no end plates yet) into the open top of the crankcase.
 
@@ -165,7 +171,6 @@ the **rear** of the crankcase floor, **flat face up** (toward the magnet), a pie
 6 screws each: into the crankcase and the beam. M04 spacer on the front shaft.
 
 - [ ] The crank turns freely by hand, no tight spot. A little end float now is normal (stage E removes it).
-- [ ] Hall lead not pinched.
 
 ## Stage D: banks, rails, heads
 
@@ -188,52 +193,79 @@ It stands about **3 mm** above the top face. One drop of oil each.
 > belt and both pulleys sit *under* them. `tools/check_outside_build.py` slides every outside part on in this
 > order in the computer: nothing in the way.
 
-**E1 Motor** into its bulkhead in the pan, 4 screws, snug (0.5 N m); the slots let it slide for belt tension.
-20T pulley on the motor shaft, grub screw on the shaft's flat.
+**E1 Motor** into its bulkhead in the pan, **cable out at the side** (only 4 to 7 mm of room above it). 4 screws, each with an
+**M3 washer (7 mm)** under the head, or the heads sink into the slots. Just snug (about 0.25 N m); the slots let it slide for
+belt tension. The small pulley goes on later (E3).
 
-**E2 Pan (40) onto the crankcase,** from below, 4 screws. This traps the hall sensor.
+**E2 Hall sensor and pan.** Engine upside down on the two bare heads, on a towel. (Never lay the engine on its side: the
+covers stick out further than the stand.)
+1. DRV5033 with its lead (`docs/WIRING_GUIDE.md`, plug 3) into the small pocket under the **rear** of the crankcase floor,
+   **flat face toward the crank**, a piece of tape to hold it.
+2. The lead goes down through the slot in the pan's skin, plug first. (Engine #1's printed pan: open the slot to
+   7 x 12 mm first, `docs/img/build/52_hall_slot.png`.)
+3. **Test it now:** Test 1 (`inputs`) with a magnet. After the next step nobody can reach it.
+4. Pan (40) onto the crankcase, 4 screws.
 
-**E3 Belt and big pulley.** M04 spacer on the front shaft. Belt over the 20T pulley, up to the front shaft.
-**60T pulley** onto the front shaft over the belt: push it against the M04 spacer while **pulling the crank
-forward by its shaft** (this takes out the end float), tighten both grub screws on the shaft's flat.
+**E3 Belt and pulleys.** The belt is too short to go over the big pulley, so both pulleys go on together:
+1. M04 spacer on the front shaft. Loosen the 4 motor screws and push the motor **right up**.
+2. Lay the belt round **both pulleys on the table**, hubs on the same side.
+3. Slide both onto their shafts together, **hubs toward the engine**. The 60T goes against the M04 spacer. The 20T sits
+   **2 mm** in front of the pan wall (a nickel fits in between).
+4. **Pull the crank forward by its shaft** (this takes out the end float) and tighten the grub screws: one on the shaft's
+   flat, the other one lands on the round part. That's fine.
 
-**E4 Tension:** slide the motor until the belt's long side moves **3 mm under a light finger press** (about 2 N) at the middle. Tighten.
+**E4 Tension:** slide the motor down until the belt's long side moves **3 mm under a light finger press** (about 2 N) at the middle. Tighten.
 
 - [ ] Belt centred on both pulleys over a full turn, touches nothing.
 - [ ] Crank end float gone (under 0.1 mm by hand).
-- [ ] **Run the engine now** (stages G and H, Test 3), before any cover hides the belt.
+- [ ] **Run the engine now** (stages G and H, Test 3), before any cover hides the belt. Stand it on two blocks: the wires come
+      out at the bottom.
 
 ## Stage F: outside parts and stand (draft: not built yet)
 
-- [ ] **Board on the pan floor panel, floor panel on** (stage G). It can't go in or out once the stand is on.
-- [ ] **Front cover (43)**, then **accessory module (45)** + **alternator body (45B)**, then the **damper (44)** on the front shaft.
+- [ ] **Front cover (43)**, then **accessory module (45)** + **alternator body (45B)**.
+- [ ] **Damper (44)** on the front shaft, last. It goes on by hand until it stops by itself (1.2 mm in front of the cover).
+      Hold a block of wood against the **rear** shaft end while you push, so the crank can't slide back. (Bellhousing still off.)
+- [ ] The belt of the accessory module must not touch the damper. Nudge the module until the gap is even all round (about 1.8 mm).
 - [ ] **Bellhousing (42)** on the rear (magnets).
 - [ ] **Header flange plates (34 / 34B):** 2 screws each into the head inserts. These go on **before** the pipes.
 - [ ] **Header primaries (33 / 33B) x8** into the exhaust ports. Try one first. Push on the straight part near the
       head, never on the far end (the thin end snaps).
 - [ ] **Collectors (35 / 35B)** up onto the 4 pipe ends, from below. They slide on by hand (D126). A tiny drop of
       gel glue in one socket only if one rattles.
-- [ ] **Stand:** 4 brackets (47 / 47B) to the pan (8 screws) and to the stand plate (46) (8 screws). Controls plinth (48)
-      on the stand: DC jack, power switch, speed knob, START button. The collectors must be on before the brackets.
-- [ ] **Plug boots (32) x8** into the sockets on the heads' outer faces. Straight in, never lever them.
+- [ ] **Controls:** DC jack, power switch, speed knob and START button into the plinth (48) from behind, nuts tight. Plinth onto
+      the stand plate (46): 2 screws from below.
+- [ ] **Leads and floor panel (41):** engine upside down, stand plate beside it. The 3 control leads go up through the **hole in
+      the floor panel** and plug into the board (stage G). Cable tie through the 2 slots beside the hole. Panel on, screws snug.
+- [ ] **Stand:** 4 brackets (47 / 47B) on the stand plate (8 screws from below) and to the pan (8 screws). The collectors must be on
+      before the brackets. The leads lie loose on top of the plate.
+- [ ] Turn the engine over, onto its stand.
+- [ ] **Plug boots (32) x8** into the sockets on the heads' outer faces. Try one first. Straight in, never lever them.
 - [ ] **Valve covers (31) x2** onto the heads (magnets), **oil caps (31B)** pressed into the covers.
 - [ ] **Intake base (36B)** straight down between the heads, **throttle body (36C)** into the lid, **intake lid (36)** (magnets).
+      Nothing holds the intake down: lift it off before the engine is carried or tipped.
+
+**Getting to the board later (no lifting, no turning over):** adapter out of the wall. Reach under the engine with an L-shaped
+2.5 mm key and undo the 6 screws of the floor panel (they stay in it). The panel comes down 4 cm with the board on it, then slides
+out **at the back**. The leads are long enough to stay plugged in.
 
 ## Stage G: electronics
 
-**G1** Board on the pan floor panel's 4 standoffs (4 screws).
+**G1** Board on the pan floor panel's 4 standoffs (4 screws). It fits both ways round: **USB end toward the bellhousing (rear)**,
+MOTOR plug toward the motor.
 
 **G2** Plug in the 5 leads (`docs/WIRING_GUIDE.md`), **12 V adapter unplugged**. Motor plug: coil check first
-(pins 1-2 and 3-4 beep, 1-3 doesn't). Rev B board: body-ground wire from J8 to the knob and button bodies.
+(pins 1-2 and 3-4 beep, 1-3 doesn't). Rev B board: the body-ground lead (lead 6) from J8 to the knob and button bodies.
 
-**G3** Tie every lead to an anchor within 30 mm of the board. Floor panel on, 6 captive screws.
+**G3** Cable ties: HALL and MOTOR leads to the two round pillars in the middle of the pan, the control leads to the 2 slots beside
+the hole in the floor panel. Leave a loop so the panel can slide out. Floor panel on, 6 captive screws (engine #1: 4).
 
 - [ ] Every plug latched; no wire touches the motor or the belt.
 
 ## Stage H: first power-up, burn-in, close
 
-**H1** `docs/WIRING_GUIDE.md` Tests 1 to 3: inputs on USB, then 12 V, homing, direction (clockwise from the front),
-cylinder 1 at the top when it parks, START and the knob.
+**H1** `docs/WIRING_GUIDE.md` Tests 1 to 3: inputs on USB, then 12 V, `home` on the console, direction (clockwise from the
+front), cylinder 1 at the top when it parks, START and the knob.
 
 **H2** 48 h burn-in (`docs/BURN_IN.md`). The START ring steady on = passed.
 

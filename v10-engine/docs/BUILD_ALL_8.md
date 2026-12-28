@@ -16,25 +16,43 @@ hold, and you can start before the new pistons are done.
 no brim, 50 min. Then super-glue one **3 x 60 steel rod** into the hole in its middle, level with the end.
 Do it now: changing this shaft later means taking the engine apart.
 
-**Heat inserts** (outside or by an open window, 450 °F):
+**Heat inserts** (outside or by an open window, 450 °F). Skip the ones that are already in.
 
 | Part | How many |
 |---|---|
 | each new end web | 3 (so 6) |
 | Bank B, top face | 6 |
+| crankcase, **underneath** (they hold the oil pan) | 4 |
+| Head A and Head B, on the **outer side** (they hold the header plates) | 2 each (so 4) |
+
+Do all of them now. Later you'd have to hold the finished engine upside down.
 
 **Magnets:** 1 in the little pocket in the **round edge** of each end web. One drop of super glue.
 
 **Loosen the rail holes.** The 8 long rods (rails) slide into small holes. I drew those holes too tight,
 like the piston holes. Fix them now while the parts are loose:
 
-1. Use the **long steel 3 mm reamer**, not the short tungsten one.
-2. **Valley beam:** 8 small holes, 9 mm deep. Turn the reamer **clockwise** with your fingers, going in
+1. Use the **short tungsten 3.0 mm** reamer, or a normal **3 mm drill bit** that you turn with your fingers.
+   **Not the long steel one:** its tip is skinny, and these holes are closed at the bottom, so the last
+   bit would stay tight.
+2. **Valley beam:** 8 small holes, 9 mm deep. Turn it **clockwise** with your fingers, going in
    *and* coming out. Stop when you feel the bottom.
 3. **Head A and Head B:** 4 small holes each in the flat bottom, only 3.5 mm deep. Same thing, gently.
-4. Blow the dust out. Push a rail into all 16 holes. It should go in and come out **with your fingers**.
+4. Blow the dust out. Push a rail **all the way** into each hole, with your fingers, and measure what sticks out:
 
-✅ **Check 0:** a rail fits all 16 holes by hand. Inserts are flat. Magnets are stuck.
+| Hole | This much of the rail sticks out |
+|---|---|
+| valley beam | **51 mm** |
+| Head A, Head B | **57 mm or less** |
+
+More than that? The rail isn't at the bottom yet. Ream that hole again.
+
+**Two quick checks (5 minutes):**
+- **Rods:** lay a rod flat on the table and push a long rail through its small hole. It must stand **straight up**.
+  Hold the corner of a box next to it: more than **1 mm** off at the top = tell Claude (that piston would rub).
+- **Bank A and Bank B:** push an M3 screw through the 5 deep holes, to clear out any strings.
+
+✅ **Check 0:** a rail goes to the bottom of all 16 holes by hand. Inserts are flat. Magnets are stuck. Rods are straight.
 
 ---
 
@@ -95,6 +113,8 @@ Put the crank on the table with the **long shaft toward you**.
 **Easy way to remember: all 8 lugs point to the middle.**
 
 For each piston:
+0. Try the wrist pin in the rod first. It must **slide through by itself** and the rod must swing on it. Stiff?
+   Turn the 3.0 reamer through once, clockwise, and add a drop of oil.
 1. Piston over the top of the rod. Check the lug side.
 2. Push the wrist pin through. Middle it: 12 mm in from each side.
 3. Tip the piston to one side, about halfway. Now a straight screwdriver reaches the 2 small holes
@@ -118,6 +138,8 @@ For each piston:
 ![beam](img/build/12_valley_beam.png)
 
 ✅ **Check 3:** the crank turns by hand. It slides front to back about half a millimetre (that's right).
+**It doesn't slide at all, or it's stiff?** Take the rear end plate off, put a ring of thin card (like a business
+card) between it and the crankcase, and screw it back on. Never force it.
 
 ---
 
@@ -129,7 +151,8 @@ Do all of this for **Bank A** first. Turn the crank and check. Then do the same 
 2. Tip the engine so that side's pistons point **straight up**.
 3. Lower the **bank** over the 4 pistons. Pegs down, windows to the outside. The 2 highest pistons go in
    first. **Don't push.** If it stops, lift it and wiggle the crank.
-4. 5 screws.
+4. 5 screws. Put a bit of **tape** on the key so the screw sticks to it, for the **front** screw of Bank A and the
+   **rear** screw of Bank B. In those two holes a loose screw can fall into the cylinder.
 5. Drop in the **4 rails**. Each goes through the 2 bushings and into the beam. It ends up **3 mm** above
    the top. One drop of sewing-machine oil on each.
 6. **Turn the crank 2 times by hand.** Look through the windows: no piston may touch a wall.
@@ -138,6 +161,9 @@ Do all of this for **Bank A** first. Turn the crank and check. Then do the same 
 ![rails](img/build/15_rails.png)
 
 ✅ **Check 4: turn the whole engine 2 full turns by hand.** Smooth, no clicks. **Send a video!**
+
+**Next:** the hall sensor, the oil pan and the motor: `docs/ENGINE1_WHATS_LEFT.md`, stage B. Don't tape the hall
+sensor in before that: its legs stick out underneath and would get crushed.
 
 ---
 
@@ -153,5 +179,5 @@ Do all of this for **Bank A** first. Turn the crank and check. Then do the same 
 ## Parts you need
 
 8 rods with bearings and bushings, 8 pistons with 16 bushings, 8 wrist pins 3 x 20, 4 crankpins size 5,
-8 rings (+ spares on the card), 9 steel rods 3 x 60, 2 magnets, 12 heat inserts.
+8 rings (+ spares on the card), 9 steel rods 3 x 60, 2 magnets, 20 heat inserts.
 **M3 x 8 screws: 66** (8 crank, 6 shafts, 16 pistons, 12 end plates, 10 banks, 12 heads, 2 spare).

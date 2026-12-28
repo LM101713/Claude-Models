@@ -1,48 +1,33 @@
-# What to print next (updated 2026-12-04)
+# What to print next (updated 2026-12-28)
 
-Every `NEXT_...` file here is rebuilt from the current design by `tools/refresh_print_files.py`,
-so none of them is out of date. **Parts you already printed stay good**: a file only matters the
-next time you print that plate. How to build: [`docs/BUILD_GUIDE.md`](../docs/BUILD_GUIDE.md).
+Every `NEXT_...` file here is made from the newest design, so none of them is out of date. **Parts you already
+printed stay good.**
 
-**The layer height is in each file name (`_LAYER_0.16mm`). Set it in Bambu Studio before you slice:
-the fits were tuned at that layer height.** X-Y hole compensation 0. No supports on any plate in this folder. (Exception, later: the intake
-base `F6` and the accessory module in `F9`, in `stl/plates/`, need supports on their hidden undersides, D58.)
+**Before you slice:** set the layer height that is in the file name. X-Y hole compensation 0. **No supports** on any plate in
+this folder.
 
-**Brims:** only where the table says so, and always the same way: **outer brim only, the width in
-the table, 0.2 mm brim-object gap.** "None" means brim type "no brim".
+**Brims:** only where the table says so, always the same way: **outer brim only, the width in the table, 0.2 mm
+brim-object gap.** Everything else: **no brim**.
 
 ## Still to print for engine #1
 
-| File | What | Material | Brim |
-|---|---|---|---|
-| `NEXT_M2h_1_pin_gauge_PETG_LAYER_0.16mm.3mf` | **FIRST: crankpin gauge** (5 numbered fingers). Try a rod on each: `docs/CRANK_REBUILD.md`. 17 min | PETG, 4 walls, 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
-| `NEXT_M2h_2_crankpins_SIZE_1...5_PETG_LAYER_0.16mm.3mf` | **4 crankpins (version 3) + a card of 12 rings.** Print ONLY the file with your gauge number, same printer and roll as the gauge. 20 min | PETG, 4 walls, 100 % | outer brim only, 3 mm width, 0.2 mm brim-object gap |
-| `NEXT_M1f_segment270_PETG_LAYER_0.16mm.3mf` | crank piece 08-270 in PETG (the PLA one is too tight for the new pins). 1 h 45 | PETG, 5 walls, 40 % | none |
-| `NEXT_M1c_crank_webs_PETG_LAYER_0.16mm.3mf` | one end web, 06-90, 07-180: **only** the pieces whose D-hole fails the gauge finger (delete the rest in Bambu Studio) | PETG, 5 walls, 40 % | none |
-| `NEXT_C3_bench_helpers_LAYER_0.20mm.3mf` | **bench helpers**: 2 board-holder stands + heat-insert guides A and B (`docs/img/jigs/solder_jigs.png`; how to use: `docs/SOLDERING_GUIDE.md`, `docs/HEAT_INSERTS.md`). About 1 h | PETG (or PLA), 3 walls, 15 % | none |
-| `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf` | front shaft with the hole for the 3 x 60 steel rod, 1 shaft plug, **2 pulley spacer rings** (1 + spare) | PETG, 4 walls, 100 % infill | none |
-| `NEXT_C2_insert_leadin_test_LAYER_0.20mm.3mf` | heat-insert test piece T2c (`docs/HEAT_INSERTS.md`), 20 min | PLA, 2 walls, 10 % | none |
-| `NEXT_F2t_valve_cover_test_LAYER_0.20mm.3mf` | new finned valve cover + oil cap, fit and look test | PLA or PETG, 3 walls, 15 % | outer brim only, 5 mm width, 0.2 mm brim-object gap |
-| `NEXT_F7_oil_pan_LAYER_0.20mm.3mf` | oil pan (holds the motor and the board) | PLA for a test fit, ASA for real; 4 walls, 15 % | none |
-| `NEXT_F8b_pan_floor_panel_LAYER_0.28mm.3mf` | pan floor panel (the board mounts on it) | same | none |
+| Do it | File | What | Settings | Time |
+|---|---|---|---|---|
+| **1** | `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf` | front shaft with a hole for the 3 x 60 steel rod, 1 plug, 2 pulley spacer rings | PETG, 0.16, 4 walls, 100 %, no brim | 50 min |
+| **2** | `NEXT_M3_pistons_LAYER_0.16mm.3mf` | the new pistons. **Print 1 first** (delete the other 7), try it, then the rest | PLA, 0.16, 4 walls, 25 %, no brim | 40 min for one |
+| **3** | `NEXT_C2_insert_leadin_test_LAYER_0.20mm.3mf` | heat-insert test piece, before you put inserts in the oil pan | PLA, 0.20, 2 walls, 10 %, no brim | 20 min |
+| **4** | `NEXT_F8b_pan_floor_panel_LAYER_0.28mm.3mf` | floor panel for the oil pan, the board sits on it. **New 2026-12-28:** it has a hole for the wires now | PLA, 0.28, 3 walls, 15 %, no brim | 1 h 40 |
 
-Print the **insert test piece before the pan**: if a step at the top of the insert holes helps, the pan
-gets it before you print it.
+**Only if a part is missing or bad:** `NEXT_M2h_2_crankpins_SIZE_5...` (4 crankpins, PETG, 0.16, 4 walls, 100 %, outer brim only,
+3 mm width, 0.2 mm brim-object gap, 20 min), `NEXT_M1f_segment270...`, `NEXT_M1c_crank_webs...` (PETG, 0.16, 5 walls, 40 %, no brim).
 
-## Already printed (files kept current in case of a reprint)
+**The outside parts** (covers, headers, intake, stand) are in `stl/plates/`, with their settings in
+`docs/ENGINE1_WHATS_LEFT.md`, stage C. **Wait with those:** you pick the look first.
 
-| File | What | Material | Brim |
-|---|---|---|---|
-| `NEXT_M1_crank_LAYER_0.16mm.3mf` | crank webs + segments, shafts, plugs, hand knob | PLA; shafts and plugs PETG 100 % | none |
-| `NEXT_M2_rods_LAYER_0.12mm.3mf` | 8 rods | PLA, 4 walls, 40 % | none |
-| `NEXT_M3_pistons_LAYER_0.16mm.3mf` | 8 pistons (with the lock-screw holes) | PLA, 4 walls, 25 % | none |
-| `NEXT_M4_bank_head_LAYER_0.20mm.3mf` | bank + head A | PLA, 4 walls | none |
-| `NEXT_M5_crankcase_LAYER_0.20mm.3mf` | crankcase | PLA, 4 walls | none |
-| `NEXT_M6_beam_end_plates_LAYER_0.28mm.3mf` | valley beam + 2 end plates | PLA, 4 walls | none |
-| `NEXT_M7_bank_head_B_LAYER_0.20mm.3mf` | bank + head B | PLA, 4 walls | none |
+## Already printed (kept current in case of a reprint)
 
-The rest of the outside parts (headers, intake, covers, stand) are in `stl/plates/` (`docs/PLATES.md`).
-They wait for the motion test and the finish plan.
+Crank pieces (`M1`), rods (`M2`), Bank A + Head A (`M4`), crankcase (`M5`), valley beam + end plates (`M6`), Bank B + Head B (`M7`),
+oil pan (`F7`), bench helpers (`C3`), pin gauges (`M2h_1`, `M2h_1b`; your size is **5**).
 
 ---
 

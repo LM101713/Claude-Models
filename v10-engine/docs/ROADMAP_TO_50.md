@@ -28,18 +28,18 @@ Docs: `docs/CRANK_REBUILD.md`, `docs/BUILD_GUIDE.md` B1–B3, `docs/ASSEMBLY.md`
 
 ## Phase 2 — Board arrives: make it run (stage B of ENGINE1_WHATS_LEFT)
 1. Meter check, nothing plugged in: 12V hole 11–12.5, 5V hole 4.9–5.1. Then ESP32 + TMC2209 in.
-2. Firmware 1.2.0 already on ESP32 → Test 1 (`inputs`: knob, START, magnet).
-3. Motor alone, belt off: Test 2 (turns ~6 s then FAULT 1 without hall = expected).
+2. Firmware **1.4.0** onto the ESP32 over USB (1.2.0 is on it; `docs/FIRMWARE_INSTALL.md`) → Test 1 (`inputs`: knob, START, magnet).
+3. Motor alone, belt off: Test 2 (press START: turns ~5 s then FAULT 1 without hall = expected).
 4. Mechanical stage B prints: **floor panel** `NEXT_F8b_pan_floor_panel` (H2S, PLA, 0.28, 3 walls, 15 %, no brim, 1 h 40). Board + motor into pan, hall sensor into its pocket (flat face up).
-5. Pulleys + belt → **Test 3:** engine turns itself, right direction, piston 1 at top when parked (`dir` if wrong).
+5. Pulleys + belt → **Test 3:** type `home`: right direction, piston 1 at top when parked (`dir` if wrong).
 6. Drag test T2, set motor current; then stress tests T1–T10 (`docs/STRESS_TEST.md`), write the numbers down.
-7. Optional later: upload firmware 1.3.0 (WiFi updates) over USB and run its first-ESP32 checks.
+7. Optional later: run the WiFi-update checks of firmware 1.4.0 ("To check on the first real ESP32").
 
 ✅ Done when: engine runs on its own board for 1 hour with no fault.
 
 ## Phase 3 — Make it look finished (stage C, ~46 h printing)
 1. **Decide material for the outside (the open decision):** print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG (or the CF options in `docs/MATERIALS_OPTIONS.md`), sand + prime + paint both, compare. Log in DECISIONS. Engine #1 outside parts can stay PLA if time matters.
-2. Print the 11 stage-C plates in `docs/ENGINE1_WHATS_LEFT.md` (covers, boots, headers, collectors, intake lid/base, bellhousing/damper, front, stand plate, brackets/plinth). Supports only on F6 and F9. Spread across H2S + H2C; boots on A1 mini.
+2. Print the 11 stage-C plates in `docs/ENGINE1_WHATS_LEFT.md` (covers, boots, headers, collectors, intake lid/base, bellhousing/damper, front, stand plate, brackets/plinth). Supports only on the throttle body (F2), F5, F6 and the accessory module (F9), the exact table is in that file. Spread across H2S + H2C; boots on A1 mini.
 3. Controls on the plinth: power jack, rocker switch (in red + wire), speed knob, START button.
 4. Finish per `docs/FINISH_PLAN.md`: sand 220/400, primer, paint, clear. Rubber feet (8) — buy.
 5. Buy list for this phase: rubber feet, primer/paint/clear, sandpaper, clear PETG for boots, magnets if short (44 total).
@@ -59,6 +59,8 @@ Decisions Claude turns into files (each logged in `docs/DECISIONS.md`):
 - Closed engine (no windows) for the 50 (D112) → rebuild banks with `WINDOWS = False`.
 - Ring lands / pressed rings (D118/D119) → print coupon T14 first, then switch on.
 - Outside material from Phase 3.
+- **ASA shrinks (D129).** Print one ASA block, measure it, and set the filament's shrinkage in Bambu Studio before any other ASA part. Without this the case comes out about 1 mm short and the crank can't turn.
+- The new design in `v2/` (rods with caps, one-piece block, board drawer): only after its test prints work.
 - Controller: rev B as-is for the pilot; Claude designs **rev C** (ESP32 module + TMC2209 chip on board, no sockets, cheaper per board) only after rev B has run.
 Orders (parents):
 - **1 metal sample set** (crankpins, shafts, rails, spacers: `drawings/`, STEP files) from a CNC shop → test fit, then 50.

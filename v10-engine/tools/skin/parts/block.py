@@ -133,8 +133,9 @@ def cylinder_bank():
             U.boolean(blk, _window("window", x))
             U.boolean(blk, _window_frame("window_frame", x))             # 45 deg chamfered frame on the outboard face
     screws = [(x, P.BLOCK_SCREW_VALLEY_Y) for x in P.bank_between_x] + [(x, P.BLOCK_SCREW_END_Y) for x in P.block_end_screws_x]
-    for x, y in screws:
-        U.boolean(blk, F.screw_cbore("blk_screw", z0, z1, P.SCREW_FLOOR, x, y))
+    for x, y in screws:                                                       # the bank prints deck down: the screw seat is a ceiling
+        for cut in F.screw_cbore("blk_screw", z0, z1, P.SCREW_FLOOR, x, y, film=True):
+            U.boolean(blk, cut)
     for x in P.bank_between_x:
         for y in P.HEAD_SCREW_Y:
             U.boolean(blk, U.cylinder("head_ins", P.insert_hole / 2, z1 - P.INSERT_DEPTH, z1 + 1, x, y))

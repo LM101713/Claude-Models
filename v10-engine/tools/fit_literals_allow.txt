@@ -173,10 +173,9 @@ skin/exhaust.py: seat = U.cylinder("seat", bore["bore"] / 2 + 0.25, -(cone_l + 0
 skin/exhaust.py: t1 = (_bank_pt_A(YO - 10.0, PORT_Z) - p0).normalized()
 skin/exhaust.py: ym = 1.0 if bank == "A" else -1.0
 skin/front.py: F.cut_crush(mod, "boot_9", px0 - 0.5, px0 + ALT_SPIGOT_L + 0.3, y, z, "X", entry="lo")
-skin/front.py: U.boolean(band, U.prism("band_in", _band_polygon(-0.5), bx0 - 1, bx0 + AC["band_w"] + 1))
 skin/front.py: U.boolean(cover, U.cylinder("dimple", FC["bolt_r"], X1 - 1.0, X1 + 1, y, z, "X"))
 skin/front.py: U.boolean(d, U.box("timing_notch", x1 - 3.0, x1 + 3, -0.8, 0.8, DM["d"] / 2 - 1.5, DM["d"] / 2 + 1))
-skin/front.py: U.boolean(d, U.cylinder("drib", c["rib_r"], x0 + lead + 0.05, x1 + DM["hub_h"] - lead - 0.05, ry, rz, "X", segs=24), "UNION")
+skin/front.py: U.boolean(d, U.cylinder("drib", c["rib_r"], x0 + lead + 0.05, xe - 0.2, ry, rz, "X", segs=24), "UNION")
 skin/front.py: U.boolean(d, U.cylinder("hole", DM["hole_r"], x1 - 2.0, x1 + 3, 0.6 * DM["d"] / 2 * math.cos(a), 0.6 * DM["d"] / 2 * math.sin(a), "X"))
 skin/front.py: U.boolean(groove, U.cylinder("pgroove_in", r - 1.0, bx0 - 1, bx0 + AC["band_w"] + 1, y, z, "X"))
 skin/front.py: U.boolean(mod, U.cylinder("damper_gap", DM["d"] / 2 + 3.0, px0 - 1, px1 + 1, 0, 0, "X"))
@@ -193,13 +192,14 @@ skin/front.py: sl = U.box("alt_slot", ab["x0"] - 1, ab["x0"] + 2.0, -1.2, 1.2, a
 skin/heads.py: F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 - pd + P.CRUSH_LEAD / 2, cx, cy, entry="hi")
 skin/heads.py: F.cut_magnet(head, TOP - 1.0, -1, xc, P.VC_MAGNET_Y)
 skin/heads.py: U.bevel_edges(rib, 0.6, 2, lambda c, dd: abs(dd.x) > 0.9 and c.z > z1 - 0.5)
-skin/heads.py: U.bevel_edges(rim, 0.8, 2, lambda c, dd: abs(c.z - (z0 + 1.0 + rh)) < 0.3)
-skin/heads.py: U.boolean(cover, U.cylinder("vc_hex", vc["bolt_d"] / 2, zb - 1.2, zb + 1, x, yb, segs=6))
+skin/heads.py: U.boolean(cover, U.box("cap_square", cx - r_hole - 0.02, cx + r_hole + 0.02, cy - r_hole - 0.02, cy + r_hole + 0.02, zs - 0.8, zs - 0.3))
+skin/heads.py: U.boolean(cover, U.cylinder("vc_hex", vc["bolt_d"] / 2, zb - 1.2, zb + 5, x, yb, segs=6))
 skin/heads.py: U.boolean(head, U.cylinder("end_boss_hex", 2.4, min(xe - sgn * 1.0, xe + sgn * 1.8), max(xe - sgn * 1.0, xe + sgn * 1.8), yb, DECK + 14.0, "X", segs=6))
 skin/heads.py: U.boolean(head, U.cylinder("plate_ins", P.insert_hole / 2, YO - 1.0, YO + P.INSERT_DEPTH, xs, zs, "Y"))
 skin/heads.py: U.boolean(head, U.cylinder("port_cbore", P.EXH_PORT_D / 2 + P.CLEARANCE, YO - 2.0, YO + P.EXH_PORT_DEPTH, xc, d["PORT_Z"], "Y"))
 skin/heads.py: U.boolean(head, U.cylinder("valve", P.HEAD_VALVE_R, DECK - 1, DECK + 0.4, xc, yv))
 skin/heads.py: U.boolean(plate, U.cylinder("fp_cbore", P.hole["M3_CBORE"] / 2, YO - fp["t"] - 1, YO - fp["t"] + (fp["t"] - P.SCREW_FLOOR + 2.0), xs, zs, "Y"))
+skin/heads.py: U.boolean(slot, U.cylinder("cap_bridge_clip", vc["cap_d"] / 2 + 0.4, zs - 2, zs + 2, cx, cy), "INTERSECT")
 skin/heads.py: U.move(pan, xe, 3.0, DECK + 14.0)
 skin/heads.py: boss = U.cylinder("end_boss", 6.0, min(xe - sgn * 0.3, xe + sgn * 1.6), max(xe - sgn * 0.3, xe + sgn * 1.6), yb, DECK + 14.0, "X")
 skin/heads.py: cx, cy = (X1 - 40.0 if vc["cap_x"] < 0 else X0 + 40.0), vc["cap_y"]
@@ -212,11 +212,14 @@ skin/heads.py: n = int((x1 - x0 - 16.0) // vc["bolt_pitch"])
 skin/heads.py: pan = U.rrect_prism("end_panel", 0, 0, 58.0, 22.0, 5.0, -1.0, 1.2)
 skin/heads.py: return [(x, d["DECK"] + fp["z1"] - 5.0) for x in xs]
 skin/heads.py: rim = U.rrect_prism("vc_rim", xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, z0 + 1.0, z0 + 1.0 + rh)
+skin/heads.py: slope = U.loft("vc_rim_slope", [U.rrect_ring(xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, zt - 0.05),
+skin/heads.py: slot = U.box("cap_bridge", cx - 40, cx + 40, cy - r_hole - 0.45, cy + r_hole + 0.45, zs - 0.4, zs + 0.02)
 skin/heads.py: vc["y1"] - vc["y0"] + 2 * P.CLEARANCE, vc["r"] + P.CLEARANCE, TOP - 1.0, TOP + 1)
 skin/heads.py: xb = [x0 + 8.0 + i * (x1 - x0 - 16.0) / n for i in range(n + 1)]
 skin/heads.py: z0, z1 = TOP - 1.0, TOP - 1.0 + h
 skin/heads.py: z1 = TOP - 1.0 + vc["h"] - vc["panel_depth"]
 skin/heads.py: zb = z0 + 1.0 + rh
+skin/heads.py: zt = z0 + 1.0 + rh
 skin/intake.py: L = (SPLIT + 2.0 - pe[1]) / up[1]
 skin/intake.py: U.bevel_edges(crown, 2.5, 3, lambda c, d: abs(c.z - (ZTOP + 7.0)) < 0.3)
 skin/intake.py: U.boolean(base, U.cylinder("harness", 6.0, Z0 - 1, Z0 + W + 1, -40.0, 0.0))
@@ -229,6 +232,7 @@ skin/intake.py: U.boolean(tb, U.cylinder("tb_shaft", 1.6, -it["tb_d"] / 2 - 1, i
 skin/intake.py: U.boolean(tb, U.cylinder("tb_shaft_boss", 4.0, it["tb_d"] / 2 - 2.0, it["tb_d"] / 2 + 2.5, 0, zs, "X"), "UNION")
 skin/intake.py: U.boolean(tongue, U.loft("tongue_in", [ring(t_in - h_root - 1.0, SPLIT - h_root - 1.0), ring(t_in, SPLIT), ring(t_in, SPLIT + it["tongue_h"] + 1.0)]))
 skin/intake.py: blade = U.box("blade", -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3, -1.2, 1.2, -it["tb_bore"] / 2 + 0.3, it["tb_bore"] / 2 - 0.3)
+skin/intake.py: boss = U.cylinder("tb_boss", TB_BOSS_R, -sock_len - 0.5, 0.0, 0, 0)
 skin/intake.py: cl = _dim(ZTOP)[1] - 24.0
 skin/intake.py: crown = U.loft("crown", [U.rrect_ring(xc_mid, 0, cl, cw, 10.0, ZTOP - 0.5), U.rrect_ring(xc_mid, 0, cl - 6.0, cw - 5.0, 8.0, ZTOP + 7.0)])
 skin/intake.py: cw = _dim(ZTOP)[0] - 2 * (it["ridge"][-1][0] + it["runner_h"] / 2 + 2.0)
@@ -236,6 +240,7 @@ skin/intake.py: f = 0.5 - 0.5 * math.cos(math.pi * f)
 skin/intake.py: fl = U.rrect_prism("tb_flange", 0, 0, it["tb_d"] + 10.0, it["tb_d"] + 10.0, 5.0, 0.5, 4.0)
 skin/intake.py: hp = (it["tb_d"] + 10.0) / 2 - 4.5
 skin/intake.py: lever = U.box("tb_lever", it["tb_d"] / 2 + 2.5, it["tb_d"] / 2 + 4.0, -2.0, 2.0, zs - 12.0, zs + 2.0)
+skin/intake.py: mouth = U.cylinder("tb_mouth", P.crush["trumpet_14"]["bore"] / 2 + 0.8, 0.45, 8.0, 0, 0)
 skin/intake.py: pts = [(xc, sgn * (it["ridge"][0][0] - 6.0), it["ridge"][0][1] - 4.0)] + pts
 skin/intake.py: rail = U.cylinder("rail", it["rail_r"], min(xs) - 12.0, max(xs) + 12.0, yr, it["rail_z"], "X")
 skin/intake.py: ridge = U.loft_along("ridge", path, lambda f: (it["runner_w"] * (0.8 + 0.3 * f), it["runner_h"] * (0.9 + 0.7 * f), it["runner_r"]), up=(1, 0, 0))
@@ -243,18 +248,22 @@ skin/intake.py: sock_len = it["tb_spigot_l"] + 0.5
 skin/intake.py: tb = U.cylinder("36C_throttle_body", it["tb_d"] / 2, -2.0, it["tb_l"], 0, 0)
 skin/intake.py: tongue = U.loft("tongue", [ring(t_out, SPLIT - 1.0), ring(t_out, SPLIT + it["tongue_h"])])
 skin/intake.py: yl, zl = P.BLOCK_Y_VALLEY - it["port_depth"] + 0.5, P.DECK_DIST + it["port_z"]
+skin/pan.py: TIE_SLOTS_Y = (-40.5, -44.5)
 skin/pan.py: U.boolean(bell, U.cylinder("bell_bolt", 2.2, x0 - 1, x0 + 1.5, y, z, "X"))
 skin/pan.py: U.boolean(bell, U.cylinder("bell_boss_hex", 2.2, x0 - 1, x0 + 2.0, y, z, "X", segs=6))
+skin/pan.py: U.boolean(bell, U.cylinder("shaft_relief", 7.0, x0 + b["wall"] - 1.0, x0 + b["wall"] + 1.0, 0, 0, "X"))
 skin/pan.py: U.boolean(env, U.box("elec_parts", cx - b["w"] / 2 + 6, cx + b["w"] / 2 - 6, cy - b["h"] / 2 + 4, cy + b["h"] / 2 - 4, z0 + 1.6, z0 + 1.6 + P.board_stack), "UNION")
+skin/pan.py: U.boolean(p, U.box("tie_slot", 17.0, 21.0, yt - 0.8, yt + 0.8, ZB - 1, ZB + PAN["panel_t"] + 1))
 skin/pan.py: U.boolean(p, U.box("vent", x - 1.2, x + 1.2, yc - 12, yc + 12, ZB - 1, ZB + PAN["panel_t"] + 1))
 skin/pan.py: U.boolean(pan, U.cylinder("pan_cbore", P.hole["M3_CBORE"] / 2, ZS - 1, ZT - 2.5, x, y))
 skin/pan.py: U.boolean(pan, U.cylinder("pillar_ins", P.insert_hole / 2, ZB + PAN["panel_t"] - 0.5, ZF + 8.0 - 2.0, x, y))
 skin/pan.py: U.boolean(rib, U.box("rib_gap", xb - P.STAND["bracket_w"] / 2 - 3.0, xb + P.STAND["bracket_w"] / 2 + 3.0, Y0 - 10, Y1 + 10, ZB - 1, ZT + 1))
 skin/pan.py: U.boolean(ring, U.cylinder("hub_ring_in", b["hub_r"] - 2.5, x0 - 2, x0 + 2, 0, 0, "X"))
+skin/pan.py: WIRE_HOLE = (14.0, 24.0, -36.0, -14.0)
 skin/pan.py: a = math.radians(30.0 + 24.0 * i)
 skin/pan.py: a = math.radians(i * 360.0 / b["n_bolts"] + 22.5)
 skin/pan.py: band = _bell_outline("bell_band", -1.5, x0 + 9.0, x0 + 12.5)
-skin/pan.py: boss = U.cylinder("bell_boss", 4.0, x0 + 0.5, x1 - 3.0, y, z, "X")
+skin/pan.py: boss = U.cylinder("bell_boss", 4.0, x0, x1 - 3.0, y, z, "X")
 skin/pan.py: env = U.box("elec_board", cx - b["w"] / 2, cx + b["w"] / 2, cy - b["h"] / 2, cy + b["h"] / 2, z0, z0 + 1.6)
 skin/pan.py: for dx in (-8.0, 8.0):
 skin/pan.py: for yc in (-20.0, 20.0):
@@ -262,17 +271,15 @@ skin/pan.py: ring = U.cylinder("hub_ring", b["hub_r"], x0 - 1, x0 + 1.5, 0, 0, "
 skin/pan.py: sump = _rbox("sump", X0, X1, SY0, SY1, ZB, ZSTEP + 6.0, PAN["r"])
 skin/pan.py: y, z = (b["r_top"] - 1.0) * math.cos(a), (b["r_top"] - 1.0) * math.sin(a)
 skin/pan.py: ya, yb = sorted((yw + sgn * 1, yw - sgn * (P.INSERT_DEPTH + 0.5)))
-skin/stand.py: A, B = (yf - 14.0, ZT + t / 2), (y_wall + t / 2, z_tab - hh + 2.0)
-skin/stand.py: U.boolean(pl, U.box("tie_slot", dx - 1.5, dx + 1.5, ya, yb, ZB - 1, ZB + ch_d + 2))
+skin/stand.py: A, B = (yf - 14.0, ZT + t / 2), (yw + t / 2, z_tab - hh + 2.0)
+skin/stand.py: PLINTH_SCREWS = ((131.0, -38.0), (129.0, -93.0))
+skin/stand.py: U.boolean(b, U.cylinder("tab_cbore", P.hole["M3_CBORE"] / 2, yw + t - P.SCREW_FLOOR + 1.5, yw + t + 6, dx, z_tab, "Y"))
 skin/stand.py: U.boolean(ring, U.cylinder("foot_ring_in", ST["feet_d"] / 2 - 0.3, ZB - 2, ZB + 1, x, y))
 skin/stand.py: U.move(tm, face - 0.12 + 0.5, P.edition_y, zc + dz)
-skin/stand.py: U.move(tm, x1 - 0.5 + 0.8, y, zc - 13.0)
-skin/stand.py: for dx in (-30.0, 30.0):
+skin/stand.py: U.move(tm, x1 - 9.0, y, z1)
 skin/stand.py: for dx in (-8.0, 8.0):
 skin/stand.py: ring = U.cylinder("foot_ring", ST["feet_d"] / 2 + 0.5, ZB - 1, ZB + 0.4, x, y)
-skin/stand.py: x_floor, x_out = X1 - e["depth"], X1 + 0.5
-skin/stand.py: ya, yb = sorted((yw + sgn * (t - P.SCREW_FLOOR + 1.5), yw + sgn * (t + 6)))
-skin/stand.py: yf, y_wall, z_tab = ST["foot_y"], d["SY1"] + 0.2, ST["bracket_tab_z"]
+skin/stand.py: yf, yw, z_tab, hh = ST["foot_y"], d["SY1"] + 0.2, ST["bracket_tab_z"], ST["bracket_tab_h"] / 2
 stand_v8.py: A, B = (yf - 14.0, ZT + t / 2), (y_wall + t / 2, z_tab - hh + 2.0)
 stand_v8.py: for dx in (-30.0, 30.0):
 stand_v8.py: for dx in (-8.0, 8.0):

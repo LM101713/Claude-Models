@@ -66,7 +66,8 @@ def oil_pan():
         yw, ys = (Y1 - W, SY1 - W) if sgn > 0 else (Y0 + W, SY0 + W)
         dd = abs(yw - ys)
         ri = max(1.0, PAN["r"] - W)
-        U.boolean(pan, U.prism("int_wedge", [(ys - sgn * 0.2, ZSTEP + W + 0.1), (yw, ZSTEP + W + 0.1), (ys - sgn * 0.2, ZSTEP + W - dd)], IX0 + ri + 1.0, IX1 - ri - 1.0))
+        # ends 4.5 mm further in than the wall radius (D129): the cut used to break through both rear corners
+        U.boolean(pan, U.prism("int_wedge", [(ys - sgn * 0.2, ZSTEP + W + 0.1), (yw, ZSTEP + W + 0.1), (ys - sgn * 0.2, ZSTEP + W - dd)], IX0 + ri + 5.5, IX1 - ri - 5.5))
     RX0, RX1, RY0, RY1 = d["RX0"], d["RX1"], d["RY0"], d["RY1"]
     c = P.CLEARANCE
     U.boolean(pan, _rbox("floor_open", PX0, PX1, PY0, PY1, ZB - 1, ZF + 1, 3.0))
@@ -76,8 +77,15 @@ def oil_pan():
     for sgn in (-1, 1):
         yl, yw_ = sgn * d["PY1"], sgn * (IY1 + 0.01)
         U.boolean(pan, U.prism("ledge_fillet", [(yl, ZF - 0.01), (yw_, ZF - 0.01), (yw_, ZF + led)], d["PX0"] + 3.0, d["PX1"] - 3.0), "UNION")
-    for x, y in P.pan_panel_screws:                                   # panel screw pillars + inserts
-        U.boolean(pan, U.cylinder("pillar", 4.5, ZF - 0.3, ZS + 0.1, x, y), "UNION")
+    # the same 45 deg slope under the two SHORT ledges (a 99 mm ceiling in the print). The front one leaves
+    # the middle 48 mm free: the motor's lower edge comes down to z -93 there.
+    for nm, xl, xw, spans in (("rear", PX0, IX0 - 0.01, [(PY0 + 1.0, PY1 - 1.0)]), ("front", PX1, IX1 + 0.01, [(PY0 + 1.0, -24.0), (24.0, PY1 - 1.0)])):
+        for ya, yb in spans:
+            o = U.prism("ledge_slope_" + nm, [(-xl, ZF - 0.01), (-xw, ZF - 0.01), (-xw, ZF + led)], ya, yb)   # drawn along X ...
+            U.rot(o, 'Z', 90)                                                                              # ... turned to run along Y
+            U.boolean(pan, o, "UNION")
+    for x, y in P.pan_panel_screws:                                   # panel screw pillars + inserts; from the rabbet floor up: 2.2 mm of wall beside every insert (D129)
+        U.boolean(pan, U.cylinder("pillar", 4.5, ZB + PAN["panel_t"], ZS + 0.1, x, y), "UNION")
         U.boolean(pan, U.cylinder("pillar_ins", P.insert_hole / 2, ZB + PAN["panel_t"] - 0.5, ZF + 8.0 - 2.0, x, y))
     for x, y in P.PAN_SCREWS:                                         # up into the crankcase, heads inside
         U.boolean(pan, U.cylinder("pan_screw", P.hole["M3_CLEAR"] / 2, ZS - 1, ZT + 1, x, y))
@@ -117,6 +125,10 @@ def oil_pan():
     return pan
 
 
+WIRE_HOLE = (14.0, 24.0, -36.0, -14.0)       # x0, x1, y0, y1 in the floor panel: a 4-pin plug has 2 mm each side
+TIE_SLOTS_Y = (-40.5, -44.5)
+
+
 def floor_panel():
     d = _d()
     PAN, ZB = d["PAN"], d["ZB"]
@@ -129,10 +141,14 @@ def floor_panel():
     for x, y in P.pan_board_holes:
         U.boolean(p, U.cylinder("standoff", 4.0, ZB + PAN["panel_t"] - 0.1, ZB + PAN["panel_t"] + b["standoff"], x, y), "UNION")
         U.boolean(p, U.cylinder("standoff_ins", P.insert_hole / 2, ZB + 1.0, ZB + PAN["panel_t"] + b["standoff"] + 0.1, x, y))
-    for i in range(8):
+    for i in range(6):                                                # 6 rows: two more would sit over the pan's ledge (D129)
         x = P.MOTOR_FACE_X - 36 + i * 4.5
         for yc in (-20.0, 20.0):
             U.boolean(p, U.box("vent", x - 1.2, x + 1.2, yc - 12, yc + 12, ZB - 1, ZB + PAN["panel_t"] + 1))
+    # the leads from the controls (and a USB plug) come up here; the two small slots take a cable tie beside it (D129)
+    U.boolean(p, _rbox("wire_hole", *WIRE_HOLE, ZB - 1, ZB + PAN["panel_t"] + 1, 3.0))
+    for yt in TIE_SLOTS_Y:
+        U.boolean(p, U.box("tie_slot", 17.0, 21.0, yt - 0.8, yt + 0.8, ZB - 1, ZB + PAN["panel_t"] + 1))
     U.shade(p)
     return p
 
@@ -188,7 +204,7 @@ def bellhousing():
     for i in range(6):
         a = math.radians(30.0 + 24.0 * i)
         y, z = (b["r_top"] - 1.0) * math.cos(a), (b["r_top"] - 1.0) * math.sin(a)
-        boss = U.cylinder("bell_boss", 4.0, x0 + 0.5, x1 - 3.0, y, z, "X")
+        boss = U.cylinder("bell_boss", 4.0, x0, x1 - 3.0, y, z, "X")                     # from the bed up (it started 0.5 mm above it, D129)
         U.boolean(bell, boss, "UNION")
         U.boolean(bell, U.cylinder("bell_boss_hex", 2.2, x0 - 1, x0 + 2.0, y, z, "X", segs=6))
     outer = _bell_outline("bell_outer", 0.0, x0, x1)
@@ -201,8 +217,10 @@ def bellhousing():
         U.boolean(pil, web, "UNION")
         U.boolean(pil, U.copy(outer, "outer_copy"), "INTERSECT")
         U.boolean(bell, pil, "UNION")
-        F.cut_magnet(bell, x1, -1, y, z, axis="X")
+        F.cut_magnet(bell, x1, -1, y, z, axis="X", fit="magnet_6_thin")
     U.delete(outer)
+    # 1.8 mm to the rear shaft end instead of 0.8 (a short case or a long crank made it rub, D129)
+    U.boolean(bell, U.cylinder("shaft_relief", 7.0, x0 + b["wall"] - 1.0, x0 + b["wall"] + 1.0, 0, 0, "X"))
     U.shade(bell)
     return bell
 

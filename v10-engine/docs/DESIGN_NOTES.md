@@ -52,7 +52,10 @@ avoid. Instead:
   off-centre, so the head fits one way only).
 * The piston keeps **0.8 mm** radial clearance to the bore all round. **No
   plastic touches the cylinder, ever.** The only sliding pair is bronze on
-  polished stainless.
+  polished stainless. (Checked again 2026-12-28, D129: true as long as the rod's
+  small bushing sits straight. A piston can turn a little round its single rail; a
+  bushing glued in more than about 1 deg crooked turns it far enough to tick on the
+  bore. Hence the straightness check in `BUILD_ALL_8.md` part 0. v2 has less side room.)
 * The rod's small end has **1.0 mm** side float each way between the piston
   bosses. That absorbs the crank's assembled axial position (0.3 mm forward, see
   section 4) and the print-length tolerance of the crank stack.

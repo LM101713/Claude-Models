@@ -17,7 +17,7 @@
      "idler"
     ]
    ],
-   "band_gap": 1.2,
+   "band_gap": 3.0,
    "band_t": 2.0,
    "band_w": 6.0,
    "band_x0": 9.0,
@@ -303,9 +303,17 @@
     2,
     0.4
    ],
+   "dpin_shaft": [
+    2,
+    0.15
+   ],
    "magnet_6": [
     4,
     0.25
+   ],
+   "magnet_6_thin": [
+    4,
+    0.0
    ],
    "pin_3": [
     3,
@@ -462,7 +470,7 @@
    "n_bolts": 8,
    "outline": [
     [
-     -86.0,
+     -94.5,
      46.0
     ],
     [
@@ -485,9 +493,9 @@
   },
   "GT2_PITCH": 2.0,
   "HALL_LEAD_SLOT": {
-   "dx": 3.3,
-   "l": 2.0,
-   "w": 4.0
+   "dx": 5.8,
+   "l": 7.0,
+   "w": 12.0
   },
   "HALL_MAGNET_IN_WEB": true,
   "HALL_MAGNET_WEB_ANGLE": 135.0,
@@ -825,7 +833,7 @@
   "PCB": {
    "h": 70.0,
    "inset": 2.5,
-   "standoff": 10.0,
+   "standoff": 6.0,
    "w": 90.0,
    "x_center": -105.0,
    "y_center": 52.0
@@ -1075,7 +1083,7 @@
    "t": 12.0,
    "w": 240.0,
    "x_offset": 9.0,
-   "z_top": -132.0
+   "z_top": -148.0
   },
   "STROKE": 26.0,
   "SYNC_CORRECT_DEG": 3.0,
@@ -1316,13 +1324,19 @@
    "dpin_shaft": {
     "bore": 8.4,
     "n_ribs": 2,
-    "rib_centre_r": 4.3999999999999995,
+    "rib_centre_r": 4.5249999999999995,
     "rib_r": 0.6
    },
    "magnet_6": {
     "bore": 6.3999999999999995,
     "n_ribs": 4,
     "rib_centre_r": 3.475,
+    "rib_r": 0.6
+   },
+   "magnet_6_thin": {
+    "bore": 6.3999999999999995,
+    "n_ribs": 4,
+    "rib_centre_r": 3.6,
     "rib_r": 0.6
    },
    "rail_3": {
@@ -1536,9 +1550,17 @@
     2,
     0.4
    ],
+   "dpin_shaft": [
+    2,
+    0.15
+   ],
    "magnet_6": [
     4,
     0.25
+   ],
+   "magnet_6_thin": [
+    4,
+    0.0
    ],
    "pin_3": [
     3,

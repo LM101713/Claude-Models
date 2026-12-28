@@ -6,7 +6,8 @@ the same idea as fits.py: change one number, rebuild.
 
 Frames (same as engine #1): X = along the crank, +X = front (belt end); +Z up; crank angles from +Z
 towards +Y. Bank A = -Y side (cylinders 2 4 6 8), bank B = +Y side (1 3 5 7).
-Rod local frame: big-end centre at the origin, small end at +Z, thickness along X, +X = front face.
+Rod local frame: big-end centre at the origin, small end at +Z, thickness along X, +X = flute side (towards the
+crank web next to it: front on bank B, rear on bank A), -X = flat side with the stop lip (towards the other rod).
 Piston local frame: wrist-pin axis along X through the origin, crown at +Z, guide lug at +Y.
 """
 import os
@@ -51,10 +52,8 @@ DRIVER_M3 = 5.0
 # ---------------------------------------------------------------------------
 # 1. ROD WITH A CAP (parts 09U + 09C)
 # ---------------------------------------------------------------------------
-ROD_T = BRG["w"]                  # 5.0: as wide as the bearing
-ROD_BOLT_Y = 8.75                 # screw axes this far each side of the rod axis
-ROD_SHOULDER_Y = 11.4             # half width over the screw shoulders
-ROD_SHOULDER_TOP = 7.0            # shoulders end this far above the split
+ROD_T = BRG["w"]                  # 5.0: the bearing. The rod itself is 5.36: +2.50 flute side, -2.86 flat side (0.36 stop lip)
+ROD_BOLT_Y = 9.25                 # screw axes this far each side of the rod axis (8.75 left only 0.6 mm of wall in the cap)
 ROD_CAP_SEAT = -4.5               # screw heads sit on the cap at this height
 ROD_CAP_BOTTOM = -9.3             # cap bottom under the bearing
 ROD_SWEEP_MAX = 26.7              # nothing on the rod's big end may reach further from the crank axis than this
@@ -64,9 +63,10 @@ ROD_SWEEP_MAX = 26.7              # nothing on the rod's big end may reach furth
 PISTON_D = C.PISTON_DIA           # 44
 CROWN_Z = C.PISTON_PIN_TO_CROWN   # +12
 SKIRT_Z = -C.PISTON_PIN_TO_SKIRT  # -7
-BOSS_GAP = 0.5                    # rod small end to each piston boss (engine #1: 1.0). Less gap = less piston yaw
+BOSS_GAP = 0.37                   # rod small end to each piston boss (engine #1: 1.0). Less gap = less piston yaw; 0.3 to 0.4 is best
 LUG_OD = C.LUG_OD                 # 9: the lug still runs in engine #1's bank slots
-LUG_TOP, LUG_BOTTOM = C.LUG_TOP, C.LUG_BOTTOM      # +12 .. -2
+LUG_TOP, LUG_BOTTOM = C.LUG_TOP, -4.04             # engine #1: -2. Longer, for
+LUG_BUSH_N = 4                    # 4 loose bushings (engine #1: 2 pressed in): 14.3 mm of guide on the rail, so it cannot jam like a drawer
 KEEPER_SCREW_X = 13.5             # keeper screws (M3 x 8, thread formed in the bosses), outside the pin's ends
 
 # ---------------------------------------------------------------------------
@@ -76,6 +76,8 @@ PIN_D = C.PIN_DIA                 # 6
 PIN_AF = 4.0                      # two flats, this far apart (engine #1: one flat, 0.5 deep)
 PIN_END = C.PIN_END_LEN           # 8 mm of pin inside each web
 COLLAR_D = C.PIN_SHOULDER_D       # 7.5: only touches the bearing's inner ring
+PIN_THICK_D = 7.5                 # the pin's REAR end is thicker than its front end (6), flats the same: a pin, segment or web the wrong way round does not go in
+PIN_SEAT_D = 10.0                 # the collar widens to this on the web side: 27 mm2 on the plastic instead of 10
 GAP = C.PIN_SHOULDER_L            # 0.75: rod to web
 SPACER_T = 2 * GAP                # 1.5: loose spacer between the two bearings of a pin
 # along one throw, from the front web face (+THROW/2) to the rear web face (-THROW/2):
@@ -92,11 +94,15 @@ SLOT_END_X = 96.0                 # beyond this |x| the opening narrows ...
 SLOT_END_HALF_Y = 15.5            # ... to this (the shaft flange still passes), so the end plates still sit on a round seat
 ROD_SLOT_Y = C.CASE_SLOT_HALF     # 15: rod slots in the bank faces, half length across the bank
 ROD_SLOT_X = 4.75                 # ... half width along the crank
+# the block's end webs hold the crank while it is built, so the crank keeps to these: pin screw heads inside r 15.75 and
+# |x| 95.8, flange screw heads inside |x| 100.5, and a plain round 10 mm shaft from |x| 102 to 108.25
 
 # ---------------------------------------------------------------------------
 # 5. PAN WITH A BOARD TRAY (40B, 41B, 41T)
 # ---------------------------------------------------------------------------
-HALL_TOP_Z = -29.0                # the hall sensor's face, on a boss on top of the pan skin (web rim sweeps to -24)
+HALL_TOP_Z = -29.0                # the hall sensor's face, in holder 41H pushed up through the pan skin (web rim sweeps to -24)
+HALL_KEEP_OUT = dict(x=(-91.2, -82.0), y=6.0, z=-28.0)   # that holder: nothing else in here above the pan skin
+STAND_Z_TOP = -132.0              # top of the stand plate. Engine #1 needs -148 to get its board out from below; the drawer does not
 
 # Minimum running gap between anything that turns or slides and anything else (except designed contacts)
 MIN_GAP = 0.6

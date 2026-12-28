@@ -142,17 +142,28 @@ def static_check(skin, cad0):
     return bad, checked
 
 
+def motor_screw_heads():
+    """The 4 M3 x 8 motor screws as they stand in front of the pan wall: 7 x 0.5 washer + 5.5 x 3 head (D129:
+    the old check moved the motor without them and missed the front cover's bottom wall)."""
+    from common import cyl_x
+    x, hp, out = C.END_PLATE_OUTER_X, C.MOTOR["hole_pitch"] / 2, []
+    for i, (y, dz) in enumerate(((-hp, -hp), (hp, -hp), (-hp, hp), (hp, hp))):
+        z = C.MOTOR_Z + dz
+        out.append((f"motor_screw_{i + 1}", cyl_x(3.5, x, x + 0.5, y, z).fuse(cyl_x(2.75, x + 0.5, x + 3.5, y, z)), "steel"))
+    return out
+
+
 def drive_positions_check(skin):
-    """The motor (and belt / pulleys) at the 220 mm belt position and at both slot ends against the pan,
-    floor panel, crankcase skin and the electronics envelope - as cad/pan_v8.drive_check."""
+    """The motor with its screws (and belt / pulleys) at both belt positions and at both slot ends against the pan,
+    floor panel, crankcase skin, front cover and bellhousing."""
     import drive
     nominal = C.MOTOR_Z
     targets = [p for p in skin if p.name in ("pan", "pan_panel", "crankcase", "front_cover", "bellhousing")]
     bad, checked = [], 0
     try:
-        for z, tag in ((C.MOTOR_Z_ALT, f"{C.BELT_ALT_LEN:.0f} mm belt"), (C.MOTOR_SLOT_TOP, "slot top"), (C.MOTOR_SLOT_BOTTOM, "slot bottom")):
+        for z, tag in ((nominal, f"{C.BELT_LEN:.0f} mm belt"), (C.MOTOR_Z_ALT, f"{C.BELT_ALT_LEN:.0f} mm belt"), (C.MOTOR_SLOT_TOP, "slot top"), (C.MOTOR_SLOT_BOTTOM, "slot bottom")):
             C.MOTOR_Z = z
-            moved = [Part(n, cad_mesh(s), "cad") for n, s, _ in drive.purchased_parts()]
+            moved = [Part(n, cad_mesh(s), "cad") for n, s, _ in drive.purchased_parts() + motor_screw_heads()]
             for m in moved:
                 for t in targets:
                     if not bb_overlap(m, t):

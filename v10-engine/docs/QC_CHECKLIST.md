@@ -22,7 +22,7 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 
 | Stage | Check | OK |
 |---|---|---|
-| A2 | 74 inserts flush/just below, square | [ ] |
+| A2 | 76 inserts flush/just below, square | [ ] |
 | A3 | 44 magnets in, polarity right (every cover snaps on) | [ ] |
 | A4 | 10 bearings + 24 bushings in, all turn/slide freely; 8 piston pin holes reamed | [ ] |
 | A5 | 8 wrist pins centred (12.0 +/- 0.3 mm both sides), 16 lock screws in | [ ] |
@@ -39,14 +39,15 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 |---|---|---|
 | Supply current, Ready mode (adapter meter) | ______ A (< 0.25) | [ ] |
 | Supply current, 120 RPM | ______ A (< 0.6) | [ ] |
-| Homing parks with piston 1 (front, bank B = right seen from the front) at TDC | | [ ] |
+| Switched on: nothing moves, the ring breathes | | [ ] |
+| `home` on the console: parks with piston 1 (front, bank B = right seen from the front) at TDC | | [ ] |
 | Rotation clockwise seen from the front | | [ ] |
 | `inputs` test: hall, knob 0-100 %, START (`docs/WIRING_GUIDE.md` Test 1) | | [ ] |
 | Knob: bottom = idle (20 RPM), top = 120 RPM, smooth in between | | [ ] |
 | START: soft start, soft stop; long press = sleep; START wakes it | | [ ] |
 | Update password set (`otapass`, 8+ characters, different on every engine) and written here: ________________ | | [ ] |
 | Update mode: START held 10 s at power-on -> ring on with 2 blinks-off, network `V8-ENGINE-xxxx` visible; START leaves it | | [ ] |
-| Fault test: pull W3 (hall) while running at 60 RPM -> fault 3 within 2 s; plug back, START clears | | [ ] |
+| Fault test: adapter out, unplug J3 (hall), adapter in, START -> turns about 5 s, then **1 flash**. Adapter out, J3 back in: runs again. (Never pull a plug with 12 V on.) | | [ ] |
 | Noise at 120 RPM, 30 cm | ______ dBA (target < 40) | [ ] |
 
 ## 4. Burn-in (BURN_IN.md)
@@ -55,7 +56,7 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 |---|---|---|
 | Burn-in log file | ________________ | |
 | Result PASSED, no FAULT lines | | [ ] |
-| Worst sync error | ______ deg (< 3.0) | [ ] |
+| Worst sync error | ______ deg (< 2.0) | [ ] |
 | Motor case temperature after 120 RPM segment | ______ C (< 50) | [ ] |
 | Torque stripes intact, no wear dust, belt OK | | [ ] |
 | Run hours / lifetime faults (`status`) | ______ h / ______ | |

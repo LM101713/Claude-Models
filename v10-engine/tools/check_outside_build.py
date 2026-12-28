@@ -6,6 +6,9 @@
 Each part is slid back out along the way it goes on, past every part already there, using the
 meshes from tools/pipeline_v8.py (skin/assembly, skin/core). tools/verify_all.py does the same for the
 crank, beam, banks and heads. Straight-line moves only: screws, wires and hands are not modelled.
+
+The last line is a service job (D129): with the finished engine standing on its stand, the floor panel with the
+board on it (and its 6 screws still hanging in it) goes down and comes out at the back.
 """
 import math
 import os
@@ -30,6 +33,29 @@ def load():
                 m = trimesh.load(os.path.join(p, f))
                 out[f[:-4]] = Manifold(Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
     return out
+
+
+def service_board_out(L):
+    """Floor panel + board + 6 screws hanging 8 mm out of it: down to the stand plate, then out at the back."""
+    import json
+    import config as C
+    with open(os.path.join(ROOT, "skin", "params.json")) as f:
+        P = json.load(f)
+    tray = L["pan_panel"] + L["elec_board"]
+    zb = C.PAN["z_bot"]
+    for x, y in P["derived"]["pan_panel_screws"]:
+        tray += Manifold.cylinder(8.0, 2.75, 2.75, 24).translate((x, y, zb - 8.0))
+    env = {k: v for k, v in L.items() if k not in ("pan_panel", "elec_board")}
+    base = {k: (tray ^ v).volume() for k, v in env.items()}
+    drop = (zb - 8.0) - C.STAND["z_top"] - 0.05
+    path = [(0, 0, -s) for s in np.arange(1, drop, 2)] + [(0, 0, -drop)] + [(-s, 0, -drop) for s in range(3, 260, 3)]
+    for p in path:
+        hit = [k for k, v in env.items() if (tray.translate(tuple(map(float, p))) ^ v).volume() - base[k] > TOL]
+        if hit:
+            print(f"  HIT  board out at the back, engine standing: at {tuple(round(float(v), 1) for v in p)} touches {hit}")
+            return 1
+    print(f"  ok   board out at the back, engine standing (down {drop:.1f} mm, then back)")
+    return 0
 
 
 def steps(old=False):
@@ -80,6 +106,8 @@ def main(old):
             on.append("belt")
         bad += bool(hits)
         print(f"  {'HIT ' if hits else 'ok  '} {label}" + ("" if not hits else f": {dict(list(hits.items())[:4])}"), flush=True)
+    if not old:
+        bad += service_board_out(L)
     print("ALL CLEAR" if not bad else f"{bad} steps blocked")
     return 1 if bad else 0
 

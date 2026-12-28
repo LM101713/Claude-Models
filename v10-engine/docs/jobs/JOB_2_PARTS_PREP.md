@@ -6,7 +6,7 @@ Turn the printed parts into ready-to-assemble parts: inserts, magnets, bushings,
 reamer, 3 x 20 pin, the reference magnet, super glue, the engine's box of printed parts, the
 hardware bags.
 
-## 1. Heat-set inserts (74 per engine)
+## 1. Heat-set inserts (76 per engine)
 Pictures of every part and where its inserts go: `docs/img/build/40` to `46`.
 
 | Part | Inserts |
@@ -19,6 +19,7 @@ Pictures of every part and where its inserts go: `docs/img/build/40` to `46`.
 | pan | 14 |
 | floor panel | 4 |
 | bracket feet | 8 |
+| controls plinth | 2 |
 
 The full method with the common mistakes: `docs/HEAT_INSERTS.md`.
 

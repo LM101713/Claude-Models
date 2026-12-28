@@ -116,7 +116,7 @@ NETS = {
 # (wire, from, to, colour, gauge AWG, signal)
 # ---------------------------------------------------------------------------
 HARNESS = {
-    "W1 POWER (rear panel)": dict(length=250, parts="12 V DC jack (panel), illuminated rocker switch", wires=[
+    "W1 POWER (controls plinth)": dict(length=450, parts="12 V DC jack (panel), illuminated rocker switch", wires=[
         ("DC jack centre pin (+12 V)", "rocker IN terminal", "red", 20, "+12 V unswitched"),
         ("rocker OUT terminal", "J1-1", "red", 20, "+12 V switched"),
         ("DC jack sleeve (GND)", "J1-2", "black", 20, "ground"),
@@ -128,7 +128,7 @@ HARNESS = {
         ("J2-3", "motor red (B+)", "red", 24, "coil B"),
         ("J2-4", "motor blue (B-)", "blue", 24, "coil B"),
     ]),
-    "W3 HALL": dict(length=200, parts="DRV5033AJQLPG hall switch (TO-92)", wires=[
+    "W3 HALL": dict(length=300, parts="DRV5033AJQLPG hall switch (TO-92)", wires=[
         ("J3-1", "sensor pin 1 VCC", "red", 26, "3.3 V"),
         ("J3-2", "sensor pin 2 GND", "black", 26, "ground"),
         ("J3-3", "sensor pin 3 OUT", "white", 26, "LOW = magnet"),
@@ -143,12 +143,12 @@ HARNESS = {
         ("J5-2", "strip GND pad", "black", 24, "ground"),
         ("J5-3", "strip DIN pad", "green", 24, "LED data"),
     ]),
-    "W6 SPEED KNOB": dict(length=250, parts="10 k linear pot, M7 bushing", wires=[
+    "W6 SPEED KNOB": dict(length=450, parts="10 k linear pot, M7 bushing", wires=[
         ("J6-1", "pot terminal 3 (clockwise end)", "red", 26, "3.3 V"),
         ("J6-2", "pot terminal 2 (wiper)", "yellow", 26, "speed signal"),
         ("J6-3", "pot terminal 1 (counter-clockwise end)", "black", 26, "ground"),
     ]),
-    "W7 START": dict(length=300, parts="16 mm momentary button, 12 V ring LED", wires=[
+    "W7 START": dict(length=450, parts="16 mm momentary button, 12 V ring LED", wires=[
         ("J7-1", "button NO terminal", "white", 26, "START (to GND when pressed)"),
         ("J7-2", "button C terminal", "black", 26, "ground"),
         ("J7-3", "button LED + terminal", "red", 26, "+12 V"),

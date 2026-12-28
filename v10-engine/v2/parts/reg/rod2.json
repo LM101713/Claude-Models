@@ -1,0 +1,110 @@
+{
+ "parts": [
+  {
+   "name": "rod",
+   "kind": "rod",
+   "partno": "09U",
+   "title": "rod (without its cap)",
+   "print": "09U_rod.stl",
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.12,
+   "walls": 4,
+   "infill": 40,
+   "brim": 0,
+   "supports": "none",
+   "note": "flute side up",
+   "group": "rod",
+   "file": "rod_upper.stl"
+  },
+  {
+   "name": "rod_cap",
+   "kind": "rod",
+   "partno": "09C",
+   "title": "rod cap",
+   "print": "09C_rod_cap.stl",
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.12,
+   "walls": 4,
+   "infill": 40,
+   "brim": 3,
+   "supports": "none",
+   "note": "arrow side up; small part, 3 mm brim (the edges that matter are chamfered, so its rest does no harm)",
+   "group": "rod",
+   "file": "rod_cap.stl"
+  },
+  {
+   "name": "rod_nut",
+   "kind": "spare",
+   "partno": "09U_nut",
+   "title": "rod for the test print: M2.5 square nuts instead of threads in plastic, engine #1 small end",
+   "print": "09U_nut_rod.stl",
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.12,
+   "walls": 4,
+   "infill": 40,
+   "brim": 0,
+   "supports": "none",
+   "note": "flute side up; test print only",
+   "group": "rod"
+  },
+  {
+   "name": "rod_ladder",
+   "kind": "spare",
+   "partno": "T16",
+   "title": "ladder: thread holes for M2.5 and bushing seats of the rod",
+   "print": "T16_rod_ladder.stl",
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.12,
+   "walls": 4,
+   "infill": 40,
+   "brim": 0,
+   "supports": "none",
+   "note": "numbers up; test print only, print it before the rods",
+   "group": "rod"
+  },
+  {
+   "name": "bearing686",
+   "file": "bearing686.stl",
+   "kind": "rod",
+   "partno": "H",
+   "title": "686ZZ bearing 6 x 13 x 5",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "bush_small",
+   "file": "bush_small.stl",
+   "kind": "rod",
+   "partno": "H",
+   "title": "bronze bushing 3 x 5 x 4 (small end)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "rod_screw_L",
+   "file": "rod_screw_L.stl",
+   "kind": "rod",
+   "partno": "H",
+   "title": "M2.5 x 10 socket head screw",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "rod_screw_R",
+   "file": "rod_screw_R.stl",
+   "kind": "rod",
+   "partno": "H",
+   "title": "M2.5 x 10 socket head screw",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  }
+ ]
+}

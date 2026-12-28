@@ -59,8 +59,10 @@ CRUSH = {
     "bushing_lug": (8, 0.00),   # the same bushing into the PISTON lug (D124: with the rods' 0.02 it needed a screw press on engine #1's PLA pistons, 2026-12-22; UNTESTED until the next piston print)
     "pin_3_lock":  (3, -0.12),  # the same wrist pin in pistons WITH the lock screws (D125): the screws hold it, so the hole may be a slip fit. -0.05 still had to be reamed on engine #1 (2026-12-22). UNTESTED until the next piston print
     "pin_3":       (3, -0.05),  # 3 mm wrist pin into piston bosses (T4f real-boss ladder at 0.16 layers, 2026-11-23: station 3 = -0.05 best; 0.10 from the flat T4d bar was too tight in the real pistons)
+    "dpin_shaft":  (2, 0.15),   # damper on the front shaft: it only carries itself and must come off by hand for the belt (D129). It used dpin_6's 0.40, 1.5x a crankpin joint. UNTESTED until F8 is printed
     "dpin_6":      (2, 0.40),   # D-flat crankpin end: 2 ribs push the flat home (T5, 2026-11-14: 0.30 wobbled, 0.40 firm)
     "magnet_6":    (4, 0.25),   # 6x3 magnet pockets
+    "magnet_6_thin": (4, 0.00), # the same magnet in the six thin posts (0.8 mm wall) of the front cover and the bellhousing: drop in + super glue, ribs would split the post (D129)
     "trumpet_14":  (6, 0.25),   # intake trumpet spigot into the head port
     "collector_14": (6, -0.10), # header pipe spigot into the COLLECTOR (D126: 4 pipes go in at once and the spigots are the weak spot, so slip fit; was trumpet_14). UNTESTED until plate F4
     "coil_10":     (4, 0.25),   # coil-pack shaft into its socket in the head top

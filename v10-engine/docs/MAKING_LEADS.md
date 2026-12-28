@@ -1,4 +1,4 @@
-# Making the 3 leads: knob, START button, hall sensor
+# Making the leads: knob, START button, hall sensor (and body ground)
 
 The power lead and the motor lead are done. These 3 are left. Do them **outside**, iron at
 **725 °F** (your lead-free solder needs it). Start with the **knob**: it's the easiest.
@@ -13,8 +13,16 @@ The motor test does **not** need these. Do them after the board works (D1 fixed,
 - Heat-shrink, wire strippers, the iron, solder, the meter.
 - The parts: the knob (10 k pot), the START button with its **red socket**, the hall sensor (DRV5033).
 
-**How long?** Hall about **20 cm**, knob about **25 cm**, START about **15 cm** of lead (its red
-socket already adds 17 cm). Longer is fine: the extra gets tied up inside the pan.
+**How long? (changed 2026-12-28, the old numbers were too short)**
+
+| Lead | Cut it |
+|---|---|
+| Hall | **30 cm** |
+| Knob | **45 cm** |
+| START | **28 cm** (its red socket adds 17 cm) |
+| Power (the finished one) | make it **45 cm** when the switch goes in |
+
+Kit wires too short? Join a longer piece of wire on, with heat-shrink. Too long is fine, too short isn't.
 
 ## Build the plug
 
@@ -92,10 +100,20 @@ left to right**.
 | pin 3 | leg 3 (right) |
 
 - **Don't cut the legs. Don't bend them yet.** In the engine the sensor lies in a pocket and its
-  legs go down through a slot only 4 mm wide, so the joints have to be at the **leg ends**.
+  legs go down through a slot, so the joints have to be at the **leg ends**.
+- The finished lead goes through that slot **with its plug on**. So the slot in the oil pan has to be opened first
+  (`docs/ENGINE1_WHATS_LEFT.md`, stage B, step 1).
 - Keep about **8 mm** of each leg next to the body **bare** (no heat-shrink there).
 - **3 seconds of heat per leg, max.** The sensor hates heat.
 - Backwards can damage it: **send Claude a photo before you solder this one.**
+
+## Lead 4: body ground (only for the new factory board)
+
+The new board has one more plug: **J8 BODY GND**, 2 slots, both the same. It keeps static electricity away from the board.
+
+1. White plug with **2 slots**, **45 cm** of wire, any colour (black is best).
+2. One wire goes to the **knob**, one to the **START button**. Strip **10 mm** and put the bare end **under the nut** of
+   that part when you screw it into the box. No soldering.
 
 ## Check each lead with the meter (2 minutes)
 

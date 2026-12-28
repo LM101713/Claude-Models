@@ -8,8 +8,9 @@ Numbers are for **one complete engine** (`docs/BOM.md`).
 
 | Part | Need | Status | Count: ___ |
 |---|---|---|---|
-| M3 x 8 socket screws | **102** | have some | |
-| M3 heat inserts (5.7 mm long) | **74** | have some | |
+| M3 x 8 socket screws | **104** (2 more for the controls box, 2026-12-28) | have some | |
+| M3 heat inserts (5.7 mm long) | **76** | have some | |
+| **M3 washers**, 7 mm wide, 0.5 mm thick | **4**, under the motor screws | **new, not bought yet** | |
 | 6 x 3 mm magnets | **44** | have some (the first list said 20: **probably short**) | |
 | Bronze bushings 3 x 5 x 4 | **24** | have some | |
 | 686ZZ bearings (6 x 13 x 5) | **8** | have | |

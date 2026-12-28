@@ -223,7 +223,7 @@ END_PLATE_SPIGOT = 4.0
 END_PLATE_FLANGE_T = 10.0
 BEARING_LIP_T = 1.5
 HALL_POCKET = dict(w=5.0, l=7.0, d=1.7)   # TO-92 (4.0 x 3.15 x 1.52) lies face-up in a pocket under the case floor
-HALL_LEAD_SLOT = dict(w=4.0, l=2.0, dx=3.3)  # slot in the base top for the 3 bent leads (body cannot fall through)
+HALL_LEAD_SLOT = dict(w=12.0, l=7.0, dx=5.8)  # slot in the pan skin: the finished hall lead WITH its plug (9.8 x 5.8) goes through; 4.5 mm of skin stays under the sensor (D129; engine #1's printed pan has 4 x 2 mm and is opened by hand)
 
 # ---------------------------------------------------------------------------
 # 6b. STYLING PARTS (Phase 3) - bank-local frame unless noted
@@ -339,7 +339,7 @@ CONTROL_PANEL_T = 2.5          # rear wall thinned here: DC jacks/rockers clamp 
 # controller board (Phase 4): a 70 x 90 mm double-sided prototype board, hung
 # components-down from 4 standoffs under the top skin of the rear half, clear
 # of the backs of the rear-panel controls (w = along X, h = along Y)
-PCB = dict(w=90.0, h=70.0, inset=2.5, x_center=-105.0, y_center=52.0, standoff=10.0)
+PCB = dict(w=90.0, h=70.0, inset=2.5, x_center=-105.0, y_center=52.0, standoff=6.0)   # standoff 6 (was 10): the floor panel with the board on it slides out at the back under the engine (D129)
 HARNESS_HOLE = dict(x=-155.0, y=0.0, d=12.0)     # LED harness, hidden under the rear cover
 TIE_ANCHOR_Y = -60.0           # row of cable-tie anchors along the base
 TIE_ANCHOR_X = (-175.0, -115.0, -55.0, 5.0, 65.0)
@@ -451,15 +451,15 @@ BASE_INSERTS = PAN_SCREWS                                                   # cr
 BELL = dict(depth=22.0, r_top=44.0, half_w_bot=60.0, z_bot=-92.0, wall=3.0, hub_r=22.0, hub_h=4.0,
             bolt_r=36.0, n_bolts=8)   # cosmetic bellhousing on the rear end plate (3 magnets, same pattern as the V10 cover)
 HARNESS_HOLE = dict(y=28.0, z=-46.0, d=12.0)   # LED harness enters the pan through its rear wall, inside the bell
-FRONT_COVER = dict(wall=3.0, outline=[(-86.0, 46.0), (-32.0, 50.0), (18.0, 52.0), (56.0, 26.0)],   # (z, half width)
+FRONT_COVER = dict(wall=3.0, outline=[(-94.5, 46.0), (-32.0, 50.0), (18.0, 52.0), (56.0, 26.0)],   # (z, half width); bottom -94.5 (was -86, D129): clears the lower motor screw heads at every belt position
                    r=10.0, rim=2.0, shaft_clear=1.5, bolt_r=2.0, n_bolts=8,
                    module_magnets=[(16.0, 44.0), (-16.0, 44.0), (36.0, 24.0)])   # (y, z) magnets for the accessory module (inside pump / idler discs)
 DAMPER = dict(d=72.0, t=13.0, gap=1.2, hub_h=1.0, hub_d=24.0, groove_r=30.0, groove_w=1.6, groove_d=1.0, n_holes=6, hole_r=2.0)
-ACCESSORY = dict(plate_t=2.5, pulley_t=12.0, pulley_x0=6.0, band_w=6.0, band_t=2.0, band_x0=9.0, band_gap=1.2,
+ACCESSORY = dict(plate_t=2.5, pulley_t=12.0, pulley_x0=6.0, band_w=6.0, band_t=2.0, band_x0=9.0, band_gap=3.0,
                  pulleys=[("pump", 0.0, 62.0, 24.0), ("alt", -70.0, 70.0, 12.0), ("idler", 46.0, 26.0, 11.0)],   # (name, y, z, r)
                  alt_body=dict(r=24.0, x0=108.0, x1=148.0), pump_snout_r=16.0, idler_boss_r=6.0,
                  plate_margin=5.0, arm_w=14.0, arms=[("pump", "alt"), ("pump", "idler")])
-STAND = dict(l=300.0, w=240.0, t=12.0, x_offset=9.0, z_top=-132.0, chamfer=3.0,     # display stand plate: footprint,
+STAND = dict(l=300.0, w=240.0, t=12.0, x_offset=9.0, z_top=-148.0, chamfer=3.0,     # z_top -148 (was -132, D129): 46 mm under the pan, so the floor panel + board come out at the back with the engine standing. Footprint,
              cutout=(190.0, 90.0), feet_d=20.0, feet_inset=18.0,                       # thickness, centre shifted +x so the
              bracket_x=(-70.0, 70.0), bracket_tab_z=-90.0, bracket_tab_h=24.0, bracket_t=6.0, bracket_w=30.0,   # bell and the damper both stay
              foot_y=100.0, channel_w=10.0, channel_d=6.0)                               # inside the plate (300 x 240)

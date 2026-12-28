@@ -20,14 +20,14 @@ print worked). **Nothing in v2 is proven yet.**
 | Part | Engine #1 | v2 |
 |---|---|---|
 | **Rod 09** | one piece, 686 bearing pressed in; the rod is trapped on the crank for ever | **09U rod + 09C cap**, 2 x M2.5 x 10 from the cap side. The bearing stays on the crank; rod and cap clamp round it. The cap only fits one way. |
-| **Piston 10** | wrist pin through 2 printed sideways holes (reamed), 2 lock screws, 2 bushings pressed in the lug | **10 piston + 10K keeper**. The pin drops into an open slot from below. The lug holds 3 loose bushings. One flat keeper plate with 2 x M3 x 8 clamps the pin **and** the bushings. No reaming, no glue, no pressing. |
-| **Crankpin M01** | one 0.5 mm flat, collar in the middle, 2 loose rings per pin | **M01B**: two flats (4.0 mm across), the collar moves to the REAR end; **M06B** one 1.5 mm spacer between the two bearings. A printed land on the web in front does the front ring's job. No loose rings at the webs. |
-| **Webs 05-08** | one type of end web | **05F** (land on its throw face), **05R** (flat throw face), **06 07 08** with a land on the rear face. Double-flat sockets. Shaft bolt pattern, magnet pocket and outline unchanged. |
+| **Piston 10** | wrist pin through 2 printed sideways holes (reamed), 2 lock screws, 2 bushings pressed in the lug | **10 piston + 10K keeper**. The pin drops into an open slot from below. The lug holds 4 loose bushings (a longer guide on the single rail). One keeper plate with 2 x M3 x 8 clamps the pin **and** the bushings. No reaming, no glue, no pressing. |
+| **Crankpin M01** | one 0.5 mm flat, collar in the middle, 2 loose rings per pin | **M01B**: two flats (4.0 mm across), the collar moves to the REAR end, which is thicker (7.5) than the front end (6) so it only goes in one way, and widens to 10 mm on the web side; its own M3 screw pulls it home, ribs only in the last 3 mm; **M06B** one 1.5 mm spacer between the two bearings. A printed land on the web in front does the front ring's job. No loose rings at the webs. |
+| **Webs 05-08** | one type of end web | **05F** (land on its throw face), **05R** (flat throw face), **06 07 08** with a land on the rear face. Double-flat sockets. Shaft bolt pattern and outline unchanged. One hall magnet, in 05R only. |
 | **Shafts M02F / M02R** | shoulders both 0.3 mm short; the crank sits 0.3 mm forward of the bores | **M02FB** shoulder 0.3 longer, **M02RB** 0.3 shorter: the crank sits exactly under the bores (`spec.CRANK_DX = 0`), all 0.6 mm float at the rear |
 | **Crankcase 01 + valley beam 02** | two parts; crank with all pistons lowered in from above, beam slid in | **01B one-piece block**: closed deck with 8 rod slots, valley included, **floor open** (`SLOT_HALF_Y`) so the crank goes in from below and a screwdriver reaches every rod cap |
-| **Hall sensor** | in a pocket in the crankcase floor, taped | on a small boss on top of the **pan skin**: it stays with the pan and its lead |
-| **Pan 40, panel 41** | board screwed to the floor panel, reached from under the engine | **40B** with a rear door: the board sits on a **tray 41T** that slides out backwards after pulling off the magnetic bellhousing. The ESP32's USB end faces the rear. |
-| **Stand plate 46** | cut-out smaller than the floor panel | cut-out the panel passes through |
+| **Hall sensor** | in a pocket in the crankcase floor, taped | in its own small holder **41H**, pushed up through the pan skin from inside and held by one screw: it can be changed without taking the pan off |
+| **Pan 40, panel 41** | board screwed to the floor panel, reached from under the engine | **40B** with a rear door: the board sits on a **tray 41T** that slides out backwards on rails that sit on floor panel **41B** (4 screws), after pulling off the magnetic bellhousing and one screw. The ESP32's USB end faces the rear. |
+| **Stand plate 46** | cut-out smaller than the floor panel | **46B**: cut-out the panel passes through, plinth screwed on, own height `spec.STAND_Z_TOP` with brackets 47C / 47D |
 
 **Must stay exactly the same (interfaces):** crank axis, throw positions, stroke, rod length, bore
 centres and size, lug and rail position, deck height, both bank parts (03, with windows or closed),
@@ -40,18 +40,20 @@ crankcase and banks (same 686 bearings and crankpins, sweep radius under `spec.R
 
 ## 2. How it goes together (every part must allow this order)
 
-1. **Rods:** bronze bushing into each small end (light press, as engine #1).
-2. **Pistons:** 3 bushings dropped into the lug, a 3 mm rail pushed through them to line them up, rod in,
+1. **Rods:** cut the thread on the bench (cap on the bare rod, 2 screws until the gap closes, off again). One bronze
+   bushing into each small end (light push).
+2. **Pistons:** 4 bushings dropped into the lug, a 3 mm rail pushed through them to line them up, rod in,
    pin dropped in, keeper on, 2 screws. Pull the rail out.
 3. **Crank** (on the bench, in the crank jig): each pin gets bearing, spacer, bearing, slid on from its
    front end. Pins into the webs, M3 x 8 screws, shafts on. Check it spins true. **No rods yet.**
-4. **Block:** inserts. Both banks on (5 screws each).
+4. **Block:** inserts. Both banks on (5 screws each). The 8 rails in.
 5. **Crank in from below**, end plates with their 608s on from the ends (6 screws each).
-6. **Bank A:** stand the engine on bank B's flat deck, so bank A lies level. Slide each piston + rod in from
-   the deck. Turn the crank until the rod sits on its bearing and both cap screws can be reached through
-   the open floor. Cap on, 2 screws. Rails in, head A on.
+6. **Bank A:** stand the engine on bank B's flat deck, so bank A lies level. Per cylinder: crankpin up at the top of its
+   stroke, slide piston + rod in from the deck, **over its rail** (the rod's end slides down the rail into its slot), keep a
+   thumb on the piston, turn the crank a quarter turn until both cap screws can be reached through the open floor.
+   Push the rod to its number side until it stops, cap on (line to line), 2 screws until the gap closes. Then head A on.
 7. **Bank B:** stand it on head A, do the same.
-8. **Pan** (hall sensor already in it) from below, 4 screws. Motor, belt, covers as engine #1.
+8. **Pan** (hall holder already in it) from below, 4 screws. Motor, belt, covers as engine #1.
 9. Later service: pan off = every rod cap reachable. Bellhousing off = the board slides out.
 
 ## 3. Fits: what real prints have taught us (do not repeat these mistakes)

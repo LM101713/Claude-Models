@@ -58,12 +58,12 @@ def build():
         "hole": {k: C.hole(d) for k, d in (("M3_CLEAR", C.M3_CLEAR), ("M3_CBORE", C.M3_CBORE))},
         "insert_hole": C.hole(C.INSERT_HOLE_DIA - C.HOLE_COMP, "insert_m3"),
         "crush": {k: dict(zip(("n_ribs", "bore", "rib_r", "rib_centre_r"), [_jsonable(x) for x in __import__("common").crush_params(d, k)]))
-                  for k, d in (("magnet_6", C.MAGNET["d"]), ("trumpet_14", C.EXH_SPIGOT_D), ("collector_14", C.EXH_SPIGOT_D), ("boot_9", C.PLUG_BOOT["shaft_d"]),
+                  for k, d in (("magnet_6", C.MAGNET["d"]), ("magnet_6_thin", C.MAGNET["d"]), ("trumpet_14", C.EXH_SPIGOT_D), ("collector_14", C.EXH_SPIGOT_D), ("boot_9", C.PLUG_BOOT["shaft_d"]),
                                ("bearing_608", C.BEARING_608["od"]), ("bearing_686", C.BEARING_686["od"]), ("rail_3", C.RAIL_DIA))},
     }
     # dpin_shaft uses the D-pin fit table entry with the crank shaft diameter (as cad/common.crush_d_x)
     derived["crush"]["dpin_shaft"] = dict(zip(("n_ribs", "bore", "rib_r", "rib_centre_r"),
-                                              [_jsonable(x) for x in __import__("common").crush_params(C.SHAFT_D, "dpin_6")]))
+                                              [_jsonable(x) for x in __import__("common").crush_params(C.SHAFT_D, "dpin_shaft")]))
     if C.VARIANT == "v8":
         import pan_v8, stand_v8
         derived.update({

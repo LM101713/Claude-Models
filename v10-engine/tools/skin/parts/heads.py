@@ -130,15 +130,22 @@ def valve_cover():
     rt, rh = vc["rim_t"], vc["rim_h"]
     rim = U.rrect_prism("vc_rim", xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, z0 + 1.0, z0 + 1.0 + rh)
     U.boolean(rim, U.rrect_prism("vc_rim_in", xm, ym, x1 - x0 - 2 * w, y1 - y0 - 2 * w, max(0.5, vc["r"] - w), z0, z1))
-    U.bevel_edges(rim, 0.8, 2, lambda c, dd: abs(c.z - (z0 + 1.0 + rh)) < 0.3)
     U.boolean(cover, rim, "UNION")
+    # 45 deg from the rim's outer edge up to the wall (D129): the cover prints top down, and the rim was a flat 2.5 mm
+    # ledge over air all the way round, on the side people look at
+    zt = z0 + 1.0 + rh
+    slope = U.loft("vc_rim_slope", [U.rrect_ring(xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, zt - 0.05),
+                                    U.rrect_ring(xm, ym, x1 - x0 + 2 * rt, y1 - y0 + 2 * rt, vc["r"] + rt, zt),
+                                    U.rrect_ring(xm, ym, x1 - x0 - 0.2, y1 - y0 - 0.2, vc["r"], zt + rt + 0.1)])
+    U.boolean(slope, U.rrect_prism("vc_slope_in", xm, ym, x1 - x0 - 2 * w, y1 - y0 - 2 * w, max(0.5, vc["r"] - w), z0, z1))
+    U.boolean(cover, slope, "UNION")
     n = int((x1 - x0 - 16.0) // vc["bolt_pitch"])
     xb = [x0 + 8.0 + i * (x1 - x0 - 16.0) / n for i in range(n + 1)]
     heads = [(x, yb) for x in xb for yb in (y0 - rt / 2 + 0.3, y1 + rt / 2 - 0.3)]
     heads += [(xe, yb) for yb in (ym - 10.0, ym + 10.0) for xe in (x0 - rt / 2 + 0.3, x1 + rt / 2 - 0.3)]
     zb = z0 + 1.0 + rh
     for x, yb in heads:
-        U.boolean(cover, U.cylinder("vc_hex", vc["bolt_d"] / 2, zb - 1.2, zb + 1, x, yb, segs=6))
+        U.boolean(cover, U.cylinder("vc_hex", vc["bolt_d"] / 2, zb - 1.2, zb + 5, x, yb, segs=6))
     # oil cap socket (31B is a separate part); the panel ribs are cleared under the cap's footprint
     cx, cy = (X1 - 40.0 if vc["cap_x"] < 0 else X0 + 40.0), vc["cap_y"]
     # the cap stands on this floor. With the flat panel the floor was already there and the cut stayed
@@ -148,6 +155,13 @@ def valve_cover():
     # ribs end below the cap's floor (D128): run up to z1 + 1 they stood 0.2 mm proud of the top plane, and the top
     # is the bed face, so the whole cover would have printed standing on 3 dots
     F.cut_crush(cover, "boot_9", z1 - w - 1.0, z1 - pd + P.CRUSH_LEAD / 2, cx, cy, entry="hi")
+    # the seat is a ceiling with a hole in it on the printer: its loops had nothing to hang on (D129). Two steps give
+    # every layer anchored bridges: first a slot across the whole seat, then a square, both hidden under the cap
+    r_hole, zs = P.crush["boot_9"]["bore"] / 2, z1 - pd
+    slot = U.box("cap_bridge", cx - 40, cx + 40, cy - r_hole - 0.45, cy + r_hole + 0.45, zs - 0.4, zs + 0.02)
+    U.boolean(slot, U.cylinder("cap_bridge_clip", vc["cap_d"] / 2 + 0.4, zs - 2, zs + 2, cx, cy), "INTERSECT")
+    U.boolean(cover, slot)
+    U.boolean(cover, U.box("cap_square", cx - r_hole - 0.02, cx + r_hole + 0.02, cy - r_hole - 0.02, cy + r_hole + 0.02, zs - 0.8, zs - 0.3))
     # magnet pillars down to the head
     outer = U.rrect_prism("vc_outer", xm, ym, x1 - x0, y1 - y0, vc["r"], z0, z1)
     bx = P.bank_between_x

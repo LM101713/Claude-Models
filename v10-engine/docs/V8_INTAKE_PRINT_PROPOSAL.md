@@ -1,4 +1,7 @@
-# V8 intake manifold - print split and hollowing proposal (for your OK)
+# V8 intake manifold - print split and hollowing proposal (OLD)
+
+> **Old idea, not how it prints today.** Lid, base and throttle body need supports: see the table in
+> `docs/ENGINE1_WHATS_LEFT.md`.
 
 The intake in the renders is a provisional solid envelope (188 x 156 x 69 mm,
 1.28 litres of CAD volume). Before it becomes a real part I propose the

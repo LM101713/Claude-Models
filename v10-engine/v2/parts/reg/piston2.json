@@ -1,0 +1,108 @@
+{
+ "parts": [
+  {
+   "name": "piston",
+   "file": "piston.stl",
+   "kind": "piston",
+   "partno": "10",
+   "title": "piston",
+   "print": "10_piston.stl",
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 25,
+   "brim": 0,
+   "supports": "none",
+   "note": "crown down; 0.16 mm layers (seat heights are on them)",
+   "group": "piston"
+  },
+  {
+   "name": "keeper",
+   "file": "keeper.stl",
+   "kind": "piston",
+   "partno": "10K",
+   "title": "keeper: holds wrist pin and lug bushings",
+   "print": "10K_keeper.stl",
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 100,
+   "brim": 0,
+   "supports": "none",
+   "note": "flat side down; solid (100 % infill), it is a spring",
+   "group": "piston"
+  },
+  {
+   "name": "wrist_pin",
+   "file": "wrist_pin.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "steel dowel pin 3 x 20 (ISO 8734)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "lug_bush_1",
+   "file": "lug_bush_1.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "bronze bushing 3 x 5 x 4 (lug)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "lug_bush_2",
+   "file": "lug_bush_2.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "bronze bushing 3 x 5 x 4 (lug)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "lug_bush_3",
+   "file": "lug_bush_3.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "bronze bushing 3 x 5 x 4 (lug)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "lug_bush_4",
+   "file": "lug_bush_4.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "bronze bushing 3 x 5 x 4 (lug)",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "keeper_screw_L",
+   "file": "keeper_screw_L.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "M3 x 8 socket head screw",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "keeper_screw_R",
+   "file": "keeper_screw_R.stl",
+   "kind": "piston",
+   "partno": "H",
+   "title": "M3 x 8 socket head screw",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  }
+ ]
+}
