@@ -1,0 +1,82 @@
+{
+ "Triangle_Fidget": {
+  "params": {
+   "sides": 3,
+   "size": 27.0,
+   "rounding": 0.16,
+   "core": 6.4,
+   "height": 14.0,
+   "wall": 1.6,
+   "gap": 0.45,
+   "bulge": 1.2,
+   "land": 0.4,
+   "chamfer": 0.4,
+   "stick": 0.0,
+   "stick_size": 4.0
+  },
+  "moving_parts": 11,
+  "slide_each_way_per_ring_mm": 2.55,
+  "triangles": 13608,
+  "blender_had_to_repair_mesh": false
+ },
+ "Triangle_Fidget_Stick": {
+  "params": {
+   "sides": 3,
+   "size": 27.0,
+   "rounding": 0.16,
+   "core": 6.4,
+   "height": 14.0,
+   "wall": 1.6,
+   "gap": 0.45,
+   "bulge": 1.2,
+   "land": 0.4,
+   "chamfer": 0.4,
+   "stick": 40.0,
+   "stick_size": 4.0
+  },
+  "moving_parts": 11,
+  "slide_each_way_per_ring_mm": 2.55,
+  "triangles": 15228,
+  "blender_had_to_repair_mesh": false
+ },
+ "Pentagon_Fidget": {
+  "params": {
+   "sides": 5,
+   "size": 33.0,
+   "rounding": 0.09,
+   "core": 6.8,
+   "height": 14.0,
+   "wall": 1.6,
+   "gap": 0.45,
+   "bulge": 1.2,
+   "land": 0.4,
+   "chamfer": 0.4,
+   "stick": 0.0,
+   "stick_size": 4.0
+  },
+  "moving_parts": 13,
+  "slide_each_way_per_ring_mm": 2.55,
+  "triangles": 27000,
+  "blender_had_to_repair_mesh": false
+ },
+ "Pentagon_Fidget_Stick": {
+  "params": {
+   "sides": 5,
+   "size": 33.0,
+   "rounding": 0.09,
+   "core": 6.8,
+   "height": 14.0,
+   "wall": 1.6,
+   "gap": 0.45,
+   "bulge": 1.2,
+   "land": 0.4,
+   "chamfer": 0.4,
+   "stick": 40.0,
+   "stick_size": 4.0
+  },
+  "moving_parts": 13,
+  "slide_each_way_per_ring_mm": 2.55,
+  "triangles": 29700,
+  "blender_had_to_repair_mesh": false
+ }
+}

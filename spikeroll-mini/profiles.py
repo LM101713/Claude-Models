@@ -12,6 +12,7 @@ PRINTERS = {
     "A1": ("Bambu Lab A1 0.4 nozzle", "0.20mm Standard @BBL A1", "Bambu PLA Basic @BBL A1"),
     "A1_mini": ("Bambu Lab A1 mini 0.4 nozzle", "0.20mm Standard @BBL A1M", "Bambu PLA Basic @BBL A1M"),
     "P1S": ("Bambu Lab P1S 0.4 nozzle", "0.20mm Standard @BBL X1C", "Bambu PLA Basic @BBL P1S 0.4 nozzle"),
+    "H2C": ("Bambu Lab H2C 0.4 nozzle", "0.20mm Standard @BBL H2C", "Bambu PLA Basic @BBL H2C"),
 }
 # the only changes from Bambu's stock 0.20 mm Standard
 CHANGES = {"wall_loops": "2", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid",
@@ -43,7 +44,7 @@ def job(bs, key, tmp, changes=CHANGES, out=None, stl=f"{HERE}/models/SpikeRoll_M
     m.setdefault("nozzle_volume_type", ["Standard"])     # P1S presets also carry high-flow values
     json.dump(m, open(f"{tag}/m.json", "w")); out = f"{tag}/{out or 'out.3mf'}"
     r = subprocess.run(["xvfb-run", "-a", f"{bs}/bin/bambu-studio", "--debug", "2", "--load-settings", f"{tag}/m.json;{tag}/p.json", "--load-filaments", f"{tag}/f.json",
-                        "--arrange", "1", "--orient", "0", "--slice", "0", "--outputdir", tag, "--export-3mf", os.path.basename(out), stl],
+                        "--arrange", "1", "--orient", "0", "--slice", "0", "--outputdir", tag, "--export-3mf", os.path.basename(out), *([stl] if isinstance(stl, str) else stl)],
                        capture_output=True, text=True, timeout=400)
     return r, out
 

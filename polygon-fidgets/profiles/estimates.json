@@ -1,0 +1,258 @@
+{
+ "Triangle_Fidget_A1": {
+  "minutes": 77.0,
+  "grams": 45.0,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_A1_mini": {
+  "minutes": 75.4,
+  "grams": 45.01,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.18,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_P1S": {
+  "minutes": 70.4,
+  "grams": 45.04,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_H2C": {
+  "minutes": 70.3,
+  "grams": 45.44,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_Stick_A1": {
+  "minutes": 96.3,
+  "grams": 46.26,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_Stick_A1_mini": {
+  "minutes": 91.2,
+  "grams": 46.28,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.18,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_Stick_P1S": {
+  "minutes": 82.4,
+  "grams": 46.3,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Triangle_Fidget_Stick_H2C": {
+  "minutes": 82.5,
+  "grams": 46.71,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.17,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_A1": {
+  "minutes": 74.2,
+  "grams": 48.7,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.11,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_A1_mini": {
+  "minutes": 72.8,
+  "grams": 48.71,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_P1S": {
+  "minutes": 67.8,
+  "grams": 48.72,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_H2C": {
+  "minutes": 73.5,
+  "grams": 49.16,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_Stick_A1": {
+  "minutes": 94.2,
+  "grams": 50.02,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.11,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_Stick_A1_mini": {
+  "minutes": 89.3,
+  "grams": 50.03,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_Stick_P1S": {
+  "minutes": 80.2,
+  "grams": 50.05,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ },
+ "Pentagon_Fidget_Stick_H2C": {
+  "minutes": 86.0,
+  "grams": 50.49,
+  "support_used": "false",
+  "warnings": [
+   "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
+  ],
+  "gcode": true,
+  "paths": {
+   "layers_checked": 20,
+   "layers_with_all_rings_separate": 20,
+   "first_layer_gap_mm": 1.12,
+   "narrowest_gap_mm": 0.45,
+   "supports": false
+  }
+ }
+}

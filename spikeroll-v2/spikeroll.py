@@ -39,7 +39,7 @@ class Params:
     half_rows: int = 9            # half-rows end to end. half_rows == columns gives exactly half a turn
     divide: tuple = (1, 2, 4)     # deep cell is split 1x1, 2x2, 4x4 for deep, soft, micro
     # spikes, in the order deep, soft, micro
-    height: tuple = (3.8, 2.4, 1.15)
+    height: tuple = (3.8, 2.3, 1.1)
     tip_radius: tuple = (0.60, 0.90, 0.35)   # a target: a spike this tall and narrow may cap it (see build.json)
     ridge: tuple = (10.0, 2.8, 10.0)   # crease sharpness: 10 = crisp pyramid, 2.8 = soft dome
     # ends
@@ -208,8 +208,8 @@ class Roller:
         s = P.socket_diameter / 2
         rings = [(r, 0.0) for r in np.linspace(P.rim_diameter / 2 - P.bed_chamfer, max(s, .5), 6)[1:]]
         if s:
-            rings += [(s - t, t) for t in np.linspace(0, s - .5, 12)[1:]]
-        cap(0, 0, rings, s - .35 if s else 0.0, True)
+            rings += [(s - t, t) for t in np.linspace(0, s - .5, 12)[1:]]      # true 45 degree cone, up to its point
+        cap(0, 0, rings, s if s else 0.0, True)
         return np.concatenate(V), np.concatenate(F), np.concatenate(C)
 
     def table(self):

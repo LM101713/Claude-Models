@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("slicing", f"{HERE}/../spikeroll-m
 p = importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
 
 # 0.24 mm layers: on a part this small every layer waits about 6 s to cool, so fewer layers is what saves time
-PROCESS = {"A1": "0.24mm Draft @BBL A1", "A1_mini": "0.24mm Draft @BBL A1M", "P1S": "0.24mm Draft @BBL X1C"}
+PROCESS = {"A1": "0.24mm Draft @BBL A1", "A1_mini": "0.24mm Draft @BBL A1M", "P1S": "0.24mm Draft @BBL X1C", "H2C": "0.24mm Standard @BBL H2C"}
 p.PRINTERS = {k: (m, PROCESS[k], f) for k, (m, _, f) in p.PRINTERS.items()}
 # 8 top layers = a 1.9 mm solid deck under the loop
 CHANGES = {**p.CHANGES, "top_shell_layers": "8"}

@@ -1,0 +1,150 @@
+{
+ "Triangle_Fidget": {
+  "watertight": true,
+  "winding_ok": true,
+  "separate_parts": 11,
+  "expected_parts": 11,
+  "every_part_a_solid": true,
+  "zero_area_faces": 0,
+  "stl_matches_3mf": true,
+  "size_mm": [
+   87.2,
+   76.7,
+   14.0
+  ],
+  "volume_cm3": 38.8,
+  "all_parts_on_bed": true,
+  "steepest_overhang_deg": 44.5,
+  "middle_piece_bed_contact_mm2": 123,
+  "simulated": {
+   "smallest_gap_mm": 0.44,
+   "slide_up_mm": [
+    2.55,
+    2.55
+   ],
+   "slide_down_mm": [
+    2.55,
+    2.55
+   ],
+   "total_rise_mm": 25.5,
+   "twist_each_way_deg": [
+    0.72,
+    2.8
+   ],
+   "total_twist_deg": 13.67,
+   "weakest_barrier_mm3": 59.1,
+   "rings_held": true
+  }
+ },
+ "Triangle_Fidget_Stick": {
+  "watertight": true,
+  "winding_ok": true,
+  "separate_parts": 11,
+  "expected_parts": 11,
+  "every_part_a_solid": true,
+  "zero_area_faces": 0,
+  "stl_matches_3mf": true,
+  "size_mm": [
+   87.2,
+   76.7,
+   54.0
+  ],
+  "volume_cm3": 41.1,
+  "all_parts_on_bed": true,
+  "steepest_overhang_deg": 44.5,
+  "middle_piece_bed_contact_mm2": 123,
+  "simulated": {
+   "smallest_gap_mm": 0.44,
+   "slide_up_mm": [
+    2.55,
+    2.55
+   ],
+   "slide_down_mm": [
+    2.55,
+    2.55
+   ],
+   "total_rise_mm": 25.5,
+   "twist_each_way_deg": [
+    0.72,
+    2.8
+   ],
+   "total_twist_deg": 13.67,
+   "weakest_barrier_mm3": 59.1,
+   "rings_held": true
+  }
+ },
+ "Pentagon_Fidget": {
+  "watertight": true,
+  "winding_ok": true,
+  "separate_parts": 13,
+  "expected_parts": 13,
+  "every_part_a_solid": true,
+  "zero_area_faces": 0,
+  "stl_matches_3mf": true,
+  "size_mm": [
+   76.5,
+   73.1,
+   14.0
+  ],
+  "volume_cm3": 41.9,
+  "all_parts_on_bed": true,
+  "steepest_overhang_deg": 44.2,
+  "middle_piece_bed_contact_mm2": 168,
+  "simulated": {
+   "smallest_gap_mm": 0.44,
+   "slide_up_mm": [
+    2.55,
+    2.55
+   ],
+   "slide_down_mm": [
+    2.55,
+    2.55
+   ],
+   "total_rise_mm": 30.6,
+   "twist_each_way_deg": [
+    1.29,
+    4.99
+   ],
+   "total_twist_deg": 29.1,
+   "weakest_barrier_mm3": 59.79,
+   "rings_held": true
+  }
+ },
+ "Pentagon_Fidget_Stick": {
+  "watertight": true,
+  "winding_ok": true,
+  "separate_parts": 13,
+  "expected_parts": 13,
+  "every_part_a_solid": true,
+  "zero_area_faces": 0,
+  "stl_matches_3mf": true,
+  "size_mm": [
+   76.5,
+   73.1,
+   54.0
+  ],
+  "volume_cm3": 44.2,
+  "all_parts_on_bed": true,
+  "steepest_overhang_deg": 44.2,
+  "middle_piece_bed_contact_mm2": 168,
+  "simulated": {
+   "smallest_gap_mm": 0.44,
+   "slide_up_mm": [
+    2.55,
+    2.55
+   ],
+   "slide_down_mm": [
+    2.55,
+    2.55
+   ],
+   "total_rise_mm": 30.6,
+   "twist_each_way_deg": [
+    1.29,
+    4.99
+   ],
+   "total_twist_deg": 29.1,
+   "weakest_barrier_mm3": 59.79,
+   "rings_held": true
+  }
+ }
+}

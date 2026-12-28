@@ -14,6 +14,7 @@ hourglass body with dished ends, 60 mm tall. One part, one colour, no supports.
 | `profiles/SpikeRoll_Mini_A1.3mf` | **Bambu Lab A1:** open and print |
 | `profiles/SpikeRoll_Mini_A1_mini.3mf` | **Bambu Lab A1 mini:** open and print |
 | `profiles/SpikeRoll_Mini_P1S.3mf` | **Bambu Lab P1S:** open and print |
+| `profiles/SpikeRoll_Mini_H2C.3mf` | **Bambu Lab H2C:** open and print |
 | `models/SpikeRoll_Mini.3mf`, `.stl` | shape only, for any other printer or slicer |
 | `models/SpikeRoll_Mini.step` | simplified copy for editing in Fusion 360; do not print this one |
 | `models/SpikeRoll_Mini.blend` | Blender project |
@@ -23,13 +24,13 @@ hourglass body with dished ends, 60 mm tall. One part, one colour, no supports.
 Bambu's stock 0.20 mm Standard with PLA Basic, 0.4 mm nozzle and textured PEI plate. Two changes: the
 15 % infill is gyroid, and the brim is off. 2 walls, no supports, standing up.
 
-| Bambu Studio 2.5 estimate | A1 | A1 mini | P1S |
-|---|--:|--:|--:|
-| Time | 55 min | 52 min | 40 min |
-| PLA | 12.8 g | 12.8 g | 12.8 g |
+| Bambu Studio 2.5 estimate | A1 | A1 mini | P1S | H2C |
+|---|--:|--:|--:|--:|
+| Time | 55 min | 52 min | 40 min | 40 min |
+| PLA | 12.8 g | 12.8 g | 12.8 g | 12.9 g |
 
 Studio shows its usual reminder that the plate is warmer than PLA's softening point. Unmodified stock
-settings give the same one. On the P1S, print with the door or lid open.
+settings give the same one. On the P1S and H2C, print with the door or lid open.
 
 ## Not just scaled down
 

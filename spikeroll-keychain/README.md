@@ -14,19 +14,20 @@ hourglass body, with a loop built in. One part, one colour, no supports. (The me
 | `profiles/SpikeRoll_Keychain_A1.3mf` | **Bambu Lab A1:** open and print |
 | `profiles/SpikeRoll_Keychain_A1_mini.3mf` | **Bambu Lab A1 mini:** open and print |
 | `profiles/SpikeRoll_Keychain_P1S.3mf` | **Bambu Lab P1S:** open and print |
+| `profiles/SpikeRoll_Keychain_H2C.3mf` | **Bambu Lab H2C:** open and print |
 | `models/SpikeRoll_Keychain.3mf`, `.stl` | shape only, for any other printer or slicer |
 | `models/SpikeRoll_Keychain.step` | simplified copy for editing in Fusion 360; do not print this one |
 | `models/SpikeRoll_Keychain.blend` | Blender project |
 
 ## Print settings
 
-Bambu's stock 0.24 mm Draft with PLA Basic, 0.4 mm nozzle and textured PEI plate, standing up. Three
+Bambu's stock 0.24 mm preset with PLA Basic, 0.4 mm nozzle and textured PEI plate, standing up. Three
 changes: 8 top layers (the solid deck under the loop), gyroid infill at 15 %, brim off. 2 walls, no supports.
 
-| Bambu Studio 2.5 estimate, warm-up included | A1 | A1 mini | P1S |
-|---|--:|--:|--:|
-| Time | 29.8 min | 28.4 min | 22.0 min |
-| PLA | 4.4 g | 4.4 g | 4.4 g |
+| Bambu Studio 2.5 estimate, warm-up included | A1 | A1 mini | P1S | H2C |
+|---|--:|--:|--:|--:|
+| Time | 29.8 min | 28.4 min | 22.0 min | 21.1 min |
+| PLA | 4.4 g | 4.4 g | 4.4 g | 4.4 g |
 
 Why 0.24 mm: each layer is so small that the printer waits about 6 seconds for it to cool. Fewer layers is
 what saves time. At 0.20 mm the A1 takes 33.5 minutes.

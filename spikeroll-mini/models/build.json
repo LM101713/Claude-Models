@@ -6,6 +6,11 @@
   "end_band": 15.0,
   "columns": 6,
   "half_rows": 7,
+  "divide": [
+   1,
+   2,
+   4
+  ],
   "height": [
    3.2,
    2.0,
