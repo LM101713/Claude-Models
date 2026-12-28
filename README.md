@@ -15,6 +15,17 @@ files: one watertight shell, no islands, 47.6 degree worst overhang. CAD-validat
 - Print settings, checks, test list: [`spikeroll-v2/README.md`](spikeroll-v2/README.md)
 - Print files: [`spikeroll-v2/models/`](spikeroll-v2/models/)
 
+## Odd Layer SpikeRoll Mini
+
+[![SpikeRoll Mini](spikeroll-mini/renders/hero.png)](spikeroll-mini/)
+
+The **pocket-size SpikeRoll**: 60 mm tall with fewer, blunter spikes rather than shrunken ones. One part,
+no supports, 40 to 55 minutes and about 13 g. Ready-made Bambu Studio projects for the A1, A1 mini and P1S.
+Checked in CAD and in the slicer: not yet printed.
+
+- Print files: [`spikeroll-mini/profiles/`](spikeroll-mini/profiles/)
+- Settings, checks, test list: [`spikeroll-mini/README.md`](spikeroll-mini/README.md)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)

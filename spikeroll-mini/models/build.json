@@ -1,0 +1,60 @@
+{
+ "params": {
+  "length": 60.0,
+  "end_diameter": 30.0,
+  "waist_diameter": 25.0,
+  "end_band": 15.0,
+  "columns": 6,
+  "half_rows": 7,
+  "height": [
+   3.2,
+   2.0,
+   1.1
+  ],
+  "tip_radius": [
+   0.95,
+   1.2,
+   0.5
+  ],
+  "ridge": [
+   10.0,
+   2.8,
+   6.0
+  ],
+  "rim_height": 1.6,
+  "rim_diameter": 26.4,
+  "bed_chamfer": 0.5,
+  "dish_diameter": 20.0,
+  "dish_depth": 2.4,
+  "socket_diameter": 9.0,
+  "quality": 30
+ },
+ "triangles": 162360,
+ "spikes": [
+  {
+   "zone": "deep",
+   "columns_per_band": 2,
+   "height_mm": 3.2,
+   "tip_spacing_mm": 9.9,
+   "base_width_mm": 9.8,
+   "tip_radius_mm": 0.95
+  },
+  {
+   "zone": "soft",
+   "columns_per_band": 4,
+   "height_mm": 2.0,
+   "tip_spacing_mm": 4.9,
+   "base_width_mm": 4.9,
+   "tip_radius_mm": 1.2
+  },
+  {
+   "zone": "micro",
+   "columns_per_band": 8,
+   "height_mm": 1.1,
+   "tip_spacing_mm": 2.5,
+   "base_width_mm": 2.5,
+   "tip_radius_mm": 0.5
+  }
+ ],
+ "blender_had_to_repair_mesh": false
+}
