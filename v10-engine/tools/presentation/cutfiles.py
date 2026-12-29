@@ -181,7 +181,7 @@ def readme():
     lines += [
         "",
         "**Plan (D65/D66): engine on a custom wood base with a brass name plate (not numbered). The clear cover",
-        "(OPTIONAL_ files) is NOT being made unless Scott asks for it.**",
+        "(OPTIONAL_ files) is NOT being made unless the buyer asks for it.**",
         "",
         "## How it goes together",
         "- Base is ONE solid 2 in hardwood block (walnut suggested). Green outline = pocket cut",

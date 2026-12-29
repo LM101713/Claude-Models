@@ -1,0 +1,406 @@
+{
+ "replaces": [
+  "front_cover",
+  "damper",
+  "accessory",
+  "alternator"
+ ],
+ "parts": [
+  {
+   "name": "cover_front3",
+   "mat": "cast_silver",
+   "partno": "43F",
+   "title": "timing cover with pump",
+   "print": "43F_timing_cover.stl",
+   "qty": 1,
+   "press": {
+    "front_magnets": 1.0
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 10,
+   "brim": 4,
+   "supports": "inside only",
+   "note": "flat back on the bed, 4 mm brim; pull the support out of the belt room from behind",
+   "file": "cover_front3.stl"
+  },
+  {
+   "name": "pump_neck3",
+   "mat": "machined",
+   "partno": "43N",
+   "title": "pump outlet neck",
+   "print": "43N_pump_neck.stl",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "supports": "none",
+   "note": "open end down, 3 mm brim; glue in, or use 16 mm aluminium tube",
+   "file": "pump_neck3.stl"
+  },
+  {
+   "name": "damper3",
+   "mat": "black_satin",
+   "partno": "44D",
+   "title": "crank damper",
+   "print": "44D_damper.stl",
+   "qty": 1,
+   "turns": true,
+   "order": 20,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "main_shaft": 14.0,
+    "belt3": 0.5
+   },
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "back down, top surface pattern concentric; black ASA, no paint",
+   "file": "damper3.stl"
+  },
+  {
+   "name": "damper3_bolt",
+   "mat": "steel",
+   "title": "M6 x 10 hex bolt + 18 mm washer",
+   "print": null,
+   "qty": 1,
+   "turns": true,
+   "order": 20,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "price": 0.2,
+   "file": "damper3_bolt.stl"
+  },
+  {
+   "name": "pulley3_alternator",
+   "mat": "black_satin",
+   "partno": "45P",
+   "title": "grooved pulley",
+   "print": "45P_pulley_grooved.stl",
+   "qty": 2,
+   "press": {
+    "front_bearings": 12.0,
+    "belt3": 0.5
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 25,
+   "brim": 0,
+   "supports": "none",
+   "note": "back down; black ASA, no paint",
+   "file": "pulley3_alternator.stl"
+  },
+  {
+   "name": "pulley3_idler_right",
+   "mat": "black_satin",
+   "partno": "45P",
+   "title": "grooved pulley",
+   "print": null,
+   "qty": 0,
+   "press": {
+    "front_bearings": 12.0,
+    "belt3": 0.5
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 25,
+   "brim": 0,
+   "supports": "none",
+   "note": "back down; black ASA, no paint",
+   "file": "pulley3_idler_right.stl"
+  },
+  {
+   "name": "pulley3_pump",
+   "mat": "black_satin",
+   "partno": "45Q",
+   "title": "smooth pulley",
+   "print": "45Q_pulley_smooth.stl",
+   "qty": 2,
+   "press": {
+    "front_bearings": 12.0,
+    "belt3": 0.5
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 25,
+   "brim": 0,
+   "supports": "none",
+   "note": "back down; black ASA, no paint",
+   "file": "pulley3_pump.stl"
+  },
+  {
+   "name": "pulley3_idler_left",
+   "mat": "black_satin",
+   "partno": "45Q",
+   "title": "smooth pulley",
+   "print": null,
+   "qty": 0,
+   "press": {
+    "front_bearings": 12.0,
+    "belt3": 0.5
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 25,
+   "brim": 0,
+   "supports": "none",
+   "note": "back down; black ASA, no paint",
+   "file": "pulley3_idler_left.stl"
+  },
+  {
+   "name": "belt3",
+   "mat": "rubber",
+   "partno": "45B",
+   "title": "accessory belt",
+   "print": "45B_belt_TPU.stl",
+   "qty": 1,
+   "press": {
+    "damper3": 0.5,
+    "pulley3": 0.5
+   },
+   "order": 30,
+   "material": "TPU 95A black",
+   "layer": 0.2,
+   "walls": 2,
+   "infill": 0,
+   "brim": 0,
+   "supports": "none",
+   "note": "rolls on and off by hand over the right idler; no straight way off, so it is not in the pull test",
+   "file": "belt3.stl"
+  },
+  {
+   "name": "alternator3_front",
+   "mat": "cast_silver",
+   "partno": "45F",
+   "title": "alternator front half",
+   "print": "45F_alternator_front.stl",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "flat rear edge on the bed",
+   "file": "alternator3_front.stl"
+  },
+  {
+   "name": "alternator3_stator",
+   "mat": "black_satin",
+   "partno": "45S",
+   "title": "alternator stator",
+   "print": "45S_alternator_stator.stl",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "front down; black ASA, no paint",
+   "file": "alternator3_stator.stl"
+  },
+  {
+   "name": "alternator3_windings",
+   "mat": "copper",
+   "partno": "45W",
+   "title": "alternator windings",
+   "print": "45W_alternator_windings.stl",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "material": "PLA silk copper",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "flat side down; copper silk PLA, or copper paint",
+   "file": "alternator3_windings.stl"
+  },
+  {
+   "name": "front_m3",
+   "mat": "steel",
+   "title": "20 x M3 x 8 cap screws + washers",
+   "print": null,
+   "qty": 1,
+   "price": 0.8,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_m3.stl"
+  },
+  {
+   "name": "front_pegs",
+   "mat": "steel",
+   "title": "2 x M3 x 8 cap screws (locate the cover)",
+   "print": null,
+   "qty": 1,
+   "price": 0.06,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_pegs.stl"
+  },
+  {
+   "name": "front_m6",
+   "mat": "steel",
+   "title": "4 x M6 x 30 cap screws + 4 M6 lock nuts",
+   "print": null,
+   "qty": 1,
+   "price": 1.6,
+   "press": {
+    "cover_front3": 25.0,
+    "alternator3_front": 9.0
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_m6.stl"
+  },
+  {
+   "name": "front_alt_screws",
+   "mat": "steel",
+   "title": "3 x M3 x 20 cap screws",
+   "print": null,
+   "qty": 1,
+   "price": 0.15,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_alt_screws.stl"
+  },
+  {
+   "name": "front_plug",
+   "mat": "steel",
+   "title": "M6 x 10 hex bolt (filler plug)",
+   "print": null,
+   "qty": 1,
+   "price": 0.1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_plug.stl"
+  },
+  {
+   "name": "front_bearings",
+   "mat": "steel",
+   "title": "4 x 686 bearings",
+   "print": null,
+   "qty": 1,
+   "price": 1.6,
+   "press": {
+    "pulley3": 12.0
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_bearings.stl"
+  },
+  {
+   "name": "front_magnets",
+   "mat": "steel",
+   "title": "3 x 6 x 3 magnets (as today)",
+   "print": null,
+   "qty": 1,
+   "price": 0.0,
+   "press": {
+    "cover_front3": 1.0
+   },
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "file": "front_magnets.stl"
+  }
+ ]
+}

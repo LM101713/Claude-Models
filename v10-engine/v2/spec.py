@@ -52,7 +52,7 @@ DRIVER_M3 = 5.0
 # ---------------------------------------------------------------------------
 # 1. ROD WITH A CAP (parts 09U + 09C)
 # ---------------------------------------------------------------------------
-ROD_T = BRG["w"]                  # 5.0: the bearing. The rod itself is 5.36: +2.50 flute side, -2.86 flat side (0.36 stop lip)
+ROD_T = BRG["w"]                  # 5.0: the bearing. The rod itself is 5.36: +2.42 flute side, -2.94 flat side (0.44 stop lip)
 ROD_BOLT_Y = 9.25                 # screw axes this far each side of the rod axis (8.75 left only 0.6 mm of wall in the cap)
 ROD_CAP_SEAT = -4.5               # screw heads sit on the cap at this height
 ROD_CAP_BOTTOM = -9.3             # cap bottom under the bearing
@@ -60,7 +60,7 @@ ROD_SWEEP_MAX = 26.7              # nothing on the rod's big end may reach furth
 # ---------------------------------------------------------------------------
 # 2. PISTON WITH AN OPEN PIN SLOT AND ONE KEEPER PLATE (parts 10 + 10K)
 # ---------------------------------------------------------------------------
-PISTON_D = C.PISTON_DIA           # 44
+PISTON_D = 43.0                   # engine #1: 44. Closed banks hide the 1.3 mm of air, and even a badly printed engine never touches its bore
 CROWN_Z = C.PISTON_PIN_TO_CROWN   # +12
 SKIRT_Z = -C.PISTON_PIN_TO_SKIRT  # -7
 BOSS_GAP = 0.37                   # rod small end to each piston boss (engine #1: 1.0). Less gap = less piston yaw; 0.3 to 0.4 is best
@@ -80,6 +80,11 @@ PIN_THICK_D = 7.5                 # the pin's REAR end is thicker than its front
 PIN_SEAT_D = 10.0                 # the collar widens to this on the web side: 27 mm2 on the plastic instead of 10
 GAP = C.PIN_SHOULDER_L            # 0.75: rod to web
 SPACER_T = 2 * GAP                # 1.5: loose spacer between the two bearings of a pin
+CRANK_FLOAT = 1.2                 # room at the rear 608 (engine #1: 0.6, spread over both ends): the lying block shrinks more than the
+                                  # standing crank pieces, and 0.6 was not enough. The crank does not wander: the pulley and its spacer
+                                  # M04 hold the front shaft's shoulder against the front 608
+LOCK_WASHER = dict(od=5.6, t=1.0) # spring washer DIN 7980 for M3, one under each of the 8 crankpin screws (M3 x 10 then): one hot day in a truck
+                                  # takes the clamp out of a bare screw in plastic
 # along one throw, from the front web face (+THROW/2) to the rear web face (-THROW/2):
 #   printed land 0.75 (on the web) | bearing 5 | spacer 1.5 | bearing 5 | collar 0.75 (part of the pin)
 THROW = C.THROW_INNER             # 13
@@ -95,7 +100,15 @@ SLOT_END_HALF_Y = 15.5            # ... to this (the shaft flange still passes),
 ROD_SLOT_Y = C.CASE_SLOT_HALF     # 15: rod slots in the bank faces, half length across the bank
 ROD_SLOT_X = 4.75                 # ... half width along the crank
 # the block's end webs hold the crank while it is built, so the crank keeps to these: pin screw heads inside r 15.75 and
-# |x| 95.8, flange screw heads inside |x| 100.5, and a plain round 10 mm shaft from |x| 102 to 108.25
+# |x| 96.8 (with their spring washers), flange screw heads inside |x| 100.5, and a plain round 10 mm shaft from |x| 102 to
+# 108.25. All of them can move CRANK_FLOAT to the rear until the front pulley is tight
+# the centre catch: a rib in the block above the round middle of part 07 and a cap (01C) screwed on under it, like a main
+# bearing that touches nothing while the engine runs. In a bump, a jam or a push on the hex key the crank can only move MID_GAP
+# before they hold it. Sums: a 40 g bump then leaves 0.4 to 0.65 mm of wobble (0.75 in a hot truck) instead of ruining it;
+# rods start to knock above about 0.8. Smaller than 0.4 rubs in too many engines, bigger lets it bend more
+MID_X = (0.5, 6.5)                # along the crank. Part 07 is round (r 17) from x 8.5 to -1.5; behind that its 45 deg cone starts
+MID_GAP = 0.55                    # all round, as drawn. Layer stairs, plastic spread and height eat 0.15 to 0.2 of it (tool paths and 1,000
+                                  # simulated engines), so 0.35 to 0.4 is left in the real part: the number the sums above are made for
 
 # ---------------------------------------------------------------------------
 # 5. PAN WITH A BOARD TRAY (40B, 41B, 41T)

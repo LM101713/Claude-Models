@@ -1,0 +1,709 @@
+{
+ "verdict": "Do not order crank parts for the 50 yet. Rods, caps, guide, bearing seats, pan and mounts are strong enough for running. The built-up crank is the weak link: it carries the twist, but bending from a bump, from a jam above idle, or from the belt after a hot week is more than its joints can take. Two cheap additions (8 spring washers and a transit support under the middle), a change of driver mode and a hot-box test settle most of it; a one-piece metal crank would settle all of it.",
+ "findings": [
+  {
+   "id": "crank-bends-in-a-bump",
+   "title": "One hard bump on the way to the buyer bends the crank for good: its joints were checked for twist, hardly for bending",
+   "parts": [
+    "05F",
+    "05R",
+    "06",
+    "07",
+    "08",
+    "M01B crankpin",
+    "packing (JOB_4_PACKING.md)"
+   ],
+   "what_goes_wrong": "Between its two end bearings the crank hangs free over 226 mm, held together by 8 steel-in-plastic joints. In a bump its own weight plus the rods and half the pistons bends those joints, the plastic round the pins crushes, and the crank stays crooked. Nothing catches it. A crooked crank tilts the crankpins, so the rods knock on the pistons once per turn. Nobody can see it from outside, and the banks, pan and drive have to come off to fix it.",
+   "numbers": "Bending at throws 2 and 3: 94 N mm per g. Wobble that STAYS after one bump (the goal is 0.2 mm). New crank: 8 g 0.01 mm, 10 g 0.1, 12 g 0.35, 15 g 0.7, 20 g 1.7, 30 g 4.5. A year old: 5 g 0.1, 8 g 0.5. In a hot truck: 3 g 0.2, 4 g 0.5. Free space round the crank before anything stops it: 8.0 mm down, 5.5 up, 3.5 sideways. What a package sees (rule of thumb g = 3 x drop / foam thickness, at best): 30 cm drop on 5 cm foam 18 g, on 10 cm foam 9 g, without foam 130 to 190 g; parcel tests drop packages of this weight 46 cm (18 in): 28 g on 5 cm foam. Truck vibration in the same test is 0.53 g rms, about 1.6 g peaks: fine when cold, less than 2 x safe when hot. For comparison, the designer's own hand sum says the joint moves at 2.1 N m, which is 22 g.",
+   "how_measured": "My own 3D contact model of the joint (seat, flats, 4 ribs, screw, friction, crushed plastic stays crushed): scratchpad/v2hunt_strength/joint3d.py, jointcyc.py; masses from the meshes and beam sums: crankload.py; results: python3.13 final_crank.py shock. Stiffness checked with voxel finite elements on the real 06 mesh (femjoint2.py): 552 against 706 N m/rad, so the model is a bit too kind. Free space: heads.py.",
+   "severity": "blocks_build",
+   "smallest_fix": "(1) A red transit screw from below, through a hole in floor panel 41B and an insert in the pan skin, with a V-shaped tip under the round middle of part 07 (x 3.5, y 0). That column is free from the table to the crank; only the panel and the skin need a hole, and no turning part comes near a 7 mm wide tip. It holds against the crate landing on its base (the usual case), not against a crate dropped upside down. There it cuts the bending to a quarter: 40 g leaves 0.1 mm in a new crank, 10 g leaves 0.06 mm in a hot one. Forgotten at the buyer's it only stalls the motor. (2) 10 cm of foam or more, no parcel service. (3) Before the 50: drop one packed crank in a dummy block 30 cm and measure its wobble before and after.",
+   "confidence": "high that the crank is the weakest part and that 20 g ruins it; medium for the exact g (+-40 %)",
+   "hunter": "strength"
+  },
+  {
+   "id": "hot-truck-takes-the-clamp",
+   "title": "One hot day takes the grip out of every steel screw in plastic; after that the crank joints rub themselves loose while the engine runs",
+   "parts": [
+    "05F",
+    "05R",
+    "06",
+    "07",
+    "08",
+    "M01B",
+    "8 crankpin screws",
+    "all other M3 and M2.5 screws"
+   ],
+   "what_goes_wrong": "ASA grows about 6 times as much as steel. In a hot truck the plastic under a screw head pushes against the screw, the warm plastic gives way, and when it is cold again the screw is loose although nobody turned it. The belt then bends the first crank joint back and forth once per turn, the printed land rubs on the bearing ring, and the crank slowly gets sloppier. The 48 h burn-in runs at room temperature, so it will not show this.",
+   "numbers": "23 to 68 C (trailers above 54 C are reported, the military figure for desert storage and transport is 71 C). Crankpin screw: plastic outgrows it by 0.040 mm, +270 N on top of 250 N, the hot plastic holds only about 80 to 155 N for hours: 0 N left when cold. Rod cap screw 100 N to 0-12 N; keeper 150 N to 2-93 N; M3 in an insert 300 N to 0 N. Crank with the belt at the right tension (20 N on the shaft): new 0 and after a year at 23 C 0 mm of rubbing; after the heat the first joint rocks +-0.23 deg and the land rubs 0.15 mm per turn, that is 0.6 km in 4 million turns and 2 km in 14 million. With 50 N of belt pull it rubs 0.25 mm per turn after a year even without heat.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/thermal.py (heat), final_crank.py belt (rotating bending, 24 steps per turn, 6 turns). Relaxation: the data sheet of a common ASA gives 2500 MPa at once and 1250 MPa after 1000 h at 23 C; the hot values are my estimate.",
+   "severity": "blocks_build",
+   "smallest_fix": "One M3 spring washer DIN 7980 (made for socket heads, 5.6 mm outside, 1 mm thick, a few cents) under each of the 8 crankpin screws: about 130 N stays after the heat (my estimate from the washer's size, not a data sheet) and the rubbing is zero at 20 N of belt pull; at 30 N it starts again, so the belt must stay light. The screw still has 4 mm of thread in the steel pin. The end screw heads move out 1 mm: make the block's recess HEAD_X 98.0 instead of 97.2 (else only 0.2 mm is left with the end play). And a hot-box test before ordering: first finished crank, belt on, 8 h at 65 C (a heated printer chamber can do that), cool down, check every screw and the wobble.",
+   "confidence": "medium: the growth is sure, how much the warm plastic keeps is an estimate; the hot-box test decides it",
+   "hunter": "strength"
+  },
+  {
+   "id": "jam-at-speed-bends-the-crank",
+   "title": "A jam inside the engine at more than idle speed bends the crank before the motor gives up",
+   "parts": [
+    "05F",
+    "05R",
+    "06",
+    "07",
+    "08",
+    "M01B",
+    "firmware main.cpp",
+    "docs/STRESS_TEST.md L1b"
+   ],
+   "what_goes_wrong": "If one piston or rod sticks (a lost screw, a dry rail), the motor pushes 2 to 3.5 times harder in the first moment, and that push bends the crank at the stuck rod. The v2 joints were sized for 0.28 N m. The most likely jam, a hand on the damper, does NOT load the crank: the pulley sits between them.",
+   "numbers": "One rod holding pin 2: 0.28 N m (steady stall, 400 mA) = 1.1 N m of bending, 0.17 mm of wobble stays; 0.44 N m (dead stop from 20 RPM) 1.8 N m, 0.8 mm; 0.80 (70 RPM) 3.3 N m, 3.1 mm; 0.98 (120 RPM) 4.0 N m, 4.3 mm. The designer's own limit for 'the plastic gives' is 3.2 N m, so his numbers fail from 70 RPM up too. At 280 mA (0.20 N m): 0.01 mm. Twist alone: fine at 0.28 and 0.44 N m (0.00 and 0.03 deg stay), at 0.98 N m the front joint stays twisted by 2 deg but does not let go.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/jamwobble.py and twist.py; jam torques from docs/SIMULATION.md (calculated there, never measured).",
+   "severity": "will_hurt",
+   "smallest_fix": "Firmware, no new parts: above idle speed run the driver in its current-limited mode (main.cpp now sets TPWMTHRS(0) = silent mode at every speed), so a jam never pushes with more than the set current; and set 280 mA once the real drag is measured (still 4 times the guessed 0.05 N m). Until then keep the top speed low.",
+   "confidence": "medium: the bending sum is simple statics; the jam torque is a simulation",
+   "hunter": "strength"
+  },
+  {
+   "id": "belt-tightens-itself-in-the-heat",
+   "title": "In a hot truck the belt tightens itself and bends the parked crank",
+   "parts": [
+    "40B pan (motor slots)",
+    "belt",
+    "front shaft M02FB",
+    "05F",
+    "06",
+    "docs/ASSEMBLY.md E4"
+   ],
+   "what_goes_wrong": "Crank and motor sit in plastic that grows, the belt has glass cords that do not. The belt goes tight, and pulls the front of the standing crank down for hours while the joints are warm and soft. The crank gives way until the belt is slack enough, and part of that stays.",
+   "numbers": "Centre distance 63.73 mm grows 0.27 mm at +45 C, the belt would have to stretch 0.57 mm (0.27 %). With the published stiffness of a brand belt that is +51 N per side if nothing gives, with one half as stiff +26 N: pull on the shaft 20 N to 71-121 N, bending of the first joint 0.32 to 1.1-1.9 N m, while a hot joint starts to give at 0.26. To get rid of 0.27 mm the first throw has to kink by about 0.5 to 1 deg, roughly 0.5 mm of wobble. The same bending comes from a belt set by feel: 2 N on the finger for 3 mm is right (10 N per side), 5 N gives 26 N per side and 51 N on the shaft.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/thermal.py (last block); joint limits from joint3d.py",
+   "severity": "will_hurt",
+   "smallest_fix": "Ship with the motor pushed right up (belt slack) and set it at the buyer's. Set the tension with a 200 g weight in the middle of the belt (3 mm), not with a finger. Better for the 50: let a small spring press the motor down with about 20 N instead of clamping it at a fixed distance; then neither heat nor a heavy hand changes the tension.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "pistons-can-touch-the-bore",
+   "title": "With normal print errors every third or fourth engine has a piston that can touch its bore",
+   "parts": [
+    "10 piston",
+    "03 bank",
+    "09U",
+    "M03 rail",
+    "head"
+   ],
+   "what_goes_wrong": "The piston hangs on one rail and may turn a little. Adding up block, bank, head, rail, crank, bearing and rod errors, the skirt can reach the bore wall in some engines: a rub mark, a tick once per turn, drag. With closed banks nobody can look.",
+   "numbers": "44.0 mm piston in the 45.6 mm bore: 2.5 to 7 % of pistons can touch, so 18 to 44 % of engines have at least one (designer: 2.2 % of pistons). If the small bushing sits loose in its 3 short ribs it is 57 % of pistons, though a light rub then pushes it straight again. Piston 43.4: 0 to 0.2 % (6 % in the loosest case). Piston 43.0: 0 % (0.7 % in the loosest case, 5 % of engines).",
+   "how_measured": "Monte Carlo, 1200 to 4000 engines, all positions the clearances allow: python3.13 scratchpad/v2hunt_strength/chain.py, chainrun.py, chainrun3.py. Assumed errors (1 sigma): 0.1 % scale per print, 0.03 to 0.05 mm per feature, 0.46 deg for the small bushing, 0.2 mm play of the head, 686 play 2 to 13 um.",
+   "severity": "will_hurt",
+   "smallest_fix": "Piston 43.0 mm outside with a 1.5 mm wall instead of 2.0: everything inside stays exactly as it is (make the lower ring groove 0.3 deep, or only 1.05 mm of wall is left there). In the closed banks nobody sees the 1.3 mm gap. For engine #1 with its windows keep 44.",
+   "confidence": "medium: my error sizes are guesses, but the fix is free and removes the question",
+   "hunter": "strength"
+  },
+  {
+   "id": "shrinkage-must-be-right-within-0.2-percent",
+   "title": "If the lying block shrinks differently from the standing crank pieces, the rear rods jam on their pistons",
+   "parts": [
+    "01B",
+    "03",
+    "30/30B",
+    "06",
+    "07",
+    "08"
+   ],
+   "what_goes_wrong": "The bores are spaced by a part that prints lying down, the crankpins by pieces that print standing up. ASA shrinks mostly sideways. The crank is positioned at the front bearing, so the whole error lands on cylinders 7 and 8, where the rod then leans on a piston boss all the time.",
+   "numbers": "Block and banks 0.1 % off: 2 % of engines have a rod that always rubs; 0.2 %: 4 to 6 %; 0.3 %: 9 to 12 %; 0.5 %: 41 to 45 %, cylinders 7 and 8 in about every fifth engine. Uncorrected ASA is usually quoted at 0.4 to 0.7 %.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/chainrun3.py (rows 'block and banks ... short / long')",
+   "severity": "will_hurt",
+   "smallest_fix": "Write a pass / fail size on the parts-prep sheet: block length 216.5 +-0.4 mm (long steel ruler or caliper), crank pieces 06 07 08 body 37.00 +-0.07 mm. Set the slicer's shrinkage from the first block, not from a small coupon. Build check: with rods 7 and 8 on, each small end must still slide a little both ways in its piston.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "rails-cannot-be-oiled",
+   "title": "The 8 rails can never be oiled again, and a dry rail can lock its piston",
+   "parts": [
+    "30 / 30B heads (reused)",
+    "03 closed banks",
+    "docs/MAINTENANCE.md"
+   ],
+   "what_goes_wrong": "The piston is pushed 25.5 mm beside its rail, so the guide can jam like a drawer if friction gets high. Oil prevents that. In v2 the banks are closed and the heads are the old ones without an oil hole, so the yearly drop of oil in MAINTENANCE needs both heads off. A locked piston is the jam that bends the crank.",
+   "numbers": "Solid head above every rail end: 32.5 mm, all 8. The guide locks above friction 0.28 when new, about 0.24 once the bushings have worn in (force in the middle of the end bushings instead of at their edges). Oiled bronze 0.08 to 0.15: 1.6 to 3.5 x safe. Dry bronze on stainless 0.2 to 0.3: 0.8 to 1.4 x, so it may lock. Wear is no problem: about 0.02 mm after 14 million turns even dry.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/heads.py (solid plastic straight above each rail in the exported heads); statics 14.3 / (2 x 25.5) and 12 / (2 x 25.5); friction and wear ranges from bearing catalogues",
+   "severity": "will_hurt",
+   "smallest_fix": "A 2 mm hole straight down from the head's top into each rail pocket (4 per head, at the cylinder's x, 25.5 mm towards the valley), closed with a dress screw. It prints upright, no supports. One drop of light mineral oil a year; no ester clock oil near ASA.",
+   "confidence": "high that there is no way in; medium for the friction numbers",
+   "hunter": "strength"
+  },
+  {
+   "id": "covers-and-intake-in-transit",
+   "title": "Intake and covers come loose in the crate, and the valve covers are just strong enough to lift the engine and then let go",
+   "parts": [
+    "36 / 36B / 36C intake",
+    "31 valve covers",
+    "43 front cover with 45",
+    "42 bellhousing",
+    "docs/jobs/JOB_4_PACKING.md",
+    "docs/MAINTENANCE.md"
+   ],
+   "what_goes_wrong": "Nothing holds the intake down at all: 0.29 kg just lies between the heads, and the packing sheet says nothing may touch it. The lid, front cover and bell only hang on small magnets. And somebody who lifts the engine by its valve covers gets it off the table before the magnets give up.",
+   "numbers": "Intake base with lid and throttle body: lifts off above 1 g. Lid off its base at 13 to 26 g, front cover with accessories slides sideways at 3 to 7 g, valve covers fly at 36 to 73 g. Lifting: each cover has to hold 13 N (18 N with a 1.5 kg wood base) and peels off at 14 to 27 N when pulled at its outer edge: margin 0.8 to 2.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/magnets.py and thermal.py (current-loop sum; gives 3.6 lb for a 1/4 x 1/8 in N52 on steel, a shop lists 2.85 lb), masses: mass.py (engine 3.6 kg without the wood base)",
+   "severity": "will_hurt",
+   "smallest_fix": "Packing sheet: take off the 3 intake pieces, both valve covers and the bellhousing, each into its own foam pocket; foam wedge between front cover and damper. Correct MAINTENANCE ('the covers can stay on'). For the 50: two real M3 dress screws per valve cover, or 2 instead of 4 magnet pairs so they come off the moment somebody lifts there.",
+   "confidence": "high for the intake, medium for the magnet numbers",
+   "hunter": "strength"
+  },
+  {
+   "id": "bracket-screws-in-the-crate",
+   "title": "Packed standing on its rubber feet, a sideways bump pulls the bracket inserts out",
+   "parts": [
+    "47C / 47D brackets",
+    "46B stand plate",
+    "packing"
+   ],
+   "what_goes_wrong": "On four corner feet the plate twists under a sideways bump and one screw of each bracket foot takes most of it. The brass insert then pulls out of the ASA foot.",
+   "numbers": "Worst foot screw 23 N per g on the 4 feet, 12 N per g with the plate lying flat. An insert holds about 300 to 600 N: 13 to 25 g on the feet, 24 to 48 g lying flat. The brackets themselves: 0.5 MPa per g, at 40 g 1.1 to 1.7 x safe. Pan wall screws 10 N per g, pan-to-block screws about 10 N per g: 30 to 60 g.",
+   "how_measured": "voxel model of pan + bracket + plate (quarter): python3.13 scratchpad/v2hunt_strength/frame2.py 2.0; screw share: rigid foot turning over its edge; insert figure from docs/STRESS_TEST.md F1",
+   "severity": "will_hurt",
+   "smallest_fix": "In the crate the plate lies flat on wood or foam over its whole area, rubber feet off (or packed in a way that they carry nothing). Together with the crank: pack for less than 15 g.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "rod-cap-screws-not-locked",
+   "title": "Nothing keeps the 16 rod cap screws from walking out, and nobody can see them",
+   "parts": [
+    "09U",
+    "09C",
+    "M2.5 x 10",
+    "10K keeper screws"
+   ],
+   "what_goes_wrong": "The hold itself is good. But once heat has taken the clamp away, only friction in the plastic thread keeps a screw in, on a part that moves a few million times. A screw that has backed out 3 to 4 turns hits the block. The guides name a thread lock for the M3 screws; the v2 steps do not mention one for the M2.5 and keeper screws.",
+   "numbers": "Hold: 210 N cautious against 65 to 75 N needed = 2.8 x. Torque: about 0.06 to 0.08 N m closes the cap, about 0.18 strips the thread (cautious); an ordinary driver in an adult hand gives 0.2 to 0.4. Clamp after one hot day 0 to 12 N of 100. Room for a backed-out screw 1.56 mm = 3.5 turns.",
+   "how_measured": "hand sums (thread area as in the designer's sheet, friction 0.2 to 0.25), scratchpad/v2hunt_strength/thermal.py; room from v2/docs/MOTION_REPORT.md (block / rod_screw_L)",
+   "severity": "will_hurt",
+   "smallest_fix": "Order the M2.5 x 10 and the 16 keeper screws with a nylon patch, or coat them with the dry thread lock and let it dry completely (one shop lists MEK as its solvent, which attacks ASA when wet). A torque screwdriver set to 0.10 N m. After the burn-in of the first 5 engines take the pan off and try all 16.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "do-not-glue-the-small-bushing",
+   "title": "If a loose small-end bushing is glued like on engine #1, most engines get a stiff piston",
+   "parts": [
+    "09U small end",
+    "docs/DECISIONS.md D84 habit"
+   ],
+   "what_goes_wrong": "Rail, wrist pin and crankpin must all be square to each other; there is almost no play to forgive an error. The 3 short ribs let the bushing tilt a little and find its own place. That is good. Glue takes it away: a bushing glued in half a degree crooked presses the piston sideways on its rail for ever.",
+   "numbers": "Free to tilt: 0.2 % of pistons bind. Glued with 0.46 deg typical error: 17 % of pistons, 78 % of engines have at least one. The hole lets a bushing sit up to 1 to 2.5 deg crooked. About 30 to 45 N mm turns it in its ribs, a few newtons at the piston.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/chainrun3.py (glued / free), rib sums by hand",
+   "severity": "minor",
+   "smallest_fix": "Say 'never glue it' in the rod step. Loose bushing: take the next step of ladder T16. If glue is the only way: glue it with the pin clamped in the piston and the rod on its bearing, so it sets straight.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "jam-test-holds-the-wrong-end",
+   "title": "The planned jam test never loads the crank",
+   "parts": [
+    "docs/STRESS_TEST.md T7",
+    "crank designer's list \"a jam on purpose\""
+   ],
+   "what_goes_wrong": "T7 says: hold the hand knob while the motor pushes. The knob sits on the front end of the shaft and the pulley is behind it, so the push goes from belt to hand and never through a crank joint. The test would pass with a crank made of chalk.",
+   "numbers": "Pulley x 120 to 136 mm, damper / knob end of the shaft x 144 to 156, first crank joint x 81.",
+   "how_measured": "config_v8.py positions (PULLEY_HUB_X, DAMPER_X0, SHAFT_END_X_FRONT)",
+   "severity": "minor",
+   "smallest_fix": "For twist: hold the REAR shaft end (it sticks out 18 mm behind the end plate, bell off). For bending: head off, wood block on one piston at half stroke, START at 20 RPM, then measure the crank's wobble. Do it once on the first v2 engine.",
+   "confidence": "high",
+   "hunter": "strength"
+  },
+  {
+   "id": "pushing-the-driver-bends-the-crank",
+   "title": "Leaning on the hex key while the rod caps go on can already bend the crank",
+   "parts": [
+    "build step 6 and 7",
+    "06",
+    "07",
+    "08"
+   ],
+   "what_goes_wrong": "The push on the driver goes through the cap and the bearing into the middle of the crank, 16 times.",
+   "numbers": "More than about 14 N (1.4 kg) in the middle of the crank leaves a trace (0.8 N m at the joint); 50 N as in the hand-load rule is 2.8 N m and leaves more than 2 mm of wobble.",
+   "how_measured": "F x 226.5 / 4 against scratchpad/v2hunt_strength/joint3d.py / jamwobble.py",
+   "severity": "minor",
+   "smallest_fix": "Use the same V support as in the first finding: with the engine on its side, a printed block under the crank's round middle while the caps are tightened. And check the wobble once more after the last cap, not only on the bench.",
+   "confidence": "medium",
+   "hunter": "strength"
+  },
+  {
+   "id": "pressed-magnets-can-walk-out",
+   "title": "After a hot week pressed-in magnets can be pulled out by their partner",
+   "parts": [
+    "31",
+    "36",
+    "36B",
+    "42",
+    "43",
+    "45",
+    "30"
+   ],
+   "what_goes_wrong": "Every cover magnet is pulled all the time by the one opposite. The crush ribs that hold it relax, and when somebody takes the cover off, the magnet stays on the wrong part.",
+   "numbers": "Pull 7 to 14 N. Rib grip 79 N new, 36 N after a year, 12 to 24 N after a hot week: margin 0.9 to 3.",
+   "how_measured": "python3.13 scratchpad/v2hunt_strength/thermal.py (last line)",
+   "severity": "minor",
+   "smallest_fix": "One drop of super glue in every magnet pocket, not only in the thin posts and the crank.",
+   "confidence": "low to medium",
+   "hunter": "strength"
+  }
+ ],
+ "safety_table": {
+  "columns": [
+   "part",
+   "load",
+   "safety factor",
+   "fails first",
+   "do"
+  ],
+  "rows": [
+   [
+    "crank joints, bump in shipping",
+    "20 g (5 cm foam, 30 cm drop)",
+    "0.4 to 0.5",
+    "joint plastic crushes, crank stays bent",
+    "transit support, 10 cm foam"
+   ],
+   [
+    "crank joints, bump while hot",
+    "3 to 5 g",
+    "0.5 to 0.8",
+    "same",
+    "same, plus slack belt"
+   ],
+   [
+    "crank joints, running, correct belt, new",
+    "0.32 N m, turning",
+    "2.5",
+    "land and ribs",
+    "keep 10 N per side"
+   ],
+   [
+    "crank joints, running, after a hot week",
+    "0.32 N m, turning",
+    "below 1 (rubs); 1.0 to 1.5 with spring washers",
+    "land wears",
+    "8 spring washers"
+   ],
+   [
+    "crank joints, jam 0.28 / 0.44 / 0.98 N m",
+    "1.1 / 1.8 / 4.0 N m bending",
+    "0.7 / 0.45 / 0.2 against staying straight",
+    "front joint of the stuck throw",
+    "current-limited mode, 280 mA"
+   ],
+   [
+    "crank joints, twist",
+    "0.28 / 0.98 N m",
+    "over 2 / holds but stays 2 deg twisted",
+    "flats of the 6 mm end",
+    "same"
+   ],
+   [
+    "rod cap screws, hold",
+    "65 to 75 N",
+    "2.8",
+    "plastic thread",
+    "0.10 N m driver, locked screws"
+   ],
+   [
+    "rod cap",
+    "75 N jam",
+    "3.4 tight, 1.7 loose",
+    "shoulder beside the screw",
+    "none"
+   ],
+   [
+    "single-rail guide",
+    "friction 0.08 to 0.15 oiled, 0.2 to 0.3 dry",
+    "1.6 to 3.5 oiled, 0.8 to 1.4 dry",
+    "piston locks",
+    "oil holes"
+   ],
+   [
+    "keeper spring",
+    "0.2 N needed",
+    "over 2 after heat",
+    "-",
+    "none"
+   ],
+   [
+    "main bearing seat, belt",
+    "50 N",
+    "over 50",
+    "-",
+    "none"
+   ],
+   [
+    "bracket inserts, side bump 20 g",
+    "on feet / flat",
+    "0.65 to 1.25 / 1.2 to 2.4",
+    "insert pulls out of the bracket foot",
+    "plate flat on wood"
+   ],
+   [
+    "valve covers used as handles",
+    "13 to 18 N each",
+    "0.8 to 2",
+    "magnets let go in the air",
+    "2 real screws"
+   ],
+   [
+    "intake in the crate",
+    "anything above 1 g up",
+    "none",
+    "lies loose",
+    "own foam pocket"
+   ]
+  ]
+ },
+ "checked_ok": [
+  "Rod cap in a jam at mid stroke (75 N, the 120 RPM jam): 11 MPa with tight screws, 21 MPa when the screws have lost their clamp: safety 3.4 and 1.7. Better than the designer's 2D figure. It only breaks at 110 to 140 N, when a piston is stuck close to its turning point (capfem.py, capfem2.py).",
+  "Rod clamp over the years: rod and cap meet, so the bearing cannot get loose; the ribs keep about 45 % of their push after a year and the outer ring cannot turn in the rod (about 30 N mm of grip against less than 1 needed). No action.",
+  "Belt load on the open-floor block and end plate: bearing seat moves 0.005 mm, 0.3 MPa at 50 N of belt pull. Safety over 50, no creep to worry about (platefem.py). The spigot arcs see 0.3 MPa.",
+  "Steel front shaft with a tight belt (50 N): 18 MPa, safety 6 or more. 686 and 608 bearings: loads under 5 % of their rating.",
+  "Carrying by the headers: 0.4 MPa per 10 N at the lower end of a pipe, 40 g along the crank 1.5 MPa: safety over 10. Carrying by the plate: 0.3 to 0.5 MPa per g in brackets and pan. Creep under its own weight: nothing.",
+  "Truck vibration (about 1.6 g peaks) on pan, brackets and plate: under 1 MPa, far below fatigue.",
+  "Keeper spring: 3.4 N new, about 1.5 N after a year, at least about 0.5 N after a hot week; the bushings need about 0.2 N. It cannot rattle because it stays in contact when it relaxes.",
+  "Single-rail guide with oil: locks only above friction 0.24 to 0.28, oiled bronze has 0.08 to 0.15. All 8 pistons together need about 0.002 N m at the crank, as the designer says.",
+  "Wear of 4 loose bushings on the rail: 52 mm of sliding per turn, about 0.03 MPa: 0.0002 mm oiled and about 0.02 mm dry after 14 million turns.",
+  "Piston lug in the worst jam: about 7.5 MPa across the layers, safety 2.4.",
+  "End play in heat and cold: 0.64 mm grows by about 0.3 mm in the hot truck and shrinks by about 0.25 mm at -10 C: never binds. Rails: 0.2 mm of growth difference, 0.5 mm of room in the head.",
+  "Board tray in a 40 g bump: 93 g = 37 N, less than the 50 N the designer checked with safety 11. Rails and door are fine.",
+  "Twist of the pin joints: 0.28 N m leaves 0.00 deg, 0.44 N m 0.03 to 0.04 deg."
+ ],
+ "not_checked": [
+  "Nothing is printed: every strength number is a calculation. The hot-box test (65 C, 8 h) and one packed drop decide the two biggest findings.",
+  "ASA at 60 to 70 C under constant load: no data sheet curve could be opened. Only the 23 C figure was found (2500 MPa falls to 1250 MPa in 1000 h). Hot values are estimates.",
+  "Real shocks of a freight ride and real foam curves: only a rule of thumb and the parcel test heights. A shock sticker on the first crate would tell.",
+  "Hum and rattle: on its brackets the engine swings at about 50 to 70 Hz in solid plastic, perhaps 35 to 50 Hz as printed. At 20 RPM idle the motor's coils run at 50 Hz, so idle may hum. Listen on the first engine; if so, idle at 25 to 30 RPM or softer feet. Buzz of floor panel, tray and covers not modelled.",
+  "Friction of the real bushings on the real rails, oiled and dry, and the real error sizes behind the tolerance chain.",
+  "The new looks parts, the wood base and the crate (no design files yet). Strength of the printed stand-in pins and shafts for the first trial.",
+  "Vertical and sideways bumps were taken as slow loads. The crank's own swing (about 90 Hz) can make short bumps up to about a third worse."
+ ],
+ "ideas_to_simplify": [
+  "One support, two jobs: the V block under the round middle of part 07 holds the crank during the build and becomes the transit screw in the crate.",
+  "Spring-loaded motor instead of a clamped belt distance: no tension step in the guide, no overtight belt, no heat problem, and the belt can jump in a jam instead of bending the crank.",
+  "Ask for one quote for a one-piece metal crank before ordering 200 crankpins: it removes 8 joints, 8 screws, 4 spacers, the crank jig, spring washers and the first four findings at once. The crank designer guessed $150 to 300 each; with a $12,500 price that may be the cheapest insurance.",
+  "One rule for all screws: nylon patch. No liquids, no drying, no solvent near ASA.",
+  "Piston 43.0: also makes the head's position and the small bushing's angle uncritical.",
+  "Real M3 screws in the valve covers save 16 magnets per engine, look better and solve transit and lifting."
+ ],
+ "note": "All numbers are calculations with textbook ASA values; +-40 % unless stated. severity: blocks_build = solve before ordering for the 50. Scripts and this report: scratchpad/v2hunt_strength/. No project file was changed. After the restart all scratch files were still there; nothing had to be redone and nothing is missing.",
+ "centre_catch": {
+  "answer": "Yes, build it: one catch over part 07 with G = 0.4 mm. It turns a ruined crank into one that still runs, and it can replace the transit screw. It does not replace 10 cm of foam, the 8 spring washers or a slack / sprung belt.",
+  "conditions": [
+   "The lower saddle must hang on the BLOCK, not on the pan skin. On the skin as drawn it sinks: 62 N/mm (100 N = 1.6 mm). At G 0.5 a 40 g bump then leaves 1.3 mm instead of 0.48. Bar across the floor opening, 6 x 14 mm, 2 x M3 up into inserts in the block's floor: about 675 N/mm. Or, without extra parts, a cross rib 6 x 20 mm under the skin from wall to wall: 369 N/mm (6 x 14: 204), with a notch for the motor lead.",
+   "Make the saddle round (radius 17 + G). In a 45 deg V the crank moves 1.41 x G before both faces hold it. For the roof that is acceptable (upside-down drop, belt bow only).",
+   "Fuse the rib's straight sides to the cavity's side walls all the way down. As free-hanging arms they would see about 30 MPa across the layers at 170 N and snap (limit about 18).",
+   "Set the gap when the end plates go on: engine upside down, a 0.4 mm plastic strip in the V roof, let the crank's middle rest on it, then tighten the 12 end plate screws. This takes out the 0.2 mm the plates can sit off centre."
+  ],
+  "wobble_that_stays_mm": {
+   "note": "2 x biggest offset between the bearings after the load is gone; one catch, stiff mounting (1000 N/mm). Down and sideways are the same for the crank, because the throws stand at 45 deg when it is parked. In brackets: load in the catch, N.",
+   "columns": [
+    "travel G (mm)",
+    "20 g new",
+    "20 g year old",
+    "20 g hot",
+    "40 g new",
+    "40 g year old",
+    "40 g hot"
+   ],
+   "rows": [
+    [
+     "none",
+     "2.0",
+     "2.8",
+     "over 2.3 (10 g)",
+     "over 5",
+     "over 5",
+     "over 5"
+    ],
+    [
+     0.3,
+     "0.09 (22)",
+     "0.34 (31)",
+     "0.49 (39)",
+     "0.18 (65)",
+     "0.49 (77)",
+     "0.61 (85)"
+    ],
+    [
+     0.4,
+     "0.23 (19)",
+     "0.49 (29)",
+     "0.65 (38)",
+     "0.33 (63)",
+     "0.64 (76)",
+     "0.74 (85)"
+    ],
+    [
+     0.5,
+     "0.37 (17)",
+     "0.62 (28)",
+     "0.81 (38)",
+     "0.48 (61)",
+     "0.77 (75)",
+     "0.89 (84)"
+    ],
+    [
+     0.6,
+     "0.52 (15)",
+     "0.75 (26)",
+     "0.95 (37)",
+     "0.64 (60)",
+     "0.90 (74)",
+     "1.03 (83)"
+    ],
+    [
+     0.85,
+     "0.89 (10)",
+     "1.07 (24)",
+     "1.27 (36)",
+     "1.02 (55)",
+     "1.22 (71)",
+     "1.39 (82)"
+    ]
+   ],
+   "with_spring_washers": {
+    "columns": [
+     "travel G",
+     "20 g year",
+     "40 g year",
+     "10 g hot",
+     "20 g hot",
+     "40 g hot"
+    ],
+    "rows": [
+     [
+      0.3,
+      0.23,
+      0.37,
+      0.15,
+      0.23,
+      0.51
+     ],
+     [
+      0.4,
+      0.38,
+      0.52,
+      0.3,
+      0.39,
+      0.66
+     ],
+     [
+      0.5,
+      0.53,
+      0.68,
+      0.46,
+      0.55,
+      0.83
+     ],
+     [
+      0.6,
+      0.69,
+      0.85,
+      0.62,
+      0.72,
+      1.0
+     ]
+    ]
+   },
+   "how_much_is_harmless": "A rod has 0.37 mm of side room in its piston. At 0.8 mm of wobble the tilted crankpins sway the rod's small end by +-0.35 mm: above that it knocks. At G 0.4 every 20 g case stays at +-0.29 or less."
+  },
+  "jams_new_crank": {
+   "columns": [
+    "case",
+    "no catch",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6"
+   ],
+   "unit": "mm of wobble that stays (load in the catch, N)",
+   "rows": [
+    [
+     "pin 2, 0.28 N m",
+     "0.17",
+     "0.13 (1)",
+     "0.17",
+     "0.17",
+     "0.17"
+    ],
+    [
+     "pin 2, 0.44 N m",
+     "0.93",
+     "0.19 (14)",
+     "0.31 (10)",
+     "0.44 (7)",
+     "0.57 (5)"
+    ],
+    [
+     "pin 2, 0.80 N m",
+     "3.99",
+     "0.32 (42)",
+     "0.44 (39)",
+     "0.58 (37)",
+     "0.72 (35)"
+    ],
+    [
+     "pin 2, 0.98 N m",
+     "5.84",
+     "0.38 (57)",
+     "0.52 (54)",
+     "0.66 (52)",
+     "0.80 (50)"
+    ],
+    [
+     "pin 2, 0.98 N m, year old",
+     "4.59",
+     "0.53 (66)",
+     "0.64 (64)",
+     "0.76 (63)",
+     "0.87 (61)"
+    ],
+    [
+     "pin 1, 0.80 / 0.98 N m",
+     "0.81 / 1.51",
+     "0.28 / 0.40",
+     "0.38 / 0.50",
+     "0.51 / 0.62",
+     "0.64 / 0.75"
+    ],
+    [
+     "pin 4, 0.80 / 0.98 N m",
+     "0.84 / 1.49",
+     "0.32 / 0.47",
+     "0.41 / 0.57",
+     "0.54 / 0.67",
+     "0.67 / 0.79"
+    ],
+    [
+     "pin 1 or 4, 0.28 / 0.44 N m",
+     "0.00 / 0.04",
+     "same",
+     "same",
+     "same",
+     "same"
+    ]
+   ]
+  },
+  "belt_tightening_in_the_heat": "Hardly helped: the crank only bows up about 0.3 mm in the middle. Brand belt, wobble that stays: no catch 0.72 mm, G 0.3 0.49, 0.4 0.58, 0.5 0.68, 0.6 0.72; over many hours 0.71 against 0.63 to 0.71. Catch load under 10 N. Slack belt for the truck or a spring-loaded motor is still needed.",
+  "hex_key": "50 N on the middle: 2.8 mm stays without a catch, 0.28 mm at G 0.3 (31 N), 0.53 mm at G 0.5 (25 N).",
+  "size_for": "170 N in every direction: the highest slow load is 85 N (hot crank, 40 g), doubled because the crank falls through the gap and lands. Bar 6 x 14, span 58 mm: 12.6 MPa, safety about 2.9 if it prints lying on its side. Its 2 screws 85 N each (an insert holds 300 or more). Contact line 6 mm wide: 18 MPa at 85 N, 25 at 170 N.",
+  "three_catches": "Not worth it. In bumps the outer two carry 0 to 16 N and change the result by 0 to 0.06 mm; the middle one always touches first. Only gain: a full-speed jam on pin 1 or 4 leaves 0.27 instead of 0.47 mm at G 0.3 and 0.51 instead of 0.67 at G 0.5.",
+  "smallest_gap": {
+   "parts": "wobble 0.2 mm = 0.10 to every side; end plates up to 0.20 mm off centre (biggest part); belt lifts the middle 0.066 mm, its weight pulls it down 0.028; bearing play and seats 0.03, rib place 0.05, round middle +-0.04, rough 45 deg print 0.05 (guesses)",
+   "as_drawn": "1 engine in 100 touches at 0.45, 1 in 1000 at 0.51. With 0.3 mm of wobble after some years: 0.50 and 0.56. So 0.5 is tight, 0.6 never rubs.",
+   "set_with_a_strip": "1 in 100 at 0.28, 1 in 1000 at 0.33; aged 0.34 and 0.38. So 0.4 never rubs (0.02 % when aged)."
+  },
+  "pet_cf_or_paht_cf": {
+   "answer": "No, not by itself. Keep the washers. If you want to try one: PET-CF, annealed.",
+   "opened": "None. Both maker data sheets are on hosts this session cannot reach.",
+   "from_search_summaries": [
+    "PAHT-CF: heat deflection 194 C (magazine table), tensile 88 to 92 MPa flat, bending modulus 4120 MPa (shops)",
+    "PET-CF: bending strength 131 MPa (shop); the maker's test bars were annealed and dried at 80 C for 12 h, advice 80 to 140 C",
+    "A printer maker: strength across the layers of PET-CF is about that of plain PET",
+    "A study on other fibre-filled plastics (CF/ABS, CF/PC, GF/PETG): heat growth through the layers is about that of the plain plastic"
+   ],
+   "my_guess": "The pin screws grip ACROSS the layers, where the fibres do not help. Growth there 65 (PET) to 80 (PA) ppm per C against 95 for ASA, hot strength about double. Clamp left after one hot day: PET-CF 0 to 39 N of 250, PAHT-CF 0, ASA 0. Ageing at room temperature and the flats in a jam would be clearly better (perhaps half the loss), because those load the plastic along the fibres.",
+   "gets_worse": [
+    "Crush ribs: pulling a pin home needs about 310 N instead of 175, brittle ribs shave off. Smaller squeeze and a new T15 test.",
+    "Layer strength no better than ASA, and it cracks instead of giving.",
+    "PAHT-CF takes up water: it swells, creeps more, and must be printed bone dry. PET-CF much less.",
+    "PET-CF needs annealing to be of use at 70 C; that can move the sizes by more than the 0.2 % the crank can take.",
+    "Different shrinkage from the ASA block, fibre dust in the joints, hardened nozzle."
+   ]
+  },
+  "how_measured": "backbone.py (joint curves from the contact model, 5 ages), catch.py (whole crank, 8 joints with memory + catches; without a catch it gives 0.11 / 0.82 / 1.98 mm at 10 / 15 / 20 g against 0.11 / 0.74 / 1.71 from the direct model), catch_more.py jam | belt | stiff, skin.py (voxel model of the pan, saddle load), gapmin.py and gapfinal.py (gap, 300 000 random engines).",
+  "confidence": "Comparison between gaps: good. Absolute wobble +-40 % as before. Hot values rest on my estimate of warm ASA."
+ },
+ "recheck_after_fix": {
+  "when": "2026-12-29, on the meshes of 02:32 to 02:48. Nothing printed; all numbers are sums or voxel models. Absolute crank wobble +-40 %.",
+  "old_findings": {
+   "crank-bends-in-a-bump": "fixed. Wobble that stays with the real gap (0.40 down, 0.40 on a roof face, 0.57 straight up) and the real stiffness (cap 565 N/mm, rib 9000): 20 g new 0.24, year 0.40 (washers), hot 0.41 (washers); 40 g 0.38 / 0.58 / 0.72; pushed up into the V 0.46 to 0.88. Load at most 84 N. (n_catchw.py)",
+   "hot-truck-takes-the-clamp": "fixed if the washer really keeps 115 to 190 N (coil formula, n_clamp.py; no maker figure found for M3). Seats measured 15.0 and 16.1 mm2. The 8 h at 65 C test in TEST_KIT.md decides. Every other screw in plastic still goes loose: go round them once after a hot trip.",
+   "jam-at-speed-bends-the-crank": "partly. 0.98 N m on pin 2 leaves 0.57 mm (0.70 upwards) instead of 5.8. main.cpp line 282 still keeps the silent mode at every speed.",
+   "belt-tightens-itself-in-the-heat": "partly. Shipped loose, good. The way to set it again cannot work (see guides).",
+   "pistons-can-touch-the-bore": "fixed. 43.0: 0.6 % of pistons, 5 % of engines can touch in the loosest case; 44.0 in the same run 57 %. (n_chain.py)",
+   "shrinkage": "fixed if gauge T0 is used. Inside the pass marks 1 % of engines have a rod that always leans on its piston, 4 % at the very edges, 38 % if the block stays 0.5 % short.",
+   "rails-cannot-be-oiled": "fixed. 0.0 mm of plastic above all 8 rails (before 32.5), ring of 0.06 to 0.2 mm round the rail for the drop. (heads.py, n_oil.py)",
+   "covers-and-intake-in-transit": "partly. The front cover (3 magnets) is not on the list.",
+   "bracket-screws-in-the-crate": "fixed. Worst foot screw 12 N per g with the plate flat (23 on the feet), unchanged by the new pan. (frame2.py)",
+   "rod-cap-screws-not-locked": "fixed, but the patch brings a new question (see new_weak_spots 4).",
+   "do-not-glue-the-small-bushing": "fixed in the text.",
+   "jam-test-holds-the-wrong-end": "fixed (T7b holds the rear shaft). A glove slips on an 8 mm shaft at about 0.26 N m (guess: 80 N of pinch), the motor gives 0.28: use pliers.",
+   "pushing-the-driver-bends-the-crank": "partly. 20 N on the key leaves 0.13 mm, 30 N 0.31, 50 N 0.42 (no catch 0.13 / 0.70 / 2.8); with strip S1 still in the V 0.00.",
+   "pressed-magnets-can-walk-out": "fixed in the text (glue in every pocket)."
+  },
+  "new_weak_spots": [
+   {
+    "what": "The gauge passes 2 teeth = 0.4 mm of wobble, the catch has 0.40 mm of air. The strip puts half of the wobble into the place of the bearings, the other half turns: 0.2 + 0.2 = everything.",
+    "number": "65 % of cranks with 2 teeth rub, 12 % with 1.5, 0.5 % with 1. The thin-strip test at one angle finds hardly any of them (62 % still rub).",
+    "fix": "BUILD_ORDER step 6 and crank_jig.py F: 1 tooth or less on the round middle of 07 (2 is fine elsewhere). Step 11.8: test at 4 crank angles.",
+    "how": "n_wob.py, 300,000 random engines",
+    "sure": "high"
+   },
+   {
+    "what": "The 2 screws of 01C have no nylon patch and no spring washer; under them is open pan. When they are loose the cap slides sideways.",
+    "number": "After one hot day 13 to 136 N of 400 left. Tight: friction holds 227 N, biggest real side load 74 N, so it stays. Loose: slides 0.45 mm to the rib (which carries it, safety 4), then its end touches the crank: 0.00 mm left.",
+    "fix": "Nylon patch for these 2 as well (24 per engine, not 22). block2.py CAP_AIR 0.45 -> 0.20: 0.22 mm stays even when it has slid.",
+    "how": "n_gap.py, n_small.py, n_clamp.py, n_cap.py",
+    "sure": "high for the geometry, medium for the heat"
+   },
+   {
+    "what": "Strip S1 is pulled out (step 11.6) before 16 rod cap screws are pushed and turned.",
+    "number": "see pushing-the-driver",
+    "fix": "Leave S1 in the V until the last rod cap is tight; its ends hang out through the slot of 01C (made for that).",
+    "how": "catch.py cycle() with a point load at x 28.25",
+    "sure": "medium"
+   },
+   {
+    "what": "Nylon patch in a printed M2.5 thread at 0.10 N m. A screw maker (Bossard, works standard) allows up to 0.30 N m for the patch alone on the first use in steel, 0.06 at least when it comes out.",
+    "number": "The cap needs about 0.06 to 0.08 to shut, the thread strips at about 0.18: 0.10 may click before the joint is shut. The patch also pushes the 1 mm walls beside the screw apart.",
+    "fix": "Buy the patch screws already for kit 1 (it lists plain ones). Use the smallest setting that leaves no red, below 0.18.",
+    "how": "hand sums; search result, page not opened",
+    "sure": "low to medium: nobody has numbers for a printed thread"
+   },
+   {
+    "what": "Float 1.2 instead of 0.6. Pulley and spacer hold the crank on the front 608, but that bearing is only pressed in and can slide inwards (hole r 11.2 behind it).",
+    "number": "Grip about 420 N cold (110 g along the engine), about 20 to 70 N at 68 C (6 to 18 g). Slid back 1.2 mm: 44 % of rods always lean on their piston, 95 % of engines have one; at the old 0.6 mm 4 % and 24 %.",
+    "fix": "One drop of super glue on the outer ring of the FRONT 608 (step 11.1). Not the rear one.",
+    "how": "n_axial.py, n_last.py, n_chain.py",
+    "sure": "high for the consequence, medium for the grip in the heat"
+   },
+   {
+    "what": "Piston stuck on its rail in the worst jam (75 N): the worst spot is the foot of the two posts inside the crown (y 15.5), which the fixer's window (y > 17) left out.",
+    "number": "safety 1.4, not 2.2 (old piston 1.7); 4.8 at a normal stall (22 N).",
+    "fix": "none needed",
+    "how": "n_piston.py, n_piston2.py",
+    "sure": "medium"
+   }
+  ],
+  "guides": {
+   "step 6": "No torque for the 8 M3 x 10. 0.3 N m gives 330 to 500 N = 22 to 33 MPa on the seat, 26 to 38 on the land (limit 45). 1 N m by hand is 74 to 128: crushed. The same torque screwdriver can do it.",
+   "step 11": "\"Tighten\" for 01C: also 0.3 N m.",
+   "step 17": "The two strands run straight up and down (crank z 0, motor z -63.7), also upside down, so a weight can only pull along them. This was my own advice and it was wrong. Hook a small spring scale on the middle of one strand, pull SIDEWAYS: 200 g moves it 3 mm.",
+   "shipping": "Add the front cover. TPU belt off. Motor screws tight again after pushing it up. Put the spring scale and the sideways test into the note in the crate."
+  },
+  "accessory_belt": "Running it is harmless: 8 N up gives 0.25 N m at the first joint against 0.32 down from the drive belt (0.07 left), 0.27 at the flange joint, about 6 MPa in the shaft. In a hot truck with the drive belt loose a tight one (13 N or more) leaves 0.3 to 0.9 mm in the front joint, and the catch cannot help there.",
+  "fine": [
+   "rib 2.5 MPa along, 0.35 across at 170 N",
+   "cap at 170 N: 12 MPa loose, 19 with tight screws (2.9 / 1.9 x) at the ears and the taper; 9 MPa at the slot, so the slot is not the weak place",
+   "inserts of the cap: 110 N each at 170 N, 300 to 600 hold, solid plastic all round, 3.0 mm of thread",
+   "M3 x 10 length",
+   "flange screws: 190 to 300 N left after heat, 12 needed",
+   "rod and cap as before: 3.3 x tight, 1.7 x loose at 75 N",
+   "folded rod 1.8 x, rail lever 1.9 x",
+   "pan 6 to 8 % softer (not 11), same screw loads",
+   "rods keep 0.58 mm to the block even with the crank 1.2 mm back"
+  ]
+ }
+}

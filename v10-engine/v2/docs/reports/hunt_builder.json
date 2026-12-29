@@ -1,0 +1,242 @@
+{
+ "findings": [
+  {
+   "id": "cap-and-rod-need-a-third-hand",
+   "title": "Putting on a rod cap needs more hands than one person has, 8 times per engine",
+   "parts": [
+    "09U rod",
+    "09C cap",
+    "01B block",
+    "DESIGN.md section 2 step 6"
+   ],
+   "what_goes_wrong": "With a bank lying level the builder has to do all of this at once: a thumb on the piston crown deep in the bore (or the half rod comes off its bearing as soon as the screwdriver pushes), keep the crank from rolling away with its pin at the very top, hold the cap where no finger reaches, start the first screw, and stop the engine from tipping. The cap cannot be laid on by hand first: with both screws pushed in, their tips stick out and hold it off the rod.",
+   "numbers": "Crown 15.4 mm down the bore at the cap position. A finger stops 3 to 4 mm short of the cap (block designer). Screw tips stand 5.5 mm past the cap's flat face; the ears only guide in the last 3 mm. A loose cap or screw lands inside the engine.",
+   "how_measured": "Mesh checks stick.py, stud.py, stud2.py, order.py, dirs.py in the scratch folder: real block, crank, end plates, banks and the rods already in place, all 8 cylinders.",
+   "severity": "will_hurt",
+   "smallest_fix": "A handle for about $2: a 100 mm piece of M2.5 threaded rod, turned about 6 turns into the rod's TALL-ear hole on the bench. It goes in from the deck ahead of the rod, comes out through the open floor, and you PULL the rod home with it. The pull keeps the rod on its bearing through the quarter turn and cancels the push of the screwdriver, and the cap slides down it and cannot fall. Checked on the meshes for all 8 rods: 1.52 mm of room on the way in and through the turn; its end stands 36 mm outside the floor at the top of the stroke and 66 mm at the cap position. Put only ONE screw in the cap before (low-ear hole), and only until its tip is level with the flat face: then the cap closes by hand first. The second screw replaces the handle. Text and shopping list only, no part changes.",
+   "confidence": "high for the room, medium for how it feels (nobody has tried it; the two nibs in the cap hole, 2.4 mm apart, will scrape along the thread)"
+  },
+  {
+   "id": "engine-tips-under-the-screwdriver",
+   "title": "With a bank level, a 2.6 N push on the screwdriver tips the engine over",
+   "parts": [
+    "DESIGN.md section 2 steps 6 and 7",
+    "01B block",
+    "03 banks",
+    "30 / 30B heads"
+   ],
+   "what_goes_wrong": "The engine stands on a narrow deck and the cap screws are pushed sideways at crank height. That push goes towards the side it falls to most easily. It is worst right after head A goes on while the engine still lies on its side, as steps 6 and 7 describe.",
+   "numbers": "Bank A level on deck B (72 mm wide): 1084 g, tips at 16 deg or with 2.6 N at crank height; with head A on 8 deg or 1.5 N. Bank B level on head A: 1339 g, 13 deg or 2.5 N. A child pushes 5 to 10 N on a small screwdriver.",
+   "how_measured": "tip2.py and cradle.py: centre of mass from the real meshes and slicer weights (weights +-15 %), moment about the edge it tips over.",
+   "severity": "will_hurt",
+   "smallest_fix": "1) Heads go on with the engine standing UPRIGHT on the block's own flat floor: 108 mm wide, tips at 36 to 40 deg, and pushing on the head presses it down. The rods stay 6.5 mm above the table. 2) One cradle for both banks: a board 170 mm wide with two 20 mm high strips, 75.5 mm apart inside and 214 mm long. Deck B (73.5 x 210 mm) and head A (72 x 210.6 mm) both drop in. Then it takes 7.8 N and 7.2 N, and tips at 40 and 34 deg. Wood is fine.",
+   "confidence": "high"
+  },
+  {
+   "id": "closed-cap-cannot-be-seen",
+   "title": "The builder cannot see when a cap is closed, so the screws get overtightened",
+   "parts": [
+    "09U rod",
+    "09C cap",
+    "M2.5 x 10 screws",
+    "DESIGN.md step 6 'until the gap closes'",
+    "rod2.py"
+   ],
+   "what_goes_wrong": "The instruction is: tighten until the gap closes. The joint that closes is hidden between the crank webs. The only line you can see from the open floor is the one above the tall ear, and that one is 0.3 mm open on purpose when the cap is fully home. Whoever tries to close it strips the thread in the plastic.",
+   "numbers": "Gap above both ears when closed: 0.30 mm (0.36 at the outer edge). Rendered from the builder's seat, a closed cap and one standing 0.4 mm open look the same. Strips at about 0.18 N m (rod designer's cautious number), needed about 65 to 80 N per screw. 16 threads per engine, each used at least twice.",
+   "how_measured": "eargap.py (sections through the real rod and cap), v2.py (two renders, side by side in gap_both.png).",
+   "severity": "will_hurt",
+   "smallest_fix": "Change the text: 'a thin line stays open at the ears; turn until it suddenly goes stiff, then stop'. Buy one torque screwdriver that goes down to 0.10 N m and use it for all M2.5 screws: about 150 N of clamp, twice what is needed and half of what strips. Cut the new threads on the bench with a normal driver (cutting can take more than 0.10 N m) and look at the joint from the flat side there.",
+   "confidence": "high"
+  },
+  {
+   "id": "stop-lip-lands-on-top-of-the-bearing",
+   "title": "In about 1 or 2 rods per engine the thin stop lip lands on top of the bearing instead of beside it",
+   "parts": [
+    "09U rod (lip in rod2.py)",
+    "686 bearing",
+    "10 piston boss gap"
+   ],
+   "what_goes_wrong": "The rod can slide sideways between the piston bosses. If it arrives a little too far towards its number side, the lip stands on the bearing's outer ring and the rod sits high. Nobody can see it. The screws still catch and pull with full force on a lip two layers thick: it breaks off, or the threads strip. DESIGN.md only says to push the rod to its number side, which is right only after the lip has dropped beside the bearing.",
+   "numbers": "Lip 0.32 mm thick, 0.04 mm beside the ring; side play of the rod +-0.37 mm. More than about 0.24 mm off (ring edge rounded 0.2 mm) and it sits flat on top, up to 1.1 mm high. Odds if the play is spread evenly and the bearings sit where the crank designer expects: 28 % of bank A's rods, 8 % of bank B's, so about 1.4 rods per engine; in another 24 % the lip touches the rounded edge and should slide over by itself.",
+   "how_measured": "lip.py (real rod and bearing meshes pushed together at different side offsets), lip_mc.py and lip2.py (odds).",
+   "severity": "will_hurt",
+   "smallest_fix": "Guide: pull the rod in with the handle held towards its FLAT side, then push it to its number side until it stops. Check with a caliper at the top of the stroke: the crown must be 1.0 mm below the deck. Level with the deck = the lip is on top: pull back and try again. For the next CAD round: a lip of three layers (0.44 mm) stepped 6.1 / 6.3 / 6.6 mm in radius centres itself up to 0.48 mm off; the odds drop to 3 % and 0 %, and the gap to the other rod goes from 0.78 to 0.66 mm (limit 0.6).",
+   "confidence": "high for the geometry, medium for the odds"
+  },
+  {
+   "id": "rails-fall-out-when-the-block-is-turned-over",
+   "title": "The written order puts the 8 rails in too early: they slide out one step later",
+   "parts": [
+    "DESIGN.md section 2 steps 4, 5 and 6",
+    "M03 rails",
+    "01B block"
+   ],
+   "what_goes_wrong": "Step 4 puts in all 8 rails, step 5 turns the block upside down for the crank. The rails are a loose fit on purpose, so they slide out. In step 6 the engine has to stand on bank B's flat deck, but with bank B's rails in place it stands on four steel ends instead.",
+   "numbers": "Decks point 45 deg down when the block is upside down. Rails slide 8.0 mm before they touch the table; the ribs hold them over 8.2 mm, so 0.2 mm is left and they drop when the engine is lifted. On deck B the four ends stand 3.0 mm out, all in one line 25.5 mm beside the bores.",
+   "how_measured": "rails.py: hole and pocket radii measured on the block and head meshes, rail ends against the table plane.",
+   "severity": "will_hurt",
+   "smallest_fix": "Text only: bank A's 4 rails go in at the start of step 6, bank B's 4 at the start of step 7, each time with that bank lying level. Add the rule: never point a deck down while its rails are in and its head is off.",
+   "confidence": "high"
+  },
+  {
+   "id": "rough-rod-bearing-means-opening-the-crank",
+   "title": "Changing one rod bearing means taking out the crank and opening up to 3 of its joints",
+   "parts": [
+    "686 bearings",
+    "05F 05R 06 07 08",
+    "M01B",
+    "DESIGN.md step 9"
+   ],
+   "what_goes_wrong": "The bearing is trapped on its pin between a web and the collar, so taking the rod cap off does not free it. In a finished crank only the two end screws can be reached, so the crank has to be opened from one end. Every opened joint has used its crush ribs once already. DESIGN.md step 9 (pan off = every rod cap reachable) also leaves out that the motor hangs in the pan: front cover, belt and both pulleys come off first.",
+   "numbers": "6 of the 8 crankpin screws are blocked by the next web, 13 mm away. Joints to open: pin 1: 1, pin 2: 2, pins 3 and 4: 3 each. Screws for the whole job: 1 door, 4 floor, 4 pan, 4 motor and 4 pulley screws loosened, 16 caps, 12 end plates, then the crank. The motor hits the front cover after 27 mm.",
+   "how_measured": "last.py (straight bar on each crank screw in the finished crank), panoff.py (pan, motor and stand moved down against everything else), crankout2.py.",
+   "severity": "will_hurt",
+   "smallest_fix": "1) Find a rough bearing early: spin all 8 when the crank is finished, and each one again after its cap is on. 2) Keep one finished, straight crank as a spare: swap it, repair the old one on the bench. 3) Good news for the repair text: the heads, pipes, pistons and rails can stay on. Engine upside down on both heads, all caps off, crank at 45, 135, 225 or 315 deg: it lifts straight out. 4) To open a joint, back its M3 x 8 out 3 turns and push on the screw head with a 5 mm rod; do that twice and the pin is past its ribs. Do not pull the webs apart by hand, that bends the other joints.",
+   "confidence": "high for what is blocked and what stays on; medium for tip 4 (not tried)"
+  },
+  {
+   "id": "rails-cannot-be-oiled-without-taking-the-heads-off",
+   "title": "The yearly oiling of the 8 rails means taking both heads off, and v2 has not fixed it",
+   "parts": [
+    "30 / 30B heads (reused)",
+    "03 closed banks",
+    "docs/MAINTENANCE.md"
+   ],
+   "what_goes_wrong": "The owner is told to take the valve covers off and put a drop of oil on each rail top. The rail tops are buried in the heads. Engine #1 can be oiled through its bank windows; the 50 have closed banks. This was finding 12 of the engine #1 hunt, with an oil hole as the wish for the 50, and v2 uses the old heads unchanged.",
+   "numbers": "32.5 mm of solid plastic above each rail top. 12 head screws plus intake and covers for 8 drops of oil, every 500 hours or every year, on 50 engines.",
+   "how_measured": "walls.py and last.py: rays and a 2.4 mm test bar through the head mesh along each rail.",
+   "severity": "will_hurt",
+   "smallest_fix": "For the 50's heads only: one 2.4 mm hole in line with each rail, from the head's top face down to the rail pocket (32.5 mm). The way is 100 % solid, so nothing else gets cut. A straight needle reaches it with valve cover AND intake on, so oiling takes 2 minutes with nothing taken off. Then correct MAINTENANCE.md. A new intake from the looks work has to leave those 8 spots free.",
+   "confidence": "high"
+  },
+  {
+   "id": "quarter-turn-has-one-right-direction",
+   "title": "The guide does not say which way to turn the crank, or in which order to do the cylinders",
+   "parts": [
+    "DESIGN.md section 2 step 6"
+   ],
+   "what_goes_wrong": "Turned the wrong way, the cap screws end up behind the block's floor and cannot be reached. In number order (2 4 6 8, then 1 3 5 7) the builder also turns the crank almost twice as often as needed.",
+   "numbers": "Screws in reach 39 to 132 deg after the top, on one side only: bank A backwards (counterclockwise seen from the front), bank B forwards. In the order 2-4-8-6 and 1-5-7-3 the cap position of one cylinder is exactly the top of the next: 8 quarter turns instead of 14. A rod slides home by itself only within about 2 deg of the top; at 4 deg it stops 2.5 mm early, at 8 deg 4 mm.",
+   "how_measured": "stick.py, droop2.py, order.py: every cylinder in, turned and capped with the earlier ones in place, smallest gap 0.75 mm.",
+   "severity": "minor",
+   "smallest_fix": "Two lines in the guide: 'bank A 2-4-8-6, always turn so the crankpin goes UP to the top; bank B 1-5-7-3, the same'. And: 'the tall ear with the line is on top, on both banks'. If the crown is not 1 mm below the deck, rock the crank a little.",
+   "confidence": "high"
+  },
+  {
+   "id": "heads-can-be-swapped",
+   "title": "Head A also fits on bank B, and nothing stops you",
+   "parts": [
+    "30 head A",
+    "30B head B"
+   ],
+   "what_goes_wrong": "Engine #1's guide says the head only fits one way. That is true for turning it round, not for swapping the two. The wrong head sits perfectly on the rails and takes all 6 screws. You find out several steps later, when the plug boots do not go in.",
+   "numbers": "Swapped head: 0.0 mm3 overlap with the bank and all 4 rails. The heads differ only in small details (4.7 of 497 cm3); the 4 plug holes sit on the other side of the ports.",
+   "how_measured": "heads.py: head B moved onto bank A's mesh.",
+   "severity": "minor",
+   "smallest_fix": "One line in the guide: 30A goes on the bank with 2 4 6 8. Check: on both heads every small plug hole sits on the FRONT side (long shaft) of its big exhaust port.",
+   "confidence": "high"
+  },
+  {
+   "id": "pan-fits-the-wrong-way-round",
+   "title": "The oil pan also goes on back to front",
+   "parts": [
+    "40B pan",
+    "01B block"
+   ],
+   "what_goes_wrong": "The block is the same end for end and so are the 4 pan screws. Turned round, the motor sits at the short shaft and the hall sensor under the end web without a magnet. It shows at the belt, 4 screws later.",
+   "numbers": "Pan, motor and hall holder turned round: 0.0 mm3 overlap with block, end plates and crank. Screws at x +-94, y +-40.",
+   "how_measured": "last.py.",
+   "severity": "minor",
+   "smallest_fix": "Guide: 'motor at the end with the long shaft'. Next print: the word FRONT on the pan's hidden top face.",
+   "confidence": "high"
+  },
+  {
+   "id": "drawer-drops-off-its-rails",
+   "title": "The board drawer has no end stop and drops with 6 plugs hanging on it",
+   "parts": [
+    "41T tray",
+    "41B panel"
+   ],
+   "what_goes_wrong": "Pull a bit too far and the tray leaves its guides. The board then hangs on its plugs or falls onto the stand plate. The pan report says it comes out 110 mm with everything plugged in, but the last part of that has to be carried by a hand.",
+   "numbers": "The weight is behind the guides from about 45 mm on, the last bit of ridge leaves them at 94 mm. Free fall to the stand plate 44 mm.",
+   "how_measured": "drawer.py on the tray, panel and board meshes.",
+   "severity": "minor",
+   "smallest_fix": "A line and the word HOLD on the tray's side wall, 75 mm from the door. In the guide: left hand under the tray before the line, right hand for the plugs.",
+   "confidence": "high"
+  },
+  {
+   "id": "lost-screw-sticks-to-the-hall-magnet",
+   "title": "A dropped cap screw can stick to the crank's magnet and knock off the hall holder",
+   "parts": [
+    "M2.5 x 10 screws (black steel)",
+    "05R magnet",
+    "41H hall holder"
+   ],
+   "what_goes_wrong": "The cap screws have to be magnetic to stay on the screwdriver. The strong magnet in 05R sits in the same open space while all 16 go in. A screw stuck to it passes the hall holder on the first turn.",
+   "numbers": "Magnet to holder 3.97 mm, screw head 4.5 mm across, whole screw 12.5 mm long.",
+   "how_measured": "final.py. That a screw gets caught is my judgement, not a test.",
+   "severity": "minor",
+   "smallest_fix": "Before the pan goes on: count the screws (16 used, none left over), stand the engine upright and shake it (loose bits fall out through the open floor), look at the magnet, turn the crank twice.",
+   "confidence": "medium"
+  }
+ ],
+ "checked_ok": [
+  "HOW TO READ THE ORDER: minutes are 'practised / first engine'. They are estimates, nobody has built v2 yet. Sum: about 8 h practised (5.3 h on the bench, 2.9 h on the engine), about 18 h for the first one. Not included: printing, painting, burn-in. For 50 engines that is roughly 410 h of hands-on work.",
+  "TOOLS TO HAVE READY: 2.0 mm hex driver with a thin shaft of 35 mm or more, magnetised; torque screwdriver down to 0.10 N m; 2.5 mm hex driver with a shaft of 80 mm (65 is the measured minimum for the pan screws, 45 for the rear bracket screws with the pipes on); 2.5 and 1.5 mm L-keys; two 100 mm pieces of M2.5 threaded rod; caliper; the cradle; the crank bed; a towel. Screws per engine: 104 x M3 x 8 and 16 x M2.5 x 10.",
+  "BUILD 01 (30 / 60 min, helper) Clean and sort all printed parts, brims off, nothing rocks on a flat table.",
+  "BUILD 02 (60 / 120 min, helper) 79 heat inserts: block 26, banks 12, heads 4, 05F and 05R 6, pan 13, tray 4, bracket feet 8, plinth 2, stand plate 4. Right when: flush, an M3 screw goes in by hand.",
+  "BUILD 03 (25 / 40 min, helper) 43 magnets, one of them in the rim of 05R. Right when: every cover pulls on, none pushes away.",
+  "BUILD 04 (25 / 50 min) 8 rods: cap on the bare rod, line to line, two M2.5 screws in turns until they go stiff (0.10 N m), look from the flat side: no light between the faces. Screws out. Keep rod and cap together as a pair. Thumb-push one bushing into the small end. Put ONE screw back into the cap's LOW-ear hole until its tip is level with the flat face. Right when: a 3 mm pin drops through the bushing.",
+  "BUILD 05 (25 / 50 min) 8 pistons, crown down: 4 bushings into the round tower, a rail through them, pin through the rod (half out each side), drop it in with the lug away from you and the number 09U on the RIGHT, keeper over the rail, two M3 x 8 in turns, rail out. Right when: the rod swings by itself, the rail slides through by its own weight, and in a row of 8 every number is on the right.",
+  "BUILD 06 (45 / 120 min) Crank in the crank bed, bearings on, no rods. Order from the front 05F 06 07 08 05R, all writing to the back. Check each new piece with the gauge BEFORE adding the next one: afterwards its screw cannot be reached. Right when: 13.0 to 13.1 mm between the webs at every pin, 218.9 mm (+-0.3) from shoulder to shoulder, 2 teeth or less on the gauge, all 8 bearings spin silently.",
+  "BUILD 07 (12 / 25 min) Bench: motor into the pan, 4 screws with 7 mm washers, only just started. Hall sensor into its holder, holder up through the pan skin, 1 screw.",
+  "BUILD 08 (20 / 40 min) Bench: jack, switch, knob and START into the plinth; plinth (2 screws) and 4 brackets (8 screws) onto the stand plate.",
+  "BUILD 09 (75 / 160 min, helper) 6 leads made and meter-checked, board tested and screwed to the tray, USB end to the door (4 screws).",
+  "BUILD 10 (10 / 20 min) Block on the table on its own floor. Both banks on, 5 screws each. NO rails yet.",
+  "BUILD 11 (12 / 25 min) 608 bearings into both end plates from the inside. Turn the block upside down; it stands by itself (tips at 26 deg). Lay the crank in from above. Slide each end plate on, lift it about 1 mm until the holes line up, start all 6 screws by hand, then tighten. Right when: the crank spins by itself and slides 0.3 to 1.0 mm front to back (0.6 drawn). No play at all: thin card behind the rear plate.",
+  "BUILD 12 (20 / 60 min) Bank A. Engine into the cradle, bank B's deck down, one END of the engine towards you so one hand is at the deck and one at the open floor. 4 rails in, 3 mm must stick out, a drop of oil each. Then rods 2, 4, 8, 6 like this: crankpin points into the bore; handle in the rod's tall-ear hole; feed the handle and rod in over the rail, pull it home by the handle, held to the rod's flat side. Crown 1.0 mm below the deck? Then push the rod to its number side until it stops. Turn the crank so the pin goes UP a quarter turn, keep pulling. Cap along the handle, line to line, tall ear on top. First screw: turn backwards until it clicks into its old thread, then in. Handle out, second screw in, both to 0.10 N m. The crank now already stands right for the next rod.",
+  "BUILD 13 (5 / 10 min) Lift the engine out and stand it UPRIGHT on the block's floor. Head 30A onto the 4 rail ends, 6 screws. Plug holes on the front side of the ports.",
+  "BUILD 14 (20 / 45 min) Bank B. Into the cradle with head A down. 4 rails, then rods 1, 5, 7, 3 the same way (pin goes UP again).",
+  "BUILD 15 (8 / 15 min) Upright again. Head 30B, 6 screws. Shake it: nothing rattles, 16 cap screws used. Look at the magnet. Two full turns by hand: smooth, no click.",
+  "BUILD 16 (6 / 15 min) Upside down on both heads on a towel (122 mm wide, tips at 37 deg). Pan with motor and hall holder on, motor at the LONG shaft, 4 screws from inside.",
+  "BUILD 17 (12 / 30 min) Still upside down, so the loose motor falls towards the crank by itself. Spacer on the shaft, belt round both pulleys on the table, slide both on together, hubs to the engine, small pulley 2 mm in front of the pan (a nickel). Pull the crank forward, grub screws, pull the motor away until the belt gives 3 mm, tighten the 4 motor screws.",
+  "BUILD 18 (15 / 30 min) Header plates (4 screws), 8 pipes, 2 collectors.",
+  "BUILD 19 (25 / 60 min) Stand onto the upside-down engine, 8 screws into the pan's sides. Leads through the hole in the plate, plugs first, along the channel (3 ties), into the pan, tie to the rear post and the ceiling eyes, let the plugs hang out at the back. Floor panel through the stand's opening, 4 screws.",
+  "BUILD 20 (8 / 20 min) Turn it over onto its feet (2.9 kg, hold the stand plate). Tray half in, one hand under it, 6 plugs, slide it shut with the leads lying on top, 1 door screw.",
+  "BUILD 21 (20 / 45 min) Wiring tests 1 to 3 with the front still open.",
+  "BUILD 22 (12 / 25 min) Front cover, accessory module, damper last (block of wood behind the rear shaft), bellhousing, plug boots, valve covers, intake. Then start the burn-in (3 min).",
+  "REPAIR board: 10 min. Adapter out, bellhousing off (magnets), 1 screw, hold the tray, 6 plugs, 4 screws. Engine stays standing.",
+  "REPAIR hall sensor: 15 min. As the board, then the holder's 1 screw with an L-key through the rear opening and cut one cable tie. Have a finished spare holder with sensor and lead ready.",
+  "REPAIR belt: 25 min. Accessory module, damper and front cover off; loosen 4 motor and 4 grub screws; both pulleys and belt off and on together. All 4 motor screws can be reached with belt and pulleys on.",
+  "REPAIR motor: 45 min. The belt job, then tray out, 4 floor screws, 2 cable ties, 4 motor screws; it comes out downwards through the stand. On a solid wooden base the engine has to come off the base first.",
+  "REPAIR rod bearing: about 3 h with a spare crank. Pan, motor and stand come off as ONE piece (4 pan screws); heads, pipes, pistons and rails stay on. See finding rough-rod-bearing-means-opening-the-crank.",
+  "All 8 rods go in, turn and get their caps in the order above with every earlier rod in place: clear, smallest gap 0.75 mm (order.py).",
+  "The tall ear (the marked side) is on top at the cap position on BOTH banks, and the screwdriver comes in 9 to 12 deg above level, so the table is never in the way.",
+  "Heads over 4 rails at once: a rail end can be at most about 0.8 mm off, the pocket's mouth catches 0.9 mm. With the engine upright all 4 lean the same way.",
+  "Both banks full of pistons while turning over: safe in this order. No deck with loose rails ever points down, the capped rods hold the pistons, and the heads hold the rails.",
+  "A loose half rod finds its slot along the rail and the ramp with the bank level (droops 11 deg, checked on the real meshes).",
+  "Pan screws, floor screws, motor screws and all 8 bracket screws can be reached with straight drivers, motor in, stand on, pipes on (screws.py).",
+  "Upside down on both heads the engine stays stable through every later step: tips at 37 deg bare, 24 deg with pan, pipes and stand. Finished on its stand: 3.6 kg, tips at 39 deg.",
+  "Plastic round the new heat inserts: block 3.8 mm or more, pan 2.0, tray posts 1.7. No thin walls."
+ ],
+ "not_checked": [
+  "Nothing is printed. All forces, friction and minutes are calculated or estimated. No real hands were involved.",
+  "The handle was only checked for room. Not checked: whether an M2.5 threaded rod slides through the cap's two nibs without cutting them off, and how often the plastic thread takes screw and handle before it wears out.",
+  "Putting the caps back on with the heads still on (rod bearing repair) was checked for room only. Rods 5, 7 and 3 have to be held on their bearings while the crank passes their top.",
+  "The crank bed was only read and thought through, not simulated again. Its 0.2 mm goal stays unproven.",
+  "Leads: I used the pan designer's rope model. Real wires folding over the board in the closed drawer were not tested.",
+  "The new outside parts in v2/looks were not final. If they replace intake, headers or front cover, repeat steps 17 to 22 and the oil-hole check.",
+  "Shrinkage and warping of the ASA block (does the crank keep its 0.6 mm of play?), print quality and strength: left to the printer and strength hunters.",
+  "Walnut base, crate and transport."
+ ],
+ "ideas_to_simplify": [
+  "The $2 handle and the wooden cradle first. Together they turn the hardest job of the build into one that one person can do with two hands, without changing a part.",
+  "Let the rod click on: two small nibs at the mouth of the rod's half bearing seat, together 0.10 to 0.15 mm narrower than the 13 mm ring. The rod would snap onto its bearing, you would hear it, and it would stay there without a handle. Try it on one test rod first.",
+  "Build with the crank LAST, worth one try on the first engine: pistons, rods and heads first, then the engine upside down on both heads (tips at 37 instead of 16 deg), crank in from above, caps from above. The meshes say the crank goes in past all 8 half rods at 45 deg, and the caps go on in pairs at four crank positions: 1+8 at 45, 5+4 at 135, 7+2 at 225, 3+6 at 315. The engine is turned over once instead of 5 times between crank and pan. The catch: rods 5, 7 and 3 have to ride on their bearings past the top, and in the first part of that turn a handle may only be 35 mm long.",
+  "An oil hole in each head above every rail: 8 holes, 2 minutes a year instead of both heads off.",
+  "One finished, straight spare crank per batch of 10 engines: turns the worst repair into a swap.",
+  "One torque screwdriver at 0.10 N m for all M2.5 screws. For 800 screws it pays for itself with the first rod it saves.",
+  "Mark FRONT on pan and block, and A / B on a face of each head that stays visible while building."
+ ]
+}

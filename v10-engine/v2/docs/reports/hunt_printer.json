@@ -1,0 +1,349 @@
+{
+ "findings": [
+  {
+   "id": "asa-end-play-too-small",
+   "title": "The crank can get stuck in ASA: change one number on the rear steel shaft before any steel is ordered",
+   "parts": [
+    "M02RB rear shaft",
+    "01B block",
+    "04 end plates",
+    "05F 05R 06 07 08 crank pieces"
+   ],
+   "what_goes_wrong": "The block lies on the bed, so it gets shorter when it cools. The crank pieces stand up and hardly shrink. Screwing on the end plates then squeezes the crank between the two big bearings, and it turns hard or not at all. The plan is to measure the shrinkage and type it into the slicer. But the 0.6 mm of end play on the drawing is too little even for a small mistake in that number, because 0.2 mm is already gone: the thin lip behind each 608 bearing prints 1.60 mm thick, not 1.50.",
+   "numbers": "End play left (middle value) and how many cranks have none. As drawn: shrinkage not corrected (0.3 to 0.7 %) -0.54 mm, 98 % stuck; half corrected +0.01, 54 %; corrected but the block still 0.15 % short +0.22, 13 %; corrected to within 0.15 % either way +0.55, 2 %. With the rear shoulder 0.6 mm shorter: +0.06 and 46 %; +0.61 and 0.2 %; +0.82 and 0 %; +1.15 and 0 %. So the longer play saves a half-right correction, but not a forgotten one.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/chain2.py (200,000 random engines). The printed heights come from the sliced files: bearing lip 1.60, 05F 12.68, each segment 37.80, 05R 12.04. Assumed: standing pieces shrink 0 to 0.3 %, each joint about 0.02 mm open, bearings up to 0.06 thin.",
+   "severity": "blocks_build",
+   "smallest_fix": "crank2.py: FLOAT = 1.2 instead of 0.6. The rear shoulder becomes 11.05 instead of 11.65 mm, nothing else changes. The front shaft stays as it is, so the crank stays under the bores. I checked it on the meshes: pushed 1.2 mm to the rear, the crank still clears the block by 0.30 mm. Also put a pass mark on the print job sheet: block length 216.2 to 216.8 mm, or the block isn't used.",
+   "confidence": "high"
+  },
+  {
+   "id": "peg-holes-too-small",
+   "title": "The banks will not sit down: the 4 peg holes in the block print about as small as the pegs",
+   "parts": [
+    "01B block (4 peg holes)",
+    "03 banks (2 pegs each)"
+   ],
+   "what_goes_wrong": "The peg holes sit in the 45 degree faces. The printer builds them as little stairs, and the stairs stick into the hole. On top of that the 2 pegs of a bank are 186 mm apart, so block and bank have to come out the same length almost perfectly. The bank stops 2 to 3 mm too high and somebody starts to hammer.",
+   "numbers": "Hole drawn 6.20 mm. As printed a 6.06 mm peg fits if the printer is perfect, 5.99 with the usual 0.05 mm of spread per side. Measured in the slicer's own tool paths: 6.02 and 5.95. The peg is 6.00 and prints 6.0 to 6.1. Room for a length difference between block and bank: none. A difference of only 0.1 % is already 0.19 mm.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/holes45.py (mesh cut into 0.2 mm layers) and holes_gcode.py (tool paths of test piece 01T); the shrinkage part is in mating.py",
+   "severity": "blocks_build",
+   "smallest_fix": "block2.py: peg holes 6.6 mm instead of 6.2 (about 6.4 as printed). That gives 0.4 mm for length differences, so 0.2 % is fine. The bank can then sit up to 0.2 mm off, and the piston still has 0.6 of its 0.8 mm to the bore.",
+   "confidence": "high"
+  },
+  {
+   "id": "rail-holes-need-reaming-again",
+   "title": "The 8 rail holes in the block are too small for a 3 mm rail, so the reaming job from engine #1 comes back",
+   "parts": [
+    "01B block (8 rail holes)",
+    "M03 rails"
+   ],
+   "what_goes_wrong": "Same stairs, smaller hole. The rail stops in the mouth of the hole. The holes are closed at the bottom, 9 mm deep and at 45 degrees, so reaming them is slow. v2 was meant to have no reaming at all.",
+   "numbers": "The three ribs leave 3.12 mm on the drawing. As printed a 3.04 mm rail fits with a perfect printer, 2.95 with 0.05 mm of spread per side. From the tool paths: 3.06 and 2.98. The rail is 3.00. That is 400 holes for 50 engines. The rail holes in the heads stand upright and come out about 3.02: just enough.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/holes45.py and holes_gcode.py",
+   "severity": "will_hurt",
+   "smallest_fix": "block2.py: leave the ribs out and make a plain 3.4 mm hole (about 3.2 as printed). The rail's foot can then move 0.1 mm, which does no harm: the head still holds its top.",
+   "confidence": "high"
+  },
+  {
+   "id": "drawer-jams-at-the-end",
+   "title": "The board drawer jams in its last 26 mm",
+   "parts": [
+    "41T board tray",
+    "41B floor panel",
+    "T41 test pieces"
+   ],
+   "what_goes_wrong": "The groove gets tighter at the front end so the closed drawer does not rattle. But ridge and groove both print as stairs, and the stairs use up that small gap. The drawer stops just before it is shut and has to be forced. Later it is hard to pull out, with the board on it.",
+   "numbers": "Drawn gap per face: 0.35 while sliding, 0.10 at the end. As printed, with 0.05 mm of spread: while sliding it can still move 0.25 mm to each side (good), 6 mm before the end 0.00, at the end it does not fit at all. With 0.10 mm of spread it does not fit anywhere in the tight part.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/drawer.py (both parts cut into their own 0.2 mm layers, then pushed around to find a free place)",
+   "severity": "will_hurt",
+   "smallest_fix": "pan2.py: SNUG = 0.25 instead of 0.10. If it rattles, put a strip of thin foam inside the door. Change it before T41 is printed, or T41 will only show this.",
+   "confidence": "high"
+  },
+  {
+   "id": "block-floor-spreads",
+   "title": "The open floor of the block probably spreads when it comes off the bed, so the pan's screws miss their holes",
+   "parts": [
+    "01B block",
+    "40B oil pan",
+    "01T test slice"
+   ],
+   "what_goes_wrong": "The block is a roof on two legs. The roof is printed last, shrinks last and pulls the tops of the legs together, so the bottoms go apart. The pan is flat and does not do that. Its 4 screws then sit beside the inserts and get cross-threaded.",
+   "numbers": "My model says each floor rail moves out 0.35 to 0.4 mm at the pan screws and 0.6 in the middle, compared with evenly shrunk plastic. The pan's holes allow 0.25. Treat it as right within a factor of 2: the model has no slow relaxing and assumes a 65 C chamber. At 50 C it would be 1.4 times as much. Test slice 01T shows the same spread in the model (0.6 mm in all), so a 2.4 h print can prove or kill this.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/warp.py + warp_block.py + warp_read.py: layers are added one by one, each one shrinks 0.33 % while the bottom is glued down, then the part is let go",
+   "severity": "will_hurt",
+   "smallest_fix": "pan2.py: the 4 pan holes 4.2 mm instead of 3.5. And measure 01T: the floor opening is 51.0 mm on the drawing. If it reads 51.4 or more, the model is right.",
+   "confidence": "medium"
+  },
+  {
+   "id": "joints-open-at-the-ends",
+   "title": "The line between head and bank opens at both ends of the engine, right where people look",
+   "parts": [
+    "03 banks",
+    "30 / 30B heads",
+    "01B block",
+    "40B oil pan"
+   ],
+   "what_goes_wrong": "The ends of a long ASA part curl up a little from the bed. On a head and on a bank the bed side is the deck, so two curled faces meet and bend away from each other. The outer head screws are 55 mm from the ends, so nothing pulls the ends together. Block and pan also meet bed face to bed face. The squashed first layer makes a small ridge on the same edge.",
+   "numbers": "Model: each deck is 0.24 to 0.28 mm back at its corners. Together about 0.5 mm of gap at the corners of the head joint, and 0.3 mm at the corners of the pan joint (if the screws do not bend the parts). The faces between block and banks are better: about 0.2 mm out of flat, and 5 screws pull them down.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/warp.py for 03, 30, 01B and 40B, then joints.py and contact.py. Same limits as the finding above.",
+   "severity": "will_hurt",
+   "smallest_fix": "Give both decks' outer edges a 0.6 mm chamfer: the joint becomes a clean line on purpose, and the squashed first layer disappears in it. Rub every deck flat on 120 paper on a sheet of glass (2 minutes). Check: a 0.1 mm feeler must not go in at the ends.",
+   "confidence": "medium"
+  },
+  {
+   "id": "big-parts-without-brim",
+   "title": "Only the block has a brim. The banks, heads, pan and floor panel pull at their corners just as hard",
+   "parts": [
+    "03",
+    "30",
+    "30B",
+    "40B",
+    "41B",
+    "46B",
+    "v2/parts/reg/*.json"
+   ],
+   "what_goes_wrong": "One corner that lifts in hour 7 of a 9 hour print is a lost part, or a part that rocks. The helper's job sheet says the brims are already set in the files, so nobody will add one.",
+   "numbers": "Pull at the corners in the same model (only good for comparing): head 9.1, bank 8.4, floor panel 8.0, pan 6.9, block 6.5, stand plate 3.7. The list says brim 5 for the block and 0 for 40B, 41B and 46B. Banks, heads and end plates have no print settings in reused.json at all: no layer, no walls, no brim.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/warp_read.py; v2/parts/reg/block2.json, pan2.json, stand2.json, reused.json",
+   "severity": "will_hurt",
+   "smallest_fix": "Set an 8 mm brim on 03, 30, 30B, 40B and 41B, and on the block outside and inside. Add layer, walls, infill and brim for 03, 30, 30B and 04 to reused.py. Let the plate cool to room temperature before anything comes off.",
+   "confidence": "medium"
+  },
+  {
+   "id": "shrinkage-cannot-be-measured",
+   "title": "The shrinkage number everything depends on cannot be measured with the caliper on the list",
+   "parts": [
+    "docs/jobs/JOB_1_PRINT_TENDING.md",
+    "every ASA part"
+   ],
+   "what_goes_wrong": "The job sheet says: print one block, measure its length, divide by 216.5. The caliper in the docs is 150 mm long, so it does not reach. A tape measure is not good enough: half a millimetre wrong is 0.23 %, more than the parts forgive. And a whole block for every new batch of plastic costs a night.",
+   "numbers": "Block 216.5 mm. 0.15 % of that is 0.32 mm. Caliper in COUPON_HARDWARE_ORDER.md and PROTO_BOM.md: 150 mm. The 50 engines need about 154 rolls of 1 kg. One block takes 8.3 h and 283 g.",
+   "how_measured": "docs/COUPON_HARDWARE_ORDER.md line 47, docs/PROTO_BOM.md line 43; sliced files",
+   "severity": "will_hurt",
+   "smallest_fix": "Buy one 300 mm caliper. Print a small L with two 216.5 mm arms (sliced: 1.0 h, 35 g; my draft is extra/T0_shrink_L.stl in my scratch folder) with every new batch, measure both arms the next day, write the number on the rolls. Print block, banks and heads of one engine from the same batch on the same printer.",
+   "confidence": "high"
+  },
+  {
+   "id": "05f-shaft-hole-no-chamfer",
+   "title": "The steel front shaft may not sit flat on 05F: its hole has no chamfer on the bed side",
+   "parts": [
+    "05F crank end web front",
+    "M02FB front shaft"
+   ],
+   "what_goes_wrong": "The first layer gets squashed and makes the mouth of a hole smaller. 05F prints with this hole on the bed. The shaft's round nose scrapes on that edge or stands on it, the flange does not lie flat, and the crank wobbles. Engine #1 never showed this, because its printed shafts use a loose plug there.",
+   "numbers": "Hole drawn 10.20 mm. Minus 0.1 (normal for printed holes) and 0.1 to 0.2 (squash, DESIGN.md section 3) leaves 9.9 to 10.0. The steel nose is 9.95 to 9.98. The 3 insert holes on that face have no chamfer either. 05R is fine: there these holes are on top.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/bedholes.py (hole size at 0.05 and 1.2 mm above the bed); drawing M02FB",
+   "severity": "will_hurt",
+   "smallest_fix": "crank2.py: a 0.5 mm chamfer on the 10.2 mm hole and on the 3 insert holes of 05F. Until then: go round the edge with a knife before the shaft goes on.",
+   "confidence": "medium"
+  },
+  {
+   "id": "rod-cap-ears-too-tight",
+   "title": "The rod cap has to slip over the rod with almost no room, deep inside the engine",
+   "parts": [
+    "09U rod",
+    "09C rod cap"
+   ],
+   "what_goes_wrong": "The cap's two ears go round the rod's sides. In the engine a fingertip cannot reach the cap (block report), so it comes in on the screwdriver. If it sticks on its ears, the screws pull it crooked and it closes on one side first.",
+   "numbers": "Gap drawn 0.12 mm per side. Outsides print up to 0.05 bigger and insides about 0.05 smaller per side, so about 0.02 is left. The project's own rule for two printed parts that slide together is 0.20 per side (fits.py CLEARANCE).",
+   "how_measured": "rod2.py EAR_GAP and fits.py. Not printed: the 0.05 is what the PLA and PETG coupons showed (holes about 0.1 small; in gauge T13 a finger drawn 6.00 was tight in a 6.00 bearing).",
+   "severity": "will_hurt",
+   "smallest_fix": "rod2.py: EAR_GAP = 0.18. The big end then sweeps about 0.05 mm further, still inside the 26.7 limit (re-run the script, it prints the number). The first rod with its cap shows whether it is enough.",
+   "confidence": "medium"
+  },
+  {
+   "id": "test-prints-miss-the-risky-fits",
+   "title": "The test pieces are good, but the riskiest fits are not in them",
+   "parts": [
+    "T15A",
+    "T15B",
+    "T16",
+    "T41",
+    "01T",
+    "41H"
+   ],
+   "what_goes_wrong": "T15A, T15B and T16 are right: same layers, same direction and same size as the real joints. T41 is right too, but it tests exactly the end that jams. Nothing tests: how much ASA shrinks over 200 mm, a bank with its pegs on the block, a 608 bearing in an ASA end plate, the steel shaft in 05F, or whether a hanging rod finds its slot. 01T has no bank to sit on it.",
+   "numbers": "Now: T15A+B 0.84 h, T16 0.34, T41 0.74, 01T 2.39. Missing: a 59 mm slice of the bank with bore 1 (1.66 h, 56 g) and the shrinkage L (0.99 h, 35 g).",
+   "how_measured": "sliced with the production settings; drafts in my scratch folder: extra/03T_bank_slice_low.stl and extra/T0_shrink_L.stl",
+   "severity": "will_hurt",
+   "smallest_fix": "Smallest set, about 12 h of printing: (1) T0 L, 01T, 03T bank slice: 5.0 h. (2) One end plate: 1.0 h. (3) T15A, T15B, 05F, 06, one piston, one keeper: 4.0 h. (4) T16, one rod, two caps: 0.8 h. (5) Pin, spacer and front shaft in PETG: 0.8 h. First do the L and T16 and the bottle test on T15. Then all of it bolts together into a ONE-CYLINDER ENGINE: rail in, crank up from below, end plate on, piston 1 down the bore, cap on from below, turn it by hand. That proves almost every new v2 step before the first 8 hour block. After that: one whole block, measure length, floor opening and flatness.",
+   "confidence": "high"
+  },
+  {
+   "id": "two-printers-need-29-weeks",
+   "title": "Printing is the long job: about 6,060 printer hours, and only two of the printers can do ASA",
+   "parts": [
+    "all printed parts"
+   ],
+   "what_goes_wrong": "With only the H2S and the H2C the printing alone takes more than half a year. (From the docs: the A1 mini is too small and open for this, and the P1S still has to be repaired.)",
+   "numbers": "One engine: 104 h and 2.86 kg on 16 plates (v2 inside parts with banks, heads and end plates 65.6 h, outside parts 38.8 h). The parts v2 replaces: 53.2 h and 1.53 kg against 47.8 h and 1.45 kg on engine #1, so +5.4 h and +80 g each, +270 h and +4 kg for 50. Fifty engines: 5,215 h of printing + 400 h of heating, cooling and plate changes + 8 % failures = 6,060 h and 154 kg. If a printer really runs 15 h a day: 2 printers 29 weeks, 3: 19, 4: 14, 6: 10, 8: 7.",
+   "how_measured": "PrusaSlicer 2.7 with the project's H2S profile (within 20 % of Bambu Studio); two whole plates sliced as a check came out 2 to 6 % shorter than the sum of their parts. The 0.5 h per plate, 8 % failures and 15 h a day are guesses.",
+   "severity": "will_hurt",
+   "smallest_fix": "Plan 6 enclosed printers for 10 weeks, or say 14 weeks with 4. Buy one more first and print the L and 01T on it before buying the rest.",
+   "confidence": "medium"
+  },
+  {
+   "id": "board-holes-too-tight",
+   "title": "The controller board's 4 holes do not forgive a wrong shrinkage number",
+   "parts": [
+    "controller board rev B",
+    "41T board tray"
+   ],
+   "what_goes_wrong": "The board is glass fibre and does not shrink, the tray does. The 4 screws only drop in if the tray is the right size.",
+   "numbers": "Board holes 3.2 mm for 3.0 mm screws: 0.10 mm of room each way, enough for 0.19 % of error. Not corrected (0.5 %): 0.27 mm off. Half corrected: 0.13. Corrected to 0.15 %: 0.08, and an insert melted in 0.1 mm off uses that up.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/mating.py; tools/pcb/make_board.py line 178",
+   "severity": "minor",
+   "smallest_fix": "Order the next boards with 3.7 mm holes. There is no live track within 7.5 mm of them (engine #1 hunt).",
+   "confidence": "high"
+  },
+  {
+   "id": "stand-plate-wrong-way-up",
+   "title": "The stand plate prints upside down compared with engine #1, and its 10 screw seats start in the air",
+   "parts": [
+    "46B stand plate"
+   ],
+   "what_goes_wrong": "The seats for the screw heads become ceilings with a hole in the middle. The first rings hang loose and leave strings and a rough seat. This is the same fault that was just fixed on the banks.",
+   "numbers": "30 loose rings at 10 seats in every plate, 500 seats for the 50, plus 2,070 mm2 of ceiling over the lead channel and 2 slicer warnings. Turned over (top face down, as engine #1): no loose rings, only three 4 mm bridges, no warning, the same 5.6 h. It also stands on 294 x 234 mm instead of 300 x 240, so it fits a 300 mm bed with a small brim.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/air.py (tool paths of the layer at 8.2 mm) and prints2.py on a flipped copy",
+   "severity": "minor",
+   "smallest_fix": "stand2.py: turn the print file over (180 degrees about X) and change the note to 'top face on the bed'.",
+   "confidence": "high"
+  },
+  {
+   "id": "rods-can-touch-pistons",
+   "title": "Some rods will rub lightly on their piston even with the shrinkage set right",
+   "parts": [
+    "09U rod",
+    "10 piston",
+    "01B block"
+   ],
+   "what_goes_wrong": "The crank is held at the front, so every length error adds up towards the rear. The room between rod and piston is only 0.37 mm a side now (engine #1: 1.0). When it is used up, the small end rubs on the piston. The bearings let the rod lean about as much again, so the force stays small. No jam, but perhaps a squeak and some dust.",
+   "numbers": "Corrected to within 0.15 %: at least one of the 8 rods is past 0.37 mm in 15 % of engines, past 0.60 in 1 %. Block 0.15 % too long: 50 % and 7 %. Half corrected: 63 % and 19 %.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/chain2.py",
+   "severity": "minor",
+   "smallest_fix": "No change to the part. Use the same pass mark for the block (216.2 to 216.8 mm), and turn the crank by hand two full turns before each head goes on: a rubbing rod can be heard and felt.",
+   "confidence": "medium"
+  },
+  {
+   "id": "seam-lump-on-the-lands",
+   "title": "Every printed ring that holds a bearing has one seam lump on the face that must be square",
+   "parts": [
+    "05F",
+    "06",
+    "07",
+    "08",
+    "T15A"
+   ],
+   "what_goes_wrong": "The top of the ring is a single line of plastic with one start and stop on it. A lump there lifts one side of the bearing, and the next crank piece points a little sideways. The screw will squash some of it.",
+   "numbers": "Ring 0.65 mm wide, 7 mm across the middle. A 0.05 mm lump tilts it 0.4 degrees, which is 0.35 mm at the next round part 50 mm on, almost 2 teeth on the wobble gauge. The ring itself prints full: 96 to 100 % of the plastic with both wall settings.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/land.py for the plastic; the size of the lump is a guess from normal seams",
+   "severity": "minor",
+   "smallest_fix": "Slicer: scarf seam on the crank pieces. Bench: 3 light rubs of each ring on 400 paper on glass, until it shines all round. Compare a rubbed and an unrubbed T15A.",
+   "confidence": "low"
+  },
+  {
+   "id": "wood-base-holes",
+   "title": "Drill the walnut base from the finished stand plate, not from a drawing",
+   "parts": [
+    "46B stand plate",
+    "walnut base"
+   ],
+   "what_goes_wrong": "Wood does not shrink like ASA. If the shop drills from the drawing, the 4 screws miss.",
+   "numbers": "Holes on 264 x 204 mm. Not corrected: 0.8 mm off at each corner. Half corrected: 0.4. Corrected to 0.15 %: 0.25, just all of the room in a 3.5 mm hole.",
+   "how_measured": "python3.13 <scratch>/v2hunt_printer/mating.py",
+   "severity": "minor",
+   "smallest_fix": "Send the shop a printed plate as a drill template, or ask for 5 mm holes with washers.",
+   "confidence": "high"
+  }
+ ],
+ "checked_ok": [
+  "ISLANDS: nothing over 4 mm2 starts in mid-air on any v2 or reused part. The only ones are 8 rib starts of 3.6 mm2 in each head, as on engine #1.",
+  "CEILINGS, checked in the tool paths: the strands are held at both ends: 46 mm in the pan under the motor, 25 mm in the piston's valve pockets, 10 mm over the spigot hole of 05F, 4 mm over the hall sensor. In the pan's inside corners 4 spots hang 5.5 mm out at 24.6 mm height: hidden and held on two sides, trim any strings.",
+  "The new film under the banks' 5 deep screw seats works: no loose rings any more (re-measured after commit 9c71ef5). Push the screw through it.",
+  "THIN WALLS: the slicer drops nothing that matters, with either wall setting (Arachne or Classic). Checked: rod with its 0.32 mm stop lip, cap, keeper, piston, tray, hall holder, crank land.",
+  "PRINTED HEIGHTS from the sliced files: 05F 12.68, segments 37.80, 05R 12.04, keeper 5.00, rod 5.36, end plate lip 1.60 (drawn 1.50, see the first finding).",
+  "MAIN BEARINGS AND WARPING: the block bends evenly, so its two end faces stay parallel. A stiff end plate rests about 0.05 deg off on each side, 0.1 deg between the two bearings. That is harmless. What suffers is the look of the joints and the pan screws, not the crank.",
+  "END PLATE IN ITS SEAT: as printed 0.03 to 0.11 mm of room is left. It goes on, and the spreading floor gives it more.",
+  "INSERT HOLES 4.05: the lying ones (12 in the block's end faces measured) and the 45 deg ones for the banks come out the same, 3.8 to 3.9 in my model, and lying holes of this size were good in coupon T2. No change needed. T2 was PLA, so try one insert of each direction in 01T.",
+  "SCREW HOLES: cap holes let a 2.48 mm screw through with 0.2 mm to spare (2.70 to 2.76 free). Rod thread holes 2.04 to 2.20 are right for M2.5; T16 picks the best. M3 pilots 2.65 stand upright, as proven.",
+  "HALL SENSOR SLOT: 1.56 mm high over its ribs as printed, for a 1.42 to 1.62 mm sensor: a light push, test it with a real sensor.",
+  "RAIL LENGTH: 60.36 to 60.39 mm of room for a 60 mm rail with any shrinkage. Order rails no longer than 60.1.",
+  "SHRINKAGE, groups that go together in every case (not corrected, half, 0.15 % off): bank and head screws, rails between block and head, end plate screws, bearings in rods and caps, small-end bushings, pistons in bores (0.02 of 0.80 mm), rail to bore, keeper screws, tray in the sliding part of its rails, motor, valve cover magnets, header pipes, brackets, shaft flanges. The 608 seats get tighter without correction (squeeze 0.30 to 0.41), so correct first. The crank jig is 0.12 mm off without correction, 0.04 with it.",
+  "LAYER DIRECTION: right for the main load on every moving part. Rods, caps, keepers and brackets lie flat and are loaded along their layers. The crank pieces stand, so the motor's twist runs inside the layers.",
+  "PRINT LIST, all ASA unless noted. Hours and grams are for one piece.",
+  "  01B_block: 1 x, 8.27 h, 283.1 g; layer 0.2, 4 walls, 15 % infill; brim outside + inside",
+  "  03_cylinder_bank_CLOSED: 2 x, 4.83 h, 169.8 g; layer 0.2, 4 walls, 15 % infill",
+  "  30_cylinder_head_A: 1 x, 4.72 h, 146.0 g; layer 0.2, 4 walls, 15 % infill",
+  "  30B_cylinder_head_B: 1 x, 4.72 h, 146.0 g; layer 0.2, 4 walls, 15 % infill",
+  "  04_end_plate: 2 x, 0.97 h, 31.2 g; layer 0.28, 4 walls, 15 % infill",
+  "  05F_crank_end_web_front: 1 x, 0.69 h, 11.0 g; layer 0.16, 5 walls, 40 % infill",
+  "  05R_crank_end_web_rear: 1 x, 0.70 h, 11.2 g; layer 0.16, 5 walls, 40 % infill",
+  "  06_crank_segment_90: 1 x, 1.77 h, 27.9 g; layer 0.16, 5 walls, 40 % infill",
+  "  07_crank_segment_180: 1 x, 1.78 h, 27.9 g; layer 0.16, 5 walls, 40 % infill",
+  "  08_crank_segment_270: 1 x, 1.77 h, 27.9 g; layer 0.16, 5 walls, 40 % infill",
+  "  09U_rod: 8 x, 0.25 h, 3.4 g; layer 0.12, 4 walls, 40 % infill",
+  "  09C_rod_cap: 8 x, 0.08 h, 0.6 g; layer 0.12, 4 walls, 40 % infill",
+  "  10_piston: 8 x, 0.58 h, 11.9 g; layer 0.16, 4 walls, 25 % infill",
+  "  10K_keeper: 8 x, 0.14 h, 2.0 g; layer 0.16, 4 walls, 100 % infill; solid",
+  "  40B_oil_pan: 1 x, 9.05 h, 306.2 g; layer 0.2, 4 walls, 15 % infill",
+  "  41B_floor_panel: 1 x, 2.21 h, 70.3 g; layer 0.2, 3 walls, 15 % infill",
+  "  41T_board_tray: 1 x, 1.20 h, 33.3 g; layer 0.2, 3 walls, 20 % infill",
+  "  41H_hall_holder: 1 x, 0.28 h, 2.7 g; layer 0.12, 4 walls, 40 % infill",
+  "  46B_stand_plate: 1 x, 5.55 h, 188.6 g; layer 0.2, 4 walls, 15 % infill; turn it over",
+  "  47C_bracket: 2 x, 0.47 h, 14.1 g; layer 0.2, 4 walls, 40 % infill",
+  "  47D_bracket: 2 x, 0.47 h, 14.1 g; layer 0.2, 4 walls, 40 % infill",
+  "  48_controls_plinth: 1 x, 0.95 h, 26.3 g; layer 0.2, 3 walls, 15 % infill",
+  "  31_valve_cover: 2 x, 2.15 h, 68.5 g (outside part of engine #1, from docs/print_results.json)",
+  "  31B_oil_cap: 2 x, 0.13 h, 2.4 g (outside part of engine #1, from docs/print_results.json)",
+  "  32_plug_boot: 8 x, 0.23 h, 0.8 g (outside part of engine #1, from docs/print_results.json, PETG)",
+  "  33_header_primary_A: 4 x, 1.21 h, 18.5 g (outside part of engine #1, from docs/print_results.json)",
+  "  33B_header_primary_B: 4 x, 1.21 h, 18.4 g (outside part of engine #1, from docs/print_results.json)",
+  "  34_header_plate_A: 1 x, 0.61 h, 16.3 g (outside part of engine #1, from docs/print_results.json)",
+  "  34B_header_plate_B: 1 x, 0.62 h, 16.3 g (outside part of engine #1, from docs/print_results.json)",
+  "  35_collector_A: 1 x, 2.18 h, 52.5 g (outside part of engine #1, from docs/print_results.json)",
+  "  35B_collector_B: 1 x, 2.25 h, 54.3 g (outside part of engine #1, from docs/print_results.json)",
+  "  36_intake_lid: 1 x, 5.77 h, 184.6 g (outside part of engine #1, from docs/print_results.json)",
+  "  36B_intake_base: 1 x, 2.96 h, 91.2 g (outside part of engine #1, from docs/print_results.json)",
+  "  36C_throttle_body: 1 x, 1.18 h, 26.4 g (outside part of engine #1, from docs/print_results.json)",
+  "  42_bellhousing: 1 x, 1.92 h, 60.4 g (outside part of engine #1, from docs/print_results.json)",
+  "  43_front_cover: 1 x, 2.04 h, 67.0 g (outside part of engine #1, from docs/print_results.json)",
+  "  44_damper: 1 x, 0.82 h, 23.9 g (outside part of engine #1, from docs/print_results.json)",
+  "  45_accessory_module: 1 x, 1.71 h, 38.9 g (outside part of engine #1, from docs/print_results.json)",
+  "  45B_alternator_body: 1 x, 0.64 h, 19.1 g (outside part of engine #1, from docs/print_results.json)",
+  "PLATES for one engine on a 300 x 300 bed. All 16 fit; exact places (x, y, width, depth) are in plates.json in my scratch folder.",
+  "  V1 block + bank, ASA 0.20: 13.1 h, 453 g: 1 x 01B_block, 1 x 03_cylinder_bank_CLOSED",
+  "  V2 bank + both heads, ASA 0.20: 14.3 h, 462 g: 1 x 03_cylinder_bank_CLOSED, 1 x 30_cylinder_head_A, 1 x 30B_cylinder_head_B",
+  "  V3 pan + 4 brackets, ASA 0.20: 10.9 h, 363 g: 1 x 40B_oil_pan, 2 x 47C_bracket, 2 x 47D_bracket",
+  "  V4 stand plate (exactly 300 mm: no room for a brim on a 300 bed), ASA 0.20: 5.6 h, 189 g: 1 x 46B_stand_plate",
+  "  V5 floor panel + tray + plinth, ASA 0.20: 4.4 h, 130 g: 1 x 41B_floor_panel, 1 x 41T_board_tray, 1 x 48_controls_plinth",
+  "  V6 crank: 5 pieces + 8 pistons + 8 keepers, ASA 0.16: 12.5 h, 217 g: 1 x 05F_crank_end_web_front, 1 x 05R_crank_end_web_rear, 1 x 06_crank_segment_90, 1 x 07_crank_segment_180, 1 x 08_crank_segment_270, 8 x 10_piston, 8 x 10K_keeper",
+  "  V7 rods + caps + hall holder, ASA 0.12: 2.9 h, 35 g: 8 x 09U_rod, 8 x 09C_rod_cap, 1 x 41H_hall_holder",
+  "  V8 two end plates, ASA 0.28: 1.9 h, 62 g: 2 x 04_end_plate",
+  "  S1 valve covers, oil caps, header plates, ASA 0.20: 5.8 h, 174 g: 2 x 31_valve_cover, 2 x 31B_oil_cap, 1 x 34_header_plate_A, 1 x 34B_header_plate_B",
+  "  S2 8 header pipes, ASA 0.16: 9.7 h, 148 g: 4 x 33_header_primary_A, 4 x 33B_header_primary_B",
+  "  S3 2 collectors, ASA 0.16: 4.4 h, 107 g: 1 x 35_collector_A, 1 x 35B_collector_B",
+  "  S4 intake lid (supports), ASA 0.20: 5.8 h, 185 g: 1 x 36_intake_lid",
+  "  S5 intake base + throttle body (supports), ASA 0.20: 4.1 h, 118 g: 1 x 36B_intake_base, 1 x 36C_throttle_body",
+  "  S6 bellhousing, front cover, damper, ASA 0.20: 4.8 h, 151 g: 1 x 42_bellhousing, 1 x 43_front_cover, 1 x 44_damper",
+  "  S7 accessory module (supports), alternator, ASA 0.20: 2.3 h, 58 g: 1 x 45_accessory_module, 1 x 45B_alternator_body",
+  "  S8 8 plug boots, PETG 0.16: 1.8 h, 6 g: 8 x 32_plug_boot",
+  "  Most that fits on one 300 x 300 plate: 2 blocks, 3 banks or heads, 1 pan, 2 floor panels, 6 end plates. The stand plate needs the H2S (340 x 320) or has to be turned over.",
+  "AGAINST ENGINE #1 (hours, v2 / #1): block 8.3 / 6.6 (crankcase + beam), 2 banks 9.7 / 9.3, crank 6.7 / 6.6, 8 rods with caps 2.7 / 1.4, 8 pistons with keepers 5.8 / 4.4, pan 9.1 / 9.4, floor panel + tray + hall holder 3.7 / 1.7, stand plate 5.6 / 6.3, brackets 1.9 / 2.2. Total 53.2 / 47.8."
+ ],
+ "not_checked": [
+  "Nothing was printed. How much this ASA really shrinks, spreads and curls is the open question. The 0.05 mm of spread per side comes from the PLA coupons.",
+  "Warping comes from my own simple model: 65 C chamber, no slow relaxing, cubes of 3 to 5 mm. Good for 'which face, which way', only within a factor of 2 for 'how much'.",
+  "Bambu Studio itself. I used PrusaSlicer. I could not open Bambu's own help pages from here; search results say its shrinkage setting changes only width and depth, not height, and the numbers above use that.",
+  "The outside parts (31 to 45) were not sliced or checked again; their hours come from the project's list. New versions from v2/looks are not in the total.",
+  "Paint thickness on the joints. FINISH_PLAN already says to mask them.",
+  "Strength, heat in the truck, wear and the crank jig's own prints: not part of this job."
+ ],
+ "ideas_to_simplify": [
+  "Keep the one-cylinder test engine (about 12 h of prints) as the training kit: a new helper builds it once before touching a real engine.",
+  "Leave the tight end of the drawer groove out completely. The one screw holds the door shut, a strip of thin foam stops any rattle, and there is one fit less to tune.",
+  "Open every hole that prints at 45 degrees to a plain, loose hole and let the screws do the holding. In the block that removes 12 fussy fits per engine, 600 for the order.",
+  "Drop the printed stand plate and screw the brackets straight into the walnut base: 5.6 h and 189 g less per engine, 280 h and 9 kg for the 50, and no wood holes to match.",
+  "Crank, pistons and keepers share one 12.5 h overnight plate; rods and caps are a 2.5 h plate for while you are awake.",
+  "Block, both banks and both heads of an engine: same batch of plastic, same printer. The pegs only feel the difference between them."
+ ]
+}

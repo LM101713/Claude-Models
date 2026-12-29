@@ -14,11 +14,17 @@ How the clamp works:
     only closes one way round. The screws, a close fit in the cap's holes, line it up sideways (X).
   * a thin lip on the rod's flat side stops on the side of the bearing's outer ring: push the rod towards its
     flute until it stops, and it sits right on the bearing. Without it the rod could be clamped rubbing on
-    the crank web. The lip faces the other rod of the same crankpin (1.5 mm of room; at the web 0.75).
+    the crank web. The lip faces the other rod of the same crankpin (1.5 mm of room; at the web 0.75). Its inner
+    edge is a stair of 3 layers: a rod that comes down up to 0.4 mm off slides beside the bearing by itself.
+  * is the cap home? On the bench, colour the rod's two joint faces with a red felt pen. In the engine look at the flute
+    side, past the round end of the crank web: the joint runs between the points of the two triangles, and a cap that is
+    only 0.2 mm open shows a red line there. The line above the ears is no sign: it always stays 0.15 mm open, so that the
+    faces of the joint meet first. Straight from below neither can be seen.
 For the test print:
   09U_nut  the runner-up: steel nuts in the rod instead of threads in the plastic. It takes the same cap and
            screws, and has engine #1's small end, so one print compares both ideas.
-  T16      ladder: 5 widths of the thread hole and 3 bushing seats, in the rod's own thickness and layers.
+  T16      ladder: 5 widths of the thread hole and 3 bushing seats, in the rod's own thickness and layers, and a real
+           big end with lip and ears: one cap 09C, a bearing and 2 screws go on it.
 
 Local frame (spec.py): bearing centre at the origin, small end +Z, +X = flute = the side that prints facing
 up and looks at the crank web. All 8 sets of rod + piston are the same: on bank B (front rods) the flute
@@ -39,11 +45,16 @@ from common import C, box, crush_x, cyl_x, cyl_z, polar, safe_clean  # noqa: E40
 # Numbers. Shared ones come from spec.py; the ones marked OWN differ from it (reason beside them)
 # ---------------------------------------------------------------------------
 L = S.ROD_L
-LIP_T, LIP_GAP = 0.32, 0.04        # stop lip: 2 layers (0.20 + 0.12), and its gap to the bearing's side
-LIP_R = 6.0                        # it reaches in to here: only over the outer ring (13 outside, about 11.7 inside)
-FRONT = S.ROD_T / 2                # +2.50: flute side, level with the bearing
-BACK = -FRONT - LIP_GAP - LIP_T    # -2.86: flat side = print bed. OWN: the rod is 5.36 thick (43 layers), the bearing 5.00
-MID = (FRONT + BACK) / 2           # -0.18: screws and small-end bushing sit in the middle of the thickness
+LAYER, FIRST = C.LAYER["rod"], 0.20
+LIP_R = (6.0, 6.2, 6.4)            # stop lip: inner radius of its 3 layers, from the bed up. Only over the bearing's outer ring (13
+                                   # outside, about 11.7 inside). Steps of 0.2 a layer meet the ring's rounded corner on a slope: from
+                                   # up to 0.4 mm off it slides home (one step of 0.32: 0.2 mm, and then it stood on top of the ring).
+                                   # A top step of 6.6 would not touch the ring at all: the rod would stop on the next one, 0.12 off
+LIP_T = FIRST + LAYER * (len(LIP_R) - 1)   # 0.44
+BACK = -S.ROD_T / 2 - LIP_T        # -2.94: flat side = print bed. The lip lies on the bearing's side, as when the rod is pushed home:
+                                   # 0.62 to the other rod. OWN: the rod is 5.36 thick (43 layers), the bearing 5.00
+FRONT = BACK + FIRST + LAYER * 43  # +2.42: flute side, 0.08 behind the bearing's: 0.83 to the crank web
+MID = (FRONT + BACK) / 2           # -0.26: screws and small-end bushing sit in the middle of the thickness
 BED = 0.4                          # chamfer on every edge that prints on the bed (first-layer squish)
 SEAT, BOTTOM = S.ROD_CAP_SEAT, S.ROD_CAP_BOTTOM
 BOLT_Y = S.ROD_BOLT_Y              # 9.25: the walls between screw and bearing go from 0.6 to 1.1 mm (cap) and
@@ -59,9 +70,10 @@ RIB_DEG = (45.0, -45.0)            # from the rod axis; the cap has the mirror p
 # sides of the rod and the cap's ears
 SIDE_Y = 11.3                      # the rod's sides at the split, between the ears
 EAR_T = 1.35                       # ear thickness (3 lines)
-EAR_GAP = 0.12                     # ear to rod side: lines the cap up across, still goes on by hand
-EAR_HI, EAR_LO = 3.0, 0.8          # ear heights: +Y (the marked side) and -Y. The wrong way round the cap stands 1.9 mm open
-EAR_TOP = 0.3                      # room above the ears, so the split faces always meet first
+EAR_GAP = 0.18                     # ear to rod side: lines the cap up across. Printed about 0.08 is left: goes on by hand (0.12 left 0.02)
+EAR_HI, EAR_LO = 3.0, 0.8          # ear heights: +Y (the marked side) and -Y. The wrong way round the cap stands 2.0 mm open
+EAR_TOP = 0.15                     # room above the ears, so the split faces always meet first. Both faces of this gap grow the same way
+                                   # when a print comes out fat, so it stays; 0.3 looked like a cap that is not home yet
 OUT_Y = SIDE_Y + EAR_GAP + EAR_T   # half width of the big end
 SHOULDER_Z = 5.0                   # full width up to here ...
 NECK_Z, NECK_Y = 11.5, 5.8         # ... and slope into the shank here. Wider, and it comes closer than 0.6 mm to the edge of the
@@ -77,8 +89,10 @@ PILOT_W, PILOT_H = S.M25["pilot"], 2.5   # 2.2 across (Y), 2.5 high (X): room fo
 HOLE_DEEP = 0.7                    # hole deeper than the screw tip
 MOUTH = 0.5                        # 45 deg mouth: room for the plastic the thread pushes up, or the faces would not meet
 CLEAR_W, CLEAR_H = S.M25["clear"], 2.75  # cap holes: free across, close fit in height (this lines the cap up sideways)
-NIB_W, NIB_R, NIB_Z = 2.4, 0.5, (-2.4, -1.2)   # two nibs in each cap hole leave this much room: the screws (2.45 real) are pushed
-                                   # past them and stay in the cap, instead of falling into the engine
+NIB_W, NIB_R, NIB_Z = 2.3, 0.5, (-2.4, -1.2)   # two nibs in the LOW ear's hole leave this much room (2.16 to 2.31 printed): its screw,
+                                   # 2.35 to 2.48 thick, is turned past them on the bench and rides in the cap. The tall ear's hole is
+                                   # smooth: the cap slides down a 100 mm M2.5 threaded rod there (the handle), whose thread would
+                                   # file the nibs away. Its screw goes in last, straight from the screwdriver
 
 # small end
 EYE_R = 5.4                        # as wide as the shank, 2.8 mm wall
@@ -93,6 +107,8 @@ FLUTE_D = 0.72                     # 6 layers
 FLUTE_Z = (18.0, 48.0)             # only the middle of the shank: both ends need their full thickness
 FLUTE_RIM = 2.1
 MARK_D = 0.36                      # 3 layers
+POINT_Y, POINT_W = 10.1, 1.0       # the two triangles on the flute side, half width: they point at the 1.8 mm of the joint that shows past
+                                   # the round end of the crank web (r 9.5 about the pin)
 LINE_D = 0.5                       # V groove down the outside of the tall ear and the rod above it
 
 # the runner-up: M2.5 square nuts (DIN 562, 5 x 5 x 1.6) in windows through the rod
@@ -212,7 +228,8 @@ def _rod_body():
     body = safe_clean(prism(side(+1) + side(-1)[::-1], BACK, FRONT).fuse(cyl_x(EYE_R, BACK, FRONT, 0, L)))
     for s in (-1, 1):
         top = _ear(s) + EAR_TOP
-        body = round_corners(body, [(s * NECK_Y, NECK_Z, 4.0), (s * OUT_Y, SHOULDER_Z, 1.5), (s * SIDE_Y, 0.0, 0.5), (s * OUT_Y, top, 0.5), (s * SIDE_Y, top, 0.4)])
+        # (the corner above the ear stays sharp: rounded, it would make the line there look wider than it is)
+        body = round_corners(body, [(s * NECK_Y, NECK_Z, 4.0), (s * OUT_Y, SHOULDER_Z, 1.5), (s * SIDE_Y, 0.0, 0.5), (s * SIDE_Y, top, 0.4)])
     return body.cut(cyl_x(BORE_R, BACK - 1, FRONT + 1))
 
 
@@ -263,29 +280,37 @@ def _text(shape, text, size, x, y, z, right):
 
 
 def _marks(shape, tip_z, way):
-    """Both parts carry the same two marks on the tall-ear side: a triangle in the flute face (points together) and a
-    line down the outside, which is the one you can see from below when the rod is between its crank webs."""
+    """Both parts carry the same two marks on the tall-ear side: a triangle in the flute face (points together: between them you
+    see whether the joint is shut) and a line down the outside, the one you see from below: which way round, which rod."""
     b = tip_z + way * 1.9
-    shape = shape.cut(prism([(BOLT_Y, tip_z), (BOLT_Y - 1.5, b), (BOLT_Y + 1.5, b)], FRONT - MARK_D, FRONT + 1))
+    shape = shape.cut(prism([(POINT_Y, tip_z), (POINT_Y - POINT_W, b), (POINT_Y + POINT_W, b)], FRONT - MARK_D, FRONT + 1))
     w, y = LINE_D, OUT_Y
     groove = cq.Workplane("XY").workplane(offset=-15).polyline([(MID - w - 0.1, y + 0.1), (MID + w + 0.1, y + 0.1), (MID, y - w)]).close().extrude(30).val()
     return shape.cut(groove)
 
 
 def _lip():
-    """Half ring in the bed plane that the bearing's outer ring stops on. It only touches while the cap is being fitted."""
-    ring = cyl_x(BORE_R + 0.5, BACK, BACK + LIP_T).cut(cyl_x(LIP_R, BACK - 1, FRONT))
+    """Half ring in the bed plane that the bearing's outer ring stops on, its inner edge a stair (one step per layer)."""
+    ring = cyl_x(BORE_R + 0.5, BACK, BACK + LIP_T)
+    for i, r in enumerate(LIP_R):
+        x = BACK + (FIRST + LAYER * (i - 1) if i else -1.0)
+        ring = ring.cut(cyl_x(r, x, FRONT))
     return ring.intersect(box(BACK - 1, FRONT, -9, 9, 1.0, 9))
 
 
-def rod(nut=False):
+def _big_end(nut=False):
+    """Everything at the crank's end (lip, ribs, ears, screws, marks) on the plain outline."""
     r = bed_chamfer(_rod_body(), "x", BACK).fuse(_lip())
-    r = _old_eye(r) if nut else _eye(r, 0, L)
     for a in RIB_DEG:
         r = r.fuse(rib_x((S.BRG["od"] - RIB_SQUEEZE) / 2, a, RIB_L))
     for s in (-1, 1):
         r = r.cut((_nut_window if nut else _thread_hole)(s * BOLT_Y))
-    return safe_clean(_flute(_marks(r, 0.9, +1), "09N" if nut else "09U"))
+    return _marks(r, 0.9, +1)
+
+
+def rod(nut=False):
+    r = _big_end(nut)
+    return safe_clean(_flute(_old_eye(r) if nut else _eye(r, 0, L), "09N" if nut else "09U"))
 
 
 # ---------------------------------------------------------------------------
@@ -307,7 +332,7 @@ def cap():
     for s in (-1, 1):
         hole = cyl_z(CLEAR_W / 2, SEAT - 1, 1.0, MID, s * BOLT_Y)
         c = c.cut(hole.intersect(box(MID - CLEAR_H / 2, MID + CLEAR_H / 2, -20, 20, SEAT - 2, 2)))
-        for side_y in (-1, 1):
+        for side_y in (-1, 1) if s < 0 else ():
             c = c.fuse(cyl_z(NIB_R, *NIB_Z, MID, s * BOLT_Y + side_y * (NIB_W / 2 + NIB_R)))
     return safe_clean(_marks(c, -0.7, -1))
 
@@ -317,7 +342,8 @@ def cap():
 # ---------------------------------------------------------------------------
 def ladder():
     """5 thread holes, each in a block as wide as the plastic round the real one, and 3 bushing seats. Numbers = hundredths of a mm:
-    hole width 2.xx, and how much smaller than the bushing the rib tips are."""
+    hole width 2.xx, and how much smaller than the bushing the rib tips are. Beside them the real big end, cut off above the neck:
+    for one cap 09C, a bearing and 2 screws (stop lip, ears, nibs, torque)."""
     pitch, w, z0, z1 = 8.5, 5.0, 8.0, 17.0
     n = len(LADDER_HOLE)
     t = box(BACK, FRONT, -w / 2 - 1, (n - 1) * pitch + w / 2 + 1, z0, z1)
@@ -331,7 +357,10 @@ def ladder():
         t = _text(t.cut(_thread_hole(i * pitch, v)), f"{round(100 * (v - 2)):02d}", 3.2, FRONT, i * pitch, z0 + 1.6, (0, 1, 0))
     for (y, z), v in zip(eyes, LADDER_EYE):
         t = _text(_eye(t, y, z, v), f"{round(100 * v):02d}", 3.2, FRONT, y, z0 + 6.2, (0, 1, 0))
-    return safe_clean(t)
+    top, end = NECK_Z + 1.0, (n - 1) * pitch + w / 2 + 1       # top of the piece of rod, end of the bar
+    y = end + 1.0 + OUT_Y
+    big = _big_end().intersect(box(BACK - 1, FRONT + 1, -20, 20, -1, top)).translate(cq.Vector(0, y, 0))
+    return safe_clean(t.fuse(big).fuse(box(BACK, FRONT, end - 1, y, top - 4, top)))
 
 
 # ---------------------------------------------------------------------------
@@ -364,10 +393,11 @@ def print_lying(s):
 
 def main():
     parts = []
-    printed = [("rod", rod(), "rod_upper.stl", "09U_rod", "09U", "rod (without its cap)", "flute side up"),
-               ("rod_cap", cap(), "rod_cap.stl", "09C_rod_cap", "09C", "rod cap", "arrow side up; small part, 3 mm brim (the edges that matter are chamfered, so its rest does no harm)"),
+    printed = [("rod", rod(), "rod_upper.stl", "09U_rod", "09U", "rod (without its cap)", "flute side up; no brim; colour the 2 joint faces with a red felt pen: a red line in the engine = the cap is not home; "
+                "never glue the small bushing, it has to find its own angle (too loose: the next step of ladder T16)"),
+               ("rod_cap", cap(), "rod_cap.stl", "09C_rod_cap", "09C", "rod cap", "arrow side up; Outer brim only, 3 mm width, 0.2 mm brim-object gap (the edges that matter are chamfered, so its rest does no harm)"),
                ("rod_nut", rod(nut=True), None, "09U_nut_rod", "09U_nut", "rod for the test print: M2.5 square nuts instead of threads in plastic, engine #1 small end", "flute side up; test print only"),
-               ("rod_ladder", ladder(), None, "T16_rod_ladder", "T16", "ladder: thread holes for M2.5 and bushing seats of the rod", "numbers up; test print only, print it before the rods")]
+               ("rod_ladder", ladder(), None, "T16_rod_ladder", "T16", "ladder: thread holes for M2.5, bushing seats, and a big end to try cap, lip and ears", "numbers up; no brim; test print only, print it with one cap 09C before the rods")]
     for name, shape, local, prn, no, title, note in printed:
         p = save(print_lying(shape), os.path.join(S.PRINT, prn + ".stl"))
         report(no, shape, p)
@@ -378,15 +408,17 @@ def main():
             save(shape, os.path.join(S.STEP, prn + ".step"))
             e["file"] = local
         parts.append(e)
-    bought = [("bearing686", bearing(), "686ZZ bearing 6 x 13 x 5"), ("bush_small", bushing(), "bronze bushing 3 x 5 x 4 (small end)"),
-              ("rod_screw_L", screw(-1), "M2.5 x 10 socket head screw"), ("rod_screw_R", screw(+1), "M2.5 x 10 socket head screw")]
+    bought = [("bearing686", bearing(), "686ZZ bearing 6 x 13 x 5"), ("bush_small", bushing(), "bronze bushing 3 x 5 x 4 (small end; never glued)"),
+              ("rod_screw_L", screw(-1), "M2.5 x 10 socket head screw with nylon patch"), ("rod_screw_R", screw(+1), "M2.5 x 10 socket head screw with nylon patch")]
     for name, shape, title in bought:
         save(shape, os.path.join(S.LOCAL, name + ".stl"))
         parts.append(dict(name=name, file=name + ".stl", kind="rod", partno="H", title=title, print=None, qty=8, group="steel"))
     write_registry("rod2", parts)
     # nothing on the big end may reach further from the crank axis than spec.ROD_SWEEP_MAX
     big = [v for s in (rod(), cap(), screw(-1), screw(+1)) for v in s.tessellate(0.02, 0.1)[0] if v.z < NECK_Z - 4]
-    print(f"big end sweeps {S.R + max((v.y ** 2 + v.z ** 2) ** 0.5 for v in big):.2f} mm from the crank axis (limit {S.ROD_SWEEP_MAX})")
+    sweep, room, web = S.R + max((v.y ** 2 + v.z ** 2) ** 0.5 for v in big), 2 * (S.ROD_DX + BACK), S.THROW / 2 - S.ROD_DX - FRONT
+    print(f"big end sweeps {sweep:.2f} mm from the crank axis (limit {S.ROD_SWEEP_MAX}); drawn room to the other rod {room:.2f}, to the crank web {web:.2f} (limit {S.MIN_GAP})")
+    assert sweep <= S.ROD_SWEEP_MAX and min(room, web) >= S.MIN_GAP
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@
    "walls": 4,
    "infill": 20,
    "qty": 1,
-   "note": "PLA stays straight; let it cool on the bed; lay a steel ruler on floor and wall to check"
+   "note": "no brim; PLA stays straight; let it cool on the bed; lay a steel ruler on floor and wall to check"
   },
   {
    "name": "crank_shoe_34",
@@ -32,7 +32,7 @@
    "walls": 4,
    "infill": 30,
    "qty": 3,
-   "note": "print ALL 7 shoes on one plate, flat"
+   "note": "no brim; print ALL 7 shoes on one plate, flat"
   },
   {
    "name": "crank_shoe_10",
@@ -49,7 +49,7 @@
    "walls": 4,
    "infill": 30,
    "qty": 2,
-   "note": "same plate as CJ2"
+   "note": "no brim; same plate as CJ2"
   },
   {
    "name": "crank_shoe_608",
@@ -66,7 +66,7 @@
    "walls": 4,
    "infill": 30,
    "qty": 2,
-   "note": "same plate as CJ2; needs 2 spare 608 bearings that stay with the jig"
+   "note": "no brim; same plate as CJ2; needs 2 spare 608 bearings that stay with the jig"
   },
   {
    "name": "wobble_gauge",
@@ -83,7 +83,7 @@
    "walls": 3,
    "infill": 20,
    "qty": 1,
-   "note": "upside down, legs up; PETG because the thin strip bends"
+   "note": "no brim; upside down, legs up; PETG because the thin strip bends"
   }
  ]
 }

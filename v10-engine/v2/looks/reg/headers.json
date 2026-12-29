@@ -1,0 +1,821 @@
+{
+ "replaces": [
+  "header_",
+  "collector",
+  "boot",
+  "header_plate"
+ ],
+ "parts": [
+  {
+   "name": "exhaust_face_A",
+   "file": "exhaust_face_A.stl",
+   "mat": "cast_silver",
+   "partno": "34H",
+   "title": "exhaust face plate, bank A",
+   "print": "34H_exhaust_face_A.stl",
+   "order": 10,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "flat back on the bed"
+  },
+  {
+   "name": "exhaust_face_B",
+   "file": "exhaust_face_B.stl",
+   "mat": "cast_silver",
+   "partno": "34J",
+   "title": "exhaust face plate, bank B",
+   "print": "34J_exhaust_face_B.stl",
+   "order": 10,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "flat back on the bed"
+  },
+  {
+   "name": "plug_boot_A1",
+   "file": "plug_boot_A1.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_A": 30.0
+   },
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 20,
+   "brim": 4,
+   "supports": "none",
+   "note": "stands on the flat at its corner, both legs rise at 45 degrees"
+  },
+  {
+   "name": "plug_boot_A2",
+   "file": "plug_boot_A2.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_A": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_A3",
+   "file": "plug_boot_A3.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_A": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_A4",
+   "file": "plug_boot_A4.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_A": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_B1",
+   "file": "plug_boot_B1.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_B": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_B2",
+   "file": "plug_boot_B2.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_B": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_B3",
+   "file": "plug_boot_B3.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_B": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "plug_boot_B4",
+   "file": "plug_boot_B4.stl",
+   "mat": "rubber",
+   "partno": "32H",
+   "title": "spark plug boot",
+   "print": "32H_plug_boot.stl",
+   "order": 20,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "press": {
+    "head_B": 30.0
+   },
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_A1",
+   "file": "header_elbow_A1.stl",
+   "mat": "stainless",
+   "partno": "33H",
+   "title": "header flange and first bend",
+   "print": "33H_header_elbow_A.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 4,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "stands on its flange"
+  },
+  {
+   "name": "header_elbow_A2",
+   "file": "header_elbow_A2.stl",
+   "mat": "stainless",
+   "partno": "33H",
+   "title": "header flange and first bend",
+   "print": "33H_header_elbow_A.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_A3",
+   "file": "header_elbow_A3.stl",
+   "mat": "stainless",
+   "partno": "33H",
+   "title": "header flange and first bend",
+   "print": "33H_header_elbow_A.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_A4",
+   "file": "header_elbow_A4.stl",
+   "mat": "stainless",
+   "partno": "33H",
+   "title": "header flange and first bend",
+   "print": "33H_header_elbow_A.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_B1",
+   "file": "header_elbow_B1.stl",
+   "mat": "stainless",
+   "partno": "33J",
+   "title": "header flange and first bend",
+   "print": "33J_header_elbow_B.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 4,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "stands on its flange"
+  },
+  {
+   "name": "header_elbow_B2",
+   "file": "header_elbow_B2.stl",
+   "mat": "stainless",
+   "partno": "33J",
+   "title": "header flange and first bend",
+   "print": "33J_header_elbow_B.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_B3",
+   "file": "header_elbow_B3.stl",
+   "mat": "stainless",
+   "partno": "33J",
+   "title": "header flange and first bend",
+   "print": "33J_header_elbow_B.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_elbow_B4",
+   "file": "header_elbow_B4.stl",
+   "mat": "stainless",
+   "partno": "33J",
+   "title": "header flange and first bend",
+   "print": "33J_header_elbow_B.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "header_bundle_A",
+   "file": "header_bundle_A.stl",
+   "mat": "stainless",
+   "partno": "35H",
+   "title": "four tubes and merge collector",
+   "print": "35H_header_bundle_A.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 10,
+   "brim": 8,
+   "supports": "none",
+   "note": "stands on the collector mouth, four tubes up"
+  },
+  {
+   "name": "tail_pipe_A",
+   "file": "tail_pipe_A.stl",
+   "mat": "stainless",
+   "partno": "35T",
+   "title": "open tail pipe",
+   "print": "35T_tail_pipe.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 2,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 0,
+   "brim": 4,
+   "supports": "none",
+   "note": "stands on its open end"
+  },
+  {
+   "name": "band_clamp_A",
+   "file": "band_clamp_A.stl",
+   "mat": "machined",
+   "partno": "35K",
+   "title": "band clamp",
+   "print": "35K_band_clamp.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 2,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 100,
+   "brim": 0,
+   "supports": "none",
+   "note": "lies flat"
+  },
+  {
+   "name": "header_bundle_B",
+   "file": "header_bundle_B.stl",
+   "mat": "stainless",
+   "partno": "35J",
+   "title": "four tubes and merge collector",
+   "print": "35J_header_bundle_B.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 10,
+   "brim": 8,
+   "supports": "none",
+   "note": "stands on the collector mouth, four tubes up"
+  },
+  {
+   "name": "tail_pipe_B",
+   "file": "tail_pipe_B.stl",
+   "mat": "stainless",
+   "partno": "35T",
+   "title": "open tail pipe",
+   "print": "35T_tail_pipe.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "band_clamp_B",
+   "file": "band_clamp_B.stl",
+   "mat": "machined",
+   "partno": "35K",
+   "title": "band clamp",
+   "print": "35K_band_clamp.stl",
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_A1",
+   "file": "loom_A1.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 8,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 100,
+   "brim": 0,
+   "supports": "none",
+   "note": "lies on its side"
+  },
+  {
+   "name": "loom_A2",
+   "file": "loom_A2.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_A3",
+   "file": "loom_A3.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_A4",
+   "file": "loom_A4.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_B1",
+   "file": "loom_B1.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_B2",
+   "file": "loom_B2.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_B3",
+   "file": "loom_B3.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "loom_B4",
+   "file": "loom_B4.stl",
+   "mat": "black_satin",
+   "partno": "32L",
+   "title": "wire bracket",
+   "print": "32L_loom_bracket.stl",
+   "order": 35,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 0
+  },
+  {
+   "name": "flange_bolts_A",
+   "file": "flange_bolts_A.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 10 (10) and M3 x 16 (2) socket head, stainless",
+   "print": null,
+   "order": 40,
+   "way": [
+    0.0,
+    -0.7071,
+    -0.7071
+   ],
+   "qty": 1,
+   "price": 0.5,
+   "press": {
+    "exhaust_face": 1.0,
+    "head_": 1.0
+   }
+  },
+  {
+   "name": "flange_bolts_B",
+   "file": "flange_bolts_B.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 10 (10) and M3 x 16 (2) socket head, stainless",
+   "print": null,
+   "order": 40,
+   "way": [
+    0.0,
+    0.7071,
+    -0.7071
+   ],
+   "qty": 1,
+   "price": 0.5,
+   "press": {
+    "exhaust_face": 1.0,
+    "head_": 1.0
+   }
+  },
+  {
+   "name": "screws_clamp_A",
+   "file": "screws_clamp_A.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 16 + nut",
+   "print": null,
+   "order": 30,
+   "way": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "qty": 1,
+   "price": 0.04,
+   "press": {
+    "band_clamp": 1.0
+   }
+  },
+  {
+   "name": "screws_clamp_B",
+   "file": "screws_clamp_B.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 16 + nut",
+   "print": null,
+   "order": 30,
+   "way": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "qty": 1,
+   "price": 0.04,
+   "press": {
+    "band_clamp": 1.0
+   }
+  },
+  {
+   "name": "wires_A",
+   "file": "wires_A.stl",
+   "mat": "red",
+   "partno": "H",
+   "title": "3 mm silicone wire",
+   "print": null,
+   "order": 60,
+   "qty": 1,
+   "price": 0.6,
+   "press": {
+    "loom": 1.0,
+    "wire_divider": 1.0,
+    "dist_cap": 1.0,
+    "plug_boot": 1.0
+   }
+  },
+  {
+   "name": "wire_divider_A",
+   "file": "wire_divider_A.stl",
+   "mat": "black_satin",
+   "partno": "32D",
+   "title": "wire divider",
+   "print": "32D_wire_divider.stl",
+   "order": 61,
+   "qty": 2,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 100,
+   "brim": 0,
+   "supports": "none",
+   "note": "lies flat"
+  },
+  {
+   "name": "wires_B",
+   "file": "wires_B.stl",
+   "mat": "red",
+   "partno": "H",
+   "title": "3 mm silicone wire",
+   "print": null,
+   "order": 60,
+   "qty": 1,
+   "price": 0.6,
+   "press": {
+    "loom": 1.0,
+    "wire_divider": 1.0,
+    "dist_cap": 1.0,
+    "plug_boot": 1.0
+   }
+  },
+  {
+   "name": "wire_divider_B",
+   "file": "wire_divider_B.stl",
+   "mat": "black_satin",
+   "partno": "32D",
+   "title": "wire divider",
+   "print": "32D_wire_divider.stl",
+   "order": 61,
+   "qty": 0
+  },
+  {
+   "name": "dist_pedestal",
+   "file": "dist_pedestal.stl",
+   "mat": "black_cast",
+   "partno": "39A",
+   "title": "distributor pedestal",
+   "print": "39A_distributor_pedestal.stl",
+   "order": 50,
+   "way": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "stands as it sits on the engine"
+  },
+  {
+   "name": "dist_body",
+   "file": "dist_body.stl",
+   "mat": "machined",
+   "partno": "39B",
+   "title": "distributor body with hold-down clamp",
+   "print": "39B_distributor_body.stl",
+   "order": 51,
+   "way": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "stands on its flat foot"
+  },
+  {
+   "name": "dist_cap",
+   "file": "dist_cap.stl",
+   "mat": "black_satin",
+   "partno": "39C",
+   "title": "distributor cap",
+   "print": "39C_distributor_cap.stl",
+   "order": 53,
+   "way": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "qty": 1,
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "towers up"
+  },
+  {
+   "name": "screws_hold_down",
+   "file": "screws_hold_down.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 10",
+   "print": null,
+   "order": 52,
+   "way": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "qty": 1,
+   "price": 0.03
+  },
+  {
+   "name": "screws_cap",
+   "file": "screws_cap.stl",
+   "mat": "steel",
+   "partno": "H",
+   "title": "M3 x 16",
+   "print": null,
+   "order": 54,
+   "way": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "qty": 1,
+   "price": 0.03
+  }
+ ]
+}

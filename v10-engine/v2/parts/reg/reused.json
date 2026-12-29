@@ -1,46 +1,6 @@
 {
  "parts": [
   {
-   "name": "bank_A",
-   "file": "bank_A_closed.stl",
-   "kind": "static",
-   "partno": "03",
-   "title": "cylinder bank (closed)",
-   "print": "stl/production50/03_cylinder_bank_CLOSED.stl",
-   "qty": 1,
-   "group": "block"
-  },
-  {
-   "name": "bank_B",
-   "file": "bank_B_closed.stl",
-   "kind": "static",
-   "partno": "03",
-   "title": "cylinder bank (closed)",
-   "print": "stl/production50/03_cylinder_bank_CLOSED.stl",
-   "qty": 1,
-   "group": "block"
-  },
-  {
-   "name": "head_A",
-   "file": "skin/assembly/head_A.stl",
-   "kind": "static",
-   "partno": "30",
-   "title": "cylinder head A",
-   "qty": 1,
-   "print": "skin/30_cylinder_head_A.stl",
-   "group": "block"
-  },
-  {
-   "name": "head_B",
-   "file": "skin/assembly/head_B.stl",
-   "kind": "static",
-   "partno": "30B",
-   "title": "cylinder head B",
-   "qty": 1,
-   "print": "skin/30B_cylinder_head_B.stl",
-   "group": "block"
-  },
-  {
    "name": "end_plate_front",
    "file": "skin/core/end_plate_front.stl",
    "kind": "static",
@@ -48,7 +8,14 @@
    "title": "end plate",
    "qty": 1,
    "print": "stl/04_end_plate.stl",
-   "group": "block"
+   "group": "block",
+   "material": "ASA",
+   "layer": 0.28,
+   "walls": 4,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "outer face (3 magnet holes) on the bed, bearing seat up; both ends the same part"
   },
   {
    "name": "end_plate_rear",
@@ -58,7 +25,14 @@
    "title": "end plate",
    "qty": 1,
    "print": "stl/04_end_plate.stl",
-   "group": "block"
+   "group": "block",
+   "material": "ASA",
+   "layer": 0.28,
+   "walls": 4,
+   "infill": 15,
+   "brim": 0,
+   "supports": "none",
+   "note": "outer face (3 magnet holes) on the bed, bearing seat up; both ends the same part"
   },
   {
    "name": "bearing608_front",

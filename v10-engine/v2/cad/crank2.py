@@ -2,14 +2,16 @@
 
     python3.13 v2/cad/crank2.py            # parts, STEP, drawings, registry (parts/reg/crank2.json)
     python3.13 v2/cad/crank2.py --drawings # only the 4 drawings (docs/drawings)
-    python3.13 v2/cad/crank2.py --numbers  # strength of the joints, length chain, floor opening
+    python3.13 v2/cad/crank2.py --numbers  # screws, end play, strength of the joints, length chain, floor opening
 
 Same throws, webs, bolt pattern and shafts as cad/crank.py. What is new:
   * the pin (M01B): two flats 4.0 mm apart. Its rear end is thicker than its front end, so a pin, a segment
     or an end web that is the wrong way round simply does not go in.
   * no pressing: the first 4.6 mm of a socket are a free fit, so the pin drops in and stands straight by itself.
-    Only the last 3 mm have crush ribs, and the pin's own M3 x 8 screw pulls the pin through them. That pull is
+    Only the last 3 mm have crush ribs, and the pin's own M3 x 10 screw pulls the pin through them. That pull is
     exactly along the pin, so nothing gets bent.
+  * a spring washer under each of these 8 screws: ASA grows more than steel, so one hot day in a truck squeezes the
+    clamp out of a bare screw. The washer follows the plastic and keeps the joint tight.
   * the flats face sideways, not outwards as on engine #1. The slot points at the middle of the crank: a web can
     still move a little in every direction until its screw is tight. The crank bed (jigs/crank_jig.py) uses that
     to line the crank up.
@@ -45,19 +47,26 @@ SEAT_D, SEAT_RIM = S.PIN_SEAT_D, 0.2   # the collar widens from 7.5 (bearing sid
                                    # the plastic. The last 0.2 mm is straight, no knife edge
 FLAT_EXTRA = 0.2                   # front flats start this far inside the land, so a low land never stops the pin
 TIP_CHAMFER = 0.4                  # both ends: finds the socket, squeezes the ribs instead of shaving them
-TAP_L, TAP_DEEP = 6.0, 7.5         # M3 full thread / drill depth
+TAP_L, TAP_DEEP = 7.5, 9.0         # M3 full thread / drill depth: the screw's tip ends 5.6 to 6.9 mm deep (numbers())
+SCREW_L = 10.0                     # crankpin screws M3 x 10. With its spring washer an M3 x 8 reaches only 0.7 mm into a pin that still
+                                   # stands on its ribs (FREE_L), less than its own chamfer and the countersink: it cannot start to pull
+SHAFT_SCREW_L = 8.0                # the 6 shaft screws stay M3 x 8, with a nylon patch and WITHOUT a washer: M3 x 10 with washers fits their
+                                   # inserts, but puts the heads at |x| 101.5, where the block, and on the crank bed the shoes, need the
+                                   # room. The heat hurts them less: only 3 mm of plastic is clamped, over about 60 mm2 a screw (5 MPa)
 
 # sockets (all diameters and widths as drawn; the printer makes them about 0.1 smaller)
 SOCKET_ROOM = C.PIN_SOCKET_CLEAR   # 0.3: the pin's end never touches the floor
-FLOOR_T = 2.6                      # OWN (engine #1: 3.0) under the screw head. It spans a 4.2 mm slot, not a 6.4 mm hole, so it is
-                                   # as strong; and the end screws' heads stop at |x| = 95.4, 0.6 clear of the block (SLOT_END_X)
-FREE_L = 4.6                       # no ribs up to here: the pin stands straight, the screw has 1.7 mm of thread to start on
+FLOOR_T = 2.6                      # OWN (engine #1: 3.0) under the spring washer. It spans a 4.2 mm slot, not a 6.4 mm hole, so it is
+                                   # as strong; the end screws' heads stop at |x| = 96.4 (the block has a recess for them)
+FREE_L = 4.6                       # no ribs up to here: the pin stands straight, the screw has 2.7 mm of thread to start on
 RIB_R, RIB_SQUEEZE = C.CRUSH_RIB_R, 0.15   # per rib. Measured on the sliced tool paths both sockets squeeze 0.13: this one and engine
                                    # #1's, the one that was firm and right in test T5 (0.05 less was wobbly)
 # rib: distance of the ribs from the pin's middle; screw: hole under the head
 SLOT_FRONT = dict(d=JOURNAL_D + 0.2, af=AF + 0.20, rib=1.55, screw=3.3)   # front end of the pin: close fit
 SLOT_REAR = dict(d=THICK_D + 0.6, af=AF + 0.25, rib=2.40, screw=3.5)      # thick end: 0.25 mm of room each way for lining up
 MOUTH = 0.4                        # relief at the mouth: squashed first layer, tool radius at the end of the flats
+BED_EDGE = 0.5                     # chamfer on every other hole that something goes into from the bed side (first-layer squish): 05F's
+                                   # shaft hole and inserts, and the screw channels of 05F 06 07 08
 
 # lands. Their tips are drawn on a printed layer: 12.75 is only 0.01 mm away from being rounded the other way
 FACE_05F = round(END_T - (FIRST + 73 * LAYER), 4)    # 0.12: throw face of 05F, set back to a whole layer so its land is as
@@ -68,15 +77,15 @@ TIP_SEG = round(FIRST + 235 * LAYER - SEG_L, 4)      # 0.80
 MAGNET_IN_FRONT = False            # engine #1 had two equal end webs, so both got a magnet. Only the rear one is ever read
 TEXT_D = 0.6
 
-# M02FB / M02RB: only the shoulders differ from engine #1
-FLOAT = C.AXIAL_FLOAT
+# M02FB / M02RB: only the shoulders (and at the rear the start of the flat) differ from engine #1
+FLOAT = S.CRANK_FLOAT              # 1.2 (engine #1: 0.6)
 SHOULDER_F = C.BEARING_INNER_X - C.FLANGE_OUTER_X - S.CRANK_DX            # 12.25: touches the front 608
-SHOULDER_R = C.BEARING_INNER_X - C.FLANGE_OUTER_X + S.CRANK_DX - FLOAT    # 11.65: all the float is at the rear
+SHOULDER_R = C.BEARING_INNER_X - C.FLANGE_OUTER_X + S.CRANK_DX - FLOAT    # 11.05: all the float is at the rear
 
 # P1B printed stand-in, lying on one flat (size 5 of engine #1's gauge: 5.95 drawn)
 LIE_D, LIE_AXIS, LIE_AF = C.PRINT_PIN_D, 2.02, 4.04     # 4.04 = 0.20 + 24 x 0.16 (also a layer at 0.12)
 LIE_TOP = 2.82                     # the round part stops at a whole layer, like engine #1's pin
-LIE_EDGE, LIE_TAP = C.PRINT_PIN_EDGE, 7.0
+LIE_EDGE, LIE_TAP = C.PRINT_PIN_EDGE, 9.0
 
 ANGLES = C.THROW_PIN_A             # 45, 135, -45, -135
 PARTNO = {90.0: "06", 180.0: "07", 270.0: "08"}
@@ -115,9 +124,21 @@ def _ribs(size, way, x0, x1):
     return out
 
 
-def socket(deg, x_face, way, x_out, size, up, relief):
+def _skin(z):
+    """Heights where the first solid layer over a ceiling drawn at z starts and ends."""
+    n = math.ceil((z - FIRST) / LAYER - 0.5 + 1e-6)
+    return FIRST + n * LAYER, FIRST + (n + 1) * LAYER
+
+
+def bed_edge(r, x_bed, up, y=0.0, z=0.0, size=BED_EDGE):
+    """45 deg chamfer round a hole of radius r where it opens on the bed (at x_bed; the part lies on the `up` side)."""
+    return cq.Solid.makeCone(r + size + 0.1, r, size + 0.1, cq.Vector(x_bed - up * 0.1, y, z), cq.Vector(up, 0, 0))
+
+
+def socket(deg, x_face, way, x_out, size, up, relief, skin=True):
     """Cutter for one end of a pin. way: the part lies on this side (+1 / -1) of its face at x_face; x_out: where the
-    screw channel leaves the part; up: print direction along X; relief: 'bed' (chamfer) or 'land' (round bore)."""
+    screw channel leaves the part; up: print direction along X; relief: 'bed' (chamfer) or 'land' (round bore).
+    skin: the channel's ceiling stays closed by one layer (only where the channel opens on the bed)."""
     x_bot = x_face + way * (END_L + SOCKET_ROOM)
     x_floor = x_bot + way * FLOOR_T
     d, af = size["d"], size["af"]
@@ -125,16 +146,16 @@ def socket(deg, x_face, way, x_out, size, up, relief):
     cut = wide.cut(_ribs(size, way, x_face + way * FREE_L, x_bot))
     if relief == "bed":
         cut = cut.fuse(_mouth(d, af, x_face, way))
-    r = size["screw"] / 2
-    cut = cut.fuse(cyl_x(r, *sorted((x_bot - way * 0.1, x_floor + way * 0.1))))
-    channel = cyl_x(C.hole(C.SCREW_CHANNEL_D) / 2, *sorted((x_floor, x_out + way * 0.2)))
-    cut = cut.fuse(channel)
-    # the one that has its floor above it on the printer gets a bridged ceiling
-    if way == up:
-        step = bridge_step(wide, r, (x_bot, 0, 0), "x", up, LAYER, slot_deg=90.0)     # bridges run from flat to flat
-    else:
-        step = bridge_step(channel, r, (x_floor, 0, 0), "x", up, LAYER)
-    return at_pin(cut.fuse(step), deg)
+    r, rc = size["screw"] / 2, C.hole(C.SCREW_CHANNEL_D) / 2
+    cut = cut.fuse(cyl_x(rc, *sorted((x_floor, x_out + way * 0.2))))
+    if way == up:        # the socket has its floor above it on the printer: bridged ceiling, bridges run from flat to flat
+        x_hole = x_floor + way * 0.1
+        cut = cut.fuse(bridge_step(wide, r, (x_bot, 0, 0), "x", up, LAYER, slot_deg=90.0))
+    else:                # here the washer's seat is the ceiling. One closed layer over it, which the screw pushes through, makes
+        # it a full ring: 15 mm2 in the sliced file. Engine #1's bridged slot left two strips, 7 mm2, which may sink 0.3 mm in the heat
+        x_hole = x_out - way * _skin(abs(x_out - x_floor))[1] if skin else x_floor + way * 0.1
+        cut = cut.fuse(bed_edge(rc, x_out, up))
+    return at_pin(cut.fuse(cyl_x(r, *sorted((x_bot - way * 0.1, x_hole)))), deg)
 
 
 def land(deg, x_face, tip, way):
@@ -164,7 +185,8 @@ def _text(lines, x, back, z0, sizes):
 # for_print=True: at the layer heights above
 # ---------------------------------------------------------------------------
 def segment(delta, for_print=False):
-    """06 / 07 / 08. Prints standing on its front face."""
+    """06 / 07 / 08. Prints standing on its front face. for_print also decides about the skin in the screw channel:
+    in the engine the screw is through it."""
     L, wt = SEG_L, WEB_T
     part = E1.web_prism(0.0, -wt, 0.0, extra_bosses=(delta,)).fuse(E1.web_prism(delta, -L, -L + wt, extra_bosses=(0.0,)))
     part = part.fuse(cyl_x(C.JOURNAL_R, -L + wt - 0.01, -wt + 0.01))
@@ -177,17 +199,19 @@ def segment(delta, for_print=False):
     ring, bore = land(delta, -L, -L - (TIP_SEG if for_print else S.GAP), +1)
     part = part.fuse(ring).cut(bore)
     part = part.cut(socket(0.0, 0.0, -1, -L, SLOT_REAR, up=-1, relief="bed"))
-    part = part.cut(socket(delta, -L, +1, 0.0, SLOT_FRONT, up=-1, relief="land"))
+    part = part.cut(socket(delta, -L, +1, 0.0, SLOT_FRONT, up=-1, relief="land", skin=for_print))
     part = part.cut(_text([f"{PARTNO[delta]}-{delta:.0f}", "v2"], -L, True, 1.0, (4.5, 3.0)))
     return safe_clean(part)
 
 
-def _end_web(x_throw, magnet):
+def _end_web(x_throw, magnet, flange_on_bed):
     part = E1.web_prism(0.0, x_throw, END_T)
-    part = part.cut(cyl_x(C.hole(C.SHAFT_SPIGOT_D, "spigot") / 2, END_T - C.SHAFT_SPIGOT_L - 0.5, END_T + 1))
-    for a in C.SHAFT_FLANGE_BOLT_ANGLES:
-        y, z = polar(C.SHAFT_FLANGE_PCD / 2, a)
-        part = part.cut(cyl_x(C.INSERT_HOLE_DIA / 2, END_T - C.INSERT_DEPTH, END_T + 1, y, z))
+    holes = [(C.hole(C.SHAFT_SPIGOT_D, "spigot") / 2, C.SHAFT_SPIGOT_L + 0.5, 0.0, 0.0)]
+    holes += [(C.INSERT_HOLE_DIA / 2, C.INSERT_DEPTH, *polar(C.SHAFT_FLANGE_PCD / 2, a)) for a in C.SHAFT_FLANGE_BOLT_ANGLES]
+    for r, deep, y, z in holes:
+        part = part.cut(cyl_x(r, END_T - deep, END_T + 1, y, z))
+        if flange_on_bed:       # else the steel shaft's nose stands on the squashed first layer and its flange does not lie flat
+            part = part.cut(bed_edge(r, END_T, -1, y, z))
     if magnet:       # same pocket, same angle from the pin as engine #1: the firmware's timing depends on it
         pocket = crush_z(C.MAGNET["d"], C.WEB_CW_R - C.MAGNET["h"] - C.MAGNET_DEPTH_CLEAR, C.WEB_CW_R + 0.5, END_T / 2, 0, "magnet_6", entry="hi")
         part = part.cut(rot_x(pocket, C.HALL_MAGNET_WEB_ANGLE))
@@ -197,15 +221,15 @@ def _end_web(x_throw, magnet):
 def web_front(for_print=False):
     """05F: carries the land in front of pin 1. Prints on its flange face."""
     ring, bore = land(0.0, FACE_05F, TIP_05F if for_print else -S.GAP, +1)
-    part = _end_web(FACE_05F, MAGNET_IN_FRONT).fuse(ring).cut(bore)
-    part = part.cut(socket(0.0, 0.0, +1, END_T, SLOT_FRONT, up=-1, relief="land"))
+    part = _end_web(FACE_05F, MAGNET_IN_FRONT, True).fuse(ring).cut(bore)
+    part = part.cut(socket(0.0, 0.0, +1, END_T, SLOT_FRONT, up=-1, relief="land", skin=for_print))
     return safe_clean(part.cut(_text(["05F v2"], FACE_05F, True, -13.0, (4.5,))))
 
 
 def web_rear():
     """05R: plain throw face for the collar of pin 4. Prints on that face (engine #1: on the flange face), so the
     collar sits on the flat bed side like on the segments, and the inserts go in from the top."""
-    part = _end_web(0.0, True)
+    part = _end_web(0.0, True, False)
     part = part.cut(socket(0.0, 0.0, +1, END_T, SLOT_REAR, up=+1, relief="bed"))
     return safe_clean(part.cut(_text(["05R v2"], END_T, False, -19.0, (4.0,))))
 
@@ -253,13 +277,18 @@ def pin_spacer(printed=False):
     return cyl_x(S.COLLAR_D / 2, -t / 2, t / 2).cut(cyl_x(r_in, -t, t))
 
 
+def _flat_from(shoulder):
+    """The flat starts 1 mm behind the 608, this far from the shoulder. At the rear the shoulder stands FLOAT in front of its bearing."""
+    return C.BEARING_608["w"] + 1.0 + (SHOULDER_F - shoulder)
+
+
 def main_shaft(shoulder, journal):
     """M02FB / M02RB: cad/crank.main_shaft() with its own shoulder length. Flange face at x = 0, shaft to +X."""
     ft = C.SHAFT_FLANGE_T
     x = ft + shoulder
     s = cyl_x(C.SHAFT_SPIGOT_D / 2, -C.SHAFT_SPIGOT_L, 0.01).fuse(cyl_x(C.SHAFT_FLANGE_D / 2, 0, ft))
     s = s.fuse(cyl_x(C.SHAFT_SHOULDER_D / 2, ft - 0.01, x)).fuse(_end_bar(C.SHAFT_D, x - 0.01, x + journal, 0.5))
-    s = s.cut(box(x + C.BEARING_608["w"] + 1.0, x + journal + 1, -5, 5, C.SHAFT_D / 2 - C.SHAFT_FLAT_DEPTH, 10))
+    s = s.cut(box(x + _flat_from(shoulder), x + journal + 1, -5, 5, C.SHAFT_D / 2 - C.SHAFT_FLAT_DEPTH, 10))
     for a in C.SHAFT_FLANGE_BOLT_ANGLES:
         y, z = polar(C.SHAFT_FLANGE_PCD / 2, a)
         s = s.cut(cyl_x(C.M3_CLEAR / 2, -1, ft + 1, y, z))
@@ -267,11 +296,18 @@ def main_shaft(shoulder, journal):
     return safe_clean(s.cut(cyl_x(w, -1, ft + 1, 0, R)).cut(box(-1, ft + 1, -w, w, R, 30)))
 
 
-def screw(deg, x_seat, way, r=R):
-    """M3 x 8 socket head, under-head face at x_seat, tip towards `way`."""
+def screw(deg, x_seat, way, r=R, l=SHAFT_SCREW_L):
+    """M3 socket head screw, l long, under-head face at x_seat, tip towards `way`."""
     y, z = polar(r, deg)
-    s = cyl_x(1.5, *sorted((x_seat, x_seat + way * 8.0)), y, z).fuse(cyl_x(C.M3_HEAD_D / 2, *sorted((x_seat - way * C.M3_HEAD_H, x_seat)), y, z))
+    s = cyl_x(1.5, *sorted((x_seat, x_seat + way * l)), y, z).fuse(cyl_x(C.M3_HEAD_D / 2, *sorted((x_seat - way * C.M3_HEAD_H, x_seat)), y, z))
     return s.cut(cyl_x(1.4, *sorted((x_seat - way * (C.M3_HEAD_H + 1), x_seat - way * 1.5)), y, z))
+
+
+def washer(deg, x_seat, way, r=R):
+    """Spring washer DIN 7980 for M3, pressed flat, lying on the plastic at x_seat. way: as the screw's."""
+    y, z = polar(r, deg)
+    w = S.LOCK_WASHER
+    return cyl_x(w["od"] / 2, *sorted((x_seat, x_seat - way * w["t"])), y, z).cut(cyl_x(1.55, x_seat - 2, x_seat + 2, y, z))
 
 
 # ---------------------------------------------------------------------------
@@ -307,7 +343,8 @@ def proto_pin():
 def proto_shaft(shoulder, journal, core):
     """P2FB / P2RB: printed main shafts for the first trial, as engine #1's P2 (loose plug P2P instead of the spigot)."""
     s = main_shaft(shoulder, journal).cut(cyl_x(C.SHAFT_FLANGE_D, -C.SHAFT_SPIGOT_L * 2, 0.0))
-    s = s.cut(cyl_x(C.hole(C.SHAFT_SPIGOT_D) / 2, -C.SHAFT_SPIGOT_L, C.PROTO_PLUG_IN_SHAFT))
+    r = C.hole(C.SHAFT_SPIGOT_D) / 2
+    s = s.cut(cyl_x(r, -C.SHAFT_SPIGOT_L, C.PROTO_PLUG_IN_SHAFT)).cut(bed_edge(r, 0.0, +1))
     if core:         # a spare 3 x 60 rail glued down the middle carries the belt's pull
         s = s.cut(cyl_x(C.hole(C.RAIL_DIA + 0.1) / 2, C.PROTO_PLUG_IN_SHAFT - 0.01, 400.0))
     return safe_clean(s)
@@ -321,9 +358,11 @@ T15_REACH = 58.0                   # a full 1 litre bottle hung here = 0.57 N m 
 def joint_test(which):
     """'A' = middle of 05F (land, front socket). 'B' = front face of a segment (flat face, thick socket). Print frame.
 
-    The test, with one pin (P1B or steel), 2 bearings, 1 spacer, 2 screws M3 x 8:
+    The test, with one pin (P1B or steel), 2 bearings, 1 spacer, 2 screws M3 x 10 with their spring washers:
+      0. Push a screw through the thin skin (one layer) in the screw hole of A, shake the small disc out.
       1. Front end into A by hand: 4.6 mm without force, then it stops and stands straight. The thick end must not go in.
-      2. Screw: pulls it home with two fingers on the hex key. Both bearings must spin freely, touching nothing.
+      2. Screw: catches the pin and pulls it home with two fingers on the hex key, until its washer lies flat. Both
+         bearings must spin freely, touching nothing.
       3. Gap between the two pieces 13.0 to 13.1 mm on both sides of the pin (caliper).
       4. Twist A against B by hand: no play. Then hold A in a vise, B's arm level, and hang a 1 litre bottle on its hole:
          nothing turns. Steel pin: a FULL bottle, twice the worst jam. Printed pin: HALF full, exactly the worst jam. A
@@ -369,17 +408,19 @@ def placed():
 
 
 def placed_screws():
-    """The 8 pin screws and the 6 shaft screws, as one shape."""
-    out = []
-    deep = END_L + SOCKET_ROOM + FLOOR_T
+    """{name: one shape}: the 8 pin screws, their spring washers, the 6 shaft screws."""
+    pins, washers, shafts = [], [], []
+    deep, t = END_L + SOCKET_ROOM + FLOOR_T, S.LOCK_WASHER["t"]
     for k, a in enumerate(ANGLES):
-        out.append(screw(a, C.THROW_X[k] + HALF + deep, -1))
-        out.append(screw(a, C.THROW_X[k] - HALF - deep, +1))
+        for s in (-1, 1):          # s: which end of the pin
+            x = C.THROW_X[k] + s * (HALF + deep)
+            pins.append(screw(a, x + s * t, -s, l=SCREW_L))
+            washers.append(washer(a, x, -s))
     x = C.END_WEB_OUTER_X + C.SHAFT_FLANGE_T
     for b in C.SHAFT_FLANGE_BOLT_ANGLES:
-        out.append(screw(ANGLES[0] + b, x, -1, C.SHAFT_FLANGE_PCD / 2))
-        out.append(screw(ANGLES[-1] - b, -x, +1, C.SHAFT_FLANGE_PCD / 2))
-    return cq.Compound.makeCompound(out)
+        shafts.append(screw(ANGLES[0] + b, x, -1, C.SHAFT_FLANGE_PCD / 2))
+        shafts.append(screw(ANGLES[-1] - b, -x, +1, C.SHAFT_FLANGE_PCD / 2))
+    return {n: cq.Compound.makeCompound(q) for n, q in (("crank_screws", pins), ("crank_washers", washers), ("crank_flange_screws", shafts))}
 
 
 def placed_magnet():
@@ -443,7 +484,7 @@ def _draw_pin(pdf):
         "Thick end 7.5 on purpose: it stops the pin from going in the wrong way round. It carries no bearing.",
         "Flats: 4.00 0/-0.03 across, at BOTH ends, centred on the axis within 0.02; the flats of the two ends are in line with each other within 0.25\u00b0.",
         "Rear flats run right up to the collar. Nothing may stand proud of the collar's rear face; the cutter may go up to 0.05 into it. Tool radius at the end of any flat 0.3 max.",
-        "M3 x 6 minimum full thread in both ends, drill 2.5 x 7.5 deep at most, countersunk 0.35.",
+        f"M3 x {TAP_L:g} minimum full thread in both ends, drill 2.5 x {TAP_DEEP:g} deep at most, countersunk 0.35.",
         "Only 0.5 mm of wall is left between the thread and each flat: use a cutting tap, or tap before milling the flats (a forming tap would push the flats out past 4.00).",
         "Both ends 0.4 x 45\u00b0 all round, flats included. Break the other edges 0.1 to 0.2. No burrs on the collar faces. General tolerance \u00b10.05.",
         "Made from 10 mm bar: the collar's outside is the bar. No heat treatment."], crankpin().Volume() * 0.0079)
@@ -471,7 +512,7 @@ def _draw_pin(pdf):
     for x, y0, t in ((-tip - 1.6, h, "4.00 0/-0.03"), (tip + 1.6, h, "4.00 0/-0.03")):
         ax.annotate("", xy=(x, -y0), xytext=(x, y0), arrowprops=dict(arrowstyle="<->", color=D.DIM, lw=0.8, shrinkA=0, shrinkB=0, mutation_scale=7))
         ax.text(x + (-0.5 if x < 0 else 0.5), 0, t, color=D.DIM, rotation=90, ha="right" if x < 0 else "left", va="center", fontsize=7.5)
-    _note(D, ax, "M3 x 6 min, both ends", (-tip + 3, -1.5), (-14.5, -6.0))
+    _note(D, ax, f"M3 x {TAP_L:g} min, both ends", (-tip + 3, -1.5), (-14.5, -6.0))
     ax = _axes(D, fig, [0.03, 0.27, 0.66, 0.28], "SIDE VIEW turned 90\u00b0, flats seen flat", (-21, 23), (-10.0, 9.5))
     ax.add_patch(P(outline(False), fc="#d9dde3", ec=D.INK, lw=0.9))
     ax.plot([-tip - 2, tip + 2], [0, 0], color=D.INK, lw=0.4, ls=(0, (6, 2, 1, 2)))
@@ -530,7 +571,8 @@ def _draw_shaft(pdf, no, name, shoulder, journal, where, old):
         "Flange seat true to the diameter 8 within 0.02; the spigot finds the hole in the printed web.",
         "3 clearance holes, NOT evenly spaced, plus the notch: the shaft only fits one way. The notch lets a crankpin screw head through.",
         "Flat for the pulley's grub screws in line with the notch. Break edges 0.2, end of the shaft 0.5 x 45\u00b0. General tolerance \u00b10.05, overall length \u00b10.1.",
-        f"Same as engine #1's {old} except the shoulder ({shoulder:.2f}, was {C.SHAFT_SHOULDER_L:.2f}). The two versions look alike: mark this one with its number on the flange edge."],
+        f"Same as engine #1's {old} except the shoulder ({shoulder:.2f}, was {C.SHAFT_SHOULDER_L:.2f})" + ("" if shoulder == SHOULDER_F else " and where the flat starts")
+        + ". The two versions look alike: mark this one with its number on the flange edge."],
         main_shaft(shoulder, journal).Volume() * 0.0079)
     xs = [-sp, 0.0, ft, ft + shoulder, ft + shoulder + journal]
     ds = [C.SHAFT_SPIGOT_D, C.SHAFT_FLANGE_D, C.SHAFT_SHOULDER_D, C.SHAFT_D]
@@ -539,7 +581,7 @@ def _draw_shaft(pdf, no, name, shoulder, journal, where, old):
         ax.add_patch(D.Rectangle((xs[i], -d / 2), xs[i + 1] - xs[i], d, fc="#d9dde3", ec=D.INK, lw=0.9))
     ax.add_patch(D.Rectangle((0, R - 3.5), ft, C.SHAFT_FLANGE_D / 2 - R + 3.5, fc="white", ec=D.INK, lw=0.6, ls="--"))
     ax.plot([-sp - 2, xs[-1] + 2], [0, 0], color=D.INK, lw=0.4, ls=(0, (6, 2, 1, 2)))
-    xf = xs[3] + C.BEARING_608["w"] + 1.0
+    xf = xs[3] + _flat_from(shoulder)
     ax.plot([xf, xf, xs[-1]], [4.0, 3.5, 3.5], color=D.INK, lw=0.9)
     _dh(D, ax, 0, xs[3], 17.5, f"{ft + shoulder:.2f} \u00b10.03", 14)
     _dh(D, ax, xs[3], xs[4], 17.5, f"{journal:.2f}", 5)
@@ -547,7 +589,7 @@ def _draw_shaft(pdf, no, name, shoulder, journal, where, old):
     _dh(D, ax, 0, ft, -17.0, "4.00", -14)
     _dh(D, ax, -sp, 0, -20.5, "2.00", -5)
     _dh(D, ax, ft, xs[3], -17.0, f"{shoulder:.2f}", -5)
-    _dh(D, ax, xs[3], xf, -8.5, "8.0", -4)
+    _dh(D, ax, xs[3], xf, -8.5, f"{xf - xs[3]:.1f}", -4)
     _note(D, ax, "flat 0.5 deep, to the end", ((xf + xs[4]) / 2, 3.5), ((xf + xs[4]) / 2 - 4, 9.5))
     _note(D, ax, "dia 8 h6", (xs[3] + 11, -4), (xs[3] + 14, -13))
     _note(D, ax, "dia 10", (ft + 5, -5), (ft + 3, -11))
@@ -581,7 +623,7 @@ def drawings_all():
         _draw_pin(pdf)
         _draw_spacer(pdf)
         _draw_shaft(pdf, "M02FB", "front (long)", SHOULDER_F, C.SHAFT_JOURNAL_L_FRONT, "It puts the crank exactly under the cylinders: the shoulder rests on the front bearing.", "M02F")
-        _draw_shaft(pdf, "M02RB", "rear (short)", SHOULDER_R, C.SHAFT_JOURNAL_L, "It leaves the crank 0.6 mm of end play at the rear bearing.", "M02R")
+        _draw_shaft(pdf, "M02RB", "rear (short)", SHOULDER_R, C.SHAFT_JOURNAL_L, f"It leaves the crank {FLOAT:.1f} mm of end play at the rear bearing.", "M02R")
     print("4 drawings in", os.path.relpath(DRAW_DIR, S.ROOT))
 
 
@@ -613,19 +655,26 @@ PRINTED = dict(material="ASA", layer=LAYER, walls=5, infill=40, brim=0, supports
 PETG = dict(material="PETG", layer=LAYER, walls=4, infill=100, brim=0, supports="none", group="crank")
 
 
+LAND = ("; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). "
+        "An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high")
+SKIN = "; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in"
+
+
 def print_files():
     """(asm name or None, partno, title, file, shape in print position, settings)"""
-    up = "writing up"
-    seg = [(f"crank_seg_{k + 1}{k + 2}", PARTNO[d], f"crank segment, {d:.0f} deg", f"{PARTNO[d]}_crank_segment_{d:.0f}", on_bed(segment(d, True), -1), dict(PRINTED, note=up + ", flat front face on the bed"))
-           for k, d in enumerate(C.SEGMENT_DELTA)]
-    return [("crank_web_front", "05F", "crank end web, front", "05F_crank_end_web_front", on_bed(web_front(True), -1), dict(PRINTED, note=up + "; 3 heat inserts from below")),
-            ("crank_web_rear", "05R", "crank end web, rear", "05R_crank_end_web_rear", on_bed(web_rear(), +1), dict(PRINTED, note=up + "; 3 heat inserts from the top; magnet in the rim"))] + seg + [
-        (None, "P1B", "printed crankpin (first trial only, steel M01B in the real engines)", "P1B_proto_crankpin", proto_pin(), dict(PETG, brim=3, qty=4, note="lies on its flat; outer brim, 0.2 gap; same printer and roll as engine #1's size 5 pins")),
-        (None, "P6B", "printed pin spacer (first trial only, steel M06B in the real engines)", "P6B_proto_pin_spacer", on_bed(pin_spacer(printed=True), -1), dict(PETG, qty=6, note="6 = 2 spare, they are tiny")),
-        (None, "P2FB", "printed front main shaft (first trial only)", "P2FB_proto_main_shaft_front", on_bed(proto_shaft(SHOULDER_F, C.SHAFT_JOURNAL_L_FRONT, True), +1), dict(PETG, note="flange down; plug P2P from engine #1; glue a 3 x 60 rail down the middle")),
-        (None, "P2RB", "printed rear main shaft (first trial only)", "P2RB_proto_main_shaft_rear", on_bed(proto_shaft(SHOULDER_R, C.SHAFT_JOURNAL_L, False), +1), dict(PETG, note="flange down; plug P2P from engine #1")),
-        (None, "T15A", "joint test: land + front socket", "T15A_joint_test_land", joint_test("A"), dict(PRINTED, note="writing up; print this and T15B before a whole crank")),
-        (None, "T15B", "joint test: flat face + thick socket", "T15B_joint_test_flat", joint_test("B"), dict(PRINTED, note="writing up"))]
+    up = "writing up; no brim"
+    seg = [(f"crank_seg_{k + 1}{k + 2}", PARTNO[d], f"crank segment, {d:.0f} deg", f"{PARTNO[d]}_crank_segment_{d:.0f}", on_bed(segment(d, True), -1),
+            dict(PRINTED, note=up + ", flat front face on the bed" + SKIN + LAND)) for k, d in enumerate(C.SEGMENT_DELTA)]
+    return [("crank_web_front", "05F", "crank end web, front", "05F_crank_end_web_front", on_bed(web_front(True), -1),
+             dict(PRINTED, note=up + "; 3 heat inserts from below: flush or up to 0.1 under, never proud, or the shaft stands crooked" + SKIN + LAND)),
+            ("crank_web_rear", "05R", "crank end web, rear", "05R_crank_end_web_rear", on_bed(web_rear(), +1),
+             dict(PRINTED, note=up + "; 3 heat inserts from the top: flush or up to 0.1 under, never proud, or the shaft stands crooked; magnet in the rim"))] + seg + [
+        (None, "P1B", "printed crankpin (first trial only, steel M01B in the real engines)", "P1B_proto_crankpin", proto_pin(), dict(PETG, brim=3, qty=4, note="lies on its flat; Outer brim only, 3 mm width, 0.2 mm brim-object gap; same printer and roll as engine #1's size 5 pins")),
+        (None, "P6B", "printed pin spacer (first trial only, steel M06B in the real engines)", "P6B_proto_pin_spacer", on_bed(pin_spacer(printed=True), -1), dict(PETG, qty=6, note="no brim; 6 = 2 spare, they are tiny")),
+        (None, "P2FB", "printed front main shaft (first trial only)", "P2FB_proto_main_shaft_front", on_bed(proto_shaft(SHOULDER_F, C.SHAFT_JOURNAL_L_FRONT, True), +1), dict(PETG, note="flange down; no brim; plug P2P from engine #1; glue a 3 x 60 rail down the middle")),
+        (None, "P2RB", "printed rear main shaft (first trial only)", "P2RB_proto_main_shaft_rear", on_bed(proto_shaft(SHOULDER_R, C.SHAFT_JOURNAL_L, False), +1), dict(PETG, note="flange down; no brim; plug P2P from engine #1")),
+        (None, "T15A", "joint test: land + front socket", "T15A_joint_test_land", joint_test("A"), dict(PRINTED, note=up + "; print this and T15B before a whole crank" + SKIN + LAND)),
+        (None, "T15B", "joint test: flat face + thick socket", "T15B_joint_test_flat", joint_test("B"), dict(PRINTED, note=up))]
 
 
 STEEL = {"crankpin": ("M01B", "crankpin, steel", "M01B_crankpin"), "pin_spacer": ("M06B", "spacer between the 2 bearings of a pin, steel", "M06B_pin_spacer"),
@@ -656,7 +705,13 @@ def main():
                 report(no, shape, path)
                 seen.add(no)
         reg.append(e)
-    for n, shape, title, qty in (("crank_screws", placed_screws(), "M3 x 8 socket head screw (8 crankpins, 6 shafts)", 14),
+    screws = placed_screws()
+    reach = {n: max(abs(q.BoundingBox().xmin), abs(q.BoundingBox().xmax)) for n, q in screws.items()}
+    print(f"heads of the crankpin screws reach |x| {reach['crank_screws']:.2f} (block: 96.8), of the shaft screws {reach['crank_flange_screws']:.2f} (block: 100.5)")
+    assert reach["crank_screws"] <= 96.8 and reach["crank_flange_screws"] <= 100.501       # spec.py section 4
+    for n, shape, title, qty in (("crank_screws", screws["crank_screws"], f"M3 x {SCREW_L:.0f} socket head screw (both ends of the 4 crankpins)", 8),
+                                 ("crank_washers", screws["crank_washers"], "spring washer DIN 7980 M3, 5.6 outside, one under each crankpin screw", 8),
+                                 ("crank_flange_screws", screws["crank_flange_screws"], f"M3 x {SHAFT_SCREW_L:.0f} socket head screw with nylon patch, no washer (2 shafts)", 6),
                                  ("crank_magnet", placed_magnet(), "6 x 3 magnet for the hall sensor (rear end web only)", 1)):
         save(shape, os.path.join(S.ASM, n + ".stl"))
         reg.append(dict(name=n, file=n + ".stl", kind="crank", partno="H", title=title, print=None, qty=qty, group="steel"))
@@ -690,7 +745,46 @@ def chain():
     return out + [("05R", END_T, _layered(END_T), 0.08), ("rear shaft, flange seat to shoulder", C.SHAFT_FLANGE_T + SHOULDER_R, C.SHAFT_FLANGE_T + SHOULDER_R, 0.03)]
 
 
+def end_play(rear_shoulder, block, n=200000, seed=7):
+    """Room at the rear bearing of n random engines (the printer hunter's method, 2026-12-29). block: shortest and longest block that
+    is used. Printed as sliced: lip behind each 608 1.60 thick (drawn 1.50), crank pieces at whole layers. Guessed: crank pieces
+    (standing) shrink 0 to 0.3 %, bearings 0 to 0.06 thin, every joint about 0.02 open, 0.03 per printed length."""
+    import numpy as np
+    g = np.random.default_rng(seed)
+    z, thin, open_ = 1 - g.uniform(0, 0.003, n), lambda: g.uniform(0, 0.06, n), lambda: np.abs(g.normal(0, 0.03, n))
+    room = g.uniform(*block, n) + 2 * (10.0 - 1.60) + g.normal(0, 0.03 * 2 ** 0.5, n) - 2 * C.BEARING_608["w"] + thin() + thin()
+    used = 2 * C.SHAFT_FLANGE_T + SHOULDER_F + rear_shoulder + g.normal(0, 0.015 * 2 ** 0.5, n) + open_() + open_()
+    for h in [_layered(END_T - TIP_05F)] + [_layered(SEG_L + TIP_SEG)] * 3 + [_layered(END_T)]:
+        used = used + h * z + g.normal(0, 0.03, n)
+    for _ in range(C.N_THROWS):
+        used = used + 10.0 - thin() - thin() + S.SPACER_T + S.GAP + g.normal(0, 0.014, n) + open_() + open_()
+    return room - used
+
+
+def screw_reach():
+    """How deep the crankpin screws sit in the pins, from the pin's end face, as printed."""
+    up = _layered(END_L + SOCKET_ROOM + FLOOR_T) - END_L                                    # rear end: the seat is a floor
+    bearings = 2 * 4.98 + S.SPACER_T
+    down = SEG_L - _skin(SEG_L - END_L - SOCKET_ROOM - FLOOR_T)[0] - (END_L + S.GAP + 2 * 5.0 + S.SPACER_T - bearings - TIP_SEG)   # front end: it is a ceiling
+    t = S.LOCK_WASHER["t"]
+    print(f"CRANKPIN SCREWS M3 x {SCREW_L:g} with spring washer: tip {SCREW_L - t - up:.2f} (rear end) / {SCREW_L - t - down:.2f} mm (front end) inside the pin")
+    short, long_ = SCREW_L - 0.29 - 1.1 - max(up, down) - 0.08, SCREW_L + 0.29 - 0.9 - min(up, down) + 0.08 + 0.2 + 0.05
+    print(f"  worst: {short:.2f} (screw 0.29 short, washer 1.1 thick, seat 0.08 off), less the countersink {short - 0.35:.2f} mm of thread; deepest {long_:.2f}, thread is cut to {TAP_L:g}")
+    wait = END_L - FREE_L + max(up, down)
+    for l in (8.0, SCREW_L):
+        print(f"  pin still on its ribs: an M3 x {l:g} stands {l - t - wait:.1f} mm inside its end with the washer pressed flat, {l - 2.2 - wait:.1f} before"
+              f"{'' if l - 2.2 - wait > 0.8 else ': it cannot catch the thread'}")
+
+
 def numbers():
+    screw_reach()
+    print("END PLAY at the rear bearing, 200,000 random engines (guessed spreads, see end_play())")
+    for lab, block in (("block 216.2 to 216.8 (the pass mark)", (216.2, 216.8)), ("block 0.15 to 0.35 % short (half corrected)", (215.74, 216.18)), ("block 0.3 to 0.7 % short (shrinkage forgotten)", (214.98, 215.85))):
+        for sh, now in ((SHOULDER_R + FLOAT - 0.6, "before"), (SHOULDER_R, "now")):
+            e = end_play(sh, block)
+            e.sort()
+            print(f"  {lab:48s} rear shoulder {sh:.2f} ({now}): {e[len(e) // 2]:+.2f} mm ({e[len(e) // 40]:+.2f} to {e[-len(e) // 40]:+.2f}), no room left (under 0.03) in {100 * (e < 0.03).mean():.2f} %")
+
     def press(half, flats, t):       # each half flat carries a triangle of pressure; one flat alone needs twice as much
         return 12.0 * t / flats / (END_L * (2 * half) ** 2)
     print(f"PIN JOINTS, {JAM / 1000:.2f} N m, flats alone (no ribs, no friction). ASA / PETG squashes at {SQUASH:.0f} MPa, holds {YEARS:.0f} for years")

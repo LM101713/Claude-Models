@@ -1,0 +1,32 @@
+Checked: parts of 03:15, documents of 03:40 UTC. Percentages come from 1,000 simulated engines; how far the walls spread is my warp model's guess (factor 2).
+
+**Wrong, worst first**
+
+1. **Centre catch too tight (01B, 01C).** No: only 1 engine in 8 keeps 0.25 all round. As printed: rib 0.25 (0.44 if the walls spread), cap 0.20. Turning at 1 tooth: 0.13. S1 fits in 0 to 38 %; step 16.3 passes in 3 to 6 %. Shrinkage left after T0 costs only 0.01 to 0.03. Layer stairs cost 0.07, plastic spread 0.06, height (T0 never corrects it) 0.05. **Fix:** rib and arc r 17.55, S1's middle 0.3: all keep 0.25, 16.3 passes in 96 %. Step 16.2 also lost "set the cap in the middle": without it half touch.
+2. **BUILD_ORDER 6.** Shafts go on last, but 05F and 05R lie in the crank bed only on their shafts. Shoes and gauge aren't explained. **Fix:** 6.6 before 6.2, copy steps A to F from `crank_jig.py`.
+3. **40B corners, made worse.** Four blocks, 10 x 16 mm, start in mid-air (24.6 mm up); 26 mm loops hang on nothing. Engine #1's F7 file has them too. **Fix:** a 45° wedge, 10 x 10 x 16, under each; nothing is in the way.
+4. **TEST_KIT, T0.** Measured the day after the slices are printed, so they come out about 0.5 % small: 0.25 on the floor opening, whose limit is 0.4. **Fix:** T0 alone, very first print.
+5. **TEST_KIT, floor opening.** Reads 56.9 at the edge, not 51.0 (new bevel). **Fix:** measure 5 mm deep, wide part.
+6. **Plate files carry no settings**, but JOB_1 says "print with the settings saved in the file". K1b needs 25, 40 and 100 % infill. **Fix:** explain per-part settings, save as project.
+7. **Small:** skins in 06 to 08 sit 26 mm deep: long driver (kit 2 omits them). Kit 2 doesn't list its 12 inserts. BUILD_ORDER's tools lack the 300 mm caliper. `@@KIT` times still open. "S1" is also the valve cover plate. T0 per batch, not per roll (159 h). "No corner lifts": say 0.3 mm. 40B: 0.5 bed chamfer under its new brim.
+
+**Old findings**
+- 1 fixed: shoulder 11.05
+- 2 fixed: 6.34 for the 6.0 peg
+- 3 fixed: 3.14 for the 3.0 rail
+- 4 fixed: ±0.15 free
+- 5 fixed: holes 4.2, pockets 8.6
+- 6 fixed: chamfers 0.6
+- 7 fixed: brims 8
+- 8 partly: see 4
+- 9 fixed: 0.45
+- 10 fixed: 0.18, printed 0.08
+- 11 partly: see 4 to 7
+- 12 fixed: 106.5 h
+- 13, 15, 16: fixed on paper
+- 14 fixed: no loose loops
+- 17 not fixed: drill the wooden base from a finished plate
+
+**Fine:** 01C, S1, T0, T16, 01T, 03T, 30T, 03C, 30C, 30D: no islands, no missing walls. V1 to V8 and kits fit 300 x 300 with brims, except 46B (310 x 250: H2S, or H2C at 325).
+
+Scripts, corner picture: `<scratch>/v2hunt_printer/r2/` (`catch_mc7.py`, `corner40B.png`).

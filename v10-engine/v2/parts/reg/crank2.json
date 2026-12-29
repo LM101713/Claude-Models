@@ -16,7 +16,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up; 3 heat inserts from below"
+   "note": "writing up; no brim; 3 heat inserts from below: flush or up to 0.1 under, never proud, or the shaft stands crooked; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high"
   },
   {
    "name": "crank_web_rear",
@@ -34,7 +34,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up; 3 heat inserts from the top; magnet in the rim"
+   "note": "writing up; no brim; 3 heat inserts from the top: flush or up to 0.1 under, never proud, or the shaft stands crooked; magnet in the rim"
   },
   {
    "name": "crank_seg_12",
@@ -52,7 +52,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up, flat front face on the bed"
+   "note": "writing up; no brim, flat front face on the bed; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high"
   },
   {
    "name": "crank_seg_23",
@@ -70,7 +70,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up, flat front face on the bed"
+   "note": "writing up; no brim, flat front face on the bed; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high"
   },
   {
    "name": "crank_seg_34",
@@ -88,7 +88,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up, flat front face on the bed"
+   "note": "writing up; no brim, flat front face on the bed; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high"
   },
   {
    "name": "crankpin_1",
@@ -205,9 +205,29 @@
    "file": "crank_screws.stl",
    "kind": "crank",
    "partno": "H",
-   "title": "M3 x 8 socket head screw (8 crankpins, 6 shafts)",
+   "title": "M3 x 10 socket head screw (both ends of the 4 crankpins)",
    "print": null,
-   "qty": 14,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "crank_washers",
+   "file": "crank_washers.stl",
+   "kind": "crank",
+   "partno": "H",
+   "title": "spring washer DIN 7980 M3, 5.6 outside, one under each crankpin screw",
+   "print": null,
+   "qty": 8,
+   "group": "steel"
+  },
+  {
+   "name": "crank_flange_screws",
+   "file": "crank_flange_screws.stl",
+   "kind": "crank",
+   "partno": "H",
+   "title": "M3 x 8 socket head screw with nylon patch, no washer (2 shafts)",
+   "print": null,
+   "qty": 6,
    "group": "steel"
   },
   {
@@ -235,7 +255,7 @@
    "brim": 3,
    "supports": "none",
    "group": "crank",
-   "note": "lies on its flat; outer brim, 0.2 gap; same printer and roll as engine #1's size 5 pins"
+   "note": "lies on its flat; Outer brim only, 3 mm width, 0.2 mm brim-object gap; same printer and roll as engine #1's size 5 pins"
   },
   {
    "name": "p6b",
@@ -252,7 +272,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "6 = 2 spare, they are tiny"
+   "note": "no brim; 6 = 2 spare, they are tiny"
   },
   {
    "name": "p2fb",
@@ -269,7 +289,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "flange down; plug P2P from engine #1; glue a 3 x 60 rail down the middle"
+   "note": "flange down; no brim; plug P2P from engine #1; glue a 3 x 60 rail down the middle"
   },
   {
    "name": "p2rb",
@@ -286,7 +306,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "flange down; plug P2P from engine #1"
+   "note": "flange down; no brim; plug P2P from engine #1"
   },
   {
    "name": "t15a",
@@ -303,7 +323,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up; print this and T15B before a whole crank"
+   "note": "writing up; no brim; print this and T15B before a whole crank; one layer closes the screw hole on purpose: push an M3 x 10 through it and shake the small disc out before a pin goes in; slicer: scarf seam on. Afterwards 3 light rubs of the ring on 400 paper on glass, until it shines all round (its seam lump would tilt the bearing). An old bank card under the far side of the web keeps the piece level: it is as thick as the ring is high"
   },
   {
    "name": "t15b",
@@ -320,7 +340,7 @@
    "brim": 0,
    "supports": "none",
    "group": "crank",
-   "note": "writing up"
+   "note": "writing up; no brim"
   }
  ]
 }

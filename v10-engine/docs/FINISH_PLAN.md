@@ -69,7 +69,7 @@ gets tested on a **test piece** first.
 
 | Parts | Finish | Notes |
 |---|---|---|
-| Crankcase, cylinder banks, oil pan, front cover, bellhousing | **Satin black** (or Scott's colour) | Casting-style detail added in CAD first (problem 5) |
+| Crankcase, cylinder banks, oil pan, front cover, bellhousing | **Satin black** (or the buyer's colour) | Casting-style detail added in CAD first (problem 5) |
 | Cylinder heads | **Cast-aluminium silver** (metallic, satin clear) | Looks like real aluminium heads |
 | Headers and collectors | **Stainless / ceramic-coat look** (metallic) | Smooth CAD export first (problem 4) |
 | Intake base, runners | Metallic silver or body colour | Lid becomes metal |
@@ -130,9 +130,9 @@ $12,500 engine that's still a small share, and it's the part buyers actually see
 - [ ] Ask: "Could you tell it was printed?" Show it to someone who doesn't know.
 - [ ] Time every step, then update section 4.
 
-## 7. Decisions for you (and Scott)
+## 7. Decisions for you (and the buyer)
 
-1. **Colours:** satin black block with silver heads (classic), or Scott's colours?
+1. **Colours:** satin black block with silver heads (classic), or the buyer's colours?
 2. **Valve covers:** brushed aluminium, or black with bright fins?
-3. **Name on the covers:** a brand, Scott's company, or plain?
+3. **Name on the covers:** a brand, the buyer's company, or plain?
 4. **Painting:** you and helpers, or send it to a paint shop?

@@ -13,7 +13,7 @@
    "infill": 40,
    "brim": 0,
    "supports": "none",
-   "note": "flute side up",
+   "note": "flute side up; no brim; colour the 2 joint faces with a red felt pen: a red line in the engine = the cap is not home; never glue the small bushing, it has to find its own angle (too loose: the next step of ladder T16)",
    "group": "rod",
    "file": "rod_upper.stl"
   },
@@ -30,7 +30,7 @@
    "infill": 40,
    "brim": 3,
    "supports": "none",
-   "note": "arrow side up; small part, 3 mm brim (the edges that matter are chamfered, so its rest does no harm)",
+   "note": "arrow side up; Outer brim only, 3 mm width, 0.2 mm brim-object gap (the edges that matter are chamfered, so its rest does no harm)",
    "group": "rod",
    "file": "rod_cap.stl"
   },
@@ -54,7 +54,7 @@
    "name": "rod_ladder",
    "kind": "spare",
    "partno": "T16",
-   "title": "ladder: thread holes for M2.5 and bushing seats of the rod",
+   "title": "ladder: thread holes for M2.5, bushing seats, and a big end to try cap, lip and ears",
    "print": "T16_rod_ladder.stl",
    "qty": 1,
    "material": "ASA",
@@ -63,7 +63,7 @@
    "infill": 40,
    "brim": 0,
    "supports": "none",
-   "note": "numbers up; test print only, print it before the rods",
+   "note": "numbers up; no brim; test print only, print it with one cap 09C before the rods",
    "group": "rod"
   },
   {
@@ -81,7 +81,7 @@
    "file": "bush_small.stl",
    "kind": "rod",
    "partno": "H",
-   "title": "bronze bushing 3 x 5 x 4 (small end)",
+   "title": "bronze bushing 3 x 5 x 4 (small end; never glued)",
    "print": null,
    "qty": 8,
    "group": "steel"
@@ -91,7 +91,7 @@
    "file": "rod_screw_L.stl",
    "kind": "rod",
    "partno": "H",
-   "title": "M2.5 x 10 socket head screw",
+   "title": "M2.5 x 10 socket head screw with nylon patch",
    "print": null,
    "qty": 8,
    "group": "steel"
@@ -101,7 +101,7 @@
    "file": "rod_screw_R.stl",
    "kind": "rod",
    "partno": "H",
-   "title": "M2.5 x 10 socket head screw",
+   "title": "M2.5 x 10 socket head screw with nylon patch",
    "print": null,
    "qty": 8,
    "group": "steel"

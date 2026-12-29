@@ -1,6 +1,6 @@
 """40B oil pan with a rear door, 41B floor panel with drawer rails, 41T board tray, 41H hall sensor holder.
 
-    python3.13 v2/skin/pan2.py                # build, export, registry (about half a minute)
+    python3.13 v2/skin/pan2.py                # build, export, registry, checks (about a minute)
 
 Same Blender code path as tools/skin/parts/pan.py; the outside of the pan is engine #1's. What is new:
   rear     behind the magnetic bellhousing the rear wall has a U-shaped opening. It is open at the pan's
@@ -10,6 +10,8 @@ Same Blender code path as tools/skin/parts/pan.py; the outside of the pan is eng
   floor    panel 41B: 4 screws instead of 6; its rear lip closes the bottom of the opening
   hall     the sensor rides in holder 41H, pushed up through the skin from inside the pan. A boss printed on
            the pan itself is not possible: the skin lies on the print bed
+  middle   a slot in the skin for the block's centre cap 01C and its 2 screws, which hang into the pan. The cap sits 3.5 mm
+           in front of the middle, so the pan only goes on the right way round (and it says FRONT on its hidden top)
 """
 import json
 import math
@@ -20,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import spec as S  # noqa: E402  (also puts tools/, cad/ and the repo folder on the path)
 
+import block2 as BK  # noqa: E402  (its centre cap 01C hangs into the pan)
 from skin import bpyutil as U, engrave as EN  # noqa: E402
 from skin.params import P  # noqa: E402
 from skin.parts import pan as P1  # noqa: E402  (engine #1's pan: shared outline numbers)
@@ -46,7 +49,8 @@ TRAY_TOP = -78.5                       # top of the tray's side walls
 RIDGE, RIDGE_FLAT = 4.0, 0.6           # ridge depth (= half its height) and the flat on its tip
 RIDGE_Z = TRAY_Z0 + 4.6                # ridge centre: starts 0.6 above the bed, clear of the first-layer squish
 SLIDE = 0.35                           # gap between ridge and groove faces while it slides
-SNUG = 0.10                            # ... in the last few mm: the closed drawer does not rattle
+SNUG = 0.25                            # ... in the last few mm. Both faces print as little stairs that use up 0.1 to 0.2: 0.10 did not
+                                       # go in at all. If it still rattles: a strip of thin foam inside the door
 SNUG_L = 26.0                          # the groove tightens over this length at the front end
 LEAD_IN = 1.0                          # the groove's mouth is this much wider, so the tray finds it
 SIDE_GAP = 0.6                         # tray side to guide wall
@@ -70,12 +74,15 @@ DOOR_TAB = (8.0, -34.8)                # half width and top of that tab
 DOOR_HOLE = 4.0                        # loose: the rails place the tray, the screw only holds it shut
 GUSSET = 20.0                          # side walls rise to the door: a knock on the door's top edge does not snap it off
 PULL = dict(y=-24.0, t=3.2, out=12.5, z1=-61.0, hole=9.0)   # fin to pull on, inside the bellhousing (19 mm deep)
+HOLD_X = 75.0                          # a line this far from the door: pulled out to here the tray still hangs in its rails, but the
+                                       # weight is behind them. The word HOLD comes out just before it, on both ridges
 # --- floor panel
 PANEL_BACK = 0.3                       # its rear lip stays this far inside the pan's rear face: the bell must seat on the pan
 LIP_GAP = 0.4                          # rear lip to tray above it and to the pan at its sides
 PANEL_RIB = (3.2, 7.0)                 # the guide walls run on as low ribs to the front: a stiff panel
 LOOM_X, LOOM_Y = (-100.5, -84.5), (-55.7, -47.5)   # hole for the leads from the controls, half in the pan's ledge, half in the panel
 LOOM_EDGE = 1.2
+BED = 0.5                              # 45 deg on the pan's outside edge on the print bed: squashed first layers and brim rests stay inside
 # --- floor ring
 FRONT_MID_HW, FRONT_MID_X = 23.0, 106.5            # shorter ledge under the motor (no room there for a fillet to carry it in print)
 FRONT_MID_FILLET = 2.5                 # the motor comes down to z -93 with the 220 mm belt
@@ -85,6 +92,11 @@ FRONT_MID_FILLET = 2.5                 # the motor comes down to z -93 with the 
 TIE_Z, TIE_R = (-85.5, -79.5), 3.7     # waist in that post for the first cable tie
 EYES = [(-106.0, -24.0, "y"), (-86.0, 25.0, "x"), (20.0, 25.0, "x")]   # ceiling eyes: x, y, the way the lead runs (last two: motor)
 EYE = dict(l=11.0, t=6.0, h=7.5, hole=(5.0, 2.4), bar=2.6)
+# --- top of the pan
+PAN_HOLE, PAN_SEAT = 4.2, 8.6          # 4 screws up into the block, with 7 mm washers: the floor of the block may spread up to 0.6 mm per
+                                       # side when it comes off the printer (its floor is open). Washer and screw can follow it
+CAP_AIR, CAP_MOUTH = 0.7, 0.6          # slot for the centre cap: air round its washers and ends, 45 deg at the bed (squashed first layer)
+FRONT_AT, FRONT_SIZE = (84.0, 0.0), 12.0
 # --- air: in through the floor panel, out through slots under the pan's shoulder (45 deg face, looks down)
 VENT_W, VENT_PITCH, VENT_N, VENT_Y = 3.0, 8.0, 13, (67.5, 74.5)
 # --- hall sensor (TO-92: 4.0 wide, 3.15 long, 1.52 thick), lying face up, legs to the front, then down
@@ -142,15 +154,17 @@ def _outside():
     PAN, r = D["PAN"], D["PAN"]["r"]
     Y1, SY1, ZSTEP = D["Y1"], D["SY1"], D["ZSTEP"]
     pan = P1._rbox("40B_oil_pan", XR, XF, -Y1, Y1, ZSTEP - 0.1, ZT, r)
+    U.bevel_edges(pan, BED, 1, lambda c, d: abs(c.z - ZT) < 0.01 and abs(d.z) < 0.1)
     sump = P1._rbox("sump", XR, XF, -SY1, SY1, ZB, ZSTEP + 6.0, r)
     U.bevel_edges(sump, PAN["bottom_chamfer"], 1, lambda c, d: abs(c.z - ZB) < 0.3 and abs(d.z) < 0.1)
     add(pan, sump)
     for s in (-1, 1):
         yw, ys = s * Y1, s * SY1
         add(pan, U.prism("wedge", [(ys - s * 0.2, ZSTEP + 0.1), (yw, ZSTEP + 0.1), (ys - s * 0.2, ZSTEP - (Y1 - SY1))], XR + r + 1.0, XF - r - 1.0))
-        lo, hi = sorted((yw - s * 0.2, yw + s * PAN["flange_out"]))
+        lo, hi = sorted((yw - s * 1.0, yw + s * PAN["flange_out"]))          # from behind the body's bed edge, or a groove stays there
         fl = U.box("flange", XR + 8, XF - 8, lo, hi, ZT - PAN["flange_h"], ZT)
         U.bevel_edges(fl, 2.0, 1, lambda c, d: abs(d.y) > 0.9)
+        U.bevel_edges(fl, BED, 1, lambda c, d: abs(d.x) > 0.9 and abs(c.z - ZT) < 0.01 and abs(c.y) > Y1 + 1.0)
         add(pan, fl)
         yo = ys + s * PAN["rib_out"]
         lo, hi = sorted((ys - s * 0.3, yo))
@@ -172,15 +186,22 @@ def _hollow(pan):
     PX0, PX1, PY1 = D["PX0"], D["PX1"], D["PY1"]
     cut(pan, P1._rbox("int_rail", IX0, IX1, -Y1 + W, Y1 - W, ZSTEP + W, ZS, ri))
     cut(pan, P1._rbox("int_sump", IX0, IX1, -IY1, IY1, ZF, ZS, ri))
+    block, e = ri + 5.5, 0.01                              # 5.5 as engine #1: with 1.0 it cut a 12 mm hole into both rear corners
     for s in (-1, 1):
         ys, yw = s * (SY1 - W), s * (Y1 - W)
-        cut(pan, U.prism("int_wedge", [(ys - s * 0.2, ZSTEP + W + 0.1), (yw, ZSTEP + W + 0.1), (ys - s * 0.2, ZSTEP + W - (Y1 - SY1))], IX0 + ri + 1.0, IX1 - ri - 1.0))
+        cut(pan, U.prism("int_wedge", [(ys - s * 0.2, ZSTEP + W + 0.1), (yw, ZSTEP + W + 0.1), (ys - s * 0.2, ZSTEP + W - (Y1 - SY1))], IX0 + block, IX1 - block))
+        # so a solid block stays in each corner of the shoulder. Printed skin down it would start in mid-air: a 45 deg wedge on the end wall carries
+        # it, a small one next to it the round inside corner of the sump
+        for x, q in ((IX0, 1), (IX1, -1)):
+            for w, y0, y1 in ((block, IY1, Y1 - W + 0.5), (ri, IY1 - ri, IY1 + 0.1)):
+                z = ZSTEP + W
+                add(pan, prism_y("corner_wedge", [(x - q * 0.5, z - e), (x + q * w, z - e), (x, z + w), (x - q * 0.5, z + w)], s * y0, s * y1))
     # floor opening: engine #1's, but open to the rear between the corner posts, and a shorter ledge under the motor
     lw, m = OPEN_LOW_HW, FRONT_MID_HW
     half = [(XR - 1, lw), (PX0, lw), (PX0, PY1), (PX1, PY1), (PX1, m), (FRONT_MID_X, m)]
     cut(pan, U.prism_z("floor_open", [(x, -y) for x, y in half] + [(x, y) for x, y in reversed(half)], ZB - 1, ZF + 1))
     # 45 deg fillets carry the ledge when the pan prints skin down: long sides as engine #1, now the ends too
-    led, e = PAN["ledge"], 0.01
+    led = PAN["ledge"]
     for s in (-1, 1):
         add(pan, U.prism("fillet_side", [(s * PY1, ZF - e), (s * (IY1 + e), ZF - e), (s * (IY1 + e), ZF + led)], IX0 - e, IX1 + e))
         add(pan, prism_y("fillet_front", [(PX1, ZF - e), (IX1 + e, ZF - e), (IX1 + e, ZF + led)], s * m, s * (IY1 + 0.5)))
@@ -226,8 +247,8 @@ def _posts(pan):
         hx, hy = (w, 10.0) if way == "x" else (10.0, w)
         cut(pan, U.box("eye_hole", x - hx, x + hx, y - hy, y + hy, z, z + q["hole"][1]))
     for x, y in P.PAN_SCREWS:
-        cut(pan, U.cylinder("pan_screw", P.hole["M3_CLEAR"] / 2, ZS - 1, ZT + 1, x, y))
-        cut(pan, U.cylinder("pan_cbore", P.hole["M3_CBORE"] / 2, ZS - 1, ZT - 2.5, x, y))
+        cut(pan, U.cylinder("pan_screw", PAN_HOLE / 2, ZS - 1, ZT + 1, x, y))
+        cut(pan, U.cylinder("pan_cbore", PAN_SEAT / 2, ZS - 1, ZT - 2.5, x, y))
     ST, SY1 = P.STAND, D["SY1"]
     for xb in ST["bracket_x"]:
         for s in (-1, 1):
@@ -264,6 +285,18 @@ def _hall_seat(pan):
     cut(pan, U.cylinder("hall_pilot", C.M3_SELFTAP / 2, ZS - HALL_PAD - 1, ZT - 1.6, xs, 0.0))
 
 
+def cap_slot():
+    """(middle x, width along x, length along y) of the slot for the centre cap: as wide as its washers, as long as its ears."""
+    return sum(S.MID_X) / 2, BK.WASHER[0] + 2 * CAP_AIR, 2 * (BK.CAP_EAR[1] + CAP_AIR)
+
+
+def _centre_cap_slot(pan):
+    xm, w, n = cap_slot()
+    m = CAP_MOUTH
+    ring = lambda o, z: U.rrect_ring(xm, 0.0, w + 2 * o, n + 2 * o, 2.0 + o, z, segs_per_corner=8)  # noqa: E731
+    cut(pan, U.loft("cap_slot", [ring(0, ZS - 1), ring(0, ZT - m), ring(m + 1.0, ZT + 1.0)]))
+
+
 def _air_and_leads(pan):
     """Air out under the shoulder; the pan's half of the hole for the leads from the controls."""
     for s in (-1, 1):
@@ -289,7 +322,9 @@ def oil_pan():
     _rear_door(pan)
     _bulkhead(pan)
     _hall_seat(pan)
+    _centre_cap_slot(pan)
     _air_and_leads(pan)
+    BK.bed_words(pan, "FRONT", (*FRONT_AT, ZT), (0, 0, 1), (0, -1, 0), FRONT_SIZE)    # on top, under the crank: read it before the pan goes on
     U.shade(pan)
     return pan
 
@@ -400,6 +435,14 @@ def board_tray():
         xc = BOARD_X0 + 45.0 + (i - 1) * 24.0
         for s in (-1, 1):
             cut(t, U.rrect_prism("window", xc, s * 15.5, 18.0, 21.0, 3.0, z0 - 1, zf + 1))
+    # how far it may come out: a line across both side walls, the word on the ridges' upper face (read from the side)
+    xl, d, e = x0 + HOLD_X, 0.5, 0.05
+    for s in (-1, 1):
+        a, b = (hw, RIDGE_Z + RIDGE), (hw + RIDGE - RIDGE_FLAT, RIDGE_Z + RIDGE_FLAT)       # that face, top and bottom edge
+        k = d * S45
+        cut(t, U.prism("hold_line", [(s * (a[0] - k - 0.6), a[1] - k + 0.6), (s * (b[0] - k + 0.6), b[1] - k - 0.6), (s * (b[0] + 2), b[1]), (s * a[0], a[1] + 2)], xl - 0.6, xl + 0.6))
+        cut(t, U.box("hold_top", xl - 0.6, xl + 0.6, *sorted((s * (wi - e), s * (hw + e))), TRAY_TOP - d, TRAY_TOP + 1))
+        label(t, "HOLD", (xl - 11.0, s * (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (0, s * S45, S45), (-s, 0, 0), 5.0)
     label(t, "12V OFF FIRST", (xd, 0.0, -49.5), (-1, 0, 0), (0, -1, 0), 5.0)
     label(t, "USB", (xd, USB_Y, zc + 10.0), (-1, 0, 0), (0, -1, 0), 4.0)
     label(t, "USB END", (x0 + 7.0, 0.0, zf), (0, 0, 1), (0, -1, 0), 5.0)       # the board also fits turned round: this says which way
@@ -520,8 +563,9 @@ def export():
     A = dict(E, material="ASA", brim=0, supports="none", group="pan")
     core = "skin/core/"
     reg = [
-        dict(A, name="pan", file="pan.stl", partno="40B", title="oil pan with rear door", print="40B_oil_pan.stl", layer=0.2, walls=4, infill=15, note="skin on the bed, open floor up"),
-        dict(A, name="pan_panel", file="pan_panel.stl", partno="41B", title="floor panel with the drawer rails", print="41B_floor_panel.stl", layer=0.2, walls=3, infill=15,
+        dict(A, name="pan", file="pan.stl", partno="40B", title="oil pan with rear door", print="40B_oil_pan.stl", layer=0.2, walls=4, infill=15, brim=8,
+             note="skin on the bed, open floor up; the word FRONT is on the bed side"),
+        dict(A, name="pan_panel", file="pan_panel.stl", partno="41B", title="floor panel with the drawer rails", print="41B_floor_panel.stl", layer=0.2, walls=3, infill=15, brim=8,
              note="flat on the bed; 4 captive M3 x 8"),
         dict(A, name="board_tray", file="board_tray.stl", partno="41T", title="board tray with rear door", print="41T_board_tray.stl", layer=0.2, walls=3, infill=20,
              note="floor on the bed; 4 inserts, 1 screw M3 x 8"),
@@ -536,7 +580,7 @@ def export():
         dict(E, name="spacer_M04", file=core + "spacer_M04.stl", partno="M04", title="pulley spacer", print=None, group="drive"),
     ]
     T = dict(kind="spare", partno="T41", material="ASA", layer=0.2, walls=3, infill=15, brim=0, supports="none", qty=1, group="test")
-    reg += [dict(T, name="test_slide_rail", title="slide test: guide walls", print="T41_rail.stl", note="as the panel; the tray piece must slide in by hand and go snug at the end"),
+    reg += [dict(T, name="test_slide_rail", title="slide test: guide walls", print="T41_rail.stl", note="as the panel; the tray piece must slide all the way in and out by hand"),
             dict(T, name="test_slide_tray", title="slide test: tray", print="T41_tray.stl", note="as the tray"),
             dict(T, name="hall_plug_engine1", partno="41H1", title="hall holder with a flat top", print="41H1_hall_plug_engine1.stl", layer=0.12, walls=4, infill=40, group="pan",
                  note="only when this pan goes on engine #1: holds its sensor up in the pocket of its crankcase floor")]
@@ -544,5 +588,99 @@ def export():
         json.dump(dict(parts=reg), f, indent=1)
 
 
+# ---------------------------------------------------------------------------
+# checks on the exported meshes
+# ---------------------------------------------------------------------------
+def _printed_section(mesh, x, z1, h=0.2, swell=0.0):
+    """Section of a part at x (points y, z) as the printer builds it: flat layers from its own bed, every line spreading `swell` sideways."""
+    import numpy as np
+    from manifold3d import CrossSection, FillRule
+    cut_ = mesh.rotate((0, -90, 0)).slice(x).rotate(-90.0)            # x is up now; back to (y, z)
+    b, out = mesh.bounding_box(), []
+    a = b[2]
+    while a < min(b[5], z1):
+        m = a + h / 2
+        strip = cut_ ^ CrossSection.square((400.0, 0.002)).translate((-200.0, m - 0.001))
+        for q in strip.to_polygons():
+            u = np.asarray(q)[:, 0]
+            if len(u) and u.max() - u.min() > 0.01:
+                lo, hi = u.min() - swell, u.max() + swell
+                out.append([(lo, a), (hi, a), (hi, a + h + 1e-4), (lo, a + h + 1e-4)])
+        a += h
+    return CrossSection(out, FillRule.Positive)
+
+
+def _drawer_room(tray, panel, x, swell):
+    """How far the tray can move sideways and up / down in its rails at x, both as printed; None = it does not fit at all."""
+    import numpy as np
+    t, p = (_printed_section(m, x, -74.0, swell=swell) for m in (tray, panel))
+    ok = [(dy, dz) for dy in np.arange(-0.6, 0.61, 0.05) for dz in np.arange(-0.6, 0.61, 0.05) if (t.translate((float(dy), float(dz))) ^ p).area() < 1e-3]
+    return None if not ok else (max(q[0] for q in ok), min(q[1] for q in ok), max(q[1] for q in ok))
+
+
+def check():
+    import numpy as np
+    import trimesh
+    from manifold3d import Manifold
+    sys.path.insert(0, os.path.join(S.V2, "tools"))
+    import meshlib as ML
+    res = []
+
+    def ck(good, text):
+        res.append(bool(good))
+        print(("  ok    " if good else "  FAIL  ") + text, flush=True)
+    raw = {n: trimesh.load(os.path.join(S.ASM, n + ".stl")) for n in ("pan", "pan_panel", "board_tray", "hall_holder")}
+    ck(all(m.is_watertight and len(m.split(only_watertight=False)) == 1 for m in raw.values()), "pan, floor panel, tray, hall holder: one watertight solid each")
+    sol = {n: ML.solid(m) for n, m in raw.items()}
+    for n in ("block", "centre_cap", "centre_cap_screws", "elec_board", "hall_sensor"):
+        sol[n] = ML.solid(os.path.join(S.ASM, n + ".stl"))
+    motor = ML.solid(os.path.join(S.ROOT, "skin", "core", "motor.stl"))
+    pan, under = sol["pan"], sol["centre_cap"] + sol["centre_cap_screws"]
+    # in print (skin down): nothing in the four corners of the shoulder starts in mid-air, and nothing is in the way of the wedges
+    z = np.arange(ZT - 0.1, D["ZSTEP"] - 8.0, -0.2)
+    air = 0.0
+    for q in (pan.trim_by_plane((sx * 0.6, sy * 0.8, 0), 0.6 * 100.0 + 0.8 * 58.0) for sx in (-1, 1) for sy in (-1, 1)):
+        cuts = [q.slice(float(k)) for k in z]
+        air = max([air] + [(b - a.offset(0.25)).area() for a, b in zip(cuts, cuts[1:])])
+    ck(air < 1.0, f"printed skin down, no layer in the corners of the shoulder hangs in the air (biggest piece more than 0.25 mm outside the layer below: {air:.2f} mm2)")
+    low, top = (pan.slice(ZT - k).bounds() for k in (0.001, BED + 0.001))
+    ck(all(abs(abs(a - b) - BED) < 0.01 for a, b in zip(low, top)), f"its outside edge on the bed is cut back {abs(low[0] - top[0]):.2f} mm all round")
+    corner = Manifold.cube((IX1 - IX0, 2 * (D["Y1"] - D["W"]), 11.0)).translate((IX0, -D["Y1"] + D["W"], D["ZSTEP"] + D["W"])) - Manifold.cube((2 * (IX1 - 11.0), 200.0, 200.0), True) - Manifold.cube((300.0, 2 * IY1, 200.0), True)
+    room = min(ML.gap(corner, q, 60.0) for q in [sol[n] for n in ("elec_board", "board_tray", "pan_panel", "centre_cap", "hall_holder")] + [motor.translate((0, 0, dz)) for dz in (0.0, P.MOTOR_Z_ALT - P.MOTOR_Z)])
+    ck(room > 5.0, f"the wedges are {room:.0f} mm or more away from motor (both belts), board, tray, floor panel, hall holder and centre cap")
+    # onto the block, over the centre cap
+    hit = max(((sol["block"] + under).translate((0, 0, d)) ^ pan).volume() for d in np.r_[0.02, np.arange(0.5, 20.0, 0.5)])
+    air = [pan.min_gap(under, 3.0)] + [ML.gap(pan, under.translate(w), 3.0) for w in ((0.5, 0, 0), (-0.5, 0, 0), (0, 0.5, 0), (0, -0.5, 0))]
+    ck(hit < 0.01 and air[0] >= 0.5 and min(air) > 0.0, f"pan goes straight onto the block over the centre cap, {air[0]:.2f} mm of air round it (still {min(air):.2f} with the pan 0.5 mm off)")
+    turned = pan.rotate((0, 0, 180))
+    stop = max([d for d in np.arange(0.0, 30.0, 0.25) if (turned.translate((0, 0, -d)) ^ under).volume() > 1.0] or [0.0])
+    ck(stop > 3.0, f"turned end for end it stops on the centre cap {stop:.1f} mm before it is home")
+    low = under.bounding_box()[2]
+    near = {"board with its parts": ML.gap(under, sol["elec_board"], 60.0), "tray": ML.gap(under, sol["board_tray"], 60.0), "floor panel": ML.gap(under, sol["pan_panel"], 60.0)}
+    for lab, dz in (("motor, short belt", 0.0), ("motor, long belt", P.MOTOR_Z_ALT - P.MOTOR_Z), ("motor pushed right up", P.MOTOR_SLOT_TOP - P.MOTOR_Z)):
+        near[lab] = ML.gap(under, motor.translate((0, 0, dz)), 80.0)
+    over = sol["centre_cap"] ^ Manifold.cube((20.0, 3.8, 60.0), True).translate((3.5, EYES[-1][1], ZT - 20.0))      # a 3.8 mm lead, tied under these eyes
+    near["motor lead under its eyes"] = over.bounding_box()[2] - (ZS - EYE["h"])
+    ck(min(near.values()) >= 1.0, f"the cap's underside (z {low:.1f}) keeps clear of " + ", ".join(f"{k} {v:.1f}" for k, v in near.items()))
+    # pan screws: washer flat on its seat and free to move with the block's floor
+    bad = 0.0
+    for x, yy in P.PAN_SCREWS:
+        for dy in (-0.6, 0.0, 0.6):
+            w = Manifold.cylinder(BK.WASHER[1], BK.WASHER[0] / 2, BK.WASHER[0] / 2, 64).translate((x, yy + dy, ZT - 2.5 - BK.WASHER[1] - 0.01))
+            s = Manifold.cylinder(12.0, 1.5, 1.5, 48).translate((x, yy + dy, ZT - 10.0)) + Manifold.cylinder(130.0, S.DRIVER_M3 / 2, S.DRIVER_M3 / 2, 48).translate((x, yy + dy, ZT - 136.0))
+            bad = max(bad, ((w + s) ^ (pan + sol["hall_holder"])).volume())
+    ck(bad < 1e-3, "the 4 pan screws with 7 mm washers: free when the block's floor is 0.6 mm wider or narrower per side, straight 5 mm driver from below")
+    # drawer, as printed
+    x1 = tray_x1()
+    for lab, x in (("half way", x1 - 45.0), ("6 mm before the end", x1 - 6.0), ("at the end", x1 - 3.2)):
+        room = {sw: _drawer_room(sol["board_tray"], sol["pan_panel"], x, sw) for sw in (0.05, 0.10)}
+        ck(room[0.05] is not None and room[0.05][0] >= 0.05, f"drawer as printed, {lab}: " + "; ".join(
+            f"lines {sw:.2f} mm fat: " + ("does not fit" if r is None else f"{r[0]:.2f} to each side, {r[1]:.2f} / +{r[2]:.2f} up and down") for sw, r in room.items()))
+    out = [d for d in np.arange(0.0, 130.0, 3.0) if (sol["board_tray"].translate((-d, 0, 0)) ^ (pan + sol["pan_panel"])).volume() > 0.01]
+    ck(not out, "tray slides straight out to the rear")
+    return all(res)
+
+
 if __name__ == "__main__":
     export()
+    sys.exit(0 if check() else 1)

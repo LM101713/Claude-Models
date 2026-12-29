@@ -20,17 +20,26 @@ The parts:
 
 How to use it (stand so that the front of the crank is on your left; press with the left hand, turn screws with the
 right; writing on every crank piece faces right = the back):
-  A. On the table: slide bearing, spacer, bearing onto each pin, up to its collar. Push the pins into 05F, 06, 07 and
-     08 on the side with the writing (they stop after 4.6 mm), and pull them in with the M3 x 8 from the other side.
-     Bolt the shafts to 05F and 05R.
+  A. On the table: a thin skin of plastic closes the screw hole of 05F, 06, 07 and 08 on purpose. Push an M3 x 10 through
+     it from the side without writing, and shake the small disc out. Slide bearing, spacer, bearing onto each pin, up to
+     its collar. Push the pins into 05F, 06, 07 and 08 on the side with the writing (they stop after 4.6 mm), and pull
+     them in from the other side: M3 x 10 with its spring washer, until it stops hard (about 0.3 N m, two fingers on the
+     key). The washer is flat then, but you cannot see it: the caliper in step G tells if the pin is home.
+     Bolt the shafts to 05F and 05R: 3 screws M3 x 8 with nylon patch each, no washers.
   B. Lay 05F in the bed: shoe 10 under its shoulder, a spare 608 with shoe 608 on the end of the shaft.
   C. Slip 06 onto pin 1 by hand until it stops, put shoe 34 under it. Turn the crank so pin 1 is on top. Press the crank
-     into the corner with the left hand, turn the screw until it stops. Wait 20 seconds, once more.
+     into the corner with the left hand, turn the screw (M3 x 10, spring washer) until it stops hard, about 0.3 N m.
+     Wait 20 seconds, once more.
   D. Check it right away: take the new shoe off, push the gauge against the posts with its nose on the round part, turn
-     the crank once. More than 2 teeth: loosen that screw one turn, press harder, tighten again.
+     the crank once. More than 2 teeth (on part 07: more than 1): loosen that screw 3 turns (its spring washer has to let go), press harder,
+     tighten again.
   E. The same with 07, with 08, and with 05R (shoe 10 under the rear shoulder).
-  F. Last test: only the two 608s in their shoes, against the shoulders of both shafts. Every round part: 1 tooth or less
-     is very good, 2 teeth is fine.
+  F. Last test: only the two 608s in their shoes, against the shoulders of both shafts. The round middle of 07: 1 tooth or
+     less (it runs in the centre catch, 0.4 mm away all round). The other round parts: 2 teeth is fine.
+  G. Caliper: 13.0 to 13.1 mm between the webs at every pin, on both sides of it (more: that pin is not home), and
+     218.3 +-0.3 mm from shoulder to shoulder of the two shafts.
+To open a joint again: take its screw out and the washer off it, screw it back in until it touches, then 7 turns out, and
+push on its head with a 5 mm rod: that moves the pin 3.5 mm, past its ribs. Never pull two webs apart by hand.
 Bed tuning (once): if the first cranks all wobble with the high side in the same place, the 34 shoes sit too low or too
 far back (your printer makes the round parts a bit thinner than 34). One strip of tape on both pads lifts by 0.05 mm.
 
@@ -62,8 +71,9 @@ LIP_T, LIP_H = 4.0, 6.0            # front lip: stiffens the floor
 # parts. Against the lip alone the nose would tip it over (it pushes with 0.7 N, 26 mm up; the gauge weighs 23 g)
 POST_X, POST_W, POST_TOP = (-62.0, -12.0, 38.0, 88.0, 138.0), 9.0, 2.0
 
-# shoes: (radius it carries, thickness)
-SHOE = {"34": (C.JOURNAL_R, 8.0), "10": (C.SHAFT_SHOULDER_D / 2, 7.5), "608": (C.BEARING_608["od"] / 2, 8.0)}
+# shoes: (radius it carries, thickness). 10: the rear shaft's shoulder is only 8.05 mm long behind the heads of the flange screws,
+# and a shoe 608 may stand right beside it
+SHOE = {"34": (C.JOURNAL_R, 8.0), "10": (C.SHAFT_SHOULDER_D / 2, 6.5), "608": (C.BEARING_608["od"] / 2, 8.0)}
 SHOE_QTY = {"34": 3, "10": 2, "608": 2}
 SHOE_END = 10.0                    # the arms reach this far past the middle
 FOOT, FOOT_IN = 7.0, 0.6           # it stands on two feet per side, hollow in between
@@ -212,11 +222,11 @@ def print_flat(s):
 
 def main():
     P = dict(material="PLA", supports="none", brim=0, group="jig", kind="spare")
-    rows = [("crank_bed", "CJ1", "crank bed: long straight corner", "CJ1_crank_bed", print_flat(bed()), dict(layer=0.20, walls=4, infill=20, qty=1, note="PLA stays straight; let it cool on the bed; lay a steel ruler on floor and wall to check")),
-            ("crank_shoe_34", "CJ2", "crank bed shoe 34 (06 / 07 / 08)", "CJ2_crank_shoe_34", on_bed(shoe("34"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["34"], note="print ALL 7 shoes on one plate, flat")),
-            ("crank_shoe_10", "CJ3", "crank bed shoe 10 (main shaft shoulder)", "CJ3_crank_shoe_10", on_bed(shoe("10"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["10"], note="same plate as CJ2")),
-            ("crank_shoe_608", "CJ4", "crank bed shoe 608 (bearing on a shaft)", "CJ4_crank_shoe_608", on_bed(shoe("608"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["608"], note="same plate as CJ2; needs 2 spare 608 bearings that stay with the jig")),
-            ("wobble_gauge", "CJ5", "wobble gauge, 1 tooth = 0.2 mm", "CJ5_wobble_gauge", print_gauge(), dict(layer=0.20, walls=3, infill=20, qty=1, material="PETG", note="upside down, legs up; PETG because the thin strip bends"))]
+    rows = [("crank_bed", "CJ1", "crank bed: long straight corner", "CJ1_crank_bed", print_flat(bed()), dict(layer=0.20, walls=4, infill=20, qty=1, note="no brim; PLA stays straight; let it cool on the bed; lay a steel ruler on floor and wall to check")),
+            ("crank_shoe_34", "CJ2", "crank bed shoe 34 (06 / 07 / 08)", "CJ2_crank_shoe_34", on_bed(shoe("34"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["34"], note="no brim; print ALL 7 shoes on one plate, flat")),
+            ("crank_shoe_10", "CJ3", "crank bed shoe 10 (main shaft shoulder)", "CJ3_crank_shoe_10", on_bed(shoe("10"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["10"], note="no brim; same plate as CJ2")),
+            ("crank_shoe_608", "CJ4", "crank bed shoe 608 (bearing on a shaft)", "CJ4_crank_shoe_608", on_bed(shoe("608"), -1), dict(material="PETG", layer=0.20, walls=4, infill=30, qty=SHOE_QTY["608"], note="no brim; same plate as CJ2; needs 2 spare 608 bearings that stay with the jig")),
+            ("wobble_gauge", "CJ5", "wobble gauge, 1 tooth = 0.2 mm", "CJ5_wobble_gauge", print_gauge(), dict(layer=0.20, walls=3, infill=20, qty=1, material="PETG", note="no brim; upside down, legs up; PETG because the thin strip bends"))]
     reg = []
     for name, no, title, f, shape, how in rows:
         report(no, shape, save(shape, os.path.join(S.PRINT, f + ".stl")))

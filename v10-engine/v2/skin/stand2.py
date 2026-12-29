@@ -128,10 +128,11 @@ def export():
     U.reset_scene()
     pl = stand_plate()
     PN.label(pl, "46B", (-20.0, D["Y1"], (ZT + ZB) / 2 - 1.0), (0, 1, 0), (-1, 0, 0), 5.0)      # long edge, +Y side, as engine #1
-    PN._out(pl, "stand_plate.stl", "46B_stand_plate.stl")
-    how = dict(kind="static", material="ASA", layer=0.2, brim=0, supports="none", group="stand")
+    # printed top face down, as engine #1's: the other way up the seats of its 10 screws are ceilings that start in the air
+    PN._out(pl, "stand_plate.stl", "46B_stand_plate.stl", flip=True)
+    how = dict(kind="static", material="ASA", layer=0.2, supports="none", group="stand")
     reg = [dict(name="stand_plate", file="stand_plate.stl", partno="46B", title="stand plate with a panel-size opening", print="46B_stand_plate.stl", qty=1,
-                walls=4, infill=15, note="flat side on the bed", **how)]
+                walls=4, infill=15, brim=8, note="top face (the one with the slanted edge) on the bed, screw seats and wire channel up", **how)]
     # brackets: engine #1's shape at v2's height, 2 left + 2 right; plinth 48: engine #1's part, only standing higher
     for sgn, no in ((1, "47C"), (-1, "47D")):
         for x, side in S1.bracket_positions():
@@ -140,7 +141,7 @@ def export():
                 b = U.move(S1.bracket(sgn), x, 0, 0)
                 U.finalize(b)
                 U.export_stl(b, os.path.join(S.ASM, name + ".stl"), do_finalize=True)
-                reg.append(dict(name=name, file=name + ".stl", partno=no, title="stand bracket", print=f"{no}_bracket.stl", qty=1, walls=4, infill=40, note="lying on its side", **how))
+                reg.append(dict(name=name, file=name + ".stl", partno=no, title="stand bracket", print=f"{no}_bracket.stl", qty=1, walls=4, infill=40, brim=0, note="lying on its side", **how))
         b = S1.bracket(sgn)
         U.rot(b, 'Y', 90)
         bb = U.bbox(b)
@@ -150,7 +151,7 @@ def export():
     b = S1.plinth()
     U.finalize(b)
     U.export_stl(b, os.path.join(S.ASM, "plinth.stl"), do_finalize=True)
-    reg.append(dict(name="plinth", file="plinth.stl", partno="48", title="controls plinth", print="skin/48_controls_plinth.stl", qty=1, walls=3, infill=15, note="top face down", **how))
+    reg.append(dict(name="plinth", file="plinth.stl", partno="48", title="controls plinth", print="skin/48_controls_plinth.stl", qty=1, walls=3, infill=15, brim=0, note="top face down", **how))
     with open(os.path.join(S.REG, "stand2.json"), "w") as f:
         json.dump(dict(parts=reg), f, indent=1)
 

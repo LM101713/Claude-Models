@@ -57,6 +57,8 @@ MATS = {
     "rubber": ((0.012, 0.012, 0.012), 0.0, 0.75, 0.0),
     "braid": ((0.03, 0.03, 0.032), 0.1, 0.55, 0.6),
     "brass": ((0.75, 0.55, 0.22), 1.0, 0.25, 0.0),
+    "copper": ((0.72, 0.32, 0.16), 1.0, 0.30, 0.0),
+    "led_red": ((0.9, 0.04, 0.02), 0.0, 0.3, 0.0),
     "red": ((0.55, 0.015, 0.012), 0.0, 0.32, 0.0),
     "blue": ((0.02, 0.10, 0.55), 0.0, 0.32, 0.0),
     "amber": ((0.95, 0.65, 0.25), 0.0, 0.3, 0.0),
@@ -86,6 +88,9 @@ def mat(name):
         b.inputs["Transmission Weight"].default_value = 0.6
         b.inputs["Emission Color"].default_value = (1.0, 0.55, 0.15, 1.0)
         b.inputs["Emission Strength"].default_value = 1.2
+    if name == "led_red":
+        b.inputs["Emission Color"].default_value = (1.0, 0.05, 0.02, 1.0)
+        b.inputs["Emission Strength"].default_value = 2.5
     if bump:
         tc = nt.nodes.new("ShaderNodeTexCoord")
         no = nt.nodes.new("ShaderNodeTexNoise")
@@ -192,6 +197,9 @@ def put(name, path, material):
         me.set_sharp_from_angle(angle=math.radians(32))
     except AttributeError:
         U.shade(o)
+    if len(me.polygons) < 80000:                          # big flat faces stay flat next to a rounded edge (else: false light
+        wn = o.modifiers.new("flat", "WEIGHTED_NORMAL")   # triangles). Not for the fine-meshed castings: there it makes speckles
+        wn.mode, wn.weight, wn.keep_sharp = "FACE_AREA", 100, True
     return o
 
 
@@ -227,11 +235,64 @@ def light(sc, bb):
     return c
 
 
+def controls(plinth):
+    """The four bought controls in the front face of the plinth (docs/BOM.md E7 to E10). For the pictures only."""
+    bb = U.bbox(plinth)
+    x, z = bb[1], bb[4] + 15.0                   # front face; holes 15 mm above the stand plate
+    out = []
+
+    def add(name, o, m):
+        o.name = "stand_ctl_" + name
+        o.data.materials.clear()
+        o.data.materials.append(mat(m))
+        U.shade(o)
+        out.append(o)
+
+    def ring(name, r1, r0, a, b, y, m, soft=0.0):
+        o = U.cylinder(name, r1, x + a, x + b, y, z, "X", segs=96)
+        if r0:
+            U.boolean(o, U.cylinder(name + "_in", r0, x + a - 1, x + b + 1, y, z, "X", segs=96))
+        if soft:
+            U.bevel_edges(o, soft, 2, lambda c, d: abs(c.x - (x + b)) < 0.05)
+        add(name, o, m)
+    # 12 V jack: nut, threaded barrel, pin
+    nut = U.cylinder("nut", 8.0, x, x + 2.0, -100.0, z, "X", segs=6)
+    U.boolean(nut, U.cylinder("nut_in", 5.6, x - 1, x + 3, -100.0, z, "X", segs=64))
+    add("jack_nut", nut, "dark_steel")
+    ring("jack_barrel", 5.6, 3.1, -6.0, 3.0, -100.0, "black_satin", 0.4)
+    ring("jack_floor", 3.1, 0, -6.0, -5.5, -100.0, "rubber")
+    ring("jack_pin", 1.0, 0, -5.5, 2.0, -100.0, "steel")
+    # power rocker: round bezel, tilted paddle
+    ring("rocker_bezel", 11.6, 9.0, 0.0, 2.2, -78.0, "black_satin", 0.6)
+    ring("rocker_floor", 9.0, 0, -2.0, 0.2, -78.0, "rubber")
+    pad = U.box("paddle", x - 4.0, x + 3.6, -78.0 - 5.6, -78.0 + 5.6, z - 7.4, z + 7.4)
+    U.bevel_edges(pad, 0.7, 2, lambda c, d: c.x > x + 3.5)
+    U.rot(pad, "Y", 9.0, (x, -78.0, z))
+    add("rocker_paddle", pad, "black_gloss")
+    # speed knob: turned aluminium, knurled rim, a line on its face
+    knob = U.cylinder("knob", 10.0, x + 0.8, x + 15.0, -46.0, z, "X", segs=96)
+    for i in range(48):
+        a = 2 * math.pi * i / 48
+        U.boolean(knob, U.cylinder("kn", 0.45, x + 2.5, x + 13.0, -46.0 + 10.1 * math.cos(a), z + 10.1 * math.sin(a), "X", segs=8))
+    U.bevel_edges(knob, 0.8, 2, lambda c, d: c.x > x + 14.9)
+    add("knob", knob, "machined")
+    line = U.box("line", x + 15.0, x + 15.15, -46.5, -45.5, z + 2.5, z + 8.8)
+    U.rot(line, "X", 35.0, (x, -46.0, z))
+    add("knob_line", line, "black_satin")
+    # START: stainless bezel, red light ring, stainless cap
+    ring("start_bezel", 9.4, 7.0, 0.0, 2.2, -22.0, "steel", 0.7)
+    ring("start_light", 7.0, 5.7, 0.0, 1.7, -22.0, "led_red")
+    ring("start_cap", 5.7, 0, 0.0, 2.6, -22.0, "steel", 0.4)
+    return out
+
+
 def shoot(scene_name, items, views, size, samples):
     U.reset_scene()
     _M.clear()
     sc = bpy.context.scene
     objs = [put(*it) for it in items]
+    if scene_name not in ("before", "recolour"):
+        objs += [c for o in list(objs) if o.name.startswith("plinth") for c in controls(o)]
     bbs = [U.bbox(o) for o in objs]
     bb = tuple(f(b[i] for b in bbs) for i, f in enumerate((min, max, min, max, min, max)))
     body = [U.bbox(o) for o in objs if not o.name.startswith(("stand", "plinth", "edition", "bracket", "base", "mount"))]

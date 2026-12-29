@@ -1,21 +1,21 @@
-# Roadmap: from today (2026-12-21) to 50 finished engines
+# Roadmap: from engine #1 to 50 finished engines (updated 2026-12-29)
 
 ## Context
-Engine #1 (the test engine) is part-built: all big printed parts exist (crankcase, both banks, both heads, valley beam, end plates, oil pan), the new crank pieces, size-5 pins, 8 rods and 8 pistons are printed but not assembled. One rod's bushing is glued shut. The factory board (rev B, 2 soldered by JLCPCB) is waiting on JLCPCB to confirm D2/D3/Q1 before payment. No deposit or contract with Scott yet, no deadline. Builder has 10–20 h/week, parents handle money, orders and contracts.
+Engine #1 (the test engine) is part-built: all big printed parts exist (crankcase, both banks, both heads, valley beam, end plates, oil pan), the new crank pieces, size-5 pins, 8 rods and 8 pistons are printed but not assembled. One rod's bushing is glued shut. The controller board (rev B, 2 pieces soldered by the factory) has shipped. No deposit or contract yet, no deadline. Builder has 10–20 h/week, parents handle money, orders and contracts.
 
-**Rule for the whole plan:** a phase only starts when the one before it is done. Nothing is bought for 50 until Scott approves a finished engine #1 and pays a deposit.
+**Rule for the whole plan:** a phase only starts when the one before it is done. Nothing is bought for 50 until the buyer approves a finished engine #1 and pays a deposit.
 
-Estimated time at 10–20 h/week: **engine #1 done in about 5–7 weeks**, Scott decision ~1–2 weeks after, pilot of 5 ~4–6 weeks, the other 45 ~3–5 months (mostly printing). All guesses until engine #1 is timed.
+Estimated time at 10–20 h/week: **engine #1 done in about 5–7 weeks**, the buyer's decision ~1–2 weeks after, pilot of 5 ~4–6 weeks, the other 45 ~3–5 months (mostly printing). All guesses until engine #1 is timed.
 
 ---
 
 ## Phase 1 — This week: finish the moving parts (no board needed)
 Docs: `docs/CRANK_REBUILD.md`, `docs/BUILD_GUIDE.md` B1–B3, `docs/ASSEMBLY.md` stages A–D.
 
-1. **JLCPCB:** check jlcpcb.com cart/orders; if nothing, reply to Rhea (check-in text already given). When ready: screenshot parts list to Claude → confirm D2 = P6KE18A (not CA), D3, Q1, C1 50 V, F1 ≥30 V, U4 5 V pin order → parents pay, UPS Express Saver DDP.
+1. **Controller board:** shipped. When it's on the table: `docs/BOARD_DAY.md`.
 2. **Stuck rod:** reamer through the bushing (clockwise only). Still stuck → reprint 1 rod (A1 mini, PLA, 0.12, 4 walls, 40 %, no brim) + new bushing, dry fit first.
 3. **Piston bushings:** 2 per piston in the side lug (16 total), gel on the outside middle only, check each hole; slide a 3×60 rail through each piston: must slide freely.
-4. **Pistons onto rods:** reamer through wrist-pin holes one side at a time (or press with pliers), pin centred ~12 mm in each side, 2 × M3×8 lock screws per piston (16). Rod swings free. Number pistons/rods 1–8.
+4. **Pistons onto rods:** only after the crank is built with bare rods (`docs/BUILD_ALL_8.md`). Reamer through the wrist-pin holes one side at a time, pin centred ~12 mm in each side, 2 × M3×8 lock screws per piston (16). Rod swings free. Number pistons/rods 1–8.
 5. **Heat inserts:** Bank B top face (6), both new end webs (3 each).
 6. **Magnets:** 1 in the rim pocket of each end web (gel).
 7. **Print front shaft with steel core:** `NEXT_M1d_front_shaft_steel_core...` (PETG, 0.16, 4 walls, 100 %, no brim) and glue a 3×60 steel rod in (D98). Check old shafts still have their plugs.
@@ -46,29 +46,30 @@ Docs: `docs/CRANK_REBUILD.md`, `docs/BUILD_GUIDE.md` B1–B3, `docs/ASSEMBLY.md`
 
 ✅ Done when: engine #1 looks like the renders and still runs.
 
-## Phase 4 — Prove it and show Scott
+## Phase 4 — Prove it and show the buyer
 1. **48 h burn-in** (`docs/BURN_IN.md`), fill `docs/QC_CHECKLIST.md` for engine #1.
 2. Fill `docs/ENGINE1_TIME_LOG.md` (real hours per step) → Claude updates the cost/time plan for 50.
 3. Photos + a real running video (Claude can redo the edit with real footage).
-4. **Parents + Scott:** show engine #1, agree in writing: price, deposit, what "finished" means, deadline, delivery, warranty, WiFi for updates. Seller on paper = a parent/family business. Separate bank account, ask an accountant about tax.
+4. **Parents + buyer:** show engine #1, agree in writing: price, deposit, what "finished" means, deadline, delivery, warranty, WiFi for updates. Seller on paper = a parent/family business. Separate bank account, ask an accountant about tax.
 
-✅ Done when: Scott approves the look and the deposit is paid.
+✅ Done when: the buyer approves the look and the deposit is paid.
 
 ## Phase 5 — Get ready for production (after deposit)
 Decisions Claude turns into files (each logged in `docs/DECISIONS.md`):
 - Closed engine (no windows) for the 50 (D112) → rebuild banks with `WINDOWS = False`.
 - Ring lands / pressed rings (D118/D119) → print coupon T14 first, then switch on.
 - Outside material from Phase 3.
-- **ASA shrinks (D129).** Print one ASA block, measure it, and set the filament's shrinkage in Bambu Studio before any other ASA part. Without this the case comes out about 1 mm short and the crank can't turn.
-- The new design in `v2/` (rods with caps, one-piece block, board drawer): only after its test prints work.
-- Controller: rev B as-is for the pilot; Claude designs **rev C** (ESP32 module + TMC2209 chip on board, no sockets, cheaper per board) only after rev B has run.
+- **ASA shrinks (D129).** Print the small gauge **T0** from every new roll, measure it with a 300 mm caliper and type the shrinkage into Bambu Studio (`v2/docs/TEST_KIT.md`). Without this the case comes out about 1 mm short and the crank can't turn.
+- **The new design in `v2/`** (rods with caps, one-piece block, held-in crank, board drawer), in this order: test kit 1 (rod, piston, crank joint) → test kit 2 (one-cylinder engine you turn by hand) → one real set of the steel parts → one whole crank, warmed to 65 °C and dropped in a box → one whole engine with jam test T7b and the burn-in. Only then the 5. If a kit fails, engine #1's design still works.
+- Look of the outside: engine #1's covers or the new ones (`v2/looks/`), picked from pictures.
+- Controller: rev B for the pilot, with its 4 corner holes at **3.7 mm** (was 3.2: the printed tray shrinks, the board doesn't); Claude designs **rev C** (ESP32 module + TMC2209 chip on board, no sockets, cheaper per board) only after rev B has run.
 Orders (parents):
-- **1 metal sample set** (crankpins, shafts, rails, spacers: `drawings/`, STEP files) from a CNC shop → test fit, then 50.
-- Bought parts for **5 engines** (`docs/BOM.md`).
+- **1 metal sample set** (crankpins, shafts, spacers: `v2/docs/drawings/`; rails: `drawings/`) from a CNC shop → test fit, then 50. In the same question: what would the whole crank cost in one piece of metal?
+- Bought parts for **5 engines** (`docs/BOM.md` + `v2/docs/BUY_LIST.md`).
 - 5 controller boards.
 - Paint: 2 quotes from local shops, or a helper.
 - More printers: ~4,700 printer-hours for 50 is too much for 3 printers. Fix the P1S, add 1 printer, test it, then more.
-- Helpers + job sheets (`docs/jobs/`), set up by parents.
+- Helpers + job sheets (`docs/jobs/`, for the new design `v2/docs/HELPER_JOBS.md`), set up by parents.
 
 ## Phase 6 — Pilot: build 5
 Build 5 with helpers using the job sheets; QC + burn-in each; fix anything slow or broken before ordering more.
@@ -77,7 +78,8 @@ Build 5 with helpers using the job sheets; QC + burn-in each; fix anything slow 
 Order parts per batch; print continuously; you do crank, final assembly, power-up, QC; ~4 engines/week.
 
 ## Phase 8 — Ship
-Crate, certificate, photo of each; deliver in batches if Scott agreed.
+Crate, certificate, photo of each; deliver in batches if the buyer agreed.
+Crate rules (from the strength check, `v2/docs/BUY_LIST.md`): wooden crate on a pallet, no parcel service, 10 cm of foam all round, belt loose, rubber feet off.
 
 ---
 

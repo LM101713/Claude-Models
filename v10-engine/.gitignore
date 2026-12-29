@@ -17,3 +17,8 @@ pcb/*-backups/
 # private papers (money, contract drafts): this project is public on GitHub. Kept here, never uploaded.
 docs/parents/
 docs/scott/
+
+# looks (v2/looks): the four modules rebuild the meshes in under a minute each; pictures are kept as .jpg
+v2/looks/asm/
+v2/looks/print/
+v2/renders/looks/*.png

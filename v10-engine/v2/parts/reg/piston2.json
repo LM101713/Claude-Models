@@ -14,7 +14,7 @@
    "infill": 25,
    "brim": 0,
    "supports": "none",
-   "note": "crown down; 0.16 mm layers (seat heights are on them)",
+   "note": "crown down; no brim; 0.16 mm layers (seat heights are on them)",
    "group": "piston"
   },
   {
@@ -31,7 +31,7 @@
    "infill": 100,
    "brim": 0,
    "supports": "none",
-   "note": "flat side down; solid (100 % infill), it is a spring",
+   "note": "flat side down; no brim; solid (100 % infill), it is a spring",
    "group": "piston"
   },
   {
@@ -89,7 +89,7 @@
    "file": "keeper_screw_L.stl",
    "kind": "piston",
    "partno": "H",
-   "title": "M3 x 8 socket head screw",
+   "title": "M3 x 8 socket head screw with nylon patch",
    "print": null,
    "qty": 8,
    "group": "steel"
@@ -99,7 +99,7 @@
    "file": "keeper_screw_R.stl",
    "kind": "piston",
    "partno": "H",
-   "title": "M3 x 8 socket head screw",
+   "title": "M3 x 8 socket head screw with nylon patch",
    "print": null,
    "qty": 8,
    "group": "steel"

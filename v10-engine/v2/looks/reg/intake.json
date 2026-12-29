@@ -1,0 +1,505 @@
+{
+ "replaces": [
+  "intake_lid",
+  "intake_base",
+  "throttle"
+ ],
+ "parts": [
+  {
+   "name": "valley_cover",
+   "file": "valley_cover.stl",
+   "mat": "black_satin",
+   "partno": "36V",
+   "title": "valley cover",
+   "print": "36V_valley_cover.stl",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "top face down on the textured plate; black, no paint",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "water_neck",
+   "file": "water_neck.stl",
+   "mat": "cast_silver",
+   "partno": "36N",
+   "title": "thermostat housing",
+   "print": "36N_water_neck.stl",
+   "qty": 1,
+   "order": 11,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "standing on its flange",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "valley_screws",
+   "file": "valley_screws.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "M3 x 8 socket head",
+   "print": null,
+   "qty": 8,
+   "order": 12,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {
+    "valley_cover": 80.0
+   },
+   "note": "",
+   "price": 0.3
+  },
+  {
+   "name": "head_magnets",
+   "file": "head_magnets.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "6 x 3 magnet, glued into the heads' runner pockets",
+   "print": null,
+   "qty": 4,
+   "order": 13,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "",
+   "price": 0.2
+  },
+  {
+   "name": "manifold",
+   "file": "manifold.stl",
+   "mat": "cast_silver",
+   "partno": "36M",
+   "title": "intake manifold, 8 runners",
+   "print": "36M_manifold.stl",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "as it sits on the engine; stands on both flanges and the rib; lightning infill saves 0.8 h, it carries nothing",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 10,
+   "pattern": "lightning",
+   "brim": 4,
+   "supports": "none"
+  },
+  {
+   "name": "manifold_magnets",
+   "file": "manifold_magnets.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "6 x 3 magnet",
+   "print": null,
+   "qty": 4,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "",
+   "price": 0.2
+  },
+  {
+   "name": "flange_screws",
+   "file": "flange_screws.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "M3 x 8 socket head",
+   "print": null,
+   "qty": 10,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {
+    "manifold": 72.0
+   },
+   "note": "",
+   "price": 0.4
+  },
+  {
+   "name": "injectors",
+   "file": "injectors.stl",
+   "mat": "black_satin",
+   "partno": "36J",
+   "title": "injector",
+   "print": "36J_injectors.stl",
+   "qty": 8,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "nose down; black, no paint",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 3,
+   "supports": "none"
+  },
+  {
+   "name": "fuel_rails",
+   "file": "fuel_rails.stl",
+   "mat": "black_gloss",
+   "partno": null,
+   "title": "8 mm black rod, 197 mm",
+   "print": null,
+   "qty": 2,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "",
+   "price": 1.6
+  },
+  {
+   "name": "rail_fittings",
+   "file": "rail_fittings.stl",
+   "mat": "cast_silver",
+   "partno": "36K",
+   "title": "rail end fitting",
+   "print": "36K_rail_fittings.stl",
+   "qty": 4,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "nut up",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 30,
+   "pattern": "gyroid",
+   "brim": 3,
+   "supports": "none"
+  },
+  {
+   "name": "fuel_regulator",
+   "file": "fuel_regulator.stl",
+   "mat": "cast_silver",
+   "partno": "36R",
+   "title": "fuel regulator, threaded on the front hose",
+   "print": "36R_fuel_regulator.stl",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "can up",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 30,
+   "pattern": "gyroid",
+   "brim": 3,
+   "supports": "none"
+  },
+  {
+   "name": "fuel_hose_front",
+   "file": "fuel_hose_front.stl",
+   "mat": "braid",
+   "partno": null,
+   "title": "6 mm braided sleeve over 6 mm rubber cord, cut 145 mm",
+   "print": null,
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "",
+   "price": 0.5
+  },
+  {
+   "name": "fuel_hose_rear",
+   "file": "fuel_hose_rear.stl",
+   "mat": "braid",
+   "partno": null,
+   "title": "6 mm braided sleeve over 6 mm rubber cord, cut 151 mm",
+   "print": null,
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "",
+   "price": 0.5
+  },
+  {
+   "name": "plenum_lid",
+   "file": "plenum_lid.stl",
+   "mat": "cast_silver",
+   "partno": "36L",
+   "title": "plenum lid",
+   "print": "36L_plenum_lid.stl",
+   "qty": 1,
+   "order": 21,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "note": "flat side down, iron the top",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "lid_screws",
+   "file": "lid_screws.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "M3 x 8 socket head",
+   "print": null,
+   "qty": 6,
+   "order": 22,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {
+    "manifold": 38.0
+   },
+   "note": "",
+   "price": 0.25
+  },
+  {
+   "name": "throttle_gasket",
+   "file": "throttle_gasket.stl",
+   "mat": "rubber",
+   "partno": "36G",
+   "title": "throttle gasket",
+   "print": "36G_throttle_gasket.stl",
+   "qty": 1,
+   "order": 23,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "closed in the middle: makes the bore black and deep",
+   "material": "ASA",
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "throttle_body",
+   "file": "throttle_body.stl",
+   "mat": "machined",
+   "partno": "36T",
+   "title": "throttle body",
+   "print": "36T_throttle_body.stl",
+   "qty": 1,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "square flange down: the layers look like turning marks",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "throttle_plate",
+   "file": "throttle_plate.stl",
+   "mat": "brass",
+   "partno": "36D",
+   "title": "throttle plate",
+   "print": "36D_throttle_plate.stl",
+   "qty": 1,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "groove up",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 100,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "throttle_shaft",
+   "file": "throttle_shaft.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "3 x 60 steel rod (same as the piston rails)",
+   "print": null,
+   "qty": 1,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "",
+   "price": 0.5
+  },
+  {
+   "name": "throttle_motor",
+   "file": "throttle_motor.stl",
+   "mat": "black_satin",
+   "partno": "36E",
+   "title": "throttle motor",
+   "print": "36E_throttle_motor.stl",
+   "qty": 1,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "flat side down; black, no paint",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "throttle_sensor",
+   "file": "throttle_sensor.stl",
+   "mat": "black_satin",
+   "partno": "36S",
+   "title": "throttle sensor",
+   "print": "36S_throttle_sensor.stl",
+   "qty": 1,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "note": "flat side down; black, no paint",
+   "material": "ASA",
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "pattern": "gyroid",
+   "brim": 0,
+   "supports": "none"
+  },
+  {
+   "name": "unit_screws",
+   "file": "unit_screws.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "M2.5 x 10 socket head",
+   "print": null,
+   "qty": 4,
+   "order": 24,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "throttle_body": 24.0
+   },
+   "note": "",
+   "price": 0.2
+  },
+  {
+   "name": "throttle_screws",
+   "file": "throttle_screws.stl",
+   "mat": "steel",
+   "partno": null,
+   "title": "M3 x 8 socket head",
+   "print": null,
+   "qty": 4,
+   "order": 25,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "manifold": 20.0
+   },
+   "note": "",
+   "price": 0.15
+  }
+ ]
+}

@@ -2,8 +2,9 @@
 
     python3.13 v2/cad/piston2.py       # builds, exports STL + STEP, writes parts/reg/piston2.json
 
-Outside the same as cad/rods_pistons.piston() (crown, grooves, valve reliefs, lug), so it runs in engine #1's
-banks and takes engine #1's rod. New inside, all of it open towards the skirt (= up on the printer):
+Outside as cad/rods_pistons.piston() (crown, grooves, valve reliefs, lug), but 43.0 mm instead of 44: the piston hangs on one
+rail and may turn a little, and at 44 every third or fourth engine had one that could touch its bore. The bank and the rod of
+engine #1 still fit. New inside, all of it open towards the skirt (= up on the printer):
   * wrist pin: drops into an open seat in each boss. One V-shaped rib per boss centres it; the keeper
     pushes it in until its pads lie flat on the bosses (hard stop), so the pin has no play.
   * lug: 4 loose bushings on a small shoulder; a rail through them lines them up. 4 and not 3, because the
@@ -36,9 +37,14 @@ from rod2 import BACK, FRONT, bed_chamfer, bronze, edges_along, prism, report, s
 # rounded by the slicer and use up tolerance for nothing.
 # ---------------------------------------------------------------------------
 LAYER, FIRST = C.LAYER["piston"], 0.20
-RP = S.PISTON_D / 2
+RP = S.PISTON_D / 2                # 21.5
 TOP, BOT = S.CROWN_Z, S.SKIRT_Z
-WALL, CROWN = C.PISTON_WALL_T, C.PISTON_CROWN_T
+WALL = RP - (C.PISTON_DIA / 2 - C.PISTON_WALL_T)   # 1.5: the inside stays engine #1's (20.0), with everything that sits in it
+CROWN = C.PISTON_CROWN_T
+GROOVES = ((TOP - 2.5, 0.45), (TOP - 4.3, 0.30))   # ring grooves: height, depth. The upper one is cut into the crown; the lower one into
+                                   # the wall, where 1.2 mm has to be left
+EDGE, VALVE_RIM = 0.6, 0.8         # 45 deg edge of the crown; the valve pockets stay this far away from it (2 lines on the bed). At 44 mm
+                                   # the big ones had 0.7, at 43 they are 0.6 smaller in radius
 
 
 def on_layer(n):
@@ -49,7 +55,7 @@ def on_layer(n):
 # wrist pin seat
 BOSS_GAP = S.BOSS_GAP              # 0.37: rod to boss, each side. This is what stops the piston turning about its single
                                    # rail: at 0.5 the skirt can reach the bore when the prints are a bit off, at 0.37 hardly ever
-BOSS_X = {-1: FRONT + BOSS_GAP, 1: -BACK + BOSS_GAP}   # inner faces, 2.87 and 3.23: the rod's flat side is 0.36 thicker
+BOSS_X = {-1: FRONT + BOSS_GAP, 1: -BACK + BOSS_GAP}   # inner faces, 2.79 and 3.31: the rod is not centred on its bearing
 BOSS_Y = 4.5
 BOSS_FACE = on_layer(83)           # -1.48: the keeper's pads lie here, so the pin's axis ends up at z = 0.02
 PIN_ROOM = 0.35                    # pin end to end wall, per side (ISO 8734 pins are 19.5 to 20.5 long)
@@ -76,7 +82,7 @@ K_PAD_T = FIRST + LAYER * 30       # 5.00: pads, from the bosses down
 K_BOT = BOSS_FACE - K_PAD_T        # -6.48: the flat side, just inside the skirt, screw heads sunk into it
 K_ARM_T = FIRST + LAYER * 12       # 2.12: the arms (spring)
 K_ARM_TOP = K_BOT + K_ARM_T        # -4.36: the bushings stand 0.64 +- 0.4 proud of this, so the arms always push
-K_IN = -BACK + 0.74                # 3.6: half width of the opening for the rod
+K_IN = -BACK + 0.74                # 3.68: half width of the opening for the rod
 K_PAD_X, K_PAD_Y = 18.4, 4.8       # pads on the bosses: 1.65 mm or more round the sunk screw heads
 K_ARM_X = 9.4                      # arms reach from K_IN to here
 K_BAR_Y = 14.0                     # the opening ends here, at a bar: on the bench the rod folds over 45 deg until it rests on it
@@ -99,6 +105,10 @@ PILOT_DEEP, MOUTH = 1.0, 0.5       # the mouth takes the plastic the thread push
 POST_T, POST_Y = 2.4, 15.5
 POST_END = K_BOT + K_BAR_T + 0.6   # 0.6 from the bar, which the bushings push away from them: no contact in normal use
 SKIRT_LEAD = 0.6                   # skirt and lug go into the bore first (from the deck)
+# what the 0.5 mm of wall took away in strength, given back where the piston is loaded hardest
+WEB_X, WEB_R = S.LUG_OD / 2, 1.0   # half width of the web between skirt and lug: as wide as the lug (engine #1: 3.0), rounded into the skirt.
+                                   # A piston stuck on a dry rail hangs on it. The slot in the bank is 5.3 there: 0.8 of room, as at the lug
+RIM_X, RIM_T = 10.0, 0.5           # the wall opposite the lug is this much thicker inside: the folded rod is leaned on that edge on the bench
 MARK_D = 0.4
 
 
@@ -132,7 +142,11 @@ def _lug():
         face = z - up * SKIRT_LEAD
         keep = cq.Solid.makeCone(ro, ro - 1.6, 1.6, cq.Vector(0, y, face), cq.Vector(0, 0, up))
         lug = lug.cut(cyl_z(ro + 1.0, *sorted((face, z + up)), 0, y).cut(keep))
-    return lug.fuse(box(-3.0, 3.0, RP - WALL + 0.5, y, LUG_END, TOP))
+    w, c = WEB_X, SKIRT_LEAD
+    pts = [(-w, LUG_END + c), (-w + c, LUG_END), (w - c, LUG_END), (w, LUG_END + c), (w, TOP - c), (w - c, TOP), (-w + c, TOP), (-w, TOP - c)]
+    y0 = RP - WALL + 0.5
+    web = cq.Workplane("XZ").workplane(offset=-y0).polyline(pts).close().extrude(y0 - y).val()      # the XZ plane looks to -Y
+    return lug.fuse(web)
 
 
 def piston():
@@ -146,7 +160,9 @@ def piston():
         lo, hi = sorted((s * NOTCH, s * (NOTCH + POST_T)))
         post = box(lo, hi, POST_Y, RP, POST_END, TOP - CROWN + 0.1)
         body = body.fuse(boss.intersect(inside)).fuse(post.intersect(inside))
-    body = body.fuse(_lug())
+    rim = cyl_z(RP - 0.5, BOT, TOP - CROWN + 0.1).cut(cyl_z(RP - WALL - RIM_T, BOT - 1, TOP)).intersect(box(-RIM_X, RIM_X, -RP, -RP / 2, BOT, TOP))
+    body = safe_clean(body.fuse(rim).fuse(_lug()))
+    body = body.fillet(WEB_R, edges_along(body, "Z", [(sx * WEB_X, (RP ** 2 - WEB_X ** 2) ** 0.5) for sx in (-1, 1)]))
     # bushing hole with its shoulder, rail hole through the shoulder (chamfer: that edge prints on the bed, and the rail goes in there)
     body = body.cut(cyl_z(LUG_HOLE / 2, LUG_END - 1, STACK_TOP, 0, y)).cut(cyl_z(RAIL_R, LUG_END - 1, TOP + 1, 0, y))
     body = body.cut(cq.Solid.makeCone(LUG_HOLE / 2 + LUG_MOUTH, LUG_HOLE / 2, LUG_MOUTH, cq.Vector(0, y, LUG_END - 0.001), cq.Vector(0, 0, 1)))
@@ -166,15 +182,17 @@ def piston():
 def _crown(body):
     """Engine #1's crown: 45 deg edge, 2 ring grooves, 4 valve reliefs. Edge and grooves now stop at the lug's web:
     on engine #1 the grooves cut through it into the bushing hole."""
-    web = box(-3.0, 3.0, 0, RP + 3, TOP - 6, TOP + 2)
-    keep = cq.Solid.makeCone(RP, RP - 1.6, 1.6, cq.Vector(0, 0, TOP - 0.6), cq.Vector(0, 0, 1))
-    body = body.cut(cyl_z(RP + 1.0, TOP - 0.6, TOP + 1.0).cut(keep).cut(web))
-    for zg in (TOP - 2.5, TOP - 4.3):
-        body = body.cut(cyl_z(RP + 1, zg - 0.4, zg + 0.4).cut(cyl_z(RP - 0.45, zg - 0.5, zg + 0.5)).cut(web))
+    x = WEB_X + WEB_R
+    web = box(-x, x, 0, RP + 3, TOP - 6, TOP + 2)
+    keep = cq.Solid.makeCone(RP, RP - EDGE - 1.0, EDGE + 1.0, cq.Vector(0, 0, TOP - EDGE), cq.Vector(0, 0, 1))
+    body = body.cut(cyl_z(RP + 1.0, TOP - EDGE, TOP + 1.0).cut(keep).cut(web))
+    for zg, deep in GROOVES:
+        body = body.cut(cyl_z(RP + 1, zg - 0.4, zg + 0.4).cut(cyl_z(RP - deep, zg - 0.5, zg + 0.5)).cut(web))
     vr = C.VALVE_RELIEF_D / 2
     for x in (-9.5, 9.5):
-        for y, d in ((9.0, vr + 0.6), (-9.0, vr - 0.4)):
-            body = body.cut(cyl_z(d, TOP - C.VALVE_RELIEF_DEPTH, TOP + 1, x, y))
+        for y, r in ((9.0, vr + 0.6), (-9.0, vr - 0.4)):
+            r = min(r, RP - EDGE - VALVE_RIM - (x * x + y * y) ** 0.5)
+            body = body.cut(cyl_z(r, TOP - C.VALVE_RELIEF_DEPTH, TOP + 1, x, y))
     return body
 
 
@@ -219,6 +237,7 @@ def keeper():
         x = s * S.KEEPER_SCREW_X
         head = cyl_z(HEAD_HOLE / 2, z0 - 1, SCREW_SEAT, x, 0)
         k = k.cut(cyl_z(SCREW_HOLE / 2, z0 - 1, z1 + 1, x, 0)).cut(head)
+        k = k.cut(cq.Solid.makeCone(HEAD_HOLE / 2 + K_BED + 0.1, HEAD_HOLE / 2, K_BED + 0.1, cq.Vector(x, 0, z0 - 0.1), cq.Vector(0, 0, 1)))
         k = k.cut(bridge_step(head, SCREW_HOLE / 2, (x, 0, SCREW_SEAT), "z", 1, LAYER))     # the head's seat is a ceiling on the printer
     pl = cq.Plane(origin=(0, 16.6, z0 + K_BAR_T - 0.32), xDir=(1, 0, 0), normal=(0, 0, 1))
     return safe_clean(k.cut(cq.Workplane(pl).text("10K", 3.6, 0.4, halign="center", valign="center", kind="bold").val()))
@@ -264,9 +283,9 @@ def print_crown_down(s):
 
 def main():
     parts = []
-    printed = [("piston", piston(), "piston.stl", "10_piston", "10", "piston", print_crown_down, "crown down; 0.16 mm layers (seat heights are on them)"),
+    printed = [("piston", piston(), "piston.stl", "10_piston", "10", "piston", print_crown_down, "crown down; no brim; 0.16 mm layers (seat heights are on them)"),
                ("keeper", keeper(), "keeper.stl", "10K_keeper", "10K", "keeper: holds wrist pin and lug bushings", lambda s: s.translate(cq.Vector(0, 0, -K_BOT)),
-                "flat side down; solid (100 % infill), it is a spring")]
+                "flat side down; no brim; solid (100 % infill), it is a spring")]
     for name, shape, local, prn, no, title, turn, note in printed:
         p = save(turn(shape), os.path.join(S.PRINT, prn + ".stl"))
         report(no, shape, p)
@@ -278,12 +297,14 @@ def main():
                           infill=25 if name == "piston" else 100, brim=0, supports="none", note=note, group="piston"))
     bought = [("wrist_pin", wrist_pin(), "steel dowel pin 3 x 20 (ISO 8734)")]
     bought += [(f"lug_bush_{i + 1}", lug_bushing(i), "bronze bushing 3 x 5 x 4 (lug)") for i in range(N_BUSH)]
-    bought += [("keeper_screw_L", keeper_screw(-1), "M3 x 8 socket head screw"), ("keeper_screw_R", keeper_screw(+1), "M3 x 8 socket head screw")]
+    bought += [("keeper_screw_L", keeper_screw(-1), "M3 x 8 socket head screw with nylon patch"), ("keeper_screw_R", keeper_screw(+1), "M3 x 8 socket head screw with nylon patch")]
     for name, shape, title in bought:
         save(shape, os.path.join(S.LOCAL, name + ".stl"))
         parts.append(dict(name=name, file=name + ".stl", kind="piston", partno="H", title=title, print=None, qty=8, group="steel"))
     write_registry("piston2", parts)
-    print(f"bushings stand {K_ARM_TOP - STACK_END:.2f} mm proud of the arms, pin axis at z {BOSS_FACE + S.PIN3['d'] / 2:.2f}, keeper ends at z {K_BOT:.2f} (skirt {BOT})")
+    print(f"bushings stand {K_ARM_TOP - STACK_END:.2f} mm proud of the arms, pin axis at z {BOSS_FACE + S.PIN3['d'] / 2:.2f}, keeper ends at z {K_BOT:.2f} (skirt {BOT}), "
+          f"wall {WALL:.2f}, behind the lower ring groove {WALL - GROOVES[1][1]:.2f}")
+    assert WALL - GROOVES[1][1] >= 1.2 - 1e-9
 
 
 if __name__ == "__main__":

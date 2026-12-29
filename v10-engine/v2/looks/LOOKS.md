@@ -72,3 +72,26 @@ put all real screws of one kind in one mesh.
 - `python3.13 v2/tools/studio2.py after front34 --only <set> --quick --name <set>`: a quick picture (about 20 s). Views: front34 rear34 side
   front left34 top34 intake headers wires nose. Compare with `before_*.png` and the two style pictures.
 - `tools/check_islands.py` (functions) for things starting in mid-air; `prusa-slicer` for time and weight.
+
+## Where it stands (2026-12-29)
+
+All four sets are built and fit together on both engines (`check_looks.py`, all sets: ALL CLEAR on the 50; engine #1 with the body set's own
+list, `reg_engine1/body.json`: ALL CLEAR). Details per set: `reports/intake.md`, `headers.md`, `front.md`, `body.md`. The builder's page is
+`CHOOSE.md`. Meshes (`asm/`, `print/`) are not in git: run the four modules to make them again.
+
+## When the builder says yes (for Claude)
+
+1. **Engine #1:** print plates for the chosen sets with settings, in place of the old stage C plates (`docs/ENGINE1_WHATS_LEFT.md`). Face
+   plates of the headers in the same material as its heads. Skirts on thin double-sided tape, hoses on their small rings.
+2. **The 50:** take pan 40C, banks 03L, mounts 47E and the covers into the part registry; the old ones out. Then `check_motion.py` and `check_build.py` again.
+3. **Heads 30C / 30D** (`v2/skin/top2.py`): 6 blind holes 2.65 x 8 mm per head at the upper flange bolts (28 mm above the deck, 16 mm in front of and
+   behind each port, `reports/headers.md` 11), and 4 magnet pockets for the intake (`reports/intake.md` 9).
+4. **Block 01B:** 2 M3 holes for the distributor's pedestal instead of tape.
+5. `BUILD_ORDER.md` steps 8, 18, 19 and 22, `HELPER_JOBS.md`, `BUY_LIST.md`, `PRINT_LIST.md`, the cost sheet, and the pictures in the papers for the parents.
+6. **Order on the engine** (walked through on the meshes): banks (step 10); pan, skirts, hoses (16); mounts on the plate (8); stand (19); front cover,
+   damper, belt; hub, bellhousing; headers; distributor and wires; intake; valve covers. Headers **after** the stand, or they block 2 mount screws and
+   both skirts.
+7. **Three things to solve first:** the 8 nuts on the stand plate sit beside a rib, a normal 5.5 mm spanner does not turn there (nut driver, or heat inserts as
+   before); glueing the intake's partner magnets in place can glue the intake to the heads (pockets in 30C / 30D for the 50; on engine #1 a piece
+   of cling film between them); about 200 extra screws in 7 new sizes have to go on the buy list.
+8. Service: the headers come off with 12 bolts per side; the pan comes straight down with them on, but the front cover has to come off first.

@@ -1,4 +1,4 @@
-# Engine #1: everything that's left (updated 2026-12-28)
+# Engine #1: everything that's left (updated 2026-12-29)
 
 One list, in the order the engine comes together. Three stages:
 **A** the crank turns by hand, **B** the motor turns the engine, **C** it looks like a finished engine.
@@ -48,6 +48,9 @@ Times are slicer estimates: the real print can be about 20 % shorter or longer.
 ## Stage B: the motor turns the engine
 
 **Board and wires** (steps: `docs/NEXT_SESSION.md`, `docs/MAKING_LEADS.md`)
+
+> **The board from the factory is here?** Do **`docs/BOARD_DAY.md`** first. Then the lines about D1, C2 and the driver's pins in this
+> table are only for the old board #2: skip them.
 
 | | What |
 |---|---|
@@ -108,8 +111,8 @@ These files are in **`stl/plates/`** (not `PRINT_THIS_FIRST`).
 > **New files 2026-12-28.** All of these were checked again and most were fixed (D126, D128, D129): a plug that was
 > missing, a box too small for the START button, a damper that would have jammed. **Throw away older copies.**
 >
-> **Wait before you print stage C.** Claude is making a better-looking set (intake, headers, front, covers). You pick from
-> pictures first, so you don't print this twice.
+> **Wait before you print stage C.** There is a much better-looking set now (intake, headers with plug wires, front, covers). Look at
+> the pictures and pick in **`v2/looks/CHOOSE.md`** first, so you don't print this twice.
 
 | Plate | What | Printer | Layer | Walls / infill | Brim | Supports | Time |
 |---|---|---|---|---|---|---|---|
@@ -138,7 +141,7 @@ Stage C printing: about **48 hours** on the H2S (a bit less if the A1 mini does 
 Same with the plug boots: print **1**, try it in Head A, then the other 7.
 
 Then: rubber feet, the finish (sanding, primer, paint: `docs/FINISH_PLAN.md`), and the photos and
-video for Scott.
+video for the buyer.
 
 ---
 

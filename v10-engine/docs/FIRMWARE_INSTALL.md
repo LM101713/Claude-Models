@@ -109,7 +109,7 @@ Only if PlatformIO won't work at all:
 
 Once an engine has firmware 1.3.0 or newer, the next firmware can go in **without the USB cable**:
 from a phone or laptop, through a web page the engine makes itself. Good for an engine that is
-already built, or already at Scott's.
+already built, or already at the buyer's.
 
 **WiFi is switched off in normal use.** It only comes on in update mode, and in update mode the
 motor is off.

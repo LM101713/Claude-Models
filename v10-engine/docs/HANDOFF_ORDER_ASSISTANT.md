@@ -18,17 +18,17 @@ way they are), `docs/ENGINE1_TODO.md` (prototype progress).
 
 | Item | Value |
 |---|---|
-| Buyer | Scott |
+| Buyer | the name is in the parents' papers |
 | Quantity | 50 engines |
 | Price per engine | $12,500 |
 | Order total | $625,000 at $12,500 each |
 | Deadline | unknown |
-| Deposit | none paid. Plan: deposit only after Scott approves a finished sample engine |
+| Deposit | none paid. Plan: deposit only after the buyer approves a finished sample engine |
 | Payment terms | unknown |
 | Signed so far | nothing. A written agreement (price, deposit, what "finished" means, delivery, warranty) is still a to-do |
 | Seller on paper | unknown. A parent or a family business has to be the seller |
 | Scope of the order | engines only (D65). No clear display cover (offered as an extra). Closed engine, no cut-away windows (D112) |
-| Open questions for Scott | colours (satin black block + silver heads, or his colours); name on the covers; text on the brass plate; whether there is WiFi where the engines will sit (for firmware updates); delivery in batches or all at once |
+| Open questions for the buyer | colours (satin black block + silver heads, or his colours); name on the covers; text on the brass plate; whether there is WiFi where the engines will sit (for firmware updates); delivery in batches or all at once |
 
 ## 2. Engine spec
 
@@ -195,7 +195,7 @@ and when: unknown.
 1. Gauge result → print the matching crankpins → rebuild the crank.
 2. Finish board #2 (find C2), power-up and wiring tests, motor turns the engine.
 3. Finish and paint engine #1; time every step.
-4. Photos and video to Scott → he approves → written agreement and deposit.
+4. Photos and video to the buyer → he approves → written agreement and deposit.
 5. Get quotes: CNC parts (1 sample set first), JLCPCB rev B with assembly, paint shop.
 6. Pilot batch of 5 engines, then batches of 5-10 until all 50 pass a 48 h burn-in.
 
@@ -219,7 +219,7 @@ and when: unknown.
 - JLCPCB assembly price for 50 boards.
 - Paint and finishing (per engine and setup).
 - Walnut bases (wood, the family shop's time).
-- Packaging, crates, shipping to Scott.
+- Packaging, crates, shipping to the buyer.
 - Labour: helpers (paid per job, set by the parents) and the builder's own hours.
 - Extra printers needed to meet a deadline, and the P1S repair.
 - Taxes and accounting (the parents and an accountant decide).

@@ -4,7 +4,7 @@
    "kind": "static",
    "qty": 1,
    "material": "ASA",
-   "brim": 0,
+   "brim": 8,
    "supports": "none",
    "group": "pan",
    "name": "pan",
@@ -15,13 +15,13 @@
    "layer": 0.2,
    "walls": 4,
    "infill": 15,
-   "note": "skin on the bed, open floor up"
+   "note": "skin on the bed, open floor up; the word FRONT is on the bed side"
   },
   {
    "kind": "static",
    "qty": 1,
    "material": "ASA",
-   "brim": 0,
+   "brim": 8,
    "supports": "none",
    "group": "pan",
    "name": "pan_panel",
@@ -152,7 +152,7 @@
    "name": "test_slide_rail",
    "title": "slide test: guide walls",
    "print": "T41_rail.stl",
-   "note": "as the panel; the tray piece must slide in by hand and go snug at the end"
+   "note": "as the panel; the tray piece must slide all the way in and out by hand"
   },
   {
    "kind": "spare",

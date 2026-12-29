@@ -76,4 +76,6 @@ None of this is a test of a real board.
   try it on engine #1's module first, then do it on every module at assembly.
 - **A 100 nF capacitor right at the hall sensor** (legs 1 and 2). TI asks for one and the board has none on that plug's 3.3 V.
   Firmware 1.4.0 ignores spikes under 1 ms, so it may not be needed: decide after engine #1 has run, before the 50 hall leads.
+- **Before the boards for the 50 are ordered: corner holes 3.7 mm instead of 3.2 mm** (D131). The printed board tray of the new design
+  shrinks a little, the board doesn't; with 3.2 mm the 4 screws can miss their inserts. Nothing else on the board changes for it.
 - Anything the first power-up on rev A shows.
