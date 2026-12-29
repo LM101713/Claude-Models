@@ -13,3 +13,7 @@ renders/video/frames/
 pcb/layers/
 pcb/*.kicad_prl
 pcb/*-backups/
+
+# private papers (money, contract drafts): this project is public on GitHub. Kept here, never uploaded.
+docs/parents/
+docs/scott/

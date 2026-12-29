@@ -80,7 +80,7 @@ Filament: 2.78 kg ASA = $69 per engine at $25/kg (139 kg for 50 engines; buy 150
 | E2 | Stepper driver | BIGTREETECH TMC2209 V1.3 | 1 | $6.00 | $4.50 | $6.00 | $4.50 | 52 |
 | E3 | 5 V regulator | Pololu D24V25F5 (5 V 2.5 A; pins EN, VIN, GND, GND, OUT) | 1 | $11.00 | $9.50 | $11.00 | $9.50 | 52 |
 | E5 | Hall switch | TI DRV5033AJQLPG (TO-92, omnipolar) | 1 | $0.80 | $0.60 | $0.80 | $0.60 | 55 |
-| E6 | Power supply | Mean Well GST25A12-P1J 12 V 2.08 A + IEC C7 cord (customer's country) | 1 | $17.00 | $14.00 | $17.00 | $14.00 | 51 |
+| E6 | Power supply | Mean Well GST25A12-P1J 12 V 2.08 A + IEC C13 cord (customer's country) | 1 | $17.00 | $14.00 | $17.00 | $14.00 | 51 |
 | E7 | DC panel jack | 5.5 x 2.1 mm, 11 mm thread, with nut | 1 | $1.50 | $0.80 | $1.50 | $0.80 | 52 |
 | E8 | Power rocker | round 20 mm, 2 pin, unlit (in the 12 V lead to J1) | 1 | $1.50 | $0.90 | $1.50 | $0.90 | 52 |
 | E9 | START button | 16 mm stainless momentary 1NO1NC, 12 V ring LED, with its plug-in socket + leads (APIELE on engine #1) | 1 | $3.50 | $2.50 | $3.50 | $2.50 | 52 |

@@ -84,7 +84,8 @@ steel block on it for 5 s: it ends up flush to 0.2 mm below, and square. The met
 ### A3 Magnets (44)
 Magnets only attract one way round. **Fixed parts (heads, intake base, end plates): north pole out.
 Covers (valve covers, intake lid, front cover, bellhousing, accessory module): south pole out.**
-Check each one against the reference magnet before pressing it in flush.
+Check each one against the reference magnet, then 1 tiny drop of super glue in the pocket and press it in flush.
+Every magnet is glued: a loose one is dangerous if somebody swallows it.
 
 | Pair | Magnets |
 |---|---|

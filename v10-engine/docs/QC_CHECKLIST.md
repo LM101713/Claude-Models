@@ -23,7 +23,7 @@ Serial no. ______    Build date ______    Builder ______    Firmware ______
 | Stage | Check | OK |
 |---|---|---|
 | A2 | 76 inserts flush/just below, square | [ ] |
-| A3 | 44 magnets in, polarity right (every cover snaps on) | [ ] |
+| A3 | 44 magnets in, **glued**, polarity right (every cover snaps on); a steel screwdriver pulls none out | [ ] |
 | A4 | 10 bearings + 24 bushings in, all turn/slide freely; 8 piston pin holes reamed | [ ] |
 | A5 | 8 wrist pins centred (12.0 +/- 0.3 mm both sides), 16 lock screws in | [ ] |
 | B | crank: 06-90, 07-180, 08-270 from the front; 14 screws striped; turns true (< 0.2 mm) and free | [ ] |

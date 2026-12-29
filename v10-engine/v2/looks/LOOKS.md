@@ -17,7 +17,7 @@ The parts must fit **both** engines:
 ## Rules
 
 1. Do not change any file outside `v2/looks/` (and your own pictures in `v2/renders/looks/`). Read everything you like.
-2. **One colour per printed part.** The builder is 13 and paints by hand: no masking, no two colours on one part. Where the colour
+2. **One colour per printed part.** Everything is painted by hand: no masking, no two colours on one part. Where the colour
    changes, make it a separate part that presses, screws or drops in.
 3. **Use real hardware for the shine.** A real M3 or M2.5 socket head or hex screw (about $0.03) looks better than any printed bolt.
    Printed bolt heads only where a real one cannot go. Real 3 mm silicone wire, real braided sleeve (6 mm), real rubber are welcome.

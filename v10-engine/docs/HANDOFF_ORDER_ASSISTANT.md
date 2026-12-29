@@ -26,7 +26,7 @@ way they are), `docs/ENGINE1_TODO.md` (prototype progress).
 | Deposit | none paid. Plan: deposit only after Scott approves a finished sample engine |
 | Payment terms | unknown |
 | Signed so far | nothing. A written agreement (price, deposit, what "finished" means, delivery, warranty) is still a to-do |
-| Seller on paper | unknown. The builder is 13 and can't sign contracts; a parent or a family business has to be the seller |
+| Seller on paper | unknown. A parent or a family business has to be the seller |
 | Scope of the order | engines only (D65). No clear display cover (offered as an extra). Closed engine, no cut-away windows (D112) |
 | Open questions for Scott | colours (satin black block + silver heads, or his colours); name on the covers; text on the brass plate; whether there is WiFi where the engines will sit (for firmware updates); delivery in batches or all at once |
 
@@ -115,8 +115,8 @@ Option, switched off (D118, D119): if tests pass, the 8 M06 rings become 3 thick
 | Printed parts (filament $69 + printer time $29) | $98 | $98 |
 | Machined parts | $288 | $61 |
 | Bought parts | $140 | $88 |
-| **Materials total** | **$526** | **$246** |
-| Materials for all 50 | | about $12,298 |
+| **Materials total** | **$528** | **$248** |
+| Materials for all 50 | | about $12,375 |
 
 **Not included in these numbers (all unknown):** labour and helper pay, paint and finishing
 (paint shop quote), walnut base wood, PCB assembly service, packaging and crates, shipping,
@@ -132,7 +132,7 @@ taxes, the printers themselves, and spare printers or repairs (the P1S).
 | Current revision | rev B: designed 2026-12-04 from the board #2 lessons (D116). Design checks pass (0 errors). **Not ordered** |
 | Fab / assembly for the 50 | plan: JLCPCB with through-hole assembly. **No quote yet** (unknown) |
 | Left to test | rev A: first power-up, wiring tests 1-3, the motor turning the engine. Rev B: a 1:1 paper print check, then a small order after engine #1 runs |
-| Firmware | 1.2.0 runs on an ESP32 (tested 2026-11-29). 1.4.0 (adds WiFi updates and the fixes of a hard test round) builds without errors, uses 69.6 % of flash, and passes a 265-check simulator. Not uploaded to a real ESP32 yet |
+| Firmware | 1.2.0 runs on an ESP32 (tested 2026-11-29). 1.4.0 (adds WiFi updates and the fixes of a hard test round) builds without errors, uses 69.6 % of flash, and passes a simulator with more than 260 checks. Not uploaded to a real ESP32 yet |
 
 ## 5. Print data
 
@@ -140,8 +140,8 @@ taxes, the printers themselves, and spare printers or repairs (the P1S).
 
 | | Value |
 |---|---|
-| Printer time | about 96 h per engine (slicer estimate; Bambu Studio is usually within +/-20 %) |
-| Filament | about 2.75 kg ASA per engine ($69 at $25/kg) |
+| Printer time | about 99 h per engine (slicer estimate; Bambu Studio is usually within +/-20 %) |
+| Filament | about 2.78 kg ASA per engine ($69 at $25/kg) |
 | For 50 engines | about 4,824 printer-hours and 138 kg ASA (149 x 1 kg spools including 8 % for purge, brims and reprints) |
 | Biggest jobs | oil pan 9.3 h, 2 cylinder banks 9.3 h, 2 heads 9.4 h, stand plate 6.4 h, intake lid 5.4 h, crankcase 5.2 h, 8 pistons 4.4 h, 8 header pipes 9.6 h |
 

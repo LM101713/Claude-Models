@@ -77,7 +77,7 @@ E5. Hall switch - TI DRV5033AJQLPG (TO-92, omnipolar)
     qty: 1 per engine / 55 for 50
     https://www.amazon.com/s?k=TI+DRV5033AJQLPG+(TO-92
 
-E6. Power supply - Mean Well GST25A12-P1J 12 V 2.08 A + IEC C7 cord (customer's country)
+E6. Power supply - Mean Well GST25A12-P1J 12 V 2.08 A + IEC C13 cord (customer's country)
     qty: 1 per engine / 51 for 50
     https://www.amazon.com/s?k=Mean+Well+GST25A12-P1J+12+V+2.08+A+++IEC+C7+cord+(customer's+country)
 

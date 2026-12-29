@@ -21,10 +21,11 @@ Verification that has been done (re-run with `python tools/check_firmware.py`):
 
 | Check | Result |
 |---|---|
-| Firmware compiles for the ESP32 (Arduino-ESP32 2.0.17, FastAccelStepper 1.3.4, TMCStepper 0.7.3, Adafruit NeoPixel 1.15.5), all warnings on | 0 errors, 0 warnings, 363 kB flash (27 %), 28 kB RAM (8 %) |
-| Firing order and LED timing vs. the CAD slider-crank model: crank angle at which every piston really reaches TDC | all 10 cylinders exact (0.00 deg difference) |
-| Hall magnet pocket in the CAD crank web sits over the sensor at the crank angle the firmware assumes (216 deg) | pocket exactly over the sensor, solid web either side |
+| Firmware compiles for the ESP32 (Arduino-ESP32 2.0.17, FastAccelStepper 1.3.4, TMCStepper 0.7.3, Adafruit NeoPixel 1.15.5), all warnings on | 0 errors, 0 warnings, 912 kB flash (69.6 % of the slot; WiFi is most of it), 54 kB RAM (16.6 %); firmware 1.4.0 |
+| Firing order and LED timing vs. the CAD slider-crank model: crank angle at which every piston really reaches TDC | all 8 cylinders exact (0.00 deg difference) |
+| Hall magnet pocket in the CAD crank web sits over the sensor at the crank angle the firmware assumes (90 deg) | pocket exactly over the sensor, solid web either side |
 | Firmware logic unit tests on a PC (firing order, LED map, flash curve, magnet centre across the counter wrap, sync corrections and lost-step faults, a simulated slipping run) | all pass |
+| Whole engine in simulation (`python tools/simulate_engine.py`, `docs/SIMULATION.md`) | all pass |
 | Electronics model (every net closed, every pin on exactly one net, GPIOs match the firmware) | OK |
 
 What cannot be verified without hardware: real current draw, motor temperature,
@@ -82,8 +83,9 @@ run-hour counter. Board: **Espressif ESP32-DevKitC-32E** (ESP32-WROOM-32E,
   controller board (2 A resettable fuse, reverse-polarity diode, 18 V TVS,
   220 uF bulk capacitor). A Pololu D24V22F5 makes 5 V for the LEDs and the ESP32.
 * **Motor:** NEMA17 (17HS4401S, 1.7 A rated) on a TMC2209 in StealthChop,
-  run at 0.6 A RMS (35 % of rating) and 0.21 A when holding. The motor
-  stays cool: about 1 W of heat, and it is mounted on its own printed ASA
+  run at 0.4 A RMS (24 % of rating) and about 0.15 A when holding (only for
+  2 seconds after a stop; then the motor is off, friction holds the crank). It
+  stays cool: about 0.5 W of heat, and it is mounted on its own printed ASA
   bulkhead in the base, away from the engine (thermal isolation).
 * **Crank sensing:** one 6 x 3 mm magnet in each end web (both webs are the
   same part - fit a magnet in both, only the rear one is read). A DRV5033
@@ -106,7 +108,7 @@ BOM with every part is in `docs/BOM.md`.
 | E3 | 5 V regulator | **Pololu D24V22F5** (5 V 2.5 A, fixed output - no trimmer to mis-set) | 1 | 11.00 | 9.50 |
 | E4 | Level shifter | TI **SN74AHCT125N** (DIP-14) + DIP-14 socket | 1 | 0.90 | 0.60 |
 | E5 | Hall switch | TI **DRV5033AJQLPG** (TO-92, omnipolar, 2.5-38 V, open drain) | 1 | 0.80 | 0.60 |
-| E6 | Power supply | Mean Well **GST25A12-P1J** (12 V 2.08 A, 5.5/2.1 mm, centre +) + IEC C7 cord for the customer's country | 1 | 17.00 | 14.00 |
+| E6 | Power supply | Mean Well **GST25A12-P1J** (12 V 2.08 A, 5.5/2.1 mm, centre +) + IEC C13 cord for the customer's country | 1 | 17.00 | 14.00 |
 | E7 | DC jack | 5.5 x 2.1 mm panel jack, 11 mm thread, nut | 1 | 1.50 | 0.80 |
 | E8 | Power switch | Round illuminated rocker, 20 mm (KCD1 round, 3 pin, 12 V lamp) | 1 | 1.50 | 0.90 |
 | E9 | START button | 16 mm stainless momentary, 1NO, **12 V** ring LED | 1 | 3.50 | 2.50 |
@@ -205,7 +207,7 @@ Every harness, wire colour, gauge and cut length is listed in
 
 | Load | Typical | Maximum |
 |---|---|---|
-| Motor (from 12 V, StealthChop, 0.6 A RMS in the coils) | 0.15 A | 0.35 A |
+| Motor (from 12 V, StealthChop, 0.4 A RMS in the coils) | 0.15 A | 0.35 A (over 1 A for a moment in a jam) |
 | 5 V rail via the regulator (ESP32 0.1 A, 30 LEDs capped at 170/255 brightness, 74AHCT125) | 0.15 A at 12 V | 0.45 A at 12 V |
 | START ring LED + rocker lamp | 0.03 A | 0.03 A |
 | **Total from the adapter** | **~0.35 A** | **~0.85 A** of 2.08 A |
@@ -232,35 +234,38 @@ out of the LED strips). The firmware is the same for all 50 units; per-unit
 settings (motor direction, timing trim, auto-sleep, run hours) live in the
 ESP32's flash and survive re-flashing.
 
-### What it does
+### What it does (firmware 1.4.0)
 
 | Mode | How you get there | What happens |
 |---|---|---|
-| Homing | power on | turns at 15 RPM until the hall magnet passes, then parks cylinder 1 at TDC. START pressed during homing = run as soon as it is parked |
-| Ready | after homing / after a stop | motor holds at low current, LEDs off, START ring breathes |
-| Run | START (short press) | soft start (jerk-free S-ramp, 15 RPM/s), knob sets 20-120 RPM, every cylinder flashes at its own TDC in the firing order 1-6-5-10-2-7-3-8-4-9 |
-| Idle | knob at the bottom, or 5 min with no one touching it | 20 RPM, dimmer and redder flames |
-| Stopping | START (short press) while running | soft stop, LEDs stay in time until it stands still |
-| Sleep | START held 2 s, or 15 min without interaction (also from Ready) | motor current off, LEDs off, ring breathes slowly. START wakes it; the LEDs rejoin at the first magnet pass |
-| Fault | detected problem | motor stopped and switched off, all LEDs blink the fault code in red, ring flashes. START clears it and re-homes |
-| Service | hold START while switching on (3 s) | LED test (each cylinder in firing order, then red/green/blue), homes and parks: cylinder 1 (front left) LEDs stay lit and its piston must be at the very top. Long press = flip motor direction (saved, restarts) |
-| Burn-in | hold START while switching on **with the knob at maximum**, or type `burnin 48` | 48 h profile (see Phase 5 burn-in), logs a CSV line per minute on USB, ends with steady green (pass) or the fault code |
+| Ready | power on / after a stop / after homing | stands still, motor off (2 s after a stop), START ring breathes. Nothing ever moves by itself after a power cut |
+| Run | START (short press) | soft start (jerk-free S-ramp, 15 RPM/s), knob sets 20-120 RPM. The crank's position comes from the first magnet pass, within one turn |
+| Idle | knob at the bottom, or 5 min with no one touching it | 20 RPM |
+| Stopping | START (short press) while running | soft stop, ring dimmer. START again = runs on |
+| Sleep | START held 2 s, or 15 min without interaction (also from Ready), or 2 h after the last START | motor off, ring breathes very dimly. START wakes it and runs it |
+| Homing | after a fault, or the console command `home` | turns at 15 RPM until the hall magnet passes, then parks cylinder 1 at TDC. START pressed meanwhile = run as soon as it is parked |
+| Fault | detected problem | motor stopped and switched off, the ring flashes the code. START clears it (not in the first 1.5 s) and re-homes |
+| Service | hold START 3 to 10 s while switching on | homes and parks: piston 1 must be at the very top. Ring 1 s on, 1 s off. START leaves it, or 2 minutes |
+| Burn-in | hold START while switching on **with the knob at maximum**, or type `burnin 48` | 48 h profile (`docs/BURN_IN.md`), logs a CSV line per minute on USB, ends with the ring steady on (pass) or the fault code |
+| Update | hold START 10 s while switching on, or type `update` | motor off, WiFi on (`docs/FIRMWARE_INSTALL.md`) |
 
-### Fault codes (red blinks)
+### Fault codes (flashes of the START ring)
 
-| Blinks | Meaning | First thing to check |
+| Flashes | Meaning | First thing to check |
 |---|---|---|
-| 1 | hall magnet not found while homing | magnet in the rear end web? sensor face up? W3 plugged in? |
-| 2 | lost steps (magnet more than 8 deg from where the step count says) | belt tension, something rubbing, motor current |
-| 3 | no rotation for 1.4 revolutions while running | jam, broken/loose belt, loose pulley grub screw |
-| 4 | stepper driver not answering / over-temperature / short | 12 V present? W2 shorted? driver seated? |
+| 1 | no magnet within one turn after a start | does the crank turn freely by hand (power off)? belt on? motor plug in? Only then: magnet in the rear end web, sensor face up, J3 plugged in |
+| 2 | lost steps: magnet more than 8 deg from where the step count says, or 1.5 deg and more on turn after turn | belt tension, something rubbing, a tight spot, motor current |
+| 3 | the magnet stopped coming round while running (15 deg overdue) | jam, broken/loose belt, loose pulley grub screw |
+| 4 | stepper driver not answering / over-temperature / short | 12 V there when the ESP32 started? (USB first: press START.) W2 shorted? driver seated? |
 | 5 | supply problem (driver saw undervoltage or a reset) | adapter, jack, rocker contacts |
+| 6 | START button down since power-on | stuck button, its two wires touching |
 
 ### USB serial console (115200 baud)
 
-`status`, `run <rpm>`, `stop`, `sleep`, `wake`, `home`, `ledtest` (engine
-stopped), `burnin <hours>`, `dir` (flip motor direction), `trim <deg>` (LED
-timing trim, default 0), `autosleep <min>` (0 = never), `clear`, `version`.
+`status`, `run <rpm>`, `stop`, `sleep`, `burnin <hours>`, `dir` (flip motor
+direction), `trim <deg>` (timing trim, default 0), `current <mA>` (280 to 900),
+`autosleep <min>` (0 = never), `inputs` (wiring check), `version`; with the engine
+stopped also `home`, `wake`, `clear`. All of them: `docs/FIRMWARE_INSTALL.md`.
 `status` also shows the run-hour counter and the lifetime fault count, which the
 maintenance schedule uses.
 
@@ -276,10 +281,10 @@ The ESP32's pulse counter counts every STEP pulse and wraps every 19,200 steps
 (one 720 deg four-stroke cycle at 16 microsteps and 3:1). That count is the
 crank angle. Once per revolution the hall magnet re-checks it: the magnet
 centre is taken halfway between the sensor's switch-on and switch-off edges,
-so sensor sensitivity and air gap do not matter. Differences up to 3 deg are
-corrected silently; more than 8 deg means the motor lost steps (fault 2); no
-magnet for 1.4 revolutions means a jam or stall (fault 3). Nothing drifts,
-even after days of running.
+so sensor sensitivity and air gap do not matter. Differences up to 8 deg are
+corrected silently, but not over and over: 1.5 deg or more on 5 turns in a row,
+or more than 8 deg once, means the motor lost steps (fault 2). A magnet that is 15 deg
+overdue means a jam or stall (fault 3). Nothing drifts, even after days of running.
 
 ## 8. First power-on of a finished engine (bring-up)
 
@@ -289,13 +294,12 @@ Do this on the first unit, then on every unit as part of the QC checklist.
    resistances (section 5).
 2. Plug USB in only, open the serial console: you get the version banner and
    fault 4 (driver not powered) - correct, the TMC2209 needs 12 V.
-3. Unplug USB. Plug in 12 V, rocker on. The engine homes: it turns slowly,
-   stops, and the START ring breathes. Fault 1 instead -> magnet/sensor.
-4. Service mode (hold START while switching on): all 30 LEDs light in the LED
-   test in firing order - cylinder 1 front left, 6 front right, 5 rear left...
-   If one bank stays dark: strip lead on the wrong (DOUT) end, or W4/W5 swapped.
-5. After the test it parks: cylinder 1's piston must be exactly at the top.
-   Look from the front: the crank must have turned **clockwise**. If it turned
-   anticlockwise, hold START for 2 s (direction flips and is saved).
+3. Plug in 12 V too, rocker on. Nothing moves; the ring still flashes 4,
+   because the ESP32 started before the 12 V came. Type `home`: the engine turns
+   slowly, stops, and the START ring breathes. Fault 1 instead -> does the crank
+   turn freely? Then magnet/sensor.
+4. Look from the front: the crank must have turned **clockwise**. If it turned
+   anticlockwise, type `dir` (the direction flips and is saved), then `home` again.
+5. Parked, cylinder 1's piston must be exactly at the top.
 6. Normal start, run through the speed range, check it is quiet and smooth,
    then run the 48 h burn-in (Phase 5).

@@ -30,8 +30,9 @@ The full method with the common mistakes: `docs/HEAT_INSERTS.md`.
 ## 2. Magnets (44 per engine)
 Magnets only attract one way, so **check each one against the reference magnet before pressing it in**.
 Fixed parts (heads, end plates, pan): **north pole out**. Covers: **south pole out**.
-The 2 hall magnets in the end web rim pockets: either way, 1 tiny drop of super glue.
-Press flush with the vise.
+The 2 hall magnets in the end web rim pockets: either way.
+**Every magnet gets 1 tiny drop of super glue in its pocket** before you press it in flush with the vise. (Front cover and
+bellhousing: just drop them in, their posts are thin.) Loose magnets are dangerous if a child or a pet swallows them.
 
 ## 3. Rods (8)
 1. Press a **686 bearing** into each big end, flush on both sides.
@@ -44,6 +45,7 @@ Press flush with the vise.
 ## Check (job done when)
 - [ ] Every insert flush or just below, square, no plastic pushed up around it.
 - [ ] Every cover snaps onto its seat and holds. None push away.
+- [ ] Tug every magnet with a steel screwdriver: none comes out.
 - [ ] Every rod bearing spins smoothly.
 - [ ] A 3 x 20 pin slides into every piston by hand, **no wobble**. A 3 mm rail slides through both lug bushings.
 - [ ] Initials + date on the engine's checklist.

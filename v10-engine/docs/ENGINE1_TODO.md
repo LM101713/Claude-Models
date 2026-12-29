@@ -59,7 +59,7 @@ Checked off by hand as they get done. Claude keeps this list up to date.
 - [ ] Hall sensors arrived (DRV5033), keep bagged until the PCB (arrives 2026-11-30).
 - [x] 6 x 3 mm magnets: in hand (bought 2026-11). One goes in the rear end web pocket before Test 3.
 
-- [ ] **Open decision: ASA or PETG for the 50** (2026-12-14). Not PLA: it softens at ~55 C (hot truck / car in Las Vegas). Layer lines get primed and painted over either way. Test: print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG, sand + prime + paint both (`docs/FINISH_PLAN.md`), compare side by side, then log the choice in DECISIONS.
+- [ ] **Open decision: ASA or PETG for the 50** (2026-12-14). Not PLA: it softens at ~55 C (hot truck or car in summer). Layer lines get primed and painted over either way. Test: print `NEXT_F2t_valve_cover_test` once in ASA and once in PETG, sand + prime + paint both (`docs/FINISH_PLAN.md`), compare side by side, then log the choice in DECISIONS.
 - [x] Ordered 2026-12-14: alligator-clip test leads for the meter, a helping-hands stand.
 
 ## Fresh crank, rods and pistons (2026-12-15, your call)
@@ -81,7 +81,7 @@ size-5 pins (PETG, H2S), M2 rods (PLA, 0.12), M3 pistons (PLA, 0.16, with the lo
 
 - [x] 2026-12-15: rev B sent to JLCPCB (5 boards, 2 assembled, $10 parts-selection service paid, BOM + CPL + assembly note uploaded).
 - [x] 2026-12-17: JLCPCB matched C1 ERA50V220M10X13, C2 ERA25V470M8X12, C3/C5/C6 178MU0002, C4 178MU0008, F1 H30-200 (2 A 30 V, 5.1 mm), R* MF0207FTE52, U3/U3B PM254-1-08-Z-8.5: all checked OK. D2, D3, Q1 were missing from their list: asked them by reply (sent 2026-12-17). Pay only after D2 (P6KE18A, not CA), D3, Q1 are confirmed.
-- [x] 2026-12-21: matching finished, parts-selection order XZ2026121601942 is in the cart. All 18 parts matched and checked (D2 P6KE18A C151208, D3 1N5817 C2935162, Q1 2N3904 C54426189, U4 K7805M-1000R3 C5369649).
+- [x] 2026-12-21: matching finished, the parts-selection order is in the cart. All 18 parts matched and checked (D2 P6KE18A C151208, D3 1N5817 C2935162, Q1 2N3904 C54426189, U4 K7805M-1000R3 C5369649).
 - [x] 2026-12-22: rev B **ordered and paid** (5 boards, 2 assembled, UPS Express Saver DDP, $91.67 shown at checkout before any tax).
 - [x] 2026-12-27: JLCPCB says the boards are packed and waiting for UPS pickup. Placement picture seen 2026-12-27, after they were packed: titled "Corrected Part Placement", but **D1 (+ at the K end) and J3 HALL (slots at the bottom) are still drawn turned round**; D2, D3, C1, C2, Q1, U4, J1, J2, J6, J7, J8 are right; U1/U1B are drawn beside their holes (through-hole parts, they can only be soldered in the holes). Not known if they fixed it by hand.
 - [ ] **On arrival: follow `docs/BOARD_DAY.md`** (photos, look, meter with no power, then power).

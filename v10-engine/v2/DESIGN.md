@@ -67,7 +67,7 @@ crankcase and banks (same 686 bearings and crankpins, sweep radius under `spec.R
   insert hole 4.05.
 - First layer squish makes the bed end of a hole 0.1 to 0.2 mm smaller: put 0.4 mm chamfers on bed-side edges
   that must slide over something.
-- A 13-year-old builds it: no part smaller than an M2.5 screw, nothing that needs force, every part marked or
+- Beginners build it: no part smaller than an M2.5 screw, nothing that needs force, every part marked or
   keyed so it only goes on one way.
 - Printing: 0.4 mm nozzle, no supports on moving parts, walls of at least 1.2 mm (3 lines), nothing starts in
   mid-air (`tools/check_islands.py` idea), no tall thin parts without a brim.
@@ -112,6 +112,6 @@ end plates `end_plate...`.
 3. It can be put together and taken apart in the order of section 2 with straight moves, and a straight driver
    (M2.5: 4.4 mm shaft, M3: 5 mm shaft) reaches every screw.
 4. Strength: every joint carries a jam at full motor current with a safety factor of 2 or more: **0.28 N m** at the crank
-   (`docs/STRESS_TEST.md` L1), that is 22 N at the crankpin and up to 25 N along a rod; a 13-year-old's careless push
+   (`docs/STRESS_TEST.md` L1), that is 22 N at the crankpin and up to 25 N along a rod; a careless push
    (50 N) must not break a part on the bench.
 5. Honest report: what was measured, what is a guess, what only a real print can show.
