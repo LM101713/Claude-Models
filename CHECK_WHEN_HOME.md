@@ -23,6 +23,9 @@ file, but **do not send it as it is**.
 
 5. Slice again, look through the preview, then print. The times in this list are for an H2C, so yours will differ.
 
+**Fewer prints:** `spikeroll-family/profiles/Plate_1_Tests_H2C.3mf` holds the test plate and ring gap test together
+(56 min on an H2C). `Plate_2_Rollers_H2C.3mf` holds all three rollers (103 min). The settings above are stored per part.
+
 ## 1. Test plate (about 40 min, 11.5 g)
 
 `spikeroll-family/profiles/SpikeRoll_Test_Plate_*.3mf`: a slice of each roller plus the real keychain loop.
