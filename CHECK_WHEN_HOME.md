@@ -3,6 +3,26 @@
 None of these models has been printed. The files were measured and sliced on a computer. This list is what a
 computer cannot tell you. Print in this order; each step can save you the next one.
 
+## 0. Printing on an H3C
+
+There is no H3C version of these files: the slicers available when they were made have no H3C profile. Use the `_H2C`
+file, but **do not send it as it is**.
+
+1. Open the `_H2C.3mf` in Bambu Studio on your computer, updated to a version that lists the H3C.
+2. Change the printer to **H3C, 0.4 mm nozzle**. If asked about changed settings, keep them (transfer).
+3. Pick your PLA and the plate that is really on the printer. If a part sits off the plate, use Arrange.
+4. Check that these survived the switch, because Studio can reset them:
+
+| | Layer height | Walls | Infill | Brim | Supports |
+|---|--:|--:|---|---|---|
+| Test plate, ring test, fidgets, Mini | 0.20 mm | 2 | 15 % gyroid | **No-brim** | off |
+| Regular | 0.20 mm | 2 | 10 % gyroid | No-brim | off |
+| Keychain | 0.24 mm, 8 top layers | 2 | 15 % gyroid | No-brim | off |
+
+**No-brim matters most on the ring test and fidgets:** a brim would glue the rings together.
+
+5. Slice again, look through the preview, then print. The times in this list are for an H2C, so yours will differ.
+
 ## 1. Test plate (about 40 min, 11.5 g)
 
 `spikeroll-family/profiles/SpikeRoll_Test_Plate_*.3mf`: a slice of each roller plus the real keychain loop.
