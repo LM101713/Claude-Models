@@ -14,6 +14,9 @@ There is no H3C version of these files. Use the `_H2C` file, but do not send it 
    Keychain only: **10 top layers**.
 4. Slice again, look at the preview, print.
 
+**Everything in one print:** `polygon-fidgets/profiles/Everything_One_Plate_H2C.3mf` holds both rollers and all four
+fidgets (about 6 h 20 min, 230 g). One failed part can be skipped on the printer without stopping the rest.
+
 ## 1. Keychain (about 1 hour, 21 g)
 
 It has the same spikes as the plain roller plus the loop, so it tests everything.
