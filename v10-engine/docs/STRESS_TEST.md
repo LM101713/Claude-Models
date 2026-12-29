@@ -102,7 +102,8 @@ These are the real stress tests. Each one has a number to write down.
 | T4 | Rail and pin check | After 10 minutes of running: look at every wrist pin and rail | no pin has moved, rails still seated |
 | T5 | Heat | 2 hours at mid speed, then touch the motor and the driver heatsink (or use a thermometer) | motor under 50 C, heatsink under 70 C |
 | T6 | First power-up of the board, modules out | Meter on the 12V and 5V pads, then at the ESP32's 5V pin | 11.4-12.0 V, 4.9-5.1 V, 4.6 V or more |
-| T7 | Jam test, on purpose | Lowest speed, hold the hand knob firmly | the motor buzzes, the ring flashes code 2 or 3 within 5 seconds, nothing cracks |
+| T7 | Jam test, on purpose | Lowest speed, hold the hand knob at the FRONT firmly | the motor buzzes, the ring flashes code 2 or 3 within 5 seconds. This only tests the motor and the code: the push goes from the belt into your hand, not through the crank. **Engine #1: do not hold the short shaft at the back** (that push would go through every crank joint) |
+| T7b | Crank jam test: only for the first engine with **steel** crankpins | Bellhousing off, lowest speed, hold the short shaft at the BACK with a gloved hand, 5 seconds | motor stops, code 2 or 3, all 8 rods still run free, crank wobble the same as before (2 teeth or less on the gauge) |
 | T8 | Endurance | `burnin 48` on the console | no fault, sync error stays small, drag (T2) no higher afterwards |
 | T9 | After T8: strip and look | Take one rod and one piston out | no wear dust, bushings still glued, crank joints not turned |
 | T10 | Top speed | Knob at maximum for 5 minutes | no fault, no missed steps (console `status`: sync error small) |

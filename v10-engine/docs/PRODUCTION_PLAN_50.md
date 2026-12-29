@@ -83,7 +83,7 @@ come from ordering for 50 before 5 have worked.
 
 ## 5. Things to settle with your parents first
 
-- [ ] Who is the seller on paper (you can't sign contracts at 13; a parent or a small family business does).
+- [ ] Who is the seller on paper (a parent or a small family business signs).
 - [ ] A written agreement with Scott: price, deposit, what "finished" means, delivery, warranty.
 - [ ] Where the money goes (a separate account) and talking to an accountant about taxes.
 - [ ] How helpers get paid, and whether insurance is needed.

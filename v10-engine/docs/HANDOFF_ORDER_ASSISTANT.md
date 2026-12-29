@@ -20,7 +20,7 @@ way they are), `docs/ENGINE1_TODO.md` (prototype progress).
 |---|---|
 | Buyer | Scott |
 | Quantity | 50 engines |
-| Price per engine | $12,500 (at least) |
+| Price per engine | $12,500 |
 | Order total | $625,000 at $12,500 each |
 | Deadline | unknown |
 | Deposit | none paid. Plan: deposit only after Scott approves a finished sample engine |

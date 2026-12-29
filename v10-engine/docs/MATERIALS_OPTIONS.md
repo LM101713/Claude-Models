@@ -38,7 +38,7 @@ Filament cost should not decide this. Looks, heat, and how much painting it save
    needs sanding + primer + paint to hide the layer lines.
 4. **PETG, painted.** Easiest to print, no fumes, cheapest. Harder to sand than ASA.
 
-**Not recommended:** PLA (softens at ~55 °C: a car or delivery truck in Las Vegas gets hotter),
+**Not recommended:** PLA (softens at ~55 °C: a car or delivery truck in summer gets hotter),
 ABS (ASA is the same but sunlight-proof), high-temp PLA (it shrinks a little when baked, which moves the fits).
 
 **For a few show parts:** resin (SLA, almost no layer lines) or machined aluminium valve covers. Needs a

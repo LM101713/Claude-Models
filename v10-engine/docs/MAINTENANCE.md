@@ -39,8 +39,8 @@ The controller counts running hours (the maker can read them over USB with the `
 
 | When | What | How |
 |---|---|---|
-| Every 500 running hours, or once a year | Oil the 8 piston guide rails | Valve covers off. One drop of light oil (sewing-machine or clock oil) on top of each rail where it enters the head. Run 1 minute at idle, wipe off any extra. **Never grease, never WD-40.** |
-| Every 500 h / yearly | Check the belt | Front cover off. The belt must sit centred on both pulleys, with no frayed edges. |
+| Every 500 running hours, or once a year | Oil the 8 piston guide rails | Nothing has to come off. Between each valve cover and the intake there are **4 small holes**. One drop of light oil (sewing-machine or clock oil, bottle with a needle tip) into each of the 8 holes. Run 1 minute at idle, wipe off any extra. **Never grease, never WD-40.** (Engine #1 has no oil holes: turn each piston to the bottom and put the drop on its rail through the window in the side.) |
+| Every 500 h / yearly | Check the belt | Power off. Pull off the pulley set at the front (magnets), then the round damper (straight off the shaft, by hand), then the front cover (magnets). The belt must sit centred on both pulleys, with no frayed edges. Push the damper back on until it stops. |
 | Every 500 h / yearly | Dust | Canned air around the moving parts, power off. |
 | Every 2,000 h | Inspection by the maker | Bearings, bushings and rails checked for play; belt replaced if worn. |
 
@@ -71,5 +71,5 @@ the engine finds its position again and waits. Press START once more to run it.
 
 ## Moving and shipping
 
-Use the original crate and foam. The covers can stay on (magnets). Turn the power off and
-unplug the adapter first.
+Use the original crate and foam. Turn the power off and unplug the adapter first. **Lift the intake off first** (nothing holds it
+down) and pack it by itself. Never lay the engine on its side.
