@@ -175,7 +175,7 @@ the rear end web onto pin 4. Screw each joint.
 
 ## Stage D: banks, rails, heads
 
-**D1 Bank A (03).** Turn the crank so no bank A piston is at the very top or bottom. Tip the case so bank A
+**D1 Bank A (03).** (Try the 2 pegs in the valley beam on the table first: `docs/BUILD_ALL_8.md` part 0.) Turn the crank so no bank A piston is at the very top or bottom. Tip the case so bank A
 points straight up. Bank windows out, pegs down, rail slots toward the valley. Lower it over the 4 pistons
 (the two higher ones first). 5 screws: 3 on the valley side, 2 at the ends.
 

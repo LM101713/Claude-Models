@@ -47,12 +47,21 @@ like the piston holes. Fix them now while the parts are loose:
 
 More than that? The rail isn't at the bottom yet. Ream that hole again.
 
+**Try the bank pegs (2 minutes).** Each bank has **2 short round pegs** on its bottom. They go into the 2 biggest holes
+in each side of the valley beam. One side of the beam prints those holes a hair too small.
+
+1. Hold the valley beam against **Bank A**. Both pegs must drop in with your fingers, all the way.
+2. Turn the beam to its other side. Try **Bank B** there.
+3. Too tight? Wrap **220 sandpaper** round each peg and turn it a few times. Try again.
+4. **Never hammer it.** A bank that sits 2 or 3 mm too high makes the pistons rub.
+5. Mark which side of the beam goes with which bank.
+
 **Two quick checks (5 minutes):**
 - **Rods:** lay a rod flat on the table and push a long rail through its small hole. It must stand **straight up**.
   Hold the corner of a box next to it: more than **1 mm** off at the top = tell Claude (that piston would rub).
 - **Bank A and Bank B:** push an M3 screw through the 5 deep holes, to clear out any strings.
 
-✅ **Check 0:** a rail goes to the bottom of all 16 holes by hand. Inserts are flat. Magnets are stuck. Rods are straight.
+✅ **Check 0:** a rail goes to the bottom of all 16 holes by hand. Both banks drop onto the beam by hand. Inserts are flat. Magnets are stuck. Rods are straight.
 
 ---
 
@@ -173,6 +182,7 @@ sensor in before that: its legs stick out underneath and would get crushed.
 |---|---|
 | A rail stops halfway | Turn the crank a tiny bit. Still stuck? Pull it out and ream that hole again. |
 | The bank won't go down | One lug isn't in its slot. Lift, look from the top, try again. |
+| The bank stops 2 to 3 mm too high, but all lugs are in | The 2 pegs are too thick. Bank off, sand the pegs (Part 0). Don't pull it down with the screws. |
 | A rod got stiff after a joint | Tell Claude which pin. Don't push more. |
 | You need to push really hard | **Stop.** That means something is wrong. Send a photo. |
 
