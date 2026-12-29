@@ -22,3 +22,7 @@ docs/scott/
 v2/looks/asm/
 v2/looks/print/
 v2/renders/looks/*.png
+
+# easy version: rebuilt by easy3.py; the plates are kept
+v2/looks/easy/asm/
+v2/looks/easy/print/

@@ -227,7 +227,7 @@ CORNERS = [("A", 0), ("A", 3), ("B", 0), ("B", 3)]         # runners with a magn
 def body(h):
     m = casting(h)
     m -= box(-200, X_LID, -100, 100, Z_PART, 250)
-    m -= box(X_PAD, 300, -100, 100, 0, 250)
+    m -= box(X_PAD, 300, -31, 31, 0, 250)                      # only the throttle pad: cut right across, two flange screws of bank B stood in the air
     m -= box(-200, 300, -100, 100, 0, BED)
     m -= head_room()
     m += plugs()
@@ -548,7 +548,7 @@ def build(draft=False):
     put("manifold", b, "cast_silver", 20, printed=b, partno="36M", title="intake manifold, 8 runners", brim=4, infill=10, pattern="lightning",
         note="as it sits on the engine; stands on both flanges and the rib; lightning infill saves 0.8 h, it carries nothing")
     put("manifold_magnets", mine, "steel", 20, title="6 x 3 magnet", qty=4, price=0.2)
-    put("flange_screws", scr["flange_screws"], "steel", 20, title="M3 x 8 socket head", qty=10, price=0.4, press={"manifold": 72.0})
+    put("flange_screws", scr["flange_screws"], "steel", 20, title="M3 x 8 socket head", qty=10, price=0.4, press={"manifold": 98.0})
     inj = injector()
     at = lambda s: join([on_bank(inj.translate((x, INJ_Y, INJ_SEAT + 0.05)), s) for x in CYL[s]])  # noqa: E731
     put("injectors", pair(at), "black_satin", 20, printed=inj, partno="36J", title="injector", qty=8, layer=0.2, brim=3, infill=15, note="nose down; black, no paint")

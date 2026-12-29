@@ -1,5 +1,7 @@
 # Pick the look
 
+**Too much work? There is an easy version: `easy/EASY.md`** (35 pieces, 16 screws, no paint). Start with that one.
+
 **Nothing changes until you say yes.** Each row can be picked on its own. It fits engine #1 and the 50.
 Nothing here is printed yet. It was checked in the computer only.
 

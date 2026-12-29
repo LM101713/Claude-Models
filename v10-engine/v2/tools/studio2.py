@@ -58,6 +58,11 @@ MATS = {
     "braid": ((0.03, 0.03, 0.032), 0.1, 0.55, 0.6),
     "brass": ((0.75, 0.55, 0.22), 1.0, 0.25, 0.0),
     "copper": ((0.72, 0.32, 0.16), 1.0, 0.30, 0.0),
+    # plain filament, no paint: what the easy version really looks like
+    "pla_silver": ((0.50, 0.51, 0.53), 0.25, 0.42, 0.0),
+    "pla_black": ((0.022, 0.022, 0.024), 0.0, 0.70, 0.0),
+    "pla_dark": ((0.20, 0.205, 0.215), 0.35, 0.40, 0.0),
+    "pla_old": ((0.42, 0.42, 0.42), 0.0, 0.5, 0.0),
     "led_red": ((0.9, 0.04, 0.02), 0.0, 0.3, 0.0),
     "red": ((0.55, 0.015, 0.012), 0.0, 0.32, 0.0),
     "blue": ((0.02, 0.10, 0.55), 0.0, 0.32, 0.0),
@@ -101,6 +106,16 @@ def mat(name):
         bu.inputs["Distance"].default_value = 0.12
         nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
         nt.links.new(no.outputs["Fac"], bu.inputs["Height"])
+        nt.links.new(bu.outputs["Normal"], b.inputs["Normal"])
+    if name.startswith("pla_"):                          # layer lines: fine waves up the engine, 0.2 mm apart (0.4 here, so they show)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        wv = nt.nodes.new("ShaderNodeTexWave")
+        wv.bands_direction = "Z"
+        wv.inputs["Scale"].default_value = 0.8
+        bu = nt.nodes.new("ShaderNodeBump")
+        bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 0.25, 0.05
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+        nt.links.new(wv.outputs["Color"], bu.inputs["Height"])
         nt.links.new(bu.outputs["Normal"], b.inputs["Normal"])
     _M[name] = m
     return m
@@ -174,6 +189,14 @@ def after(only=None, engine1=False, looks=True):
                 path = os.path.join(ROOT, p["file"]) if "/" in p["file"] else os.path.join(LOOKS, "asm", p["file"])
                 new.append((p["name"], path, p.get("mat", "cast_silver")))
     return [(n, f, new_material(n)) for n, f in base(engine1) if not any(n.startswith(g) for g in gone)] + new
+
+
+def easy():
+    """Engine #1 with the easy version (v2/looks/easy), everything as it comes off the printer."""
+    d = json.load(open(os.path.join(LOOKS, "easy", "easy.json")))
+    black = ("stand", "bracket", "plinth")
+    return [(n, f, "pla_black" if n.startswith(black) else "pla_old") for n, f in base(True) if not any(n.startswith(g) for g in d["replaces"])] + \
+           [(p["name"], os.path.join(ROOT, p["file"]), p["mat"]) for p in d["parts"] if "magnets" not in p["name"]]
 
 
 def put(name, path, material):
@@ -331,7 +354,7 @@ def shoot(scene_name, items, views, size, samples):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("scene", choices=["before", "recolour", "after"])
+    ap.add_argument("scene", choices=["before", "recolour", "after", "easy"])
     ap.add_argument("views", nargs="+")
     ap.add_argument("--size", default="1600x1200")
     ap.add_argument("--samples", type=int, default=96)
@@ -343,7 +366,7 @@ def main():
     size = tuple(int(v) for v in a.size.split("x"))
     if a.quick:
         size, a.samples = (800, 600), 16
-    items = before() if a.scene == "before" else after(None, True, False) if a.scene == "recolour" else after(a.only.split(",") if a.only else None, a.engine1)
+    items = before() if a.scene == "before" else easy() if a.scene == "easy" else after(None, True, False) if a.scene == "recolour" else after(a.only.split(",") if a.only else None, a.engine1)
     shoot(a.name or a.scene, items, a.views, size, a.samples)
 
 

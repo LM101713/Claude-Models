@@ -113,6 +113,9 @@ These files are in **`stl/plates/`** (not `PRINT_THIS_FIRST`).
 >
 > **Wait before you print stage C.** There is a much better-looking set now (intake, headers with plug wires, front, covers). Look at
 > the pictures and pick in **`v2/looks/CHOOSE.md`** first, so you don't print this twice.
+>
+> **Claude's advice: the easy version, `v2/looks/easy/EASY.md`** (35 pieces, 16 screws, no paint). It replaces every plate below except
+> `F10` and `F11`.
 
 | Plate | What | Printer | Layer | Walls / infill | Brim | Supports | Time |
 |---|---|---|---|---|---|---|---|
