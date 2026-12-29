@@ -14,11 +14,8 @@ There is no H3C version of these files. Use the `_H2C` file, but do not send it 
    Keychain only: **10 top layers**.
 4. Slice again, look at the preview, print.
 
-**Everything in one print:** `polygon-fidgets/profiles/Everything_One_Plate_H2C.3mf` holds both rollers and all four
-fidgets (about 6 h 20 min, 230 g). One failed part can be skipped on the printer without stopping the rest.
-
-**Split over two printers:** `polygon-fidgets/profiles/H3C_Rollers_and_Triangle.3mf` (84 g; still needs switching to
-H3C) and `H2S_Other_3_Fidgets.3mf` (145 g; already set up for the H2S).
+**Print this one plate:** `polygon-fidgets/profiles/H3C_Rollers_and_Triangle.3mf`: both rollers and the triangle (84 g, about
+2 h 45 min; switch it to H3C first).
 
 ## 1. Keychain (about 1 hour, 21 g)
 
@@ -34,12 +31,11 @@ It has the same spikes as the plain roller plus the loop, so it tests everything
 - [ ] Rolls well between two palms. It will feel bumpier on a table than the test version
 - [ ] Thumb dish and finger socket are comfortable
 
-## 3. Fidgets (all four: about 4 h 45 min, 192 g)
+## 3. Triangle (about 1 h 10 min, 45 g)
 
-- [ ] First confirm which ring gap worked best. These use the **2-dimple** gap
 - [ ] Every ring comes free, slides both ways and stays in when shaken and squeezed
-- [ ] The stick survives a sideways push
-- [ ] Do they click? Only write "click" on the page if they do
+- [ ] Does it click? Only write "click" on the page if it does
+- [ ] If you want to post the stick version too, print one and push the stick sideways
 
 ## 4. Before you publish
 

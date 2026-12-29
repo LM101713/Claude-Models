@@ -1,30 +1,29 @@
-# MakerWorld listing: Triangle and Pentagon fidgets (draft)
+# MakerWorld listing: Triangle Fidget (draft)
 
-Companions to your Hexagon Fidgets. Not printed yet. The word "click" is left out on purpose: add it only if yours
-really click.
+Triangle only: the user dropped the other new shape on 2026-12-29. Its files stay in this folder but are not for posting.
 
-**Titles**
+Not printed yet. The word "click" is left out on purpose: add it only if yours really clicks.
 
-- Triangle Fidgets with and Without Stick
-- Pentagon Fidgets with and Without Stick
+**Title:** Triangle Fidget with and Without Stick
 
-**Pictures:** your best photo, popped up · `renders/triangle.png` or `renders/pentagon.png` · `renders/flat.png` ·
-`renders/hero.png` · a photo on the plate
+If you never print the stick version, cut "with and Without Stick" from the title and the two stick lines below.
 
-**Description** (triangle; swap in the pentagon words)
+**Pictures:** your best photo, popped up · `renders/triangle.png` · a photo of it flat · a photo on the plate
+
+**Description**
 
 > **Flat one second, a pyramid the next.**
 > Push the middle and the rings rise in steps. Twist them and they swirl. Flip it over and go again.
 >
-> - 10 rings around a solid middle (pentagon: 12)
+> - 10 rings around a solid middle
 > - Prints flat in one piece. No supports, no assembly
 > - **With stick:** a round handle to twirl it by
 > - **Without stick:** goes flat, easy to pocket
 >
-> **Settings:** PLA, 0.4 mm nozzle, 0.2 mm layers. About 45 g (pentagon: 49 g).
+> **Settings:** PLA, 0.4 mm nozzle, 0.2 mm layers. About 45 g.
 >
 > **First use:** work the rings loose gently, starting in the middle.
 >
-> Pairs with our Hexagon Fidgets. Not for children under 3.
+> Not for children under 3.
 
-**Tags:** triangle (or pentagon), fidget, print in place, stress relief, satisfying, desk toy, no supports, spiral, spinner
+**Tags:** triangle, fidget, print in place, stress relief, satisfying, desk toy, no supports, spiral, spinner

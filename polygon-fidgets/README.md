@@ -6,6 +6,8 @@ Companions to the Odd Layer Hexagon Fidget: nested rings that print flat in one 
 pyramid, drop the other way, and twist into a spiral. Each comes with and without a stick. The hexagon itself is
 unchanged and is not in this folder.
 
+**Only the triangle is going ahead** (2026-12-29). The pentagon is finished in CAD but shelved.
+
 **Status: finished in CAD, not yet printed.** What to test: [CHECK_WHEN_HOME.md](../CHECK_WHEN_HOME.md).
 
 ## Files
