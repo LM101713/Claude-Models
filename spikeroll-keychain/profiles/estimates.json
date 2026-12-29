@@ -1,7 +1,7 @@
 {
  "A1": {
-  "minutes": 29.8,
-  "grams": 4.41,
+  "minutes": 82.5,
+  "grams": 20.47,
   "support_used": "false",
   "warnings": [
    "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
@@ -9,8 +9,8 @@
   "gcode": true
  },
  "A1_mini": {
-  "minutes": 28.4,
-  "grams": 4.41,
+  "minutes": 78.0,
+  "grams": 20.48,
   "support_used": "false",
   "warnings": [
    "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
@@ -18,8 +18,8 @@
   "gcode": true
  },
  "P1S": {
-  "minutes": 22.0,
-  "grams": 4.43,
+  "minutes": 59.4,
+  "grams": 20.62,
   "support_used": "false",
   "warnings": [
    "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "
@@ -27,8 +27,8 @@
   "gcode": true
  },
  "H2C": {
-  "minutes": 21.1,
-  "grams": 4.41,
+  "minutes": 61.8,
+  "grams": 20.76,
   "support_used": "false",
   "warnings": [
    "msg=\"bed_temperature_too_high_than_filament\" level=\"3\" error_code =\"1000C001\"  "

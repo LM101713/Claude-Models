@@ -1,13 +1,10 @@
 """
-Slices the Mini with Bambu Studio's own printer, process and filament presets and saves one ready-made
-project per printer in profiles/.
-
-    python profiles.py BAMBU_STUDIO_DIR      (the folder holding bin/ and share/BambuStudio)
+Shared by every profiles.py: slices a part with Bambu Studio's own printer, process and filament presets and
+saves a ready-made project per printer.
 """
-import json, os, re, subprocess, sys, tempfile, zipfile
+import json, os, re, subprocess, tempfile, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 PRINTERS = {
     "A1": ("Bambu Lab A1 0.4 nozzle", "0.20mm Standard @BBL A1", "Bambu PLA Basic @BBL A1"),
     "A1_mini": ("Bambu Lab A1 mini 0.4 nozzle", "0.20mm Standard @BBL A1M", "Bambu PLA Basic @BBL A1M"),
@@ -32,7 +29,7 @@ def flat(root, kind, name):
     return j
 
 
-def job(bs, key, tmp, changes=CHANGES, out=None, stl=f"{HERE}/models/SpikeRoll_Mini.stl", title="SpikeRoll Mini"):
+def job(bs, key, tmp, changes=CHANGES, out=None, stl=None, title="Odd Layer"):
     root = f"{bs}/share/BambuStudio/profiles/BBL"; machine, process, filament = PRINTERS[key]
     tag = f"{tmp}/{key}"; os.makedirs(tag, exist_ok=True)
     m, p, f = flat(root, "machine", machine), flat(root, "process", process), flat(root, "filament", filament)
@@ -79,6 +76,3 @@ def run(bs, folder, name, title, changes=CHANGES):
     with ThreadPoolExecutor(3) as ex: res = dict(ex.map(go, PRINTERS))
     json.dump(res, open(f"{folder}/profiles/estimates.json", "w"), indent=1); print(json.dumps(res, indent=1))
 
-
-if __name__ == "__main__":
-    run(sys.argv[1], HERE, "SpikeRoll_Mini", "SpikeRoll Mini")

@@ -8,7 +8,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("slicing", f"{HERE}/../spikeroll-mini/profiles.py")
+spec = importlib.util.spec_from_file_location("slicing", f"{HERE}/slicing.py")
 p = importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
 
 if __name__ == "__main__":

@@ -1,76 +1,76 @@
 {
  "body": {
-  "length": 31.0,
-  "end_diameter": 20.0,
-  "waist_diameter": 15.6,
-  "end_band": 7.0,
+  "length": 76.0,
+  "end_diameter": 36.0,
+  "waist_diameter": 30.0,
+  "end_band": 15.0,
   "columns": 6,
-  "half_rows": 4,
+  "half_rows": 6,
   "divide": [
    1,
    2,
-   3
+   4
   ],
   "height": [
-   2.4,
-   1.6,
-   1.0
+   6.4,
+   3.4,
+   1.7
   ],
   "tip_radius": [
-   1.0,
-   1.0,
-   0.6
+   0.3,
+   0.3,
+   0.25
   ],
   "ridge": [
-   8.0,
-   2.8,
-   6.0
+   10.0,
+   10.0,
+   10.0
   ],
-  "rim_height": 1.4,
-  "rim_diameter": 17.4,
-  "bed_chamfer": 0.5,
-  "dish_diameter": 14.0,
-  "dish_depth": -0.5,
-  "socket_diameter": 0.0,
-  "quality": 30
+  "rim_height": 1.8,
+  "rim_diameter": 31.6,
+  "bed_chamfer": 0.6,
+  "dish_diameter": 24.0,
+  "dish_depth": -0.8,
+  "socket_diameter": 11.0,
+  "quality": 36
  },
  "loop": {
-  "hole": 5.0,
-  "leg": 3.8,
-  "thick": 3.0,
-  "root_thick": 5.0,
-  "crown": 3.0,
+  "hole": 6.0,
+  "leg": 4.6,
+  "thick": 4.0,
+  "root_thick": 7.0,
+  "crown": 3.8,
   "gap": 0.4,
-  "fillet": 1.2,
-  "edge": 0.8,
+  "fillet": 1.6,
+  "edge": 1.0,
   "hole_edge": 0.5
  },
- "total_height": 40.94,
- "triangles": 93732,
+ "total_height": 88.24,
+ "triangles": 184848,
  "spikes": [
   {
    "zone": "deep",
    "columns_per_band": 2,
-   "height_mm": 2.4,
-   "tip_spacing_mm": 7.6,
-   "base_width_mm": 6.9,
-   "tip_radius_mm": 1.0
+   "height_mm": 6.4,
+   "tip_spacing_mm": 13.5,
+   "base_width_mm": 12.8,
+   "tip_radius_mm": 0.3
   },
   {
    "zone": "soft",
    "columns_per_band": 4,
-   "height_mm": 1.6,
-   "tip_spacing_mm": 3.8,
-   "base_width_mm": 3.4,
-   "tip_radius_mm": 0.85
+   "height_mm": 3.4,
+   "tip_spacing_mm": 6.8,
+   "base_width_mm": 6.4,
+   "tip_radius_mm": 0.3
   },
   {
    "zone": "micro",
-   "columns_per_band": 6,
-   "height_mm": 1.0,
-   "tip_spacing_mm": 2.5,
-   "base_width_mm": 2.3,
-   "tip_radius_mm": 0.6
+   "columns_per_band": 8,
+   "height_mm": 1.7,
+   "tip_spacing_mm": 3.4,
+   "base_width_mm": 3.2,
+   "tip_radius_mm": 0.25
   }
  ],
  "blender_had_to_repair_mesh": false

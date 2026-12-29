@@ -1,7 +1,7 @@
 """
 Product renders for SpikeRoll V2 (Blender / bpy, Cycles).
 
-    python scene.py SHOT [scale]      SHOT: hero, trio, spin, zones, plate   (scale 0.4 = quick look)
+    python scene.py SHOT [scale]      SHOT: hero, spin, zones   (scale 0.4 = quick look)
 """
 import math
 import os
@@ -103,14 +103,10 @@ def shoot(out, tgt, direction, width, lens=85):
 def main(shot, k=1.0):
     out = f"{HERE}/renders/{shot}.png"; os.makedirs(f"{HERE}/renders", exist_ok=True)
     P = VARIANTS["SpikeRoll_V2"]; s = lambda w, h, n: (int(w * k), int(h * k), max(12, int(n * min(1, k + .1))))
-    q = 40 if k > .6 else 24
+    q = 60 if k > .6 else 24
     if shot == "hero":
         studio(*s(1600, 1200, 48)); lie(roller(P, [BLUE], q=q), -62, roll=float(os.environ.get("ROLL", 110)))
-        shoot(out, (0, 0, 15), (0, -1, .8), 104)
-    elif shot == "trio":
-        studio(*s(1600, 1200, 44))
-        lie(roller(P, [ORANGE], q=q), -58, (14, -46), 125); lie(roller(P, [BLUE], q=q), -58, (0, 0), 70); lie(roller(P, [TEAL, "2340C0", VIOLET], q=q), -58, (-14, 46), 110)
-        shoot(out, (4, 0, 12), (.05, -1, 1.25), 206)
+        shoot(out, (0, 0, 15), (0, -1, .8), 118)
     elif shot == "spin":
         studio(*s(1800, 1000, 40))
         for i in range(3):
@@ -119,9 +115,6 @@ def main(shot, k=1.0):
     elif shot == "zones":
         studio(*s(1200, 1200, 40)); o = roller(P, [BLUE], True, q=q); o.rotation_euler.z = math.radians(float(os.environ.get("ROLL", -14)))
         shoot(out, (0, 0, 37), (0, -1, .30), 96)
-    elif shot == "plate":
-        studio(*s(1600, 1200, 40), bg="2A2C31", world=.4); o = roller(P, [BLUE], q=q); o.rotation_euler.z = .5
-        shoot(out, (0, 0, 34), (.25, -1, .55), 150)
 
 
 if __name__ == "__main__":

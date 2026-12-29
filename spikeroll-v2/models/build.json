@@ -5,26 +5,26 @@
    "end_diameter": 36.0,
    "waist_diameter": 30.0,
    "end_band": 15.0,
-   "columns": 9,
-   "half_rows": 9,
+   "columns": 6,
+   "half_rows": 6,
    "divide": [
     1,
     2,
     4
    ],
    "height": [
-    3.8,
-    2.3,
-    1.1
+    6.4,
+    3.4,
+    1.7
    ],
    "tip_radius": [
-    0.6,
-    0.9,
-    0.35
+    0.3,
+    0.3,
+    0.25
    ],
    "ridge": [
     10.0,
-    2.8,
+    10.0,
     10.0
    ],
    "rim_height": 1.8,
@@ -33,33 +33,33 @@
    "dish_diameter": 24.0,
    "dish_depth": 2.8,
    "socket_diameter": 11.0,
-   "quality": 24
+   "quality": 36
   },
   "triangles": 199584,
   "spikes": [
    {
     "zone": "deep",
-    "columns_per_band": 3,
-    "height_mm": 3.8,
-    "tip_spacing_mm": 9.0,
-    "base_width_mm": 8.5,
-    "tip_radius_mm": 0.6
+    "columns_per_band": 2,
+    "height_mm": 6.4,
+    "tip_spacing_mm": 13.5,
+    "base_width_mm": 12.8,
+    "tip_radius_mm": 0.3
    },
    {
     "zone": "soft",
-    "columns_per_band": 6,
-    "height_mm": 2.3,
-    "tip_spacing_mm": 4.5,
-    "base_width_mm": 4.3,
-    "tip_radius_mm": 0.9
+    "columns_per_band": 4,
+    "height_mm": 3.4,
+    "tip_spacing_mm": 6.8,
+    "base_width_mm": 6.4,
+    "tip_radius_mm": 0.3
    },
    {
     "zone": "micro",
-    "columns_per_band": 12,
-    "height_mm": 1.1,
-    "tip_spacing_mm": 2.3,
-    "base_width_mm": 2.1,
-    "tip_radius_mm": 0.35
+    "columns_per_band": 8,
+    "height_mm": 1.7,
+    "tip_spacing_mm": 3.4,
+    "base_width_mm": 3.2,
+    "tip_radius_mm": 0.25
    }
   ],
   "blender_had_to_repair_mesh": false
@@ -70,26 +70,26 @@
    "end_diameter": 36.0,
    "waist_diameter": 36.0,
    "end_band": 15.0,
-   "columns": 9,
-   "half_rows": 9,
+   "columns": 6,
+   "half_rows": 6,
    "divide": [
     1,
     2,
     4
    ],
    "height": [
-    3.8,
-    2.3,
-    1.1
+    6.4,
+    3.4,
+    1.7
    ],
    "tip_radius": [
-    0.6,
-    0.9,
-    0.35
+    0.3,
+    0.3,
+    0.25
    ],
    "ridge": [
     10.0,
-    2.8,
+    10.0,
     10.0
    ],
    "rim_height": 1.8,
@@ -98,33 +98,33 @@
    "dish_diameter": 24.0,
    "dish_depth": 2.8,
    "socket_diameter": 11.0,
-   "quality": 24
+   "quality": 36
   },
   "triangles": 199584,
   "spikes": [
    {
     "zone": "deep",
-    "columns_per_band": 3,
-    "height_mm": 3.8,
-    "tip_spacing_mm": 10.5,
-    "base_width_mm": 10.1,
-    "tip_radius_mm": 0.6
+    "columns_per_band": 2,
+    "height_mm": 6.4,
+    "tip_spacing_mm": 15.8,
+    "base_width_mm": 15.1,
+    "tip_radius_mm": 0.3
    },
    {
     "zone": "soft",
-    "columns_per_band": 6,
-    "height_mm": 2.3,
-    "tip_spacing_mm": 5.3,
-    "base_width_mm": 5.0,
-    "tip_radius_mm": 0.9
+    "columns_per_band": 4,
+    "height_mm": 3.4,
+    "tip_spacing_mm": 7.9,
+    "base_width_mm": 7.6,
+    "tip_radius_mm": 0.3
    },
    {
     "zone": "micro",
-    "columns_per_band": 12,
-    "height_mm": 1.1,
-    "tip_spacing_mm": 2.6,
-    "base_width_mm": 2.5,
-    "tip_radius_mm": 0.35
+    "columns_per_band": 8,
+    "height_mm": 1.7,
+    "tip_spacing_mm": 3.9,
+    "base_width_mm": 3.8,
+    "tip_radius_mm": 0.25
    }
   ],
   "blender_had_to_repair_mesh": false

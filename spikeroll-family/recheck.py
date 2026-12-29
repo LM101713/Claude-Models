@@ -1,5 +1,5 @@
 """
-Rechecks the three SpikeRoll sizes from the exported files: mesh, overhangs over the WHOLE part (ends, sockets and
+Rechecks both SpikeRolls from the exported files: mesh, overhangs over the WHOLE part (ends, sockets and
 loop included), and how thick every spike tip is. Writes recheck.json.
 
     python recheck.py
@@ -13,8 +13,7 @@ import trimesh
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-FILES = {"Regular": ("spikeroll-v2/models/SpikeRoll_V2", 76.0, .20, 1.8), "Mini": ("spikeroll-mini/models/SpikeRoll_Mini", 60.0, .20, 1.6),
-         "Keychain": ("spikeroll-keychain/models/SpikeRoll_Keychain", 31.0, .24, 1.4)}
+FILES = {"Regular": ("spikeroll-v2/models/SpikeRoll_V2", 76.0, .20, 1.8), "Keychain": ("spikeroll-keychain/models/SpikeRoll_Keychain", 76.0, .20, 1.8)}
 LINE = .42
 
 
@@ -53,6 +52,6 @@ def one(k):
 
 
 if __name__ == "__main__":
-    with ProcessPoolExecutor(3) as ex: res = dict(ex.map(one, FILES))
+    with ProcessPoolExecutor(2) as ex: res = dict(ex.map(one, FILES))
     json.dump(res, open(f"{HERE}/recheck.json", "w"), indent=1)
     for k in res["Regular"]: print(f"{k:32}", *[f"{str(res[s][k]):>22}" for s in res])

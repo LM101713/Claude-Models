@@ -13,37 +13,37 @@
    36.0,
    76.0
   ],
-  "volume_cm3": 58.9,
+  "volume_cm3": 54.0,
   "lowest_z": 0.0,
-  "steepest_overhang_deg": 46.6,
-  "side_area_over_45_pct": 0.05,
+  "steepest_overhang_deg": 45.0,
+  "side_area_over_45_pct": 0.0,
   "bed_contact_mm2": 631,
   "layers": 380,
   "regions_per_layer_max": 1,
-  "max_sideways_growth_mm": 0.213,
-  "max_tip_loss_mm": 0.11,
+  "max_sideways_growth_mm": 0.2,
+  "max_tip_loss_mm": 0.09,
   "rolling": {
-   "ripple_mm": 0.32,
+   "ripple_mm": 1.41,
    "end_height_mm": [
-    17.95,
-    17.95
+    17.82,
+    17.84
    ],
-   "tilt_max_mm": 0.31
+   "tilt_max_mm": 1.32
   },
   "slicer_estimates": {
    "2 walls, 10% gyroid": {
-    "grams": 18.8,
-    "minutes": 64,
+    "grams": 17.8,
+    "minutes": 61,
     "warnings": []
    },
    "2 walls, 15% gyroid": {
-    "grams": 21.8,
-    "minutes": 70,
+    "grams": 20.6,
+    "minutes": 66,
     "warnings": []
    },
    "3 walls, 10% lightning": {
-    "grams": 16.3,
-    "minutes": 62,
+    "grams": 15.6,
+    "minutes": 60,
     "warnings": []
    }
   }
@@ -62,7 +62,7 @@
    36.0,
    76.0
   ],
-  "volume_cm3": 65.2,
+  "volume_cm3": 60.2,
   "lowest_z": 0.0,
   "steepest_overhang_deg": 45.0,
   "side_area_over_45_pct": 0.0,
@@ -72,17 +72,17 @@
   "max_sideways_growth_mm": 0.2,
   "max_tip_loss_mm": 0.06,
   "rolling": {
-   "ripple_mm": 0.27,
+   "ripple_mm": 0.61,
    "end_height_mm": [
-    17.98,
-    17.98
+    17.95,
+    17.95
    ],
-   "tilt_max_mm": 0.27
+   "tilt_max_mm": 0.61
   },
   "slicer_estimates": {
    "2 walls, 10% gyroid": {
-    "grams": 19.7,
-    "minutes": 65,
+    "grams": 19.0,
+    "minutes": 62,
     "warnings": []
    }
   }

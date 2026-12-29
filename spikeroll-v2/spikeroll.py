@@ -35,13 +35,13 @@ class Params:
     waist_diameter: float = 30.0
     end_band: float = 15.0        # full diameter is held this far in from each end, so it rolls level
     # lattice
-    columns: int = 9              # deep-size columns around; must divide by 3 (one third per band)
-    half_rows: int = 9            # half-rows end to end. half_rows == columns gives exactly half a turn
+    columns: int = 6              # deep-size columns around; must divide by 3 (one third per band)
+    half_rows: int = 6            # half-rows end to end. half_rows == columns gives exactly half a turn
     divide: tuple = (1, 2, 4)     # deep cell is split 1x1, 2x2, 4x4 for deep, soft, micro
     # spikes, in the order deep, soft, micro
-    height: tuple = (3.8, 2.3, 1.1)
-    tip_radius: tuple = (0.60, 0.90, 0.35)   # a target: a spike this tall and narrow may cap it (see build.json)
-    ridge: tuple = (10.0, 2.8, 10.0)   # crease sharpness: 10 = crisp pyramid, 2.8 = soft dome
+    height: tuple = (6.4, 3.4, 1.7)
+    tip_radius: tuple = (0.30, 0.30, 0.25)   # a target: a spike this tall and narrow may cap it (see build.json)
+    ridge: tuple = (10.0, 10.0, 10.0)   # crease sharpness: 10 = crisp pyramid, 2.8 = soft dome
     # ends
     rim_height: float = 1.8
     rim_diameter: float = 31.6
@@ -49,8 +49,8 @@ class Params:
     dish_diameter: float = 24.0   # thumb dish, top
     dish_depth: float = 2.8
     socket_diameter: float = 11.0 # 45 degree fingertip socket, bottom; 0 = flat
-    # mesh: grid steps per half-column. 24 = export, 40+ = renders
-    quality: int = 24
+    # mesh: grid steps per half-column. 36 = export, 60 = renders
+    quality: int = 36
 
 
 ZONES = ("deep", "soft", "micro")
@@ -262,6 +262,24 @@ def to_blender(name, V, F, coll=None):
     ob = bpy.data.objects.new(name, me)
     (coll or bpy.context.scene.collection).objects.link(ob)
     return ob, changed
+
+
+def step(path, mesh):
+    """Faceted STEP from a coarse (V, F) mesh, for editing in Fusion 360. Needs cadquery-ocp."""
+    from OCP.BRep import BRep_Builder
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
+    from OCP.gp import gp_Pnt
+    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+    from OCP.TopoDS import TopoDS
+    V, F = mesh
+    P = [gp_Pnt(*map(float, v)) for v in V]
+    sew = BRepBuilderAPI_Sewing(1e-4)
+    for a, b, c in F:
+        sew.Add(BRepBuilderAPI_MakeFace(BRepBuilderAPI_MakePolygon(P[a], P[b], P[c], True).Wire()).Face())
+    sew.Perform()
+    solid = BRepBuilderAPI_MakeSolid(TopoDS.Shell(sew.SewedShape())).Solid()
+    w = STEPControl_Writer(); w.Transfer(solid, STEPControl_AsIs); w.Write(path)
+    return len(F)
 
 
 # Two bodies: the waisted one is the product, the straight one is the shape shown in the concept study.

@@ -1,10 +1,10 @@
 """
-Odd Layer SpikeRoll Keychain: the SpikeRoll swirl with a built-in key loop.
+Odd Layer SpikeRoll Keychain: the full-size SpikeRoll with a built-in key loop.
 
     python spikeroll_keychain.py          build and export into models/      (needs numpy, manifold3d; bpy optional)
 
-The roller comes from the V2 generator (../spikeroll-v2/spikeroll.py) on its own coarse lattice: 6 columns,
-4 half-rows, and micro spikes that split a deep cell 3 x 3 instead of 4 x 4 so a 0.4 mm nozzle can form them.
+The roller is the V2 body, spike for spike (../spikeroll-v2/spikeroll.py). Only the top differs: a low dome with
+the loop on it takes the place of the thumb dish.
 """
 import json
 import os
@@ -16,32 +16,22 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "spikeroll-v2"))
-from spikeroll import Params, Roller, to_blender, write_3mf, write_stl  # noqa: E402
+from spikeroll import Params, Roller, step, to_blender, write_3mf, write_stl  # noqa: E402
 
 NAME = "SpikeRoll_Keychain"
-BODY = Params(
-    length=31.0, end_diameter=20.0, waist_diameter=15.6, end_band=7.0,
-    columns=6, half_rows=4, divide=(1, 2, 3),
-    height=(2.4, 1.6, 1.0),          # deep, soft, micro
-    tip_radius=(1.0, 1.0, 0.6),
-    ridge=(8.0, 2.8, 6.0),
-    rim_height=1.4, rim_diameter=17.4, bed_chamfer=0.5,
-    dish_diameter=14.0, dish_depth=-0.5,   # negative: a low dome that carries the loop
-    socket_diameter=0.0,             # flat foot, for grip on the bed
-    quality=30,
-)
+BODY = Params(dish_diameter=24.0, dish_depth=-0.8)      # negative dish: the dome that carries the loop
 
 
 @dataclass
 class Loop:
-    hole: float = 5.0         # clear diameter for the ring
-    leg: float = 3.8          # width of each leg, beside the hole
-    thick: float = 3.0        # front to back, where the ring sits
-    root_thick: float = 5.0   # front to back where the legs meet the body
-    crown: float = 3.0        # material above the hole
+    hole: float = 6.0         # clear diameter for the ring
+    leg: float = 4.6          # width of each leg, beside the hole
+    thick: float = 4.0        # front to back, where the ring sits
+    root_thick: float = 7.0   # front to back where the legs meet the body
+    crown: float = 3.8        # material above the hole
     gap: float = 0.4          # hole bottom above the dome
-    fillet: float = 1.2       # flare into the body
-    edge: float = 0.8         # rounding of all outer edges
+    fillet: float = 1.6       # flare into the body
+    edge: float = 1.0         # rounding of all outer edges
     hole_edge: float = 0.5    # rounding of the hole edges
 
 
@@ -85,7 +75,7 @@ class KeyLoop:
         s = np.clip((z - self.zc) / (self.ztop - self.zc), 0, 1)
         flare = L.fillet * (1 - np.sqrt(np.clip(1 - np.clip(1 - (z - self.z0) / L.fillet, 0, 1) ** 2, 0, 1)))
         a = self.a * np.sqrt(1 - s ** 2) + flare
-        t = np.clip((z - self.z0) / (self.peak - self.z0), 0, 1)      # 3 mm only where the ring sits
+        t = np.clip((z - self.z0) / (self.peak - self.z0), 0, 1)      # full slimness only where the ring sits
         b = (L.root_thick + (L.thick - L.root_thick) * t) / 2 + flare
         e = np.clip((z - (self.ztop - L.edge)) / L.edge, 0, 1)
         return a, b - L.edge * (1 - np.sqrt(1 - e ** 2))
@@ -151,6 +141,4 @@ def main():
 if __name__ == "__main__":
     main()
     if "--step" in sys.argv:                 # simplified copy for editing in Fusion 360 (needs cadquery-ocp)
-        sys.path.insert(0, os.path.join(HERE, "..", "spikeroll-mini"))
-        from spikeroll_mini import step
-        print("STEP faces:", step(f"{HERE}/models/{NAME}.step", build(6, 0.04)[1:]))
+        print("STEP faces:", step(f"{HERE}/models/{NAME}.step", build(4, 0.04)[1:]))

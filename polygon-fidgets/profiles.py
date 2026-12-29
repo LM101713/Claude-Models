@@ -12,7 +12,7 @@ from shapely.ops import unary_union
 
 from fidget import HERE, Fidget, variants
 
-spec = importlib.util.spec_from_file_location("slicing", f"{HERE}/../spikeroll-mini/profiles.py")
+spec = importlib.util.spec_from_file_location("slicing", f"{HERE}/../spikeroll-v2/slicing.py")
 p = importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
 
 

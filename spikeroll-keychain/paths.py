@@ -1,7 +1,7 @@
 """Reads the sliced G-code and lists what fills the loop and the deck under it.   python paths.py"""
 import collections, re, zipfile
 from spikeroll_keychain import BODY, HERE, NAME
-for k in ("A1", "A1_mini", "P1S"):
+for k in ("A1", "A1_mini", "P1S", "H2C"):
     g = zipfile.ZipFile(f"{HERE}/profiles/{NAME}_{k}.3mf").read("Metadata/plate_1.gcode").decode()
     z, f, pos, e = 0., "", [0., 0.], collections.defaultdict(lambda: collections.Counter())
     for l in g.splitlines():

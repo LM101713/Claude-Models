@@ -18,7 +18,7 @@ from spikeroll_keychain import BODY, HERE, LOOP, NAME, KeyLoop
 K, L = KeyLoop(), BODY.length
 
 
-def sections(m, dz=.24):
+def sections(m, dz=.2):
     zs = np.arange(dz / 2, m.bounds[1, 2], dz); out = []
     for s in m.section_multiplane([0, 0, 0], [0, 0, 1], zs):
         T = s.metadata["to_3D"]; f = lambda c: (np.c_[c, np.zeros(len(c)), np.ones(len(c))] @ T.T)[:, :2]
@@ -53,7 +53,7 @@ def main():
         if L + BODY.dish_depth * -1 < z < K.zc:
             A = sum(p.area for p in ps); I = 0.; y = max(p.bounds[3] for p in ps)
             for p in ps:
-                for y0 in np.arange(-6, 6, .1): I += p.intersection(box(-20, y0, 20, y0 + .1)).area * (y0 + .05) ** 2
+                for y0 in np.arange(-8, 8, .1): I += p.intersection(box(-20, y0, 20, y0 + .1)).area * (y0 + .05) ** 2
             worst["pull"] = min(worst["pull"], A); worst["bend"] = min(worst["bend"], I / y / (arm - z))
     s = 20.0                                             # MPa across layers: a cautious figure for PLA, not a measurement
     side = (c[:, 2] > BODY.rim_height) & ~bed
