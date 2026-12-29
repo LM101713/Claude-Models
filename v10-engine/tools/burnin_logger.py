@@ -10,8 +10,11 @@ send "burnin 48"), then:
 
 Writes one CSV per engine to burnin_logs/<port>_<date>.csv (the firmware prints
 one line per minute) and a summary when every engine has finished. A unit
-passes when it reports "BURN-IN PASSED" with a worst sync error under 3 deg and
-no FAULT line. Ctrl+C stops logging (the engines keep running).
+passes when it reports "BURN-IN PASSED" with a worst sync error under 2 deg (one
+motor slip is 2.4), no FAULT line, and a log that shows it really ran: all the
+hours (--start, or 48) and at least 18 crank turns for every minute. Firmware
+before 1.4.0 can say PASSED the moment it is started.
+Ctrl+C stops logging (the engines keep running).
 """
 
 import argparse
@@ -28,7 +31,8 @@ except ImportError:
     sys.exit("pip install pyserial")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PASS_SYNC_DEG = 3.0
+PASS_SYNC_DEG = 2.0
+TURNS_PER_MIN = 18             # it never runs slower than 20 RPM and stands still 2 minutes in the hour
 
 
 def ports():
@@ -55,7 +59,7 @@ def main():
         s = serial.Serial(p, 115200, timeout=0.1)
         name = os.path.basename(p)
         f = open(os.path.join(ROOT, "burnin_logs", f"{name}_{stamp}.csv"), "w")
-        units[p] = dict(ser=s, file=f, buf="", done=False, passed=False, faults=[], worst=0.0, last=time.time())
+        units[p] = dict(ser=s, file=f, buf="", done=False, passed=False, faults=[], worst=0.0, minutes=0, turns=0, last=time.time())
         if a.start:
             s.write(f"burnin {a.start:g}\n".encode())
         print("logging", p)
@@ -75,24 +79,30 @@ def main():
                     line = line.strip()
                     u["file"].write(line + "\n")
                     u["file"].flush()
-                    m = re.match(r"^\d+,[\d.]+,\d+,([\d.]+),", line)
+                    m = re.match(r"^(\d+),[\d.]+,(\d+),([\d.]+),", line)
                     if m:
-                        u["worst"] = max(u["worst"], float(m.group(1)))
+                        u["minutes"], u["turns"] = int(m.group(1)), int(m.group(2))
+                        u["worst"] = max(u["worst"], float(m.group(3)))
                     if line.startswith("FAULT"):
                         u["faults"].append(line)
                         print(f"{p}: {line}")
                     if line.startswith("BURN-IN PASSED") or line.startswith("BURN-IN FAILED"):
                         u["done"] = True
                         u["passed"] = line.startswith("BURN-IN PASSED")
+                        m = re.search(r"(\d+) magnet passes, worst sync error ([\d.]+)", line)
+                        if m:
+                            u["turns"], u["worst"] = int(m.group(1)), max(u["worst"], float(m.group(2)))
                         print(f"{p}: {line}")
             time.sleep(0.2)
     except KeyboardInterrupt:
         print("\nstopped logging")
     print("\nSUMMARY")
+    need = (a.start or 48) * 60 - 2                        # minutes; the last line comes up to a minute before the end
     for p, u in units.items():
-        ok = u["passed"] and not u["faults"] and u["worst"] < PASS_SYNC_DEG
+        ran = u["minutes"] >= need and u["turns"] > u["minutes"] * TURNS_PER_MIN
+        ok = u["passed"] and not u["faults"] and u["worst"] < PASS_SYNC_DEG and ran
         print(f"  {p}: {'PASS' if ok else 'FAIL' if u['done'] else 'unfinished'}  worst sync {u['worst']:.2f} deg"
-              f"  faults {len(u['faults'])}")
+              f"  faults {len(u['faults'])}  ran {u['minutes']} min, {u['turns']} turns{'' if ran or not u['done'] else ': NOT ENOUGH for a pass'}")
 
 
 if __name__ == "__main__":

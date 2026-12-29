@@ -70,4 +70,10 @@ None of this is a test of a real board.
 ## Still open (waiting on engine #1)
 
 - The driver's data pin (pin 4 now; pin 5 is the other option), decided by test T6.
+- **The little trimmer screw on each driver module.** It only counts while the driver has no settings: with firmware 1.4.0
+  for up to 0.1 s after a supply dip. As it comes from the factory it then asks for about twice our 0.4 A (not measured). Turned
+  to about 0.55 V (measured from the screw to GND, 12 V on, motor unplugged) it would ask for 0.4 A too. Not tried yet:
+  try it on engine #1's module first, then do it on every module at assembly.
+- **A 100 nF capacitor right at the hall sensor** (legs 1 and 2). TI asks for one and the board has none on that plug's 3.3 V.
+  Firmware 1.4.0 ignores spikes under 1 ms, so it may not be needed: decide after engine #1 has run, before the 50 hall leads.
 - Anything the first power-up on rev A shows.

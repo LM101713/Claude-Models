@@ -12,10 +12,10 @@
 // How the firmware knows the crank angle
 //   The ESP32's pulse-counter hardware counts every STEP pulse the driver gets
 //   and wraps at one 4-stroke cycle (2 crank revolutions). That count IS the
-//   crank angle. The hall magnet re-checks it once per revolution: small
-//   differences are corrected silently, a big one means the motor lost steps
-//   (stall / belt skip) and raises a fault. No magnet for 1.4 revolutions
-//   while running = jammed or stalled.
+//   crank angle. The hall magnet re-checks it once per revolution: a small
+//   difference is corrected silently, a big one or many small ones mean the motor
+//   lost steps (stall / belt skip) and raise a fault. Magnet more than 15 degrees
+//   overdue = jammed or stalled.
 //
 // Why an ESP32 and not an Arduino Nano: a Nano has to switch interrupts off
 // for ~0.9 ms every time it updates 30 WS2812B LEDs, which drops step pulses
@@ -24,18 +24,22 @@
 // (RMT) in hardware, counts the steps in hardware (PCNT) and has two cores.
 //
 // Operating modes
-//   power on      -> HOMING: turns slowly, finds the magnet, parks cylinder 1 at TDC
-//   READY         -> START short press: run at the knob speed (soft start)
+//   power on      -> READY. The crank never moves by itself after a power cut (1.4.0)
+//   READY         -> stands still, motor off, START ring breathes
+//                    START short press: run at the knob speed (soft start); the position
+//                    is found at the first magnet pass, within one turn
 //   RUN           -> knob sets 20-120 RPM; knob at the bottom = idle
 //                    no interaction for 5 min -> IDLE (20 RPM, dimmer flames)
-//                    no interaction for 15 min -> soft stop -> SLEEP
-//                    START short press -> soft stop -> READY
+//                    no interaction for 15 min, or 2 h after the last START press -> soft stop -> SLEEP
+//                    START short press -> soft stop -> READY (press again while it slows down: runs on)
 //                    START long press (2 s) -> soft stop -> SLEEP
-//   SLEEP         -> motor off, LEDs off, START ring breathes; START wakes it
-//   FAULT         -> motor stopped and off, the START ring flashes a code (below),
-//                    START ring flashes; START clears the fault and re-homes
-//   SERVICE       -> hold START while switching on: homing + park at cylinder 1
-//                    TDC for inspection; long press flips the motor direction (saved)
+//   SLEEP         -> motor off, LEDs off, START ring breathes dimly; START wakes it
+//   HOMING        -> after a fault, in service mode and with the command `home`: turns slowly,
+//                    finds the magnet, parks cylinder 1 at TDC
+//   FAULT         -> motor off, the START ring flashes a code (below); START clears the
+//                    fault and re-homes
+//   SERVICE       -> hold START 3 to 10 s while switching on: homing + park at cylinder 1
+//                    TDC for inspection. START, or 2 minutes, leave it
 //   BURN-IN       -> hold START while switching on with the knob at maximum,
 //                    or type "burnin 48" on the USB serial console
 //   UPDATE        -> hold START for 10 s while switching on, or type "update": motor off,
@@ -43,11 +47,14 @@
 //                    START, "exit" or 10 quiet minutes leave it. WiFi is off in every other mode.
 //
 // Fault codes (number of START-ring flashes, then a pause)
-//   1  hall magnet not found while homing (sensor, magnet or wiring)
-//   2  lost steps: magnet seen more than 8 deg away from where it should be
-//   3  no rotation: no magnet for 1.4 revolutions while running (jam / belt)
+//   1  no magnet after a start: the crank did not come round (jam, belt off), or the
+//      hall sensor, its magnet or its wiring
+//   2  lost steps: magnet more than 8 deg away from where it should be, or slipping
+//      a little on turn after turn
+//   3  no rotation: the magnet stopped coming round while running (jam / belt)
 //   4  stepper driver not responding or reporting an error (heat, short)
 //   5  supply problem: driver saw undervoltage or a reset
+//   6  START button stuck: held down since power-on
 //
 // Serial console: 115200 baud, type "help".
 // =============================================================================
@@ -76,7 +83,7 @@ Adafruit_NeoPixel stripB(geo::LEDS_PER_STRIP, PIN_LED_B, NEO_GRB + NEO_KHZ800);
 Preferences prefs;
 
 enum class Mode : uint8_t { Homing, Ready, Run, Idle, Stopping, Sleep, Fault, Service, BurnIn, Update };
-enum Fault : uint8_t { F_NONE = 0, F_HALL = 1, F_SYNC = 2, F_STALL = 3, F_DRIVER = 4, F_POWER = 5 };
+enum Fault : uint8_t { F_NONE = 0, F_HALL = 1, F_SYNC = 2, F_STALL = 3, F_DRIVER = 4, F_POWER = 5, F_BUTTON = 6 };
 
 const char* modeName(Mode m) {
   switch (m) {
@@ -114,7 +121,8 @@ void loadSettings() {
   settings.runMinutes = prefs.getULong("runmin", 0);
   settings.faults = prefs.getULong("faults", 0);
   settings.runMa = prefs.getUShort("runma", geo::MOTOR_RUN_MA);
-  if (settings.runMa < 200 || settings.runMa > 900) settings.runMa = geo::MOTOR_RUN_MA;
+  if (settings.runMa < MOTOR_MIN_MA) settings.runMa = MOTOR_MIN_MA;      // saved by 1.3.0 or older, which took 200 and up
+  if (settings.runMa > MOTOR_MAX_MA) settings.runMa = geo::MOTOR_RUN_MA;
   prefs.end();
 }
 
@@ -135,15 +143,18 @@ void saveSettings() {
 Mode mode = Mode::Homing;
 Mode afterStop = Mode::Ready;      // where STOPPING ends up
 Fault fault = F_NONE;
-bool parkAfterHoming = true;       // power-on homing parks at cylinder 1 TDC
+bool parkAfterHoming = true;       // homing parks at cylinder 1 TDC (not for a burn-in)
 bool parking = false;
 bool parked = false;               // standing at cylinder 1 TDC after homing
 bool startAfterHoming = false;     // START pressed while homing: run as soon as parked
+uint32_t stoodSinceMs = 0;         // ready, or parked in service mode, since
 
 bool synced = false;               // crank phase known?
 uint32_t tdc = 0;                  // cycle-counter value at cylinder 1 firing TDC
 uint32_t lastCount = 0;            // cycle counter at the last loop
-uint32_t stepsSinceMagnet = 0;     // steps run since the last good magnet pass
+uint32_t stepsSinceMagnet = 0;     // steps run since the last good magnet pass (or since the start)
+bool hallSeen = false;             // any edge of the hall sensor since the start
+SlipWatch slips;                   // small corrections that come again and again
 uint32_t magnetPasses = 0;
 int32_t worstSyncError = 0;        // steps, since boot / burn-in start
 
@@ -152,7 +163,14 @@ float knobFilt = 0.0f;
 bool knobAtIdle = true;
 float lastInteractionRpm = -100.0f;
 uint32_t lastInteractionMs = 0;
+uint32_t lastStartMs = 0;          // last start by a person (START or a typed `run`)
 float targetRpm = 0.0f;
+
+bool btnRaw = false;               // START: level at the last look
+bool btnDown = false;              // ... and as it counts (stood still for BUTTON_DEBOUNCE_MS)
+bool btnLongFired = false;         // this press has done its work, letting go does nothing more
+uint32_t btnChangeMs = 0;
+uint32_t btnDownMs = 0;
 
 bool bootDone = false;             // setup() finished
 uint32_t loopSinceMs = 0;          // when loop() first ran (a new firmware's trial is timed from here)
@@ -172,21 +190,25 @@ bool burnInDone = false;
 struct HallEdge {
   int16_t count;
   uint8_t level;
+  uint32_t us;
 };
 volatile HallEdge hallBuf[16];
 volatile uint8_t hallHead = 0;
 uint8_t hallTail = 0;
 bool magnetOn = false;
 uint32_t magnetOnCount = 0;
+uint32_t magnetOnUs = 0;
 bool pendingOff = false;           // magnet-left edge waiting to be confirmed
 uint32_t pendingOffCount = 0;
 constexpr uint32_t HALL_GLITCH_STEPS = geo::STEPS_PER_REV / 360;   // 1 crank degree
+constexpr uint32_t HALL_NOISE_US = 1000;   // the magnet takes 10 ms or more to pass, even at 120 RPM
 
 void ARDUINO_ISR_ATTR onHallEdge() {
   int16_t c = stepper ? stepper->readPulseCounter() : 0;
   uint8_t h = hallHead;
   hallBuf[h].count = c;
   hallBuf[h].level = (uint8_t)digitalRead(PIN_HALL);
+  hallBuf[h].us = micros();
   hallHead = (uint8_t)((h + 1) & 15);
 }
 
@@ -222,7 +244,17 @@ float breathe(uint32_t now, float periodS, float lo, float hi) {
 // -----------------------------------------------------------------------------
 // motor
 // -----------------------------------------------------------------------------
+uint8_t driverReadFails = 0;
 bool driverConfigured = false;
+bool motorOn = false;              // driver outputs enabled
+
+// 1.4.0: does the driver still have our settings? After a short dip of its supply (the ESP32 rides that out),
+// or with one message lost on the wire, it runs on its power-on values and its trimmer screw: twice the speed
+// and about twice the strength.
+bool driverHolds() {
+  return (driver.GSTAT() & 1) == 0 && driver.microsteps() == geo::MICROSTEPS && driver.mstep_reg_select() &&
+         !driver.I_scale_analog() && abs((int)driver.rms_current() - (int)settings.runMa) < 50;
+}
 
 bool configureDriver() {
   // the TMC2209 needs its 12 V supply before it answers on the UART
@@ -241,13 +273,18 @@ bool configureDriver() {
       driver.iholddelay(8);
       driver.TPOWERDOWN(20);
       driver.en_spreadCycle(false);     // StealthChop: silent
+      // 1.4.0: in this mode the driver sets a voltage, and only a slow regulator turns it into the set current.
+      // When the crank stops dead at speed the current jumps to 2 or 3 times the setting; at the default step
+      // (1) that lasts about half a second, at 8 less than a tenth.
+      driver.pwm_reg(8);
       driver.pwm_autoscale(true);
       driver.pwm_autograd(true);
       driver.TPWMTHRS(0);               // stay in StealthChop at every speed
       driver.TCOOLTHRS(0);
       driver.SGTHRS(0);
-      driverConfigured = true;
-      return true;
+      driverReadFails = 0;
+      driverConfigured = driverHolds();
+      if (driverConfigured) return true;
     }
     delay(150);
   }
@@ -255,18 +292,23 @@ bool configureDriver() {
   return false;
 }
 
+// before every start
+bool driverReady() {
+  if (driverConfigured && !driverHolds()) driverConfigured = false;
+  return driverConfigured || configureDriver();
+}
+
 void motorSetRpm(float rpm) {
   targetRpm = rpm;
   uint32_t mhz = (uint32_t)(rpmToStepHz(rpm) * 1000.0f);
   stepper->setSpeedInMilliHz(mhz);
-  if (stepper->isRunning()) {
-    stepper->applySpeedAcceleration();
-  } else {
-    stepper->runForward();
-  }
+  // 1.4.0: always runForward(), which also takes over a new speed while turning and turns a soft stop back into
+  // a run. Before, it was only called if nothing was running, and for 20 ms after a fault something still was.
+  stepper->runForward();
 }
 
 void motorEnable(bool on) {
+  motorOn = on;
   if (on) {
     stepper->enableOutputs();
   } else {
@@ -369,12 +411,17 @@ void ledTest() {
 // faults
 // -----------------------------------------------------------------------------
 void raiseFault(Fault f, const char* why) {
-  if (mode == Mode::Fault) return;
-  stepper->forceStop();
+  // 1.4.0: START and `clear` set `fault` to F_NONE before they try again. If the cause is still there its code has
+  // to come back: before, the ring stayed dark.
+  if (mode == Mode::Fault && fault != F_NONE) return;
+  // 1.4.0: only while the ramp is running. At standstill the library (1.3.4) keeps the order and throws the NEXT
+  // start away: the engine then "found its position" without turning until someone pulled the plug.
+  if (stepper->isRampGeneratorActive()) stepper->forceStop();
   motorEnable(false);
   fault = f;
   mode = Mode::Fault;
   faultSinceMs = millis();
+  btnLongFired = true;             // a press that is under way right now does not clear it (1.4.0)
   synced = false;
   consoleRpm = -1.0f;
   if (bootDone) {                  // a USB-only boot (no 12 V) is not a real fault
@@ -395,20 +442,31 @@ void raiseFault(Fault f, const char* why) {
 // -----------------------------------------------------------------------------
 // mode changes
 // -----------------------------------------------------------------------------
-void startHoming(bool park) {
-  if (!driverConfigured && !configureDriver()) {
-    raiseFault(F_DRIVER, "driver does not answer on UART (no 12 V?)");
-    return;
-  }
-  if (!stepper->isRunning()) stepper->setCurrentPosition(0);   // e.g. after a fault stop: rebase the 32-bit position
+const char* const NO_DRIVER = "driver does not answer on UART (no 12 V?)";
+
+// the crank may stand anywhere: take its position afresh from the next magnet pass
+void forgetPosition() {
   synced = false;
+  hallTail = hallHead;             // edges from before, e.g. a crank turned by hand
+  hallSeen = false;
   magnetOn = false;
   pendingOff = false;
   stepsSinceMagnet = 0;
+  slips = SlipWatch();
   lastCount = cycleCount();
+}
+
+void startHoming(bool park) {
+  if (!driverReady()) {
+    raiseFault(F_DRIVER, NO_DRIVER);
+    return;
+  }
+  if (!stepper->isRunning()) stepper->setCurrentPosition(0);   // e.g. after a fault stop: rebase the 32-bit position
+  forgetPosition();
   parkAfterHoming = park;
   parking = false;
   parked = false;
+  startAfterHoming = false;        // 1.4.0: a press made in a homing that failed must not start the engine after the next one
   motorEnable(true);
   mode = Mode::Homing;
   motorSetRpm(geo::RPM_HOMING);
@@ -416,22 +474,34 @@ void startHoming(bool park) {
 }
 
 void startRun() {
-  lastInteractionMs = millis();
+  if (!driverReady()) {
+    raiseFault(F_DRIVER, NO_DRIVER);
+    return;
+  }
+  lastInteractionMs = lastStartMs = millis();
   lastInteractionRpm = knobRpm;
   parked = false;
-  if (!synced) {               // after sleep: run, and the LEDs join at the first magnet pass
-    stepsSinceMagnet = 0;
-    magnetOn = false;
-    pendingOff = false;
-    lastCount = cycleCount();
-  }
+  // 1.4.0: from ready too, not only from sleep. Someone may have turned the crank by hand meanwhile, and that
+  // came out as "2 flashes: the crank slipped". Not while the motor still holds it (soft stop, and 2 s after it):
+  // pressing START again and again would start the count afresh each time, and a jam would go unnoticed
+  if (!motorOn) forgetPosition();
   motorEnable(true);
   mode = Mode::Run;
   motorSetRpm(knobRpm);
 }
 
+// Ready: standing still. The motor lets go after READY_HOLD_MS (1.4.0): friction holds the crank, and a motor that
+// holds would keep pushing for 15 minutes if the crank had jammed on its last turn.
+void enterReady() {
+  mode = Mode::Ready;
+  synced = false;
+  lastInteractionMs = stoodSinceMs = millis();
+}
+
 void startStop(Mode then) {
   consoleRpm = -1.0f;
+  parking = false;
+  startAfterHoming = false;
   afterStop = then;
   mode = Mode::Stopping;
   stepper->stopMove();
@@ -450,8 +520,12 @@ void enterSleep() {
 // hall edge processing (main loop)
 // -----------------------------------------------------------------------------
 void onMagnetPass(uint32_t center) {
+  // 1.4.0: the magnet cannot be back within half a turn. That is noise, or a stalled crank that rattles just where
+  // the sensor switches: no pass, and no proof that the crank turns.
+  if (synced && stepsSinceMagnet < geo::STEPS_PER_REV / 2) return;
   magnetPasses++;
-  stepsSinceMagnet = 0;
+  lastCount = cycleCount();        // counted from the moment the magnet left, so it does not matter how late we look
+  stepsSinceMagnet = cycleAhead(pendingOffCount, lastCount);
   if (!synced) {
     tdc = tdcFromMagnet(center, settings.trimSteps);
     synced = true;
@@ -477,18 +551,27 @@ void onMagnetPass(uint32_t center) {
     raiseFault(F_SYNC, msg);
     return;
   }
+  if (slips.tooMany(r.error)) {
+    raiseFault(F_SYNC, "slips a little on turn after turn (tight spot, or the belt climbs)");
+    return;
+  }
   tdc = r.newTdc;
 }
 
 // A "magnet left" edge only counts once the crank has turned another degree
 // without the magnet coming back; a short drop-out inside a pulse (electrical
 // noise) is ignored instead of splitting the pulse in two.
+// 1.4.0: a "magnet" of under 1 ms is noise too. While the crank turns slowly, ten
+// spikes a second were enough to add up to a false one (nothing filters the
+// sensor's supply on the board).
 void processHall() {
   while (hallTail != hallHead) {
     HallEdge e;
     e.count = hallBuf[hallTail].count;
     e.level = hallBuf[hallTail].level;
+    e.us = hallBuf[hallTail].us;
     hallTail = (uint8_t)((hallTail + 1) & 15);
+    hallSeen = true;
     uint32_t c = wrapCycle(e.count);
     if (e.level == LOW) {                   // magnet present
       if (pendingOff && cycleAhead(pendingOffCount, c) < HALL_GLITCH_STEPS) {
@@ -496,7 +579,11 @@ void processHall() {
       } else if (!magnetOn) {
         magnetOn = true;
         magnetOnCount = c;
+        magnetOnUs = e.us;
       }
+    } else if (magnetOn && e.us - magnetOnUs < HALL_NOISE_US) {
+      magnetOn = false;                     // a spike, not the magnet
+      pendingOff = false;
     } else if (magnetOn) {                  // magnet gone (to be confirmed)
       pendingOff = true;
       pendingOffCount = c;
@@ -516,11 +603,15 @@ void trackSteps() {
   lastCount = now;
   bool moving = mode == Mode::Homing || mode == Mode::Run || mode == Mode::Idle ||
                 mode == Mode::Stopping || mode == Mode::BurnIn || mode == Mode::Service;
-  if (moving && stepsSinceMagnet > geo::NO_HALL_STEPS) {
+  // 1.4.0: was 1.4 turns in every case, up to 4 s of pushing against a jam at idle and 6.5 s while homing. A turning
+  // crank moves the magnet past the sensor in every turn, so one turn and a little is enough: with the position
+  // known, or as long as the sensor has not switched at all since the start.
+  const uint32_t limit = synced || !hallSeen ? MAGNET_LATE_STEPS : geo::NO_HALL_STEPS;
+  if (moving && stepsSinceMagnet > limit) {
     if (!synced) {
-      raiseFault(F_HALL, "no magnet found in 1.4 revolutions");
+      raiseFault(F_HALL, "no magnet after the start: crank jammed, belt off, or the hall sensor");
     } else {
-      raiseFault(F_STALL, "no magnet for 1.4 revolutions - jammed or stalled");
+      raiseFault(F_STALL, "the magnet stopped coming round: jammed or stalled");
     }
   }
 }
@@ -528,18 +619,19 @@ void trackSteps() {
 // -----------------------------------------------------------------------------
 // driver health
 // -----------------------------------------------------------------------------
-uint8_t driverReadFails = 0;
 uint32_t lastDriverPollMs = 0;
 uint32_t lastDrvStatus = 0;
 
+// 1.4.0: 10 times a second (was 2), because a driver that has lost its settings turns the motor twice as fast and
+// twice as strong until we notice. With the motor off nobody has to look: driverReady() does before every start.
 void pollDriver(uint32_t now) {
   if (now - lastDriverPollMs < DRIVER_POLL_MS) return;
   lastDriverPollMs = now;
-  if (mode == Mode::Sleep || mode == Mode::Fault || mode == Mode::Update || !driverConfigured) return;
+  if (!motorOn || !driverConfigured) return;
   uint32_t st = driver.DRV_STATUS();
   uint8_t gs = driver.GSTAT();
   if (st == 0xFFFFFFFF || (st == 0 && gs == 0 && driver.test_connection() != 0)) {
-    if (++driverReadFails >= 3) {
+    if (++driverReadFails >= DRIVER_POLL_FAILS) {
       driverConfigured = false;
       raiseFault(F_DRIVER, "driver stopped answering");
     }
@@ -600,18 +692,19 @@ void readKnob() {
 }
 
 enum class Press : uint8_t { None, Short, Long };
-bool btnDown = false;
-bool btnLongFired = false;
-uint32_t btnChangeMs = 0;
-uint32_t btnDownMs = 0;
 
 Press readButton() {
   uint32_t now = millis();
-  bool down = digitalRead(PIN_BUTTON) == LOW;
-  if (down != btnDown && now - btnChangeMs > BUTTON_DEBOUNCE_MS) {
+  // 1.4.0: a new level counts once it has stood still for a while. Before, the first look at it counted and only then
+  // came the waiting: a spark of 0.1 ms was a press, and a worn contact started and stopped the engine in one press.
+  bool raw = digitalRead(PIN_BUTTON) == LOW;
+  if (raw != btnRaw) {
+    btnRaw = raw;
     btnChangeMs = now;
-    btnDown = down;
-    if (down) {
+  }
+  if (btnRaw != btnDown && now - btnChangeMs >= BUTTON_DEBOUNCE_MS) {
+    btnDown = btnRaw;
+    if (btnDown) {
       btnDownMs = now;
       btnLongFired = false;
       lastInteractionMs = now;
@@ -669,13 +762,19 @@ void burnInStep(uint32_t now) {
     stepper->stopMove();
     if (!stepper->isRunning()) {
       motorEnable(false);
+      // 1.4.0: a pass needs proof. At least 18 turns for every minute (it never runs slower than 20 RPM, and
+      // stands still for 2 minutes in the hour), and not one slip.
+      const bool turned = magnetPasses > burnInDurationMs / 60000UL * 18UL;
+      const bool slipped = stepsToCrankDeg(worstSyncError) >= BURNIN_MAX_SYNC_DEG;
       burnInDone = true;
-      burnInPassed = (fault == F_NONE);
+      burnInPassed = fault == F_NONE && turned && !slipped;
+      burnInFault = burnInPassed ? F_NONE : slipped ? F_SYNC : F_STALL;
+      faultSinceMs = now;
       Serial.printf("BURN-IN %s: %lu magnet passes, worst sync error %.2f deg\n",
                     burnInPassed ? "PASSED" : "FAILED", (unsigned long)magnetPasses,
                     stepsToCrankDeg(worstSyncError));
       burnInDurationMs = 0;
-      mode = Mode::Ready;
+      enterReady();
     }
     return;
   }
@@ -736,8 +835,10 @@ void printStatus() {
   Serial.printf("run hours %.1f | lifetime faults %lu | dir %s | trim %.2f deg | auto-sleep %u min\n",
                 settings.runMinutes / 60.0f, (unsigned long)settings.faults, settings.dirInvert ? "inverted" : "normal",
                 stepsToCrankDeg(settings.trimSteps), settings.autoSleepMin);
-  Serial.printf("driver %s | DRV_STATUS 0x%08lX | motor current %u mA\n", driverConfigured ? "ok" : "not configured",
-                (unsigned long)lastDrvStatus, settings.runMa);
+  // stall value (1.4.0): the driver's own guess of how hard the motor has to work, 0 = at its limit. Nothing uses
+  // it yet: write it down at 20, 40, 70 and 120 RPM on the first engine, free and with a hand on the knob
+  Serial.printf("driver %s | DRV_STATUS 0x%08lX | motor current %u mA | stall value %u\n", driverConfigured ? "ok" : "not configured",
+                (unsigned long)lastDrvStatus, settings.runMa, driverConfigured ? driver.SG_RESULT() : 0);
   Serial.printf("WiFi %s | update password %s | saved network %s%s | firmware slot %s%s\n", upd::radioOn() ? "ON (update mode)" : "off",
                 upd::st.pass[0] ? "set" : "NOT set", upd::st.ssid[0] ? upd::st.ssid : "none", upd::st.ssid[0] ? "" : " (makes its own)",
                 upd::slotName(), upd::st.onTrial ? " (new, on trial)" : "");
@@ -754,10 +855,17 @@ void handleCommand(String line) {
     Serial.println("update mode: only status, wifi and exit work here (press START or type exit to leave)");
     return;
   }
+  if ((cmd == "home" || cmd == "wake" || cmd == "clear") &&
+      (mode == Mode::Run || mode == Mode::Idle || mode == Mode::Stopping || mode == Mode::BurnIn)) {
+    // 1.4.0: from speed the crank cannot stop within the parking move (up to 1.5 turns): it was turned round, and
+    // that looked like a jam
+    Serial.println("stop the engine first");
+    return;
+  }
   if (cmd == "help") {
     Serial.println("status | run <rpm> (holds until the knob is turned) | stop | sleep | wake | home | burnin <hours>");
     Serial.println("dir (flip motor direction) | trim <deg> | autosleep <min, 0=off> | clear | version");
-    Serial.println("current <mA> (motor strength, 200-900; lower = gentler on the crank in a jam)");
+    Serial.printf("current <mA> (motor strength, %u-%u; lower = gentler on the crank in a jam)\n", MOTOR_MIN_MA, MOTOR_MAX_MA);
     Serial.println("inputs (20 s live view of the hall sensor, knob and START: a wiring check, works on USB alone)");
     Serial.println("update (WiFi on for a firmware upload; exit leaves) | otapass <8+ characters> (update password)");
     Serial.println("wifi (what is saved) | wifi name <network> | wifi key <its password> | wifi clear");
@@ -775,11 +883,11 @@ void handleCommand(String line) {
       knobRpm = r;
       knobAtIdle = false;
       lastInteractionRpm = r;
-      lastInteractionMs = millis();
+      lastInteractionMs = lastStartMs = millis();
       burnInDone = false;
       if (mode == Mode::Ready || mode == Mode::Sleep) startRun();
       else motorSetRpm(r);
-      Serial.printf("running at %.0f RPM until the knob is turned\n", r);
+      if (mode != Mode::Fault) Serial.printf("running at %.0f RPM until the knob is turned\n", r);
     } else {
       Serial.printf("not now (mode %s)%s\n", modeName(mode), mode == Mode::Fault ? ": type clear first" : "");
     }
@@ -826,7 +934,7 @@ void handleCommand(String line) {
     hallTail = hallHead;                    // the waved magnet is not a crank position
     magnetOn = false;
     pendingOff = false;
-    btnDown = digitalRead(PIN_BUTTON) == LOW;
+    btnDown = btnRaw = digitalRead(PIN_BUTTON) == LOW;
     btnLongFired = true;                    // presses during the test, or one still held, start nothing
     Serial.println("inputs done");
   } else if (cmd == "dir") {
@@ -850,8 +958,7 @@ void handleCommand(String line) {
       if (mode == Mode::Ready) {
         startHoming(true);                  // park again at the corrected top position
       } else if (mode == Mode::Run || mode == Mode::Idle) {
-        synced = false;                     // take the timing afresh from the next magnet pass
-        stepsSinceMagnet = 0;
+        forgetPosition();                   // take the timing afresh from the next magnet pass
       }
     }
   } else if (cmd == "autosleep") {
@@ -927,13 +1034,13 @@ void handleCommand(String line) {
     int ma = arg.toInt();
     if (arg.length() == 0) {
       Serial.printf("motor current %u mA\n", settings.runMa);
-    } else if (ma >= 200 && ma <= 900) {
+    } else if (ma >= MOTOR_MIN_MA && ma <= MOTOR_MAX_MA) {
       settings.runMa = (uint16_t)ma;
       saveSettings();
       if (driverConfigured) driver.rms_current(settings.runMa, geo::MOTOR_HOLD_FRACTION);
       Serial.printf("motor current %u mA saved\n", settings.runMa);
     } else {
-      Serial.println("current must be 200-900 mA");
+      Serial.printf("current must be %u-%u mA\n", MOTOR_MIN_MA, MOTOR_MAX_MA);
     }
   } else {
     Serial.println("unknown command - type help");
@@ -1008,7 +1115,8 @@ void setup() {
   setupWatchdog();
 
   // power-on gestures: hold START 3 s -> service mode; with the knob at maximum -> 48 h
-  // burn-in; keep holding for 10 s (the ring flickers faster, then stays on) -> update mode
+  // burn-in; keep holding for 10 s (the ring flickers faster, then stays on) -> update mode.
+  // Still held after 30 s: the button is stuck (1.4.0: it used to wait here for ever)
   uint32_t t0 = millis();
   bool held = digitalRead(PIN_BUTTON) == LOW;
   while (held && millis() - t0 < SERVICE_HOLD_MS) {
@@ -1028,12 +1136,14 @@ void setup() {
     }
     wantUpdate = still;
     if (wantUpdate) ringWrite(1.0f);   // steady: let go now
-    while (digitalRead(PIN_BUTTON) == LOW) {   // wait for release
+    while (digitalRead(PIN_BUTTON) == LOW && millis() - t0 < STUCK_BUTTON_MS) {   // wait for release
       esp_task_wdt_reset();
       delay(10);
     }
-    btnDown = false;
+    btnDown = btnRaw = digitalRead(PIN_BUTTON) == LOW;
+    btnLongFired = true;               // letting go now is not a press
   }
+  const bool stuck = btnDown;
   ringWrite(0.0f);
   for (int i = 0; i < 20; i++) {       // settle the knob filter
     readKnob();
@@ -1041,6 +1151,10 @@ void setup() {
   }
   lastInteractionMs = millis();
 
+  if (stuck) {
+    raiseFault(F_BUTTON, "START has been down since power-on: stuck or shorted");
+    return;
+  }
   if (wantUpdate) {                    // works on USB power alone: asked before the driver check
     startUpdateMode();
     if (mode == Mode::Update) return;
@@ -1048,7 +1162,7 @@ void setup() {
     held = false;
   }
   if (!drvOk) {
-    raiseFault(F_DRIVER, "driver does not answer on UART (no 12 V?)");
+    raiseFault(F_DRIVER, NO_DRIVER);
     return;
   }
   if (held) {
@@ -1056,14 +1170,17 @@ void setup() {
       startBurnIn(48.0f);
     } else {
       mode = Mode::Service;
-      Serial.println("SERVICE MODE: homing to cylinder 1 TDC (hold START 2 s once parked = flip direction)");
+      Serial.println("SERVICE MODE: homing to cylinder 1 TDC (press START to leave; wrong direction: type dir)");
       ledTest();
       startHoming(true);
       mode = Mode::Service;
     }
     return;
   }
-  startHoming(true);
+  // 1.4.0: stand still until someone presses START. Up to 1.3.0 it homed here, so after every power cut the crank
+  // turned by itself, with nobody near it or with a finger in it. A start finds the position within one turn.
+  enterReady();
+  Serial.println("ready: press START");
 }
 
 // -----------------------------------------------------------------------------
@@ -1074,13 +1191,23 @@ void loop() {
   if (!bootDone) loopSinceMs = now;
   bootDone = true;
   esp_task_wdt_reset();
-  upd::confirmIfHealthy(now - loopSinceMs);   // a new firmware keeps itself only after it has run a while
+  // 1.4.0: now and then a write to the flash has to erase a page first. That stops the whole ESP32 for 45 ms or
+  // more, the step pulses run dry after 20, and at speed the motor stalls: a false "3 flashes: jammed".
+  const bool flashSafe = !stepper->isRunning() || currentRpm() < FLASH_SAFE_RPM;
+  if (flashSafe) upd::confirmIfHealthy(now - loopSinceMs);   // a new firmware keeps itself only after it has run a while
   readSerial();
   readKnob();
   processHall();
   trackSteps();
   pollDriver(now);
   Press press = readButton();
+  // 1.4.0: look at the clock again. The calls above stamp their own, slightly newer times (last knob move, last
+  // press, start of a burn-in). An older `now` minus such a stamp is -1, and as an unsigned number that is 49.7
+  // days: turning the knob sent the engine to sleep, and a burn-in could pass the moment it was started.
+  now = millis();
+  // ... and do not count "untouched for" further than 2 days: after 49.7 it would begin again at 0, and an engine
+  // with auto-sleep off would speed up by itself
+  if (now - lastInteractionMs > QUIET_MAX_MS) lastInteractionMs = now - QUIET_MAX_MS;
 
   // run-hour counter
   static uint32_t lastLoopMs = now;
@@ -1091,7 +1218,7 @@ void loop() {
     runAccumMs %= 60000UL;
   }
   static uint32_t savedMinutes = settings.runMinutes;
-  if (now - lastNvsSaveMs > NVS_SAVE_MS) {
+  if (flashSafe && now - lastNvsSaveMs > NVS_SAVE_MS) {
     lastNvsSaveMs = now;
     if (settings.runMinutes != savedMinutes) {
       savedMinutes = settings.runMinutes;
@@ -1102,39 +1229,31 @@ void loop() {
   switch (mode) {
     case Mode::Homing:
     case Mode::Service:
-      if (mode == Mode::Homing && press != Press::None) startAfterHoming = true;
+      // 1.4.0: holding START sends it to sleep here too (it used to start the engine), and START leaves service
+      // mode. An owner who held START while switching on could not get out of it, and the 2 s hold that the guide
+      // calls "go to sleep" reversed the motor for good: that is only the console command `dir` now.
+      if (press == Press::Long || (press == Press::Short && mode == Mode::Service)) {
+        startStop(press == Press::Long ? Mode::Sleep : Mode::Ready);
+        break;
+      }
+      if (press == Press::Short) startAfterHoming = true;
+      if (!parking && !parked && !stepper->isRunning()) motorSetRpm(geo::RPM_HOMING);   // must be turning: a lost start order
       if (parking && !stepper->isRunning()) {
         parking = false;
         parked = true;
+        stoodSinceMs = now;
         stepper->setCurrentPosition(0);          // standstill: rebase the 32-bit position
         Serial.println("parked at cylinder 1 TDC");
         if (mode == Mode::Homing) {
-          mode = Mode::Ready;
-          lastInteractionMs = now;
-          if (startAfterHoming) {
-            startAfterHoming = false;
-            startRun();
-          }
+          enterReady();
+          if (startAfterHoming) startRun();
         }
       }
-      if (mode == Mode::Service && press == Press::Long) {
-        settings.dirInvert = !settings.dirInvert;
-        saveSettings();
-        Serial.println("direction flipped and saved - restarting");
-        for (int i = 0; i < 4; i++) {
-          ringWrite(i % 2 ? 0.0f : 1.0f);
-          delay(150);
-        }
-        ESP.restart();
-      }
-      if (mode == Mode::Service && press == Press::Short && !stepper->isRunning()) {
-        ledTest();
-        startHoming(true);
-        mode = Mode::Service;
-      }
+      if (mode == Mode::Service && parked && now - stoodSinceMs > SERVICE_LEAVE_MS) enterReady();
       break;
 
     case Mode::Ready:
+      if (motorOn && now - stoodSinceMs > READY_HOLD_MS) motorEnable(false);
       if (press != Press::None && burnInDone) {   // first press only clears the burn-in result
         burnInDone = false;
         break;
@@ -1157,27 +1276,32 @@ void loop() {
         startStop(Mode::Sleep);
         break;
       }
-      if (settings.autoSleepMin && quiet > settings.autoSleepMin * 60000UL) {
-        Serial.println("no interaction - going to sleep");
+      // 1.4.0: ... and 2 hours after the last press of START whatever the knob does. A worn or loose knob jumps
+      // about by itself, which looks like a hand on it and kept the engine running day and night.
+      const uint32_t sleepMs = settings.autoSleepMin * 60000UL;
+      if (settings.autoSleepMin && (quiet > sleepMs || now - lastStartMs > max(sleepMs, MAX_RUN_MS))) {
+        Serial.println("nobody there - going to sleep");
         startStop(Mode::Sleep);
         break;
       }
       bool autoIdle = geo::AUTO_IDLE_MIN && quiet > geo::AUTO_IDLE_MIN * 60000UL;
       mode = (autoIdle || knobAtIdle) ? Mode::Idle : Mode::Run;
       float want = mode == Mode::Idle ? geo::RPM_IDLE : knobRpm;
-      if (fabsf(want - targetRpm) > 0.05f) motorSetRpm(want);
+      if (fabsf(want - targetRpm) > 0.05f || !stepper->isRunning()) motorSetRpm(want);
       break;
     }
 
     case Mode::Stopping:
+      // 1.4.0: START was ignored while it slowed down, up to 8 s
+      if (press == Press::Short) {
+        startRun();
+        break;
+      }
+      if (press == Press::Long) afterStop = Mode::Sleep;
       if (!stepper->isRunning()) {
         stepper->setCurrentPosition(0);          // standstill: rebase the 32-bit position
-        if (afterStop == Mode::Sleep) {
-          enterSleep();
-        } else {
-          mode = Mode::Ready;
-          lastInteractionMs = now;
-        }
+        if (afterStop == Mode::Sleep) enterSleep();
+        else enterReady();
         saveSettings();
       }
       break;
@@ -1187,10 +1311,10 @@ void loop() {
       break;
 
     case Mode::Fault:
-      if (press != Press::None) {
+      // 1.4.0: not in the first moment. The code should be seen, and trying again pushes against a jam once more
+      if (press != Press::None && now - faultSinceMs > FAULT_SHOW_MS) {
         Serial.println("fault cleared - re-homing");
         fault = F_NONE;
-        if (!driverConfigured) configureDriver();
         startHoming(true);
       }
       break;
@@ -1223,11 +1347,12 @@ void loop() {
         startStop(Mode::Ready);
         break;
       }
-      if (synced || stepper->isRunning()) burnInStep(now);
+      burnInStep(now);
       break;
   }
 
   // ---- outputs: LEDs and the START ring, 200 frames per second -------------
+  now = millis();                                // setting up the driver above can take a second
   static uint32_t lastFrame = 0;
   if (now - lastFrame >= LED_FRAME_MS) {
     lastFrame = now;
@@ -1253,8 +1378,10 @@ void loop() {
           ledsOff();
         }
         // Stopping: the ring dims at once, so a press is seen to have registered during the
-        // soft stop (up to 8 s from full speed)
-        ringWrite(mode == Mode::Homing || (mode == Mode::BurnIn && !synced) ? breathe(now, 0.6f, 0.0f, 1.0f)
+        // soft stop (up to 8 s from full speed). Service mode, parked: evenly 1 s on, 1 s off
+        // (1.4.0: it was steady on, which means "running")
+        ringWrite(mode == Mode::Service && parked ? (now / 1000 % 2 ? 0.0f : 1.0f)
+                  : mode == Mode::Homing || mode == Mode::Service || (mode == Mode::BurnIn && !synced) ? breathe(now, 0.6f, 0.0f, 1.0f)
                   : mode == Mode::Stopping ? 0.35f : 1.0f);
         break;
       case Mode::Idle:

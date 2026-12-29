@@ -23,7 +23,8 @@
 //   "on trial". Only after it has run UPDATE_TRIAL_MS without a crash or a watchdog
 //   reset does it mark itself as good (confirmIfHealthy). If it crashes or resets
 //   before that, the bootloader goes back to the firmware that was there before.
-//   The check sum of the upload is verified before the slot is switched at all.
+//   The check sum of the upload is verified before the slot is switched at all, and so is
+//   that it is a firmware of this engine (FW_MARK, 1.4.0).
 // =============================================================================
 #pragma once
 #include <Arduino.h>
@@ -51,13 +52,14 @@ struct State {
   char pass[65] = "";            // update password
   char apName[20] = "";
   uint32_t joinSinceMs = 0;
-  uint32_t lastActivityMs = 0;   // last page view or upload chunk (update-mode timeout)
+  uint32_t lastActivityMs = 0;   // last page view or upload chunk with the right password (update-mode timeout)
   bool serverOn = false;
   bool uploading = false;
   bool uploadAuthed = false;
   bool uploadOk = false;
   bool uploadTried = false;      // an upload ended (for the console message)
   uint32_t uploadBytes = 0;
+  MarkFinder mark;               // looks for FW_MARK in the file
   uint32_t restartAtMs = 0;      // 0 = no restart pending
   bool trialChecked = false;
   bool onTrial = false;          // this firmware is new and not yet confirmed
@@ -125,19 +127,20 @@ static const char PAGE[] PROGMEM =
 inline bool authed() { return web.authenticate(UPDATE_USER, st.pass); }
 
 inline void onPage() {
-  st.lastActivityMs = millis();
   if (!authed()) return web.requestAuthentication(BASIC_AUTH, "V8 engine update");
+  st.lastActivityMs = millis();                // 1.4.0: only with the password, or any device that keeps asking keeps WiFi on
   web.send(200, "text/html", PAGE);
 }
 
 inline void onUploadChunk() {
   HTTPUpload& up = web.upload();
   esp_task_wdt_reset();                        // an upload takes far longer than the 5 s watchdog
-  st.lastActivityMs = millis();
+  if (up.status == UPLOAD_FILE_START) st.uploadAuthed = authed();
+  if (st.uploadAuthed) st.lastActivityMs = millis();
   if (up.status == UPLOAD_FILE_START) {
-    st.uploadAuthed = authed();
     st.uploadOk = false;
     st.uploadBytes = 0;
+    st.mark = MarkFinder();
     st.uploading = st.uploadAuthed;
     if (!st.uploadAuthed) {
       Serial.println("update refused: wrong password");
@@ -149,12 +152,14 @@ inline void onUploadChunk() {
     if (!st.uploadAuthed || Update.hasError()) return;
     if (Update.write(up.buf, up.currentSize) != up.currentSize) Update.printError(Serial);
     st.uploadBytes += up.currentSize;
+    st.mark.feed(up.buf, up.currentSize);
   } else if (up.status == UPLOAD_FILE_END) {
     st.uploading = false;
     if (!st.uploadAuthed) return;
     st.uploadTried = true;
+    if (!st.mark.found) Serial.println("update: this is not a firmware of this engine (1.4.0 or newer)");
     // end(true): checks the image and only then makes the other slot the one to start from
-    st.uploadOk = !Update.hasError() && st.uploadBytes >= UPDATE_MIN_BYTES && Update.end(true);
+    st.uploadOk = !Update.hasError() && st.uploadBytes >= UPDATE_MIN_BYTES && st.mark.found && Update.end(true);
     if (!st.uploadOk) {
       Update.abort();
       Update.printError(Serial);
@@ -175,7 +180,7 @@ inline void onUploadDone() {
     st.restartAtMs = millis() + 800;           // let the answer reach the browser first
     if (st.restartAtMs == 0) st.restartAtMs = 1;
   } else {
-    web.send(200, "text/html", "<h2>Update FAILED</h2><p>The file was not a good firmware.bin. Nothing was changed. "
+    web.send(200, "text/html", "<h2>Update FAILED</h2><p>The file was not a good firmware.bin for this engine. Nothing was changed. "
                                "<a href=/>Try again</a></p>");
     Serial.println("update: FAILED, the old firmware stays");
   }

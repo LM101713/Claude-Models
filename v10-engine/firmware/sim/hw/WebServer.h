@@ -3,6 +3,8 @@
 // handleClient() serves one. An upload is fed to the firmware in 1436-byte pieces and takes
 // simulated time (30 ms a piece), exactly like the real server: handleClient() does not
 // return until the whole file is in, so the watchdog must be fed from the upload handler.
+// If the phone goes silent half way the real server waits for the next byte without a time
+// limit (Arduino-ESP32 2.0.17, WebServer Parsing.cpp, _uploadReadByte), and so does this one.
 #include <Arduino.h>
 enum HTTPMethod { HTTP_GET, HTTP_POST };
 enum HTTPAuthMethod { BASIC_AUTH, DIGEST_AUTH };
@@ -40,6 +42,7 @@ struct WebServer {
           sent += c; up.totalSize = sent;
           sim::advanceUs(30000);
         }
+        if (cur.breakOff == 2) { sim::W.httpLastCode = 0; while (true) sim::advanceUs(10000); }     // ends in a watchdog restart
         up.currentSize = 0;
         up.status = cur.breakOff ? UPLOAD_FILE_ABORTED : UPLOAD_FILE_END; r.ufn();
         if (cur.breakOff) { sim::W.httpLastCode = 0; return; }

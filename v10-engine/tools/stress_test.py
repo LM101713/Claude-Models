@@ -30,6 +30,8 @@ MOTOR_HOLD_NM = 0.40          # 17HS4401S holding torque at its rated 1.7 A per 
 MOTOR_RATED_A = 1.7
 MOTOR_R_OHM = 1.5             # per phase
 RUN_MA = C.MOTOR_RUN_MA       # RMS, set over UART
+MIN_MA = 280                  # below this the TMC2209 cannot regulate in its silent mode (config.h MOTOR_MIN_MA)
+JAM_FIRST_NM = 0.98           # first moment of a dead stop from 120 RPM, at the crank: simulated, docs/SIMULATION.md
 DRAG_NM = 0.05                # guess of the torque to turn a run-in engine at the crank; MEASURE IT
 HAND_FORCE_N = 20.0           # a firm push while assembling
 HAND_LEVER_MM = 40.0          # ... on a crank segment sticking out from a pin
@@ -87,6 +89,11 @@ f_inertia = piston_g / 1000.0 * a_max
 add("Loads", "L1", "Motor torque at the crank if the engine jams",
     f"{RUN_MA} mA RMS -> {T_MOTOR:.2f} N m at the motor x {C.DRIVE_RATIO:.0f} belt ratio = **{T_STALL:.2f} N m**",
     "INFO", "This, not speed, is the biggest load in the engine.")
+add("Loads", "L1b", "... in the first moment, when the crank stops dead at speed",
+    f"the driver's silent mode sets a voltage, and the current only comes down to {RUN_MA} mA after that: up to **{JAM_FIRST_NM:.2f} N m** at the crank "
+    f"({JAM_FIRST_NM / T_STALL:.1f} times L1) from 120 RPM, 0.44 N m from 20 RPM (simulated, not measured)",
+    "WATCH", "Firmware 1.4.0 ends this push within 0.1 s (before: about 0.4 s). C1 and C2 below are for L1. In this first moment they are over the limit: "
+             "the press fit, the pin screws and the belt have to take it. The crank of the 50 must be designed for it.")
 add("Loads", "L2", f"Piston inertia force at {rpm_max:.0f} RPM",
     f"{piston_g:.0f} g x {a_max:.1f} m/s2 = **{f_inertia * 1000:.0f} mN** (about {f_inertia * 102:.0f} gram-force)",
     "PASS", "Speed loads are negligible. The engine is stressed by jams, belt tension and assembly, not by running.")
@@ -178,12 +185,12 @@ add("Crank", "C5b", "Pulley grub screw on the shaft flat in a jam", f"{f_grub:.0
     "WATCH", "Fine on steel. On a printed shaft the tip digs in: check the pulley has not turned on the shaft after the first runs.")
 
 # motor current recommendation
-need_ma = max(250.0, 3 * DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A * 1000.0)
+need_ma = 3 * DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A * 1000.0
 add("Crank", "C6", "Motor current vs what the engine needs",
     f"guessed drag {DRAG_NM} N m at the crank needs about {DRAG_NM / C.DRIVE_RATIO / MOTOR_HOLD_NM * MOTOR_RATED_A * 1000:.0f} mA; "
     f"3x that = {need_ma:.0f} mA. The default is now {RUN_MA} mA.",
     "FIXED", "D99: default lowered from 600 to 400 mA, and firmware 1.1.0 has the console command `current <mA>` (saved). "
-             "Measure the real drag (test T2), then set 3x. "
+             f"Measure the real drag (test T2), then set 3x, but never under {MIN_MA} mA: the driver cannot hold less in its silent mode (firmware 1.4.0 refuses it). "
              "Every 100 mA less takes 0.07 N m off every joint in a jam.")
 
 # ---------------------------------------------------------------------------------------
@@ -242,7 +249,7 @@ add("Electronics", "E3", "Voltage spikes on the 12 V line", "D2 clamps at 25 V; 
     "Label the jack '12 V only'.")
 v5 = 5.0 - 0.32
 add("Electronics", "E4", "5 V reaching the ESP32 through diode D3", f"{v5:.2f} V at the ESP32 vs 4.4 V needed -> {v5 - 4.4:.2f} V spare", "WATCH",
-    "Enough (WiFi is not used). First power-up: measure it (test T6).")
+    "Enough, also with WiFi on (update mode only, motor off): its short bursts of about 0.5 A cost about 0.1 V more. First power-up: measure it (test T6).")
 add("Electronics", "E5", "ESP32 start-up pins (0, 2, 5, 12, 15)", "none of them is used", "PASS", "")
 add("Electronics", "E6", "Motor at power-on", "the driver's enable line is pulled off by R3 until the firmware is running", "PASS", "")
 rc_ms = 10e3 * 10e-9 * 1000
@@ -290,7 +297,7 @@ These are the real stress tests. Each one has a number to write down.
 |---|---|---|---|
 | T1 | Free turning | Hand knob, one full turn each way, slowly | no tight spot, no click |
 | T2 | Drag torque | Wrap a string 3 turns round the hand knob (46 mm), hang coins or washers on it until the crank just keeps turning. Weigh them | under 100 g on the string (= 0.023 N m). Tell me the number: it sets the motor current |
-| T3 | Hall sensor | Console `status` while turning by hand | the magnet is seen once per turn |
+| T3 | Hall sensor | Console `inputs` with the engine stopped, and turn the crank slowly by hand (one turn in about 10 seconds) | `hall MAGNET` shows up once per turn |
 | T4 | Rail and pin check | After 10 minutes of running: look at every wrist pin and rail | no pin has moved, rails still seated |
 | T5 | Heat | 2 hours at mid speed, then touch the motor and the driver heatsink (or use a thermometer) | motor under 50 C, heatsink under 70 C |
 | T6 | First power-up of the board, modules out | Meter on the 12V and 5V pads, then at the ESP32's 5V pin | 11.4-12.0 V, 4.9-5.1 V, 4.6 V or more |
@@ -308,7 +315,7 @@ They change parts you already have, so they wait until the motion test is done.
 |---|---|---|
 | Crankpin flat 0.5 -> 1.5 mm deep | C2: the flat is the weakest point in a jam | crankpins (printed and the machined drawing M01), end webs, 3 segments |
 | Controller board rev B | E10, E13, E15, E16 + plug-in regulator footprint (pins EN, VIN, GND, GND, OUT) | PCB only |
-| Stall detection by the driver (StallGuard) | stops a jam in a fraction of a turn | firmware; needs tuning on the real engine |
+| Stall detection by the driver (StallGuard) | stops a jam in a fraction of a turn | firmware; needs tuning on the real engine: `status` shows the stall value (1.4.0), write it down at 20, 40, 70 and 120 RPM |
 | A drop of retaining compound on the 608 and 686 seats | printed press fits relax over years | assembly step |
 | Ground wire to the knob and START button bodies | static protection | harness |
 """

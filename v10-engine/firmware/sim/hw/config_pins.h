@@ -3,3 +3,5 @@
 #define SIM_PIN_HALL 33
 #define SIM_PIN_POT 32
 #define SIM_PIN_BUTTON 14
+#define SIM_PIN_DIR 27
+#define SIM_PIN_EN 25

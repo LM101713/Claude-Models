@@ -9,7 +9,8 @@ it in. About **1.5 hours**, soldering done **outside**.
 **Before this guide:**
 - [ ] The board passed the meter test at the end of `docs/SOLDERING_GUIDE.md` (12.0 V and 5.0 V).
 - [ ] ESP32 and driver plugged into their sockets.
-- [ ] Firmware 1.2.0 or newer on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
+- [ ] Firmware **1.4.0 or newer** on the ESP32 (`docs/FIRMWARE_INSTALL.md`). Older ones get stuck in Test 2 and go
+      to sleep when you turn the knob in Test 3.
 
 ---
 
@@ -155,18 +156,21 @@ engine can break.
 
 1. Belt **off** the motor pulley. Nothing touching the motor pulley.
 2. Adapter **out of the wall**. All 5 plugs in (J1 too). USB plugged in with the Serial Monitor open
-   is fine (it shows what happens).
-3. **Adapter into the wall.** Watch and listen:
+   is fine (it shows what happens). Turn the **knob fully left**.
+3. **Adapter into the wall. Nothing turns yet.** The START ring lights up one of two ways, and both are right:
+   it **breathes slowly**, or it flashes **4, pause, 4, pause...** That's normal when USB went in first: the
+   ESP32 started before the driver had its 12 V.
+4. **Press START.** Watch and listen:
 
 | What happens | Means |
 |---|---|
-| The motor turns **slowly and smoothly** for a few seconds, then stops. The START ring then flashes **1, pause, 1, pause...** | **Correct!** With no belt, the crank (and its magnet) doesn't move, so it reports "no magnet found" (code 1). The motor, driver and power all work. |
+| The motor turns **slowly and smoothly** for about 5 seconds, then stops. The START ring then flashes **1, pause, 1, pause...** | **Correct!** With no belt, the crank (and its magnet) doesn't move, so it reports "the crank didn't come round" (code 1). The motor, driver and power all work. |
 | The motor **buzzes or shakes** but doesn't really turn | The motor's wires are split wrong: unplug the adapter, check the motor lead (black + green on pins 1-2). |
-| Ring flashes **4** | The driver doesn't answer: unplug, check the driver sits in its socket with **EN in the square hole**, and all its pins went in. |
-| Nothing at all | Check the power lead and that the adapter is in the wall. Meter on J1: 12 V? |
+| Ring flashes **4** again about a second after you pressed START | The driver doesn't answer: unplug, check the driver sits in its socket with **EN in the square hole**, and all its pins went in. |
+| Nothing at all, the ring stays dark | Check the power lead and that the adapter is in the wall. Meter on J1: 12 V? |
 | **Smoke, a burning smell, or something gets hot** | **Pull the adapter out of the wall right away.** Then tell me. |
 
-4. **Adapter out of the wall** when you're done.
+5. **Adapter out of the wall** when you're done.
 
 ## Test 3: with the belt ON (the engine turns for the first time on its own)
 
@@ -176,21 +180,24 @@ engine can break.
 - [ ] The new front shaft with the steel rod glued in (the plain printed one cracks under belt tension).
 - [ ] The **hall magnet** (6 x 3 mm disc) glued in the **rim pocket of the rear end web**. (No magnet yet?
       Tell me, it's needed.)
-- [ ] The hall sensor pushed into **its pocket under the crankcase floor, at the rear**, **flat face up**
-      (toward the magnet), held with a piece of tape for now. Its final home is in the base (`ASSEMBLY.md` C1).
+- [ ] The hall sensor in **its pocket under the crankcase floor, at the rear**, **flat face toward the crank**, held with a
+      piece of tape and trapped by the oil pan (`ASSEMBLY.md` E2).
+- [ ] The engine stands on **two blocks or thick books** (4 cm or more): the wires come out at the bottom.
 - [ ] The crank turns by hand with no tight spot.
 
 Then:
 1. Adapter out of the wall. Belt on. All plugs in. USB + Serial Monitor open.
-2. **Adapter in.** The crank turns slowly (a quarter turn every second), finds the magnet and
-   stops. The START ring **breathes slowly** = ready.
+2. **Adapter in.** Nothing moves (4 flashes are normal here, as in Test 2). Hands off the engine, then type
+   **`home`** in the Serial Monitor. The crank turns slowly (a quarter turn every second), finds the
+   magnet and stops. The START ring **breathes slowly** = ready.
 3. **Check 1, direction:** look at the engine from the **front** (the end with the belt pulley).
    The crank must have turned **clockwise**.
-   **Wrong way?** Type **`dir`** in the Serial Monitor. It restarts and finds the magnet again,
-   now turning the other way. (It's saved; you only do this once.)
+   **Wrong way?** Type **`dir`** in the Serial Monitor. It restarts. Type `home` again: now it turns
+   the other way. (It's saved; you only do this once.)
 4. **Check 2, position:** when it stops, **piston 1 must be at the very top** of its stroke.
    Not quite? Take a photo from the front and send it to me (we fix it with `trim`, it's saved).
 5. **Press START.** It starts softly. Turn the knob: it speeds up and slows down. **Press START again**: it stops.
+   A few seconds later the motor lets go: that's right, friction holds the crank.
 6. Adapter out of the wall.
 
 **After that:** the drag test (**T2** in `docs/STRESS_TEST.md`), then set the motor strength with
@@ -205,16 +212,20 @@ Then:
 | pulsing fast | finding the magnet (turning slowly to find its position) |
 | breathing slowly | ready, press START |
 | on, steady | running (also: a burn-in **passed**) |
+| on, but dimmer | slowing down |
 | breathing very dimly | asleep; press START to wake it |
-| **1** flash, pause, repeat | can't find the magnet (hall sensor, its wiring, or the magnet) |
-| **2** flashes | lost steps (the crank slipped, belt too loose, or something rubbing) |
-| **3** flashes | jammed: something stopped the crank. The motor switched off |
-| **4** flashes | the driver doesn't answer (no 12 V, or the driver not seated) |
+| **1** flash, pause, repeat | the crank didn't come round after a start: it is stuck, the belt is off or the motor plug is loose. If it turns freely by hand (power off): the hall sensor, its wiring, or the magnet |
+| **2** flashes | lost steps: the crank slipped a lot once, or a little on turn after turn (belt too loose, or something rubbing) |
+| **3** flashes | jammed: something stopped the crank while it ran. The motor switched off |
+| **4** flashes | the driver doesn't answer (no 12 V when the ESP32 started: press START. Or the driver is not seated) |
 | **5** flashes | power problem (the 12 V dipped or the driver reset) |
+| **6** flashes | the START button was stuck down when the power came on, or its two wires touch |
+| 1 second on, 1 second off | service mode: START was held 3 to 10 seconds while switching on. Press START to leave |
 | **on, with 1 or 2 short blinks-off** every 2 seconds | update mode: WiFi is on, the motor is off (`docs/FIRMWARE_INSTALL.md`). Press START to leave |
 | flickering fast | an update is going in (or it is joining a WiFi network): don't switch off |
 
-After a fault, fix the cause, then **press START**: it clears, finds the magnet again and waits.
+After a fault, fix the cause, then **press START** (it ignores you for the first 1.5 seconds, so you can see
+the code): it clears, finds the magnet again and waits. Don't keep pressing against a jam: every try pushes on it.
 The Serial Monitor always says the fault in words too (`FAULT 3: ...`).
 
 No light at all on USB only is normal: the ring runs on 12 V.

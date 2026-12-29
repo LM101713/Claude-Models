@@ -38,6 +38,9 @@ Both right? Go on. A number wrong? Stop and tell Claude.
 
 ## 4. Motor test
 
+(For firmware 1.2.0, the one on the ESP32 now. With 1.4.0 on it, nothing turns by itself: plug in USB too, open the
+Serial Monitor and type `home`. Then it turns for about 5 seconds, 3 turns.)
+
 1. **Adapter into the wall.** Don't touch anything.
 2. The ESP32's red light should come on.
 3. Watch the motor for 30 seconds.
@@ -55,6 +58,8 @@ Both right? Go on. A number wrong? Stop and tell Claude.
 
 ## 5. After that (another day is fine)
 
+- **Put firmware 1.4.0 on the ESP32** (`docs/FIRMWARE_INSTALL.md`, 10 minutes, USB only). Do it before the knob gets used:
+  1.2.0 goes to sleep when you turn the knob.
 - The 3 leads: **knob** (easiest), **START**, **hall sensor**: step pictures in `docs/MAKING_LEADS.md`.
 - Then Test 1 (`inputs`) and the crank.
 - C2: try the square hole again with the pump, the right way.

@@ -129,8 +129,8 @@ Power path: DC jack centre (+) -> rocker switch (2-pin, unlit) -> J1 pin 1. Jack
 (-) -> J1 pin 2. The rocker has no lamp wire.
 
 Motor coils: measure with the multimeter. The two wires with about 1 to 2 ohm between them
-are one coil (A); the other two are coil B. If the motor turns the wrong way, the firmware
-flips it (hold START at power-on, long press; `docs/ELECTRONICS.md`).
+are one coil (A); the other two are coil B. If the motor turns the wrong way, type `dir` on
+the console: the firmware flips it and remembers it.
 
 ## First power-up (modules out)
 
@@ -138,6 +138,6 @@ flips it (hold START at power-on, long press; `docs/ELECTRONICS.md`).
 2. Measure: **12 V** between the 12V and GND pads at U2; **5 V** between 5V and GND.
 3. Power off. Plug in the ESP32 and the TMC2209 (EN pin at the square pad).
 4. Power on. The ESP32's red light comes on and the console (USB) shows the start-up banner.
-5. Direction check: the crank must turn the right way and piston 1 must be at the top when it parks. If not, type `dir`
-   on the console. The firmware cannot detect a reversed motor (`docs/SIMULATION.md`).
+5. Direction check: type `home` on the console. The crank must turn clockwise seen from the front, and piston 1 must be at the
+   top when it parks. If not, type `dir`. The firmware cannot detect a reversed motor (`docs/SIMULATION.md`).
 6. Then follow `docs/ELECTRONICS.md` section 8 (homing, rotation direction, speed range).

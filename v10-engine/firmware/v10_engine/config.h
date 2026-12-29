@@ -4,7 +4,7 @@
 #pragma once
 #include <stdint.h>
 
-#define FW_VERSION "1.3.0"
+#define FW_VERSION "1.4.0"
 
 // --- TMC2209 stepper driver (BIGTREETECH TMC2209 V1.3, UART mode) ------------
 constexpr uint8_t PIN_STEP = 26;
@@ -37,10 +37,17 @@ constexpr uint8_t STEP_PCNT_UNIT = 7;
 
 // --- timing ------------------------------------------------------------------------
 constexpr uint32_t LED_FRAME_MS = 5;          // 200 frames/s: 3.6 crank deg per frame at 120 RPM
-constexpr uint32_t DRIVER_POLL_MS = 500;      // TMC2209 status check
-constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;
+constexpr uint32_t DRIVER_POLL_MS = 100;      // TMC2209 status check while the motor is on (1.4.0: was 500, see pollDriver)
+constexpr uint8_t DRIVER_POLL_FAILS = 15;     // this many checks in a row without an answer (1.5 s) -> fault 4
+constexpr uint32_t BUTTON_DEBOUNCE_MS = 40;   // START counts once its level has stood still this long (1.4.0: was 30)
 constexpr uint32_t LONG_PRESS_MS = 2000;
 constexpr uint32_t SERVICE_HOLD_MS = 3000;    // hold START this long at power-on -> service mode
+constexpr uint32_t SERVICE_LEAVE_MS = 2UL * 60UL * 1000UL;     // service mode ends by itself this long after parking
+constexpr uint32_t STUCK_BUTTON_MS = 30000;   // START still down this long after power-on: it is stuck (fault 6)
+constexpr uint32_t FAULT_SHOW_MS = 1500;      // START is ignored this long after a fault, so the code is seen
+constexpr uint32_t READY_HOLD_MS = 2000;      // ready: the motor lets go this long after the crank has stopped
+constexpr uint32_t MAX_RUN_MS = 2UL * 60UL * 60UL * 1000UL;    // asleep at the latest this long after the last START press
+constexpr uint32_t QUIET_MAX_MS = 2UL * 24UL * 60UL * 60UL * 1000UL;   // "untouched for" is not counted further than 2 days
 
 // --- firmware update over WiFi (wifi_update.h). WiFi is off unless update mode is started ---
 constexpr uint32_t UPDATE_HOLD_MS = 10000;    // hold START this long at power-on -> update mode
@@ -54,3 +61,7 @@ constexpr float KNOB_DEADBAND_RPM = 1.0f;     // ignore knob noise below this
 constexpr float KNOB_INTERACTION_RPM = 3.0f;  // a knob move bigger than this counts as "someone is here"
 constexpr float IDLE_BRIGHTNESS = 0.55f;      // LED dimming in idle mode
 constexpr uint32_t NVS_SAVE_MS = 10UL * 60UL * 1000UL;   // run-hour counter save interval
+constexpr float FLASH_SAFE_RPM = 40.0f;       // no writing to the flash while the crank turns faster (it can stall the motor)
+constexpr uint16_t MOTOR_MIN_MA = 280;        // below this the TMC2209 cannot regulate the current in its silent mode
+constexpr uint16_t MOTOR_MAX_MA = 900;
+constexpr float BURNIN_MAX_SYNC_DEG = 2.0f;   // burn-in: a healthy engine stays under 1 degree, one slip is 2.4

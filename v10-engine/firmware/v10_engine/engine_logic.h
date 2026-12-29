@@ -82,6 +82,26 @@ inline SyncResult checkSync(uint32_t tdc, uint32_t magnetCenter, int32_t trimSte
   return r;
 }
 
+// --- is the crank turning, and does it stay in step? (1.4.0) -----------------------
+// The magnet comes round once per turn. This much later than a full turn it is not coming any more: the crank
+// is jammed. 15 degrees leave room for the largest slip that is still corrected (8) and the glitch filter (1).
+constexpr uint32_t MAGNET_LATE_STEPS = geo::STEPS_PER_REV + geo::STEPS_PER_REV / 24;
+
+// One correction is a knock. Many are a tight spot where the motor drops back on every turn, or a belt that
+// climbs: each one loads the crank joints like a jam. The smallest slip a stepper can make is 4 full steps =
+// 2.4 crank degrees; a healthy engine stays under 1 degree.
+constexpr int32_t SLIP_STEPS = geo::STEPS_PER_REV / 240;     // 1.5 crank degrees
+struct SlipWatch {
+  uint8_t score = 0;
+  // Once per magnet pass, with the size of the correction. True after 5 slips in a row (or 5 to 10 within
+  // about 50 turns); one slip every 10 turns or fewer is let go.
+  bool tooMany(int32_t error) {
+    if (error >= SLIP_STEPS || error <= -SLIP_STEPS) score += 10;
+    else if (score > 0) score--;
+    return score >= 45;
+  }
+};
+
 // First magnet pass after homing defines cylinder 1 firing TDC (which of
 // cylinder 1's two TDCs is called "firing" is arbitrary for a display; the
 // firmware then keeps it consistent for the rest of the run).

@@ -2,10 +2,11 @@
 //
 //     g++ -std=c++17 -O2 -Wall -Wextra -I ../v10_engine test_engine_logic.cpp -o t && ./t
 //
-// tools/run_firmware_tests.py builds and runs this automatically.
+// tools/check_firmware.py builds and runs this automatically.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 #include <vector>
 #include <algorithm>
 
@@ -177,6 +178,37 @@ static void testSimulatedRun() {
   CHECK(faulted, "the 12 deg skip was not detected");
 }
 
+// 6b. repeated small slips (1.4.0): a knock is let go, slipping on turn after turn is a fault
+static void testSlipWatch() {
+  const int32_t slip = crankDegToSteps(2.4f), tooth = crankDegToSteps(6.0f), healthy = crankDegToSteps(1.0f);
+  for (int32_t e : {slip, -slip, tooth, -tooth}) {
+    CHECK(checkSync(5000, wrapCycle(5000 + (int32_t)geo::HALL_PHASE_STEPS + e), 0).verdict == SyncVerdict::Corrected, "a slip of %d steps is small enough to be corrected", e);
+    SlipWatch w;
+    int turns = 0;
+    while (turns < 100 && !w.tooMany(e)) turns++;
+    CHECK(turns == 4, "slip of %d steps on every turn: noticed after %d turns", e, turns + 1);
+  }
+  SlipWatch w;
+  bool seen = false;
+  for (int turn = 0; turn < 20; turn++) seen |= w.tooMany(turn % 2 ? 0 : slip);
+  CHECK(seen, "a slip on every other turn must be noticed within 20 turns");
+  w = SlipWatch();
+  for (int turn = 0; turn < 100000; turn++) CHECK(!w.tooMany(turn % 2 ? healthy : -healthy), "timing errors of 1 degree are healthy (turn %d)", turn);
+  w = SlipWatch();
+  for (int turn = 0; turn < 100000; turn++) CHECK(!w.tooMany(turn % 11 == 0 ? slip : 0), "a knock every 11 turns is let go (turn %d)", turn);
+  w = SlipWatch();
+  for (int i = 0; i < 4; i++) w.tooMany(slip);                // a hand on the pulley for 4 turns, then again much later
+  for (int i = 0; i < 40; i++) w.tooMany(0);
+  CHECK(!w.tooMany(slip), "an old series of slips must be forgotten");
+}
+
+// 6c. when the magnet counts as "not coming any more" (1.4.0)
+static void testMagnetLate() {
+  const uint32_t late = MAGNET_LATE_STEPS - geo::STEPS_PER_REV;
+  CHECK(late > (uint32_t)geo::SYNC_FAULT_STEPS + geo::STEPS_PER_REV / 360, "a slip that is still corrected (8 deg) must not look like a jam, limit is %u steps late", late);
+  CHECK(MAGNET_LATE_STEPS < geo::NO_HALL_STEPS, "the new limit must be tighter than the 1.4 turns before 1.4.0");
+}
+
 // 7. conversions
 static void testUnits() {
   CHECK(geo::STEPS_PER_REV == geo::MOTOR_FULL_STEPS * geo::MICROSTEPS * geo::DRIVE_RATIO, "steps per rev");
@@ -222,6 +254,26 @@ static void testUpdateLogic() {
   CHECK(changes >= 10, "ring should flicker during an upload (%d changes per second)", changes);
 }
 
+// 9. WiFi update: a firmware of this engine is recognised by a text in the file (1.4.0)
+static bool finds(const std::string& file, size_t piece) {
+  upd::MarkFinder m;
+  for (size_t i = 0; i < file.size(); i += piece) m.feed((const uint8_t*)file.data() + i, std::min(piece, file.size() - i));
+  return m.found;
+}
+static void testFirmwareMark() {
+  const std::string mark = upd::FW_MARK;
+  CHECK(mark.size() >= 16 && mark.find(mark[0], 1) == std::string::npos, "the search needs a first letter that does not come again");
+  const std::string junk(300, 'x');
+  for (size_t piece : {(size_t)1, (size_t)7, (size_t)26, (size_t)1436, (size_t)5000}) {
+    for (size_t before = 0; before < 40; before++) CHECK(finds(junk.substr(0, before) + mark + junk, piece), "text after %u bytes not found in pieces of %u", (unsigned)before, (unsigned)piece);
+    CHECK(finds(junk + mark.substr(0, 9) + mark, piece), "a false start right before the text");
+    CHECK(finds(junk + mark, piece), "text at the very end");
+    CHECK(!finds(junk + mark.substr(0, mark.size() - 1), piece), "a text that is cut off must not count");
+    CHECK(!finds(junk + "V8-display-engine-software" + junk, piece), "a similar text must not count");
+    CHECK(!finds("", piece), "empty file");
+  }
+}
+
 int main() {
   testFiringOrder();
   testLedMap();
@@ -229,8 +281,11 @@ int main() {
   testMagnetPass();
   testSync();
   testSimulatedRun();
+  testSlipWatch();
+  testMagnetLate();
   testUnits();
   testUpdateLogic();
+  testFirmwareMark();
   if (failures) {
     std::printf("%d check(s) FAILED\n", failures);
     return 1;

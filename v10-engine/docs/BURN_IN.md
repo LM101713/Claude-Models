@@ -23,9 +23,13 @@ cycles and hundreds of speed changes.
 | 58-60 | stopped | soft stop / soft start, holding current |
 
 The hall magnet checks the crank position on every revolution. Any lost step
-over 8 deg, any revolution without a magnet, any driver error stops the engine,
-flashes the fault code on the **START ring** (1 to 5 flashes, pause, repeat) and
-ends the burn-in as FAILED.
+over 8 deg, slipping a little on turn after turn, any revolution without a magnet,
+any driver error stops the engine, flashes the fault code on the **START ring**
+(1 to 5 flashes, pause, repeat) and ends the burn-in as FAILED.
+
+At the end the firmware (1.4.0) still says FAILED if the motor slipped even once
+(code 2) or if the crank made fewer turns than the time asks for (code 3). The
+smallest slip a stepper can make is 2.4 deg, so the limit is **2.0 deg**.
 
 ## Procedure
 
@@ -37,7 +41,8 @@ ends the burn-in as FAILED.
    * **USB console:** type `burnin 48`; or
    * **with logging (recommended):** USB to the hub, then on the PC
      `python tools/burnin_logger.py --start 48` (starts and logs every connected
-     engine; one CSV per engine in `burnin_logs/`).
+     engine; one CSV per engine in `burnin_logs/`). Engine #1: use a **right-angle USB plug**, or leave the floor
+     panel slid out at the back; a straight plug doesn't fit behind the board.
 3. Leave it. Look at the shelf twice a day: every engine running, no ring
    flashing a code. Note anything you hear.
 4. At the end each engine stops. **START ring steady on = passed.** The ring
@@ -47,15 +52,18 @@ ends the burn-in as FAILED.
 ## Pass criteria (all must be true)
 
 - [ ] Firmware reports `BURN-IN PASSED`, no `FAULT` line in the log.
-- [ ] Worst sync error in the log under **3.0 deg** (typical: under 1 deg).
+- [ ] Worst sync error in the log under **2.0 deg** (typical: under 1 deg; 2.4 deg is one slip).
+- [ ] Firmware 1.4.0 or newer: older versions can say PASSED without having run, or with an engine that
+      slips on every turn.
 - [ ] `min_free_heap` column steady (no downward trend over the 48 h).
 - [ ] Motor case under **50 C** at the end of a 120 RPM segment (IR thermometer).
 - [ ] Quiet at 20, 70 and 120 RPM: no ticking, knocking or squeak (listen with
       the valve covers off, 30 cm away).
 - [ ] All torque stripes unbroken; no screw moved.
-- [ ] No wear dust (black or bronze powder) under the pistons or at the rail
-      tops; wipe each rail with a white cloth: at most a faint grey trace.
-- [ ] Belt: no fraying, still centred, tension as in `ASSEMBLY.md` F4.
+- [ ] No wear dust (black or bronze powder). Engine #1 (banks with windows): look through the windows and wipe each
+      rail with a white cloth: at most a faint grey trace. The 50 (closed banks): only on the first 5 engines, take
+      the pan off after the burn-in and look from below with a lamp; after that every tenth engine.
+- [ ] Belt: no fraying, still centred, tension as in `ASSEMBLY.md` E4.
 - [ ] `inputs` wiring check still passes (hall, knob, START).
 - [ ] `status` on the console: record the run hours and fault count on the QC sheet.
 

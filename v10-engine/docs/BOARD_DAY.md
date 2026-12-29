@@ -58,12 +58,12 @@ ESP32 and driver still **out**. Nothing else plugged in.
 
 ## 6. The 3 tests
 
-Steps are in `docs/WIRING_GUIDE.md`.
+Steps are in `docs/WIRING_GUIDE.md`. They need firmware **1.4.0** on the ESP32 (`docs/FIRMWARE_INSTALL.md`).
 
 | Test | What | Good |
 |---|---|---|
 | **1** | USB only, type `inputs` | knob, START and magnet all change on the screen |
-| **2** | 12 V, belt off | motor turns slowly for about 6 seconds, then stops |
+| **2** | 12 V, belt off, press START | motor turns slowly for about 5 seconds, then stops (1 flash) |
 | **3** | belt on | only after the crank turns smoothly by hand |
 
 **Never plug or unplug the motor while the adapter is in the wall.**

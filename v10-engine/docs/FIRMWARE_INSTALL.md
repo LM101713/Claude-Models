@@ -1,4 +1,4 @@
-# Putting the firmware on the ESP32 (version 1.3.0)
+# Putting the firmware on the ESP32 (version 1.4.0)
 
 About **10 minutes**. Same way you did it on 2026-11-19 (Windows + VS Code + PlatformIO), just
 with the new files. **No 12 V needed**: the ESP32 runs from the USB cable.
@@ -15,9 +15,23 @@ What's new since the version you flashed last time:
   lights), which also removes a 5-second wait in service mode; `status` shows the motor current.
 - **1.3.0:** **firmware updates over WiFi** (see "Update over WiFi" below). WiFi is off unless you
   start update mode. Everything else works as in 1.2.0.
+- **1.4.0:** a round of trying to break it. **Put this one on before the first 12 V test:** in all
+  older versions, turning the speed knob sends the engine to sleep, and if the USB cable goes in
+  before the 12 V, START hangs until you pull the plug. What you will notice:
+  - **Nothing moves at power-on any more.** The ring breathes: ready. START runs it. To see it find
+    the top of cylinder 1, type `home`.
+  - **It stops when it slips on every turn** (2 flashes), sees a jam sooner and pushes less hard into it.
+  - START pressed while it slows down: it runs on. START held 2 s: sleep, always.
+  - Service mode (START held 3 to 10 s while switching on): the ring goes 1 s on, 1 s off, and START
+    leaves it. Only typing `dir` reverses the motor now, no longer a long press.
+  - New code: **6 flashes** = START button stuck in. START is ignored for 1.5 s after a fault, so you
+    can see the code.
+  - `burnin` only says PASSED if the engine really ran and never slipped, not even once.
+  - `current` goes down to 280 mA, no lower: below that the driver can't hold it in its silent mode.
+  - The upload page refuses files that are not this engine's firmware, or older than 1.4.0.
 
-**Built, not yet uploaded:** 1.3.0 passes the simulator and the PC checks, and it builds for the
-ESP32 with no warnings (2026-12-04: Flash 69.5 %, RAM 16.5 %). It has not run on a real ESP32 yet.
+**Built, not yet uploaded:** 1.4.0 passes the simulator and the PC checks, and it builds for the
+ESP32 with no warnings (2026-12-28: Flash 69.6 %, RAM 16.6 %). It has not run on a real ESP32 yet.
 If the upload stops with red error text, send me the first red line.
 
 ---
@@ -54,13 +68,13 @@ Use this fresh folder, not the old one from last time.
 2. Press the little **EN** button on the ESP32 (it restarts). You should see:
 
    ```
-   V8 display engine, firmware 1.3.0
+   V8 display engine, firmware 1.4.0
    FAULT 4: driver does not answer on UART (no 12 V?)
    ```
 
    **Fault 4 is correct right now**: the motor driver needs 12 V and there is none.
    (A line with `nvs_open NOT_FOUND` can show up too. Harmless, it just means no saved settings yet.)
-3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.3.0`.
+3. Click in the monitor, type **`version`** and press **Enter** → it answers `1.4.0`.
 4. Type **`current`** and press **Enter** → it answers `motor current 400 mA`.
 
 All three right? **Firmware done.** Close the monitor (trash-can icon on the terminal) before you
@@ -111,7 +125,8 @@ Use a different password for every engine.
 ### Make the new firmware file
 
 1. In VS Code, open the new `firmware` folder and click the **✓ tick** in the blue bottom bar ("Build").
-   Wait for the green **SUCCESS**.
+   Wait for the green **SUCCESS**. (An engine with 1.4.0 only takes this engine's firmware, 1.4.0 or
+   newer. Going back to an older one needs the USB cable.)
 2. The file is **`firmware.bin`**, in the folder `firmware\.pio\build\esp32dev`. Copy it to the phone
    or laptop you will use.
 
@@ -129,8 +144,9 @@ Use a different password for every engine.
 5. It asks for a name and a password: name **`v8`**, password **the update password**.
 6. Tap **Choose file**, pick **`firmware.bin`**, tap **Update**. Wait about 1 minute. The ring flickers
    while the file goes in. **Don't switch the engine off.**
-7. The page says **Update received**. The engine restarts by itself and finds its position.
-8. **Leave it on for 1 minute.** The new firmware is "on trial" for the first 15 seconds.
+7. The page says **Update received**. The engine restarts by itself and the ring breathes: ready.
+8. **Leave it on for 1 minute, without pressing START.** The new firmware is "on trial" for the
+   first 15 seconds.
 
 **To leave update mode without updating:** press START (or type `exit`). It also leaves by itself
 after 10 minutes. Either way WiFi goes off and the engine restarts.
@@ -140,8 +156,8 @@ after 10 minutes. Either way WiFi goes off and the engine restarts.
 | What you see | What it means / what to do |
 |---|---|
 | Typing `update` answers `no update password yet` | Set one first: `otapass <8 or more characters>`. Holding START for 10 s on such an engine just starts it normally. |
-| The page says **Update FAILED** | The file was not a good `firmware.bin` (wrong file, or damaged on the way). **Nothing was changed.** Try again with the right file. |
-| The upload stops half way (WiFi dropped) | Nothing was changed. Join the engine's WiFi again and start over. |
+| The page says **Update FAILED** | The file was not a good `firmware.bin` for this engine (another project's, older than 1.4.0, or damaged on the way). **Nothing was changed.** Try again with the right file. |
+| The upload stops half way (WiFi dropped) | Nothing was changed. If the engine's WiFi is still there, join it and start over. If it is gone, the engine has restarted by itself (it does that when an upload goes silent for 5 seconds): start update mode again, step 1. |
 | The new firmware crashes or keeps restarting | If that happens in its first 15 seconds, the ESP32 goes back to the **old** firmware by itself at the next restart. (Switched on in the build; still to be seen on a real ESP32: see below.) |
 | The engine works but the new firmware is wrong | Update again with a good file, by WiFi or by USB. A USB upload always works and always wins. |
 | You forgot the update password | USB cable, Serial Monitor, set a new one with `otapass`. |
@@ -157,9 +173,9 @@ Serial Monitor prints. If it can't join within 15 seconds it makes its own netwo
 
 ### To check on the first real ESP32 (I could only simulate these)
 
-- [x] 1.3.0 builds (checked 2026-12-04: `SUCCESS`, `Flash: 69.5 %` of the 1.25 MB slot, so there is
+- [x] 1.4.0 builds (checked 2026-12-28: `SUCCESS`, `Flash: 69.6 %` of the 1.25 MB slot, so there is
       room for updates to grow).
-- [ ] 1.3.0 uploads by USB (`SUCCESS`) and `version` says 1.3.0.
+- [ ] 1.4.0 uploads by USB (`SUCCESS`) and `version` says 1.4.0.
 - [ ] `update` → the network `V8-ENGINE-xxxx` appears, the page opens, a wrong password is refused.
 - [ ] A real update goes through, and `status` right after the restart shows `(new, on trial)`,
       then `new firmware confirmed: it stays` about 15 seconds later.
@@ -184,18 +200,19 @@ Type them in the Serial Monitor, then Enter. `help` lists them too.
 
 | Command | What it does |
 |---|---|
-| `status` | mode, speed, fault, run hours, motor direction, driver |
+| `status` | mode, speed, fault, run hours, motor direction, driver. The *stall value* is the driver's own guess of how hard the motor has to work (0 = at its limit): write it down once at 20, 40, 70 and 120 RPM on engine #1 |
 | `version` | the firmware version |
 | `inputs` | 20 s live view: hall sensor (`MAGNET` / `-`), knob (0-100 %), START (`PRESSED` / `-`). Works on USB alone. |
 | `run 60` | run at 60 RPM (20 to 120). Holds that speed until you turn the knob |
 | `stop` | stop |
+| `home` | turn slowly, find the magnet, stop with cylinder 1 at the top (stopped engine only) |
 | `sleep` / `wake` | motor off / wake up and find position again |
 | `dir` | flip the motor direction (saved, restarts) |
-| `current` / `current 300` | show / set the motor strength in mA (200 to 900, saved) |
+| `current` / `current 300` | show / set the motor strength in mA (280 to 900, saved) |
 | `trim 2.5` | move the timing by 2.5 degrees (saved, -45 to 45). Parked: it parks again at the new spot |
 | `autosleep 15` | sleep after 15 minutes without touching it (0 = never) |
-| `burnin 48` | start the 48-hour test run |
-| `clear` | clear a fault and find position again |
+| `burnin 48` | start the 48-hour test run (`docs/BURN_IN.md`) |
+| `clear` | clear a fault and find position again (stopped engine only) |
 | `otapass blue-engine-07` | set the update password (8 or more characters, no spaces). `otapass` alone says whether one is set |
 | `update` | update mode: motor off, WiFi on, upload page at `http://192.168.4.1`. The engine must be stopped |
 | `exit` | leave update mode (WiFi off, restart) |
