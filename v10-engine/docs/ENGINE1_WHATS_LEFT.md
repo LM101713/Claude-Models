@@ -10,7 +10,7 @@ One list, in the order the engine comes together. Three stages:
 | Printer | Use it for |
 |---|---|
 | **H2S** | the main printer: everything big, and the **crankpins** (they must match the gauge, which was printed on the H2S) |
-| **A1 mini** | small parts only, **PLA or PETG only** (it's open: no ASA). Bed 180 x 180, max 180 tall |
+| **A1 mini** | **not used any more** (2026-12-30). Where a table below says A1 mini, use the H2S or H2C with the same settings |
 | **H2C** | ✅ working again (2026-12-08: an ASA print came out well). Same jobs as the H2S |
 | **P1S** | broken: nothing until it's fixed |
 

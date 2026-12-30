@@ -11,7 +11,7 @@ One print. No pins, no rings, no small bearings. The rods **click** on.
 | File in `PRINT_THIS_FIRST/` | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
 |---|---|---|---|---|---|---|---|---|
 | `EASY_1a_test_crank_PETG...` | H2C or H2S | PETG | 0.16 | 5 / 25 % | no brim | off | 50 min | 23 g |
-| `EASY_1b_3_test_rods_PLA...` | A1 mini | PLA | 0.16 | 4 / 40 % | no brim | off | 30 min | 10 g |
+| `EASY_1b_3_test_rods_PLA...` | H2S | PLA | 0.16 | 4 / 40 % | no brim | off | 30 min | 10 g |
 
 1. The 3 rods are marked **A** (easiest), **B**, **C** (tightest).
 2. One drop of sewing-machine oil on the round part of the test crank.
@@ -29,7 +29,7 @@ Tell Claude the letter. Nothing works? Tell Claude that too.
 | File | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
 |---|---|---|---|---|---|---|---|---|
 | `EASY_2_crank_PETG...` | H2S or H2C | PETG | 0.16 | 5 / 25 % | no brim | off | 5 h | 120 g |
-| 8 rods (Claude makes the file, with your letter) | A1 mini | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 15 | 27 g |
+| 8 rods (Claude makes the file, with your letter) | H2S | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 15 | 27 g |
 
 Leave the crank lying as it comes in, flat side down.
 
