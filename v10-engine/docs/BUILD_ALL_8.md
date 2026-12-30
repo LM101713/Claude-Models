@@ -67,6 +67,8 @@ in each side of the valley beam. One side of the beam prints those holes a hair 
 
 ## Part 1: the crank, with bare rods
 
+> **Wait:** there is an easier crank now, one print, rods click on: `v2/easy_crank/EASY_CRANK.md`. If its small test is good, use that and skip part 1.
+
 ![order](img/build/08_crank_order.png)
 
 Write **1 to 8** on the rods. Lay everything on the table, front on the left:
