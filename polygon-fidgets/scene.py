@@ -2,7 +2,7 @@
 Pictures of the fidgets (Blender / bpy, Cycles), to scale. Raised rings are only shown in positions where no two
 rings overlap: every pose is checked before rendering.
 
-    python scene.py SHOT [scale]      SHOT: hero, triangle, pentagon, flat, plate   (scale 0.4 = quick look)
+    python scene.py SHOT [scale]      SHOT: hero, triangle, pentagon, flat, plate, thumb   (scale 0.4 = quick look)
 """
 import importlib.util
 import math
@@ -57,6 +57,9 @@ def main(shot, k=1.0):
     elif shot in ("triangle", "pentagon"):
         n, c = ("Triangle_Fidget", RED) if shot == "triangle" else ("Pentagon_Fidget", S.BLUE)
         S.studio(*s(1600, 1200, 44)); put(n, c, (0, 0), 16, 2.1, .9); S.shoot(out, (0, 0, 9), (0, -1, .8), 122)
+    elif shot == "thumb":
+        S.dark(*s(1600, 1200, 48), (.08, .30, 1), (.05, 1, .55)); S.sign("TRIANGLE", (0, 62, 30), 116, ("00B4FF", "00FF66"))
+        put("Triangle_Fidget", "E0121A", (0, -8), 16, 2.1, .9); S.shoot(out, (0, 0, 22), (0, -1, .5), 124, 60)
     elif shot == "flat":
         S.studio(*s(1600, 1000, 44)); put("Triangle_Fidget", RED, (-45, -5), 0, 0, .9); put("Pentagon_Fidget", S.BLUE, (43, 0), 0, 0, .9)
         S.shoot(out, (0, 0, 0), (0, -.001, 1), 190)

@@ -91,6 +91,28 @@ def studio(W, H, samples, bg="E9EAF2", world=.32):
     area((60, 240, 220), (0, 0, 40), 110, 1.7e6, (.88, .92, 1))
 
 
+def dark(W, H, samples, left, right):
+    """Black glossy table, coloured light from behind on both sides: the facets catch the edges."""
+    studio(W, H, samples, bg="06060A", world=.03); b = bpy.data.materials["floor"].node_tree.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .22
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]: bpy.data.objects.remove(o)
+    area((-90, -150, 190), (0, 0, 15), 40, 1.05e6)
+    area((-190, 60, 70), (0, 0, 20), 50, 2.0e6, left); area((190, 60, 70), (0, 0, 20), 50, 2.0e6, right)
+    area((0, 120, 190), (0, 0, 15), 50, 5e5)
+
+
+def sign(text, loc, width, cols, power=.85):
+    """Glowing letters standing behind the parts. cols: colour at the left and right end."""
+    cu = bpy.data.curves.new("sign", "FONT"); cu.body = text; cu.align_x = "CENTER"; cu.extrude = .02
+    cu.font = bpy.data.fonts.load("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf")
+    o = bpy.data.objects.new("sign", cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
+    k = width / o.dimensions.x; o.scale = (k,) * 3; o.location = loc; o.rotation_euler.x = math.pi / 2
+    m = bpy.data.materials.new("sign"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links.new
+    em, tc, sp, rp = N.new("ShaderNodeEmission"), N.new("ShaderNodeTexCoord"), N.new("ShaderNodeSeparateXYZ"), N.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = lin(cols[0]), lin(cols[1]); em.inputs[1].default_value = power
+    L(tc.outputs["Generated"], sp.inputs[0]); L(sp.outputs["X"], rp.inputs[0]); L(rp.outputs[0], em.inputs[0]); L(em.outputs[0], N["Material Output"].inputs[0])
+    cu.materials.append(m)
+
+
 def shoot(out, tgt, direction, width, lens=85):
     """width: how many mm across the frame at the target."""
     sc = bpy.context.scene; cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); sc.collection.objects.link(co); sc.camera = co

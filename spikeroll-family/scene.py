@@ -1,7 +1,7 @@
 """
 Pictures showing both SpikeRolls (Blender / bpy, Cycles). Rollers and the key ring are to scale.
 
-    python scene.py SHOT [scale]      SHOT: cover, lineup   (scale 0.4 = quick look)
+    python scene.py SHOT [scale]      SHOT: cover, lineup, thumb   (scale 0.4 = quick look)
 """
 import importlib.util
 import math
@@ -23,6 +23,16 @@ def key_and_ring(col, q, heading, xy, roll):
     """Keychain lying down with a steel ring through its loop, nudged so ring, loop and table do not cut into each other."""
     o = K.key(col, q); S.lie(o, heading, xy, roll); K.ring(o); r = K.bpy.context.object
     r.matrix_world.translation += K.Matrix.Translation((0, 0, .22)).translation - .5 * (o.matrix_world.to_3x3() @ K.Vector((0, 0, 1))).normalized(); return o
+
+
+def touching():
+    """Stop if two parts of the scene cut into each other."""
+    from mathutils.bvhtree import BVHTree
+    t = []
+    for o in [o for o in K.bpy.data.objects if o.type == "MESH" and o.name != "Plane"]:
+        M = o.matrix_world; t.append((o.name, BVHTree.FromPolygons([M @ v.co for v in o.data.vertices], [p.vertices[:] for p in o.data.polygons])))
+    bad = [(a, b) for i, (a, x) in enumerate(t) for b, y in t[:i] if x.overlap(y)]
+    print("parts", [n for n, _ in t], "touching", bad); assert not bad, f"Error: parts touch {bad}"
 
 
 def label(src, dst):
@@ -47,6 +57,12 @@ def main(shot, k=1.0):
         S.studio(*s(1600, 1200, 40))
         stand(S.roller(REG, [S.BLUE], q=q), -29, 0, 20); stand(K.key(S.ORANGE, q), 29, 0, 20)
         S.shoot(out, (0, 0, 32), (0, -1, .30), 166); label(out, out)
+    elif shot == "thumb":
+        S.dark(*s(1600, 1200, 48), (.08, .30, 1), (1, .10, .45)); S.sign("SPIKEROLL", (4, 66, 40), 146, ("FF0A50", "FF5A00"))
+        a = S.roller(REG, ["1226E8"], q=q); S.lie(a, -52, (-33, 20), 60)
+        key_and_ring("FF4A00", q, 48, (20, -14), 250); touching()
+        S.shoot(out, (7, 0, 27), (0, -1, .36), 160, 60)
+
 
 if __name__ == "__main__":
     main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1.0)

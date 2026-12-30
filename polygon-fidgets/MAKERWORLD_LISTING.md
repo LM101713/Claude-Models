@@ -8,7 +8,9 @@ Not printed yet. The word "click" is left out on purpose: add it only if yours r
 
 If you never print the stick version, cut "with and Without Stick" from the title and the two stick lines below.
 
-**Pictures:** your best photo, popped up · `renders/triangle.png` · a photo of it flat · a photo on the plate
+**Cover:** `renders/thumb.png`. It must match what you print, so recolour it if yours is not red.
+
+**Pictures:** at least 3 real photos (popped up, flat, on the plate or in your hand)
 
 **Description**
 

@@ -40,4 +40,5 @@ It has the same spikes as the plain roller plus the loop, so it tests everything
 ## 4. Before you publish
 
 - [ ] Real photos, and weights and times from your own prints
-- [ ] Check whether MakerWorld allows both rollers as profiles on one model
+- [ ] Upload the two rollers as two plates in one profile: `spikeroll-family/profiles/SpikeRoll_MakerWorld_Upload_H2C.3mf`
+- [ ] At least 3 real photos per model, and the cover colour matches your print
