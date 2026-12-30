@@ -5,6 +5,9 @@ You get **2 soldered boards** and 3 bare ones. **Nothing gets plugged into the w
 In JLCPCB's last picture, **two parts were drawn turned round**: the big diode **D1** and the white plug
 **J3 (HALL)**. They may have fixed them by hand, or not. So we check. Neither one can burn anything.
 
+**Done so far:** boards **0001** and **0003** passed step 2 (look: D1 and J3 are the right way round on both)
+and step 3 (meter test: D1 0.217, no shorts). **Next: step 4, first power, with an adult.**
+
 ## 1. Photos first
 
 One clear photo of the top of **each** soldered board, straight from above. Send them to Claude.
