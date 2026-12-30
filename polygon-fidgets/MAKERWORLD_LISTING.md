@@ -8,7 +8,7 @@ Not printed yet. The word "click" is left out on purpose: add it only if yours r
 
 If you never print the stick version, cut "with and Without Stick" from the title and the two stick lines below.
 
-**Cover:** `renders/thumb.png`. It must match what you print, so recolour it if yours is not red.
+**Cover:** `../spikeroll-family/covers/Triangle_cover.jpg`, made from the user's picture, which was edited with Gemini.
 
 **Pictures:** at least 3 real photos (popped up, flat, on the plate or in your hand)
 

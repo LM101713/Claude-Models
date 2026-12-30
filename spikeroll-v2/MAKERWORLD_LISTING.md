@@ -12,8 +12,8 @@ These sharper rollers are not printed yet, so the text does not say they are.
 
 ## Cover
 
-`spikeroll-family/renders/thumb.png` (4:3). It must match what you print: if your rollers are not blue and orange, have the
-cover recoloured first. Reported MakerWorld rule (read second-hand, check it when uploading): at least 3 real photos of the
+`spikeroll-family/covers/SpikeRoll_cover.jpg` (4:3), made from the user's picture, which was edited with Gemini. Second picture:
+`spikeroll-family/renders/thumb.png`, a render. Reported MakerWorld rule (read second-hand, check it when uploading): at least 3 real photos of the
 print from different angles, besides the cover. A real photo is preferred as the cover too.
 
 Photos to take: both rollers together, a close-up of the spikes, one in your hand, the loop with a key ring on it.
