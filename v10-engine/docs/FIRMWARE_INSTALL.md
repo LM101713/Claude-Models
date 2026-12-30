@@ -30,8 +30,8 @@ What's new since the version you flashed last time:
   - `current` goes down to 280 mA, no lower: below that the driver can't hold it in its silent mode.
   - The upload page refuses files that are not this engine's firmware, or older than 1.4.0.
 
-**Built, not yet uploaded:** 1.4.0 passes the simulator and the PC checks, and it builds for the
-ESP32 with no warnings (2026-12-28: Flash 69.6 %, RAM 16.6 %). It has not run on a real ESP32 yet.
+**On engine #1's ESP32 since 2026-12-30** (USB only, no motor yet): 1.4.0 passes the simulator and the PC checks, and it builds for the
+ESP32 with no warnings (2026-12-28: Flash 69.6 %, RAM 16.6 %).
 If the upload stops with red error text, send me the first red line.
 
 ---
@@ -175,7 +175,7 @@ Serial Monitor prints. If it can't join within 15 seconds it makes its own netwo
 
 - [x] 1.4.0 builds (checked 2026-12-28: `SUCCESS`, `Flash: 69.6 %` of the 1.25 MB slot, so there is
       room for updates to grow).
-- [ ] 1.4.0 uploads by USB (`SUCCESS`) and `version` says 1.4.0.
+- [x] 1.4.0 uploads by USB (`SUCCESS`) and `version` says 1.4.0 (2026-12-30, ESP32 loose, USB only).
 - [ ] `update` → the network `V8-ENGINE-xxxx` appears, the page opens, a wrong password is refused.
 - [ ] A real update goes through, and `status` right after the restart shows `(new, on trial)`,
       then `new firmware confirmed: it stays` about 15 seconds later.
