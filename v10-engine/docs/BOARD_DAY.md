@@ -6,8 +6,9 @@ In JLCPCB's last picture, **two parts were drawn turned round**: the big diode *
 **J3 (HALL)**. They may have fixed them by hand, or not. So we check. Neither one can burn anything.
 
 **Done so far:** boards **0001** and **0003** passed step 2 (look: D1 and J3 are the right way round on both)
-and step 3 (meter test: D1 0.217, no shorts). Firmware **1.4.0** is on the ESP32. **Next:** solder a jack
-lead (daylight, outside), check + and - at the white plug, then step 4, first power, with an adult.
+and step 3 (meter test: D1 0.217, no shorts). Firmware **1.4.0** is on the ESP32. New power lead made
+(yellow = +), 12 V at its plug. **Step 4 passed on the first board (2026-12-30): 12V hole 11.84, 5V hole 5.09.**
+**Next: step 5.**
 
 ## 1. Photos first
 
