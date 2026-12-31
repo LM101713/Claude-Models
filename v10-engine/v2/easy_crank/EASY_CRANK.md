@@ -4,7 +4,7 @@ One print. No pins, no rings, no small bearings. The rods **click** on.
 
 ![easy crank](easy_crank.png)
 
-**The small test is printed (2026-12-30): rod B fits best.** Next: the big crank and the 8 rods.
+**The small test, the big crank and the 8 rods (size B) are printed (2026-12-30).** Next: the easy pistons (section 4).
 
 ## 1. The test (do this first)
 
@@ -40,3 +40,14 @@ Leave the crank lying as it comes in, flat side down.
 2. **Magnet:** one, in the hole in the rim at the rear end. One drop of super glue.
 3. Bushing in each rod, piston on each rod, on the table. **Then** click the 8 rods on.
 4. From there: `docs/BUILD_ALL_8.md`, part 3.
+
+## 4. The easy pistons (nothing is pressed)
+
+| File | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
+|---|---|---|---|---|---|---|---|---|
+| **first:** `EASY_4a_test_1_piston_1_rod...` | H2S or H2C | PLA | 0.16 | 4 / 25 % | no brim | off | 40 min | 17 g |
+| then: `EASY_4b_7_pistons_7_rods...` | the same one, same roll | PLA | 0.16 | 4 / 25 % | no brim | off | 4 h 45 | 118 g |
+
+Every piston gets, in this order, from its **flat top** side: **bronze bushing, plastic sleeve, bronze bushing.** They drop in.
+The last one clicks past 3 tiny bumps: press the piston flat on the table. Then a 3 mm rail must fall through by itself.
+The rod gets 1 bronze bushing: it slides in, no glue. The piston keeps it there.

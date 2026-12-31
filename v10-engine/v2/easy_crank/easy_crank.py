@@ -19,7 +19,7 @@ import spec as S  # noqa: E402
 
 import cadquery as cq  # noqa: E402
 import crank as K  # noqa: E402
-from common import box, crush_x, crush_z, cyl_x, move, polar, rot_x, rot_z, safe_clean  # noqa: E402
+from common import box, crush_x, crush_z, cyl_x, cyl_z, move, polar, rot_x, rot_z, safe_clean  # noqa: E402
 
 C = S.C
 R = C.CRANK_R
