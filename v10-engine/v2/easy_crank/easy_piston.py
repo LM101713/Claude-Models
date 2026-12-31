@@ -19,7 +19,7 @@ RAIL_WAY = 3.9                # through the lip and the sleeve: the 3 mm rail ne
 LIP = 1.0
 MOUTH_CH = 0.8                # chamfer at the crown: the first layers spread
 BUMP_D, BUMP_H = 4.90, 0.6
-SLEEVE = dict(od=4.9, id=RAIL_WAY - 0.1, l=3.4)
+SLEEVE = dict(od=4.8, id=RAIL_WAY - 0.1, l=3.4)
 PIN_D = 3.35                  # wrist pin 3.00, hole printed lying
 ROD_BUSH = 5.25               # rod end: the bushing slides in, the piston's bosses keep it there
 
@@ -56,6 +56,21 @@ def piston():
 
 def sleeve():
     return cyl_z(SLEEVE["od"] / 2, 0, SLEEVE["l"]).cut(cyl_z(SLEEVE["id"] / 2, -1, SLEEVE["l"] + 1))
+
+
+def ring_card(n=10):
+    """The sleeves on a card, snapped off by hand: loose ones did not stick and got dragged into the pistons (2026-12-30)."""
+    ro, pitch, w, gap, h = SLEEVE["od"] / 2, 9.0, 12.0, 0.8, 0.36
+    ln = pitch * (n // 2)
+    card = box(0, ln, -w / 2, w / 2, 0, 0.68)
+    for i in range(n // 2):
+        for sg in (-1, 1):
+            x, y = pitch * (i + 0.5), sg * (w / 2 + gap + ro)
+            card = card.fuse(move(sleeve(), x, y, 0))
+            for dx in (-1.1, 1.1):                                   # two thin legs, two layers high
+                a, b = sorted((sg * (w / 2 - 0.5), sg * (w / 2 + gap + 0.45)))
+                card = card.fuse(box(x + dx - 0.4, x + dx + 0.4, a, b, 0, h))
+    return safe_clean(card)
 
 
 def rod():
@@ -99,7 +114,7 @@ def build():
     assert checks(p)
     pp = RP.print_piston(p)
     pp = move(pp, 0, 0, -pp.BoundingBox().zmin)
-    for n, sh in (("easy_piston", pp), ("sleeve", s), ("easy_rod_slip", E.lay_rod(r))):
+    for n, sh in (("easy_piston", pp), ("sleeve", s), ("ring_card", ring_card()), ("easy_rod_slip", E.lay_rod(r))):
         assert sh.isValid() and len(sh.Solids()) == 1, n
         cq.exporters.export(cq.Workplane(sh), f"{HERE}/print/{n}.stl", tolerance=0.01, angularTolerance=0.1)
     cq.exporters.export(cq.Workplane(p), f"{HERE}/asm/piston.stl", tolerance=0.02, angularTolerance=0.1)
@@ -113,31 +128,18 @@ def plates():
     import trimesh
     from det3mf import write_3mf
     import spec as S
-    P = {n: dict(path=f"{HERE}/print/{n}.stl", layer=0.16, walls=4, infill=25, brim=0, mat="PLA") for n in ("easy_piston", "sleeve", "easy_rod_slip")}
-    with cf.ThreadPoolExecutor(3) as ex:
+    P = {n: dict(path=f"{HERE}/print/{n}.stl", layer=0.16, walls=4, infill=25, brim=0, mat="PLA") for n in ("easy_piston", "ring_card")}
+    with cf.ThreadPoolExecutor(2) as ex:
         T = dict(zip(P, ex.map(P2.slice_one, P.values())))
-    print(T)
-
-    def plate(n, rods, file):
+    for n, name, file in ((4, "easy_piston", "EASY_5_4_pistons_PLA_LAYER_0.16mm.3mf"), (1, "ring_card", "EASY_6_ring_card_PLA_LAYER_0.16mm.3mf")):
         sc = trimesh.Scene()
-
-        def put(name, i, x, y):
+        for i in range(n):
             m = trimesh.load(f"{HERE}/print/{name}.stl")
             assert m.is_watertight, name
-            m.apply_translation([x - m.bounds[0][0], y - m.bounds[0][1], -m.bounds[0][2]])
+            m.apply_translation([(i % 2) * 56 - m.bounds[0][0], (i // 2) * 64 - m.bounds[0][1], -m.bounds[0][2]])
             sc.add_geometry(m, node_name=f"{name}_{i}", geom_name=f"{name}_{i}")
-        for i in range(n):
-            put("easy_piston", i, (i % 4) * 52, (i // 4) * 60)
-        for i in range(n + 1 if n == 1 else n + 2):
-            put("sleeve", i, i * 11, (n + 3) // 4 * 60)
-        for i in range(rods):
-            put("easy_rod_slip", i, (i % 2) * 80, (n + 3) // 4 * 60 + 14 + (i // 2) * 24)
         write_3mf(sc, f"{S.ROOT}/PRINT_THIS_FIRST/{file}")
-        print(file, [round(float(v)) for v in sc.extents], "hours %.1f g %.0f" % (n * T["easy_piston"][0] + (n + 2) * T["sleeve"][0] + rods * T["easy_rod_slip"][0],
-                                                       n * T["easy_piston"][1] + rods * T["easy_rod_slip"][1]))
-    plate(1, 1, "EASY_4a_test_1_piston_1_rod_PLA_LAYER_0.16mm.3mf")
-    plate(7, 7, "EASY_4b_7_pistons_7_rods_PLA_LAYER_0.16mm.3mf")
-    plate(8, 8, "EASY_4_ALL_8_pistons_8_rods_PLA_LAYER_0.16mm.3mf")
+        print(file, [round(float(v), 1) for v in sc.extents], "%.2f h %.1f g" % (n * T[name][0], n * T[name][1]))
 
 
 if __name__ == "__main__":
