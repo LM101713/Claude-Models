@@ -1,0 +1,485 @@
+{
+ "parts": {
+  "01_fascia_GOLD": {
+   "watertight": true,
+   "volume_cm3": 1.9,
+   "bodies": 27,
+   "size": [
+    130.0,
+    196.0,
+    1.2
+   ],
+   "min_z": 5.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null,
+   "detail_thinner_than_0.42mm_pct": 0.16
+  },
+  "01_fascia_GREEN": {
+   "watertight": true,
+   "volume_cm3": 44.54,
+   "bodies": 1,
+   "size": [
+    140.0,
+    201.0,
+    5.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 3.1,
+   "at_z": 1.3
+  },
+  "02_dial_BLACK": {
+   "watertight": true,
+   "volume_cm3": 1.04,
+   "bodies": 23,
+   "size": [
+    113.8,
+    113.8,
+    0.6
+   ],
+   "min_z": 3.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null,
+   "detail_thinner_than_0.42mm_pct": 0.71
+  },
+  "02_dial_CREAM": {
+   "watertight": true,
+   "volume_cm3": 33.87,
+   "bodies": 1,
+   "size": [
+    120.4,
+    120.4,
+    3.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "03_bezel_GOLD": {
+   "watertight": true,
+   "volume_cm3": 8.04,
+   "bodies": 1,
+   "size": [
+    130.0,
+    130.0,
+    3.5
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "04_shell_GREEN": {
+   "watertight": true,
+   "volume_cm3": 53.95,
+   "bodies": 1,
+   "size": [
+    136.0,
+    197.0,
+    40.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 12.4,
+   "at_z": 32.3
+  },
+  "05_back_cover_GREEN": {
+   "watertight": true,
+   "volume_cm3": 41.43,
+   "bodies": 1,
+   "size": [
+    133.1,
+    194.1,
+    14.2
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 1.23,
+   "at_z": 1.3
+  },
+  "06_neck_GREEN": {
+   "watertight": true,
+   "volume_cm3": 76.72,
+   "bodies": 1,
+   "size": [
+    56.0,
+    46.0,
+    56.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 1.35,
+   "at_z": 24.1
+  },
+  "07_column_GREEN": {
+   "watertight": true,
+   "volume_cm3": 109.12,
+   "bodies": 1,
+   "size": [
+    32.0,
+    32.0,
+    168.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 1.35,
+   "at_z": 28.1
+  },
+  "08_base_GREEN": {
+   "watertight": true,
+   "volume_cm3": 212.3,
+   "bodies": 1,
+   "size": [
+    130.0,
+    130.0,
+    73.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 15.14,
+   "at_z": 36.1
+  },
+  "09_ring_base_GOLD": {
+   "watertight": true,
+   "volume_cm3": 7.14,
+   "bodies": 1,
+   "size": [
+    48.0,
+    48.0,
+    5.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "10_band_GREEN": {
+   "watertight": true,
+   "volume_cm3": 6.04,
+   "bodies": 1,
+   "size": [
+    39.0,
+    39.0,
+    7.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "11_ring_column_foot_GOLD": {
+   "watertight": true,
+   "volume_cm3": 5.38,
+   "bodies": 1,
+   "size": [
+    43.0,
+    43.0,
+    5.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "12_ring_column_top_GOLD": {
+   "watertight": true,
+   "volume_cm3": 3.3,
+   "bodies": 1,
+   "size": [
+    39.0,
+    39.0,
+    4.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.04,
+   "at_z": 0.3
+  },
+  "13_hour_hand_5.0_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.38,
+   "bodies": 1,
+   "size": [
+    12.8,
+    40.6,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "13_hour_hand_5.2_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.37,
+   "bodies": 1,
+   "size": [
+    12.8,
+    40.6,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "13_hour_hand_5.4_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.37,
+   "bodies": 1,
+   "size": [
+    12.8,
+    40.6,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "14_minute_hand_3.2_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.36,
+   "bodies": 1,
+   "size": [
+    9.6,
+    55.8,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "14_minute_hand_3.4_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.36,
+   "bodies": 1,
+   "size": [
+    9.6,
+    55.8,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "14_minute_hand_3.6_BLACK": {
+   "watertight": true,
+   "volume_cm3": 0.36,
+   "bodies": 1,
+   "size": [
+    9.6,
+    55.8,
+    1.6
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  },
+  "15_base_plug_GREEN": {
+   "watertight": true,
+   "volume_cm3": 13.53,
+   "bodies": 1,
+   "size": [
+    85.0,
+    85.0,
+    2.4
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 7.55,
+   "at_z": 1.3
+  },
+  "16_fit_test_GREEN": {
+   "watertight": true,
+   "volume_cm3": 7.08,
+   "bodies": 2,
+   "size": [
+    62.6,
+    29.2,
+    12.0
+   ],
+   "min_z": 0.0,
+   "widest_unsupported_mm": 0.0,
+   "at_z": null
+  }
+ },
+ "clashes": [],
+ "touching_pairs": [
+  [
+   "01_fascia_GOLD",
+   "01_fascia_GREEN",
+   0.0
+  ],
+  [
+   "01_fascia_GOLD",
+   "03_bezel_GOLD",
+   0.0
+  ],
+  [
+   "01_fascia_GREEN",
+   "02_dial_BLACK",
+   0.0
+  ],
+  [
+   "01_fascia_GREEN",
+   "02_dial_CREAM",
+   0.0
+  ],
+  [
+   "01_fascia_GREEN",
+   "03_bezel_GOLD",
+   0.0
+  ],
+  [
+   "01_fascia_GREEN",
+   "04_shell_GREEN",
+   0.0
+  ],
+  [
+   "01_fascia_GREEN",
+   "06_neck_GREEN",
+   0.0
+  ],
+  [
+   "02_dial_BLACK",
+   "02_dial_CREAM",
+   0.0
+  ],
+  [
+   "02_dial_BLACK",
+   "03_bezel_GOLD",
+   0.0
+  ],
+  [
+   "02_dial_CREAM",
+   "04_shell_GREEN",
+   0.0
+  ],
+  [
+   "04_shell_GREEN",
+   "05_back_cover_GREEN",
+   0.0
+  ],
+  [
+   "04_shell_GREEN",
+   "06_neck_GREEN",
+   0.0
+  ],
+  [
+   "05_back_cover_GREEN",
+   "06_neck_GREEN",
+   0.0
+  ],
+  [
+   "06_neck_GREEN",
+   "07_column_GREEN",
+   0.0
+  ],
+  [
+   "06_neck_GREEN",
+   "12_ring_column_top_GOLD",
+   0.0
+  ],
+  [
+   "07_column_GREEN",
+   "08_base_GREEN",
+   0.0
+  ],
+  [
+   "07_column_GREEN",
+   "11_ring_column_foot_GOLD",
+   0.0
+  ],
+  [
+   "07_column_GREEN",
+   "12_ring_column_top_GOLD",
+   0.0
+  ],
+  [
+   "08_base_GREEN",
+   "09_ring_base_GOLD",
+   0.0
+  ],
+  [
+   "08_base_GREEN",
+   "10_band_GREEN",
+   0.0
+  ],
+  [
+   "08_base_GREEN",
+   "11_ring_column_foot_GOLD",
+   0.0
+  ],
+  [
+   "08_base_GREEN",
+   "15_base_plug_GREEN",
+   0.0
+  ],
+  [
+   "09_ring_base_GOLD",
+   "10_band_GREEN",
+   0.0
+  ],
+  [
+   "10_band_GREEN",
+   "11_ring_column_foot_GOLD",
+   0.0
+  ]
+ ],
+ "plates": {
+  "PLATE_1_H3C_colour": {
+   "bed": [
+    330,
+    320
+   ],
+   "used_min": [
+    12.0,
+    21.8
+   ],
+   "used_max": [
+    308.4,
+    296.0
+   ],
+   "tallest": 6.2,
+   "smallest_gap": 6.8
+  },
+  "PLATE_2_H3C_base": {
+   "bed": [
+    330,
+    320
+   ],
+   "used_min": [
+    65.0,
+    87.5
+   ],
+   "used_max": [
+    294.5,
+    225.0
+   ],
+   "tallest": 73.0,
+   "smallest_gap": 13.0
+  },
+  "PLATE_3_H2S_green": {
+   "bed": [
+    340,
+    320
+   ],
+   "used_min": [
+    12.0,
+    16.0
+   ],
+   "used_max": [
+    298.0,
+    300.5
+   ],
+   "tallest": 168.0,
+   "smallest_gap": 15.5
+  },
+  "TEST_FIRST_fit": {
+   "bed": [
+    330,
+    320
+   ],
+   "used_min": [
+    136.0,
+    145.4
+   ],
+   "used_max": [
+    198.6,
+    174.6
+   ],
+   "tallest": 12.0,
+   "smallest_gap": 99
+  }
+ },
+ "assembly": {
+  "dial_centre": 331.0,
+  "total": 452.0
+ }
+}

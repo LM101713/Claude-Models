@@ -1,0 +1,212 @@
+{
+ "01_fascia_GOLD": {
+  "grams": 2.3,
+  "hours": 0.15,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Low bed adhesion",
+   "",
+   "Consider enabling supports.",
+   "Also consider enabling brim.",
+   "89 => Calculating overhanging perimeters"
+  ]
+ },
+ "01_fascia_GREEN": {
+  "grams": 35.3,
+  "hours": 1.07,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "02_dial_BLACK": {
+  "grams": 1.2,
+  "hours": 0.12,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Low bed adhesion",
+   "",
+   "Consider enabling supports.",
+   "Also consider enabling brim.",
+   "89 => Calculating overhanging perimeters"
+  ]
+ },
+ "02_dial_CREAM": {
+  "grams": 29.4,
+  "hours": 0.74,
+  "warnings": []
+ },
+ "03_bezel_GOLD": {
+  "grams": 8.2,
+  "hours": 0.23,
+  "warnings": []
+ },
+ "04_shell_GREEN": {
+  "grams": 65.7,
+  "hours": 1.37,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "05_back_cover_GREEN": {
+  "grams": 45.7,
+  "hours": 1.22,
+  "warnings": []
+ },
+ "06_neck_GREEN": {
+  "grams": 31.6,
+  "hours": 1.11,
+  "warnings": []
+ },
+ "07_column_GREEN": {
+  "grams": 49.3,
+  "hours": 2.55,
+  "warnings": []
+ },
+ "08_base_GREEN": {
+  "grams": 88.0,
+  "hours": 2.94,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "09_ring_base_GOLD": {
+  "grams": 5.2,
+  "hours": 0.15,
+  "warnings": []
+ },
+ "10_band_GREEN": {
+  "grams": 4.2,
+  "hours": 0.14,
+  "warnings": []
+ },
+ "11_ring_column_foot_GOLD": {
+  "grams": 4.1,
+  "hours": 0.13,
+  "warnings": []
+ },
+ "12_ring_column_top_GOLD": {
+  "grams": 2.9,
+  "hours": 0.09,
+  "warnings": []
+ },
+ "13_hour_hand_5.0_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "13_hour_hand_5.2_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "13_hour_hand_5.4_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "14_minute_hand_3.2_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "14_minute_hand_3.4_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "14_minute_hand_3.6_BLACK": {
+  "grams": 0.5,
+  "hours": 0.03,
+  "warnings": []
+ },
+ "15_base_plug_GREEN": {
+  "grams": 14.1,
+  "hours": 0.35,
+  "warnings": []
+ },
+ "16_fit_test_GREEN": {
+  "grams": 5.5,
+  "hours": 0.21,
+  "warnings": []
+ },
+ "PLATE_1_H3C_colour": {
+  "filament_changes": 54,
+  "grams": 91.3,
+  "hours": 2.77,
+  "layers_with_changes": 25,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "PLATE_2_H3C_base": {
+  "filament_changes": 0,
+  "grams": 106.3,
+  "hours": 3.42,
+  "layers_with_changes": 0,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "PLATE_3_H2S_green": {
+  "filament_changes": 0,
+  "grams": 192.4,
+  "hours": 6.06,
+  "layers_with_changes": 0,
+  "warnings": [
+   "print warning: Detected print stability issues:",
+   "",
+   "m.stl",
+   "Long bridging extrusions",
+   "",
+   "Consider enabling supports.",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim"
+  ]
+ },
+ "TEST_FIRST_fit": {
+  "filament_changes": 0,
+  "grams": 5.5,
+  "hours": 0.21,
+  "layers_with_changes": 0,
+  "warnings": []
+ }
+}

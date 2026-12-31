@@ -2,6 +2,17 @@
 
 3D-printable models and the procedural Blender scripts that generate them.
 
+## Odd Layer PC-01 Post Clock
+
+[![PC-01 post clock](post-clock/renders/01_hero.png)](post-clock/)
+
+A 452 mm desk version of the classic green and gold **golf-club street clock**, with a real quartz
+movement and text you can personalise for each buyer. No supports, split into plates for an H3C and
+an H2S. CAD-checked and test-sliced only: not yet printed.
+
+- Printing, filament, assembly and checks: [`post-clock/README.md`](post-clock/README.md)
+- Print files: [`post-clock/models/3mf/`](post-clock/models/3mf/)
+
 ## Odd Layer HF-04 HOLDFAST
 
 [![HOLDFAST HF-04](holdfast/renders/01_hero.png)](holdfast/)
