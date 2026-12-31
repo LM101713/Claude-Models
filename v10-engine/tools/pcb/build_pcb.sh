@@ -11,6 +11,7 @@ if [ "$PCB_REV" = "A" ]; then
   P=pcb
   if [ -z "$REBUILD_REV_A" ]; then echo "rev A is the ordered board: not rebuilding (use PCB_REV=B, or REBUILD_REV_A=1)"; exit 1; fi
 else
+  if [ "$PCB_REV" = "B" ] && [ -z "$REBUILD_REV_B" ]; then echo "rev B was ordered 2026-12: not rebuilding"; exit 1; fi
   P=pcb/rev$PCB_REV
 fi
 mkdir -p "$P"
@@ -19,6 +20,7 @@ mkdir -p "$P"
 /usr/bin/python3 tools/pcb/finish_board.py
 /usr/bin/python3 tools/pcb/drc.py
 /usr/bin/python3 tools/pcb/board_stats.py
+[ "$PCB_REV" = "A" ] || /usr/bin/python3 tools/pcb/check_driver_side.py
 rm -rf "$P/gerbers" && mkdir -p "$P/gerbers"
 kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o "$P/gerbers/" "$P/v8_controller.kicad_pcb"
 kicad-cli pcb export drill --format excellon --excellon-separate-th -o "$P/gerbers/" "$P/v8_controller.kicad_pcb"
@@ -28,6 +30,6 @@ kicad-cli pcb export step --subst-models -f -o "$P/v8_controller.step" "$P/v8_co
 if [ "$PCB_REV" != "A" ]; then   # 1:1 paper test: silkscreen + pad holes + outline, print at 100 % (docs/PCB_REV_B.md)
   kicad-cli pcb export pdf -l F.SilkS,F.Mask,Edge.Cuts --black-and-white -o "$P/rev${PCB_REV}_paper_test_1to1.pdf" "$P/v8_controller.kicad_pcb" > /dev/null
 fi
-[ "$PCB_REV" != "B" ] || /usr/bin/python3 tools/pcb/order_files.py   # factory BOM + placement (D123)
+[ "$PCB_REV" = "A" ] || /usr/bin/python3 tools/pcb/order_files.py   # factory BOM + placement (D123)
 tools/pcb/render_pcb.sh
 echo "PCB build OK (rev $PCB_REV in $P)"

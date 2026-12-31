@@ -16,7 +16,8 @@ from rev import REV, pcb_dir
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = pcb_dir(ROOT)
-B = REV == "B"
+B = REV in ("B", "C")
+CC = REV == "C"          # rev C (2026-12-30, D135/D137): the TMC2209 rows were mirrored on A and B; C1 follows VM. Holes stay 3.2 mm: 3.7 needs J3 moved first
 # Rev B (draft for the order after engine #1, docs/PCB_REV_B.md). Same size, mounting holes,
 # connectors and pin-out as rev A, so the firmware, the leads and the pan floor panel stay as
 # they are. Changes (docs/STRESS_TEST.md E10, E13, E16 and the build notes):
@@ -201,13 +202,23 @@ silk_text("antenna", ESP_X1 + 4.5, ESP_Y + ESP_ROW / 2, 0.9, rot=90)
 TX0, TY = 62.0, 6.0
 J1 = ["DRV_EN", "GND", "GND", "TMC_UART", None, "GND", "STEP", "DIR"]     # EN MS1 MS2 PDN_UART PDN2 CLK STEP DIR
 J2 = ["V12", "GND", "MOT_A2", "MOT_A1", "MOT_B1", "MOT_B2", "V3", "GND"]   # VM GND A2 A1 B1 B2 VIO GND
+if CC:
+    # Seen from above, pins down, EN at the RIGHT end of the upper row: DIR STEP CLK TX RX MS2 MS1 EN over
+    # GND VIO B2 B1 A1 A2 GND VM (read off the real BTT V1.2 driver, photos 2026-12-30). TX (PDN2) is tied to RX:
+    # on the BTT modules both only ever go to the chip's one PDN_UART pin.
+    J1 = J1[::-1]
+    J2 = J2[::-1]
+    J1[3] = "TMC_UART"
 header_fp("U3", "BTT TMC2209 V1.3", [(i + 1, n) for i, n in enumerate(J1)], TX0, TY, 2.54, 0.0)
 header_fp("U3B", "BTT TMC2209 V1.3", [(i + 9, n) for i, n in enumerate(J2)], TX0, TY + 12.7, 2.54, 0.0)
-for i, (a, b) in enumerate(zip(["EN", "M1", "M2", "PDN", "PD2", "CLK", "STP", "DIR"], ["VM", "GND", "2B", "2A", "1A", "1B", "VIO", "GND"])):
+T1, T2 = ["EN", "M1", "M2", "PDN", "PD2", "CLK", "STP", "DIR"], ["VM", "GND", "2B", "2A", "1A", "1B", "VIO", "GND"]
+if CC:
+    T1, T2 = ["DIR", "STP", "CLK", "TX", "RX", "M2", "M1", "EN"], ["GND", "VIO", "B2", "B1", "A1", "A2", "GND", "VM"]
+for i, (a, b) in enumerate(zip(T1, T2)):
     silk_text(a, TX0 + 2.54 * i, TY + 2.4, 0.8, rot=90)
     silk_text(b, TX0 + 2.54 * i, TY + 12.7 - 2.4, 0.8, rot=90)
 silk_rect(TX0 - 1.8, TY - 1.8, TX0 + 2.54 * 7 + 1.8, TY + 12.7 + 1.8)
-silk_text("TMC2209  EN pin here ^", TX0 + 8.9, TY + 6.35, 0.9)
+silk_text("TMC2209   EN this end >" if CC else "TMC2209  EN pin here ^", TX0 + 8.9, TY + 6.35, 0.9)
 
 # ---------------------------------------------------------------- Pololu regulator (U2)
 # D24V25F5 pin order is not confirmed, so the board does not assume it: three labelled
@@ -271,8 +282,8 @@ if B:
     xh_slot_mark(49.0, 63.0, 2)
     lib_fp(JST, "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", "J8", "BODY GND", 49.0, 63.0, 0, {"1": "GND", "2": "GND"})
     silk_text("BODY GND", 50.25, LY, 0.9)
-    silk_text("MOTOR PLUG", 74.0, 23.5, 0.8)
-    silk_text("12V OFF FIRST", 74.0, 25.3, 0.8)
+    silk_text("MOTOR PLUG", 62.6 if CC else 74.0, 24.5 if CC else 23.5, 0.8)
+    silk_text("12V OFF FIRST", 62.6 if CC else 74.0, 26.3 if CC else 25.3, 0.8)
     # test pads for the meter (probe tip sits in the hole)
     header_fp("TP", "test pads", [(1, "V12"), (2, "V5"), (3, "V3"), (4, "GND")], 86.0, 50.5, 0.0, 2.54, drill=1.0, size=2.0)
     for i, nm in enumerate(["12V", "5V", "3V3", "GND"]):
@@ -291,7 +302,7 @@ else:
     lib_fp("Capacitor_THT", "C_Disc_D7.5mm_W5.0mm_P5.00mm", "F1", "PPTC 2A", 63.0, 63.0, 0, {"1": "12V_IN", "2": "12V_F"})
 lib_fp("Diode_THT", "D_DO-201AD_P15.24mm_Horizontal", "D1", "1N5822", 70.0, 57.0, 180, {"2": "12V_F", "1": "V12"})
 lib_fp("Diode_THT", "D_DO-15_P10.16mm_Horizontal", "D2", "P6KE18A", 48.0, 48.0, 0, {"1": "V12", "2": "GND"})
-C1X, C1Y = (62.0, 26.5) if B else (81.0, 53.5)      # rev B: 7.8 mm from the driver's VM pin (E13)
+C1X, C1Y = (70.2, 26.8) if CC else (62.0, 26.5) if B else (81.0, 53.5)      # rev B: 7.8 mm from the driver's VM pin (E13)
 lib_fp("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm", "C1", "220uF 50V+", C1X, C1Y, 0, {"1": "V12", "2": "GND"})
 c2 = lib_fp("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C2", "470uF 25V+", 81.25, 43.0, 0, {"1": "V5", "2": "GND"})
 if B:
@@ -324,7 +335,7 @@ if B:
         v = VAL.get(f.GetReference())
         if v and f.GetReference() not in ("C1", "C2", "D1", "D2", "D3", "F1"):
             value_text(f, v)
-    silk_text("220uF 50V", 74.4, 30.3, 0.8)      # the cans and diodes have their own drawing: value beside it
+    silk_text("220uF 50V", 62.6 if CC else 74.4, 30.3, 0.8)      # the cans and diodes have their own drawing: value beside it
     silk_text("470uF 25V", 83.0, 47.9, 0.8)
     # diodes: the value, and BAND at the end where the stripe on the part goes (the K pad)
     silk_text("BAND", 18.3, 44.0, 0.8)
@@ -336,7 +347,7 @@ if B:
     # transistor: its value, and FLAT inside the outline on the side its flat face goes
     silk_text("2N3904", 48.04, 52.4, 0.8)
     silk_text("FLAT", 48.04, 57.27, 0.8)
-    silk_text("V8 display engine controller  rev B  2026-12", 30.0, 3.6, 1.0)
+    silk_text("V8 display engine controller  rev " + REV + "  2026-12", 30.0, 3.6, 1.0)
 else:
     silk_text("V8 display engine controller  rev A  2026-11", 45.0, 68.3, 1.0)
 for f in board.GetFootprints():                 # the connector labels above replace their references
@@ -347,7 +358,7 @@ for f in board.GetFootprints():                 # the connector labels above rep
     if f.GetReference() == "Q1" and B:
         f.Reference().SetPosition(P(43.6, 52.4))
     if f.GetReference() == "C1":
-        f.Reference().SetPosition(P(69.3, 30.3) if B else P(83.5, 59.6))
+        f.Reference().SetPosition(P(62.6, 28.6) if CC else P(69.3, 30.3) if B else P(83.5, 59.6))
     if f.GetReference() == "D1":
         f.Reference().SetPosition(P(62.4, 57.0))
 

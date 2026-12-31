@@ -1,23 +1,26 @@
-# Ordering a factory-soldered controller board (rev B)
+# Ordering a factory-soldered controller board (rev C)
 
 **For a parent. Nothing has been ordered.** Made 2026-12-15 (decision D123).
 
 The factory (JLCPCB, the shop that made the first 5 boards) makes the board **and solders every
 part on it**. Nobody at home solders the board.
 
-**Honest warning:** no rev B board has ever been made or powered. The computer checks pass
-(0 design errors, 0 unconnected pads, 30 of 30 wiring checks). A real board can still surprise us.
-That is why step 6 says to order only 2.
+**Why rev C?** Rev B (2 soldered boards, arrived 2026-12-29) works, but the motor driver's 2 sockets are mirrored: a normal
+driver would burn in it. That was a drawing mistake. Rev C is the same board with that fixed, and C1 (one can) moved 8 mm. Same parts list.
+
+**Before paying: the paper test (5 minutes, do not skip it).** Print `pcb/revC/revC_paper_test_1to1.pdf` at **100 %** ("actual size").
+Measure the board outline: it must be **90 mm** wide. Lay it on foam or cardboard. Push the real driver's pins through the paper:
+**EN on EN, VM on VM, DIR on DIR, all 16 pins on a circle.** Send a photo to Claude.
 
 ## The 3 files to upload
 
-All in `pcb/revB/`:
+All in `pcb/revC/`:
 
 | File | What it is |
 |---|---|
-| `v8_controller_revB_gerbers_JLCPCB.zip` | the board |
-| `order/v8_controller_revB_BOM.csv` | the parts list (18 different parts) |
-| `order/v8_controller_revB_CPL.csv` | where each part goes (30 parts, 114 solder joints) |
+| `v8_controller_revC_gerbers_JLCPCB.zip` | the board |
+| `order/v8_controller_revC_BOM.csv` | the parts list (18 different parts) |
+| `order/v8_controller_revC_CPL.csv` | where each part goes (30 parts, 114 solder joints) |
 
 ## Steps
 
@@ -104,7 +107,7 @@ Soldering all 5 instead of 2 adds about $25 to $40.
 4. Red tip in the **12V** hole: it must read **11 to 12.5**.
 5. Red tip in the **5V** hole: it must read **4.9 to 5.1**.
 6. Both right: unplug, then plug in the ESP32 (USB end at "USB this end") and the motor driver
-   (EN pin at "EN pin here").
+   (its EN pin in the hole marked EN, on the right).
 7. Wrong number: unplug and tell me the 2 numbers. Don't plug the ESP32 in.
 
 ## Still needed at home

@@ -1,0 +1,19 @@
+Comment,Designator,Footprint,LCSC Part #,Description
+1k,"R1,R7,R9,R10,R11",Axial 0207 P10.16mm,,"Axial resistor 1/4 W 1 % metal film, body 6.3 x 2.5 mm, legs bent to 10.16 mm"
+10k,"R3,R6",Axial 0207 P10.16mm,,"Axial resistor 1/4 W 1 % metal film, body 6.3 x 2.5 mm, legs bent to 10.16 mm"
+100k,R8,Axial 0207 P10.16mm,,"Axial resistor 1/4 W 1 % metal film, body 6.3 x 2.5 mm, legs bent to 10.16 mm"
+100nF 50V,"C3,C5,C6",Radial P5.0mm,,"Ceramic disc / MLCC radial capacitor 50 V, legs 5.0 mm apart"
+10nF 50V,C4,Radial P5.0mm,,"Ceramic disc / MLCC radial capacitor 50 V, legs 5.0 mm apart"
+220uF 50V,C1,Radial D10 P5.0mm,,"Aluminium electrolytic capacitor, radial, 10 mm diameter, legs 5.0 mm apart, 105 C"
+470uF 25V,C2,Radial D8 P3.5mm,,"Aluminium electrolytic capacitor, radial, 8 mm diameter, legs 3.5 mm apart, 105 C"
+1N5822,D1,DO-201AD,C2476,Schottky diode 3 A 40 V
+P6KE18A,D2,DO-15,,"TVS diode 600 W, 15.3 V standoff, ONE-directional (the part number ends in A, not CA)"
+1N5817,D3,DO-41,,Schottky diode 1 A 20 V
+2N3904,Q1,TO-92,,"NPN transistor, legs E-B-C spread to 2.54 mm"
+RXEF200,F1,Radial P5.1mm,,"Resettable fuse (PPTC) 2 A hold, rated 30 V or more (RXEF200 is 72 V), legs 5.1 mm apart"
+B2B-XH-A(LF)(SN),"J1,J8",JST XH 1x02,C158012,"JST XH header 2 pins, 2.5 mm, straight"
+B3B-XH-A(LF)(SN),"J3,J6",JST XH 1x03,C144394,"JST XH header 3 pins, 2.5 mm, straight"
+B4B-XH-A(LF)(SN),"J2,J7",JST XH 1x04,C144395,"JST XH header 4 pins, 2.5 mm, straight"
+PM254-1-19-Z-8.5,"U1,U1B",Socket 1x19 P2.54mm,C2897382,"FEMALE header socket 1x19, 2.54 mm, straight, 8.5 mm high (the ESP32 plugs in)"
+Female header 1x8 2.54mm H8.5,"U3,U3B",Socket 1x08 P2.54mm,,"FEMALE header socket 1x8, 2.54 mm, straight, 8.5 mm high (the motor driver plugs in)"
+K7805M-1000R3,U4,SIP-3 P2.54mm,C5369649,"5 V 1 A switching regulator module, 3 pins in a row (SIP-3): 1 VIN, 2 GND, 3 OUT. K7805-1000R3 is the same."

@@ -21,7 +21,8 @@ import sys
 import pcbnew
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-P = os.path.join(ROOT, "pcb", "revB")
+REV = os.environ.get("PCB_REV", "B").upper()
+P = os.path.join(ROOT, "pcb", "rev" + REV)
 OUT = os.path.join(P, "order")
 
 RES = "Axial resistor 1/4 W 1 % metal film, body 6.3 x 2.5 mm, legs bent to 10.16 mm"
@@ -65,13 +66,13 @@ def main():
     if dup or missing or extra:
         sys.exit(f"parts list and board disagree: twice {sorted(dup)}, on the board but not listed {missing}, listed but not on the board {extra}")
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "v8_controller_revB_BOM.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, f"v8_controller_rev{REV}_BOM.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Description"])
         for refs, name, desc, pkg, lcsc in PARTS:
             w.writerow([name, ",".join(refs), pkg, lcsc, desc])
     joints = 0
-    with open(os.path.join(OUT, "v8_controller_revB_CPL.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, f"v8_controller_rev{REV}_CPL.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for r in sorted(listed, key=lambda s: (s.rstrip("0123456789B"), len(s), s)):
