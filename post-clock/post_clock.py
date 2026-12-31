@@ -188,7 +188,7 @@ def leaf():
                            Line((-3.2, 1.6), (2.8, -1.6))])).face()
 
 
-LEAF_AT = (41.0, 74.9)
+LEAF_AT = (44.0, 73.9)
 
 
 def fascia_outline():
@@ -270,13 +270,13 @@ def fascia(name, est):
         lf = leaf() - capsule((0.6, 2.4), (2.4, 10.0), 0.7)              # vein
         gold += up(Pos(s * LEAF_AT[0], LEAF_AT[1]) * m(lf), FASCIA_T, RELIEF)
         curl = ringface(2.9, 1.75) + Circle(0.85)
-        gold += up(Pos(s * 45.2, 69.0) * curl, FASCIA_T, RELIEF)
+        gold += up(Pos(s * 51.0, 67.3) * curl, FASCIA_T, RELIEF)
         gold += up(Pos(s * 55.8, 54.0) * m(scroll(18.0)), FASCIA_T, RELIEF)
         gold += up(Pos(s * 38.3, -67.8) * Rot(0, 0, -s * 21) * m(scroll(18.0, 1.05, 2.4, 4.6)), FASCIA_T, RELIEF)
     gold += up(Pos(0, 98) * ringface(17.0, 15.2), FASCIA_T, RELIEF)
     for f in golf_flag(1.04):
         gold += up(Pos(0, 98) * f, FASCIA_T, RELIEF)
-    t, cap = text_arc(name.upper(), 8.9, 70.0, True, 0.6, 78)
+    t, cap = text_arc(name.upper(), 8.9, 70.0, True, 0.6, 73)
     gold += up(t, FASCIA_T, RELIEF)
     t2, cap2 = text_arc(est.upper(), 6.0, 77.0, False, 0.6, 33)
     gold += up(t2, FASCIA_T, RELIEF)
