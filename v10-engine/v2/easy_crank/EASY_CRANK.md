@@ -49,10 +49,10 @@ No wrist pin, no screws, no plastic rings. Everything clicks in from a side you 
 
 | File in `PRINT_THIS_FIRST/` | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
 |---|---|---|---|---|---|---|---|---|
-| **test:** `CLICK_1a_test_1_piston_PETG...` | H2C or H2S | PETG, same as the crank | 0.20 | 3 / 10 % | no brim | off | 20 min | 9 g |
-| **test:** `CLICK_1b_test_1_rod_PLA...` | H2S or H2C | PLA, same as the rods | 0.16 | 4 / 40 % | no brim | off | 10 min | 3 g |
-| then: `CLICK_2a_8_pistons_PETG...` | same as 1a | PETG | 0.20 | 3 / 10 % | no brim | off | 2 h 25 | 76 g |
-| then: `CLICK_2b_8_rods_PLA...` | same as 1b | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 10 | 27 g |
+| **test:** `CLICK_3_test_1_piston_PETG...` | H2C or H2S | PETG, same as the crank | 0.20 | 3 / 10 % | no brim | off | 20 min | 9 g |
+| **test:** `CLICK_3_test_1_rod_PLA...` | H2S or H2C | PLA, same as the rods | 0.16 | 4 / 40 % | no brim | off | 10 min | 3 g |
+| then: `CLICK_3a_8_pistons_PETG...` | same as the test | PETG | 0.20 | 3 / 10 % | no brim | off | 2 h 25 | 76 g |
+| then: `CLICK_3b_8_rods_PLA...` | same as the test | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 10 | 27 g |
 
 **Put one together:**
 1. Push 2 bronze bushings into the **open side** of the little tower on the piston, one low, one high.

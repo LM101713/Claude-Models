@@ -25,8 +25,8 @@ POST = 2.4
 BAR_R, BAR_FLAT, BAR_ROOF = 4.0, 3.6, 3.5       # flats on the sides: the rod goes on along the bore
 BORE_R, JAW, MOUTH = 4.15, 2.4, 6.8             # same squeeze as rod B on the crank: about 0.2 per side
 Y = C.RAIL_OFFSET
-LIP, POCKET, MID = 0.9, 4.4, 3.4                # up the lug: lip, bushing, middle, bushing, lip = 14
-POCKET_R, POCKET_MOUTH = 2.65, 4.75             # bushing 5.0
+LIP, POCKET, MID = 0.9, 4.6, 3.0                # up the lug: lip, bushing, middle, bushing, lip = 14
+POCKET_R, POCKET_MOUTH = 2.75, 4.90             # bushing 5.0. On the builder's printers a 5.3 hole came out near 5.0: allow for 0.3
 WAY = 4.2                                       # the 3 mm rail never touches plastic
 
 
@@ -94,9 +94,19 @@ def rod():
     return safe_clean(r)
 
 
+def shrunk(by):
+    """The lug as a printer that makes everything `by` tighter (per side) would leave it: how hard is the bushing then?"""
+    r, m = POCKET_R - by, POCKET_MOUTH / 2 - by
+    return 2 * r - 5.0, 2.5 - m
+
+
 def checks(p, r):
     V = lambda a, b: a.intersect(b).Volume()
     ok = True
+    for by in (0.0, 0.1, 0.15, 0.2):
+        room, click = shrunk(by)
+        print(f"  printed {by:.2f} tighter per side: {room:+.2f} mm of room round the bushing, click {click:.2f} mm per side")
+    ok &= shrunk(0.15)[0] > 0.1 and shrunk(0.15)[1] < 0.25
     bu = RP.bushing()
     for z in pockets():
         seat = V(move(bu, 0, Y, z + (POCKET - 4.0) / 2), p)
@@ -141,10 +151,10 @@ def plates():
          "click_rod": dict(path=f"{HERE}/print/click_rod.stl", layer=0.16, walls=4, infill=40, brim=0, mat="PLA")}
     with cf.ThreadPoolExecutor(2) as ex:
         T = dict(zip(P, ex.map(P2.slice_one, P.values())))
-    for n, name, cols, dx, dy, file in ((1, "click_piston", 1, 0, 0, "CLICK_1a_test_1_piston_PETG_LAYER_0.20mm.3mf"),
-                                        (1, "click_rod", 1, 0, 0, "CLICK_1b_test_1_rod_PLA_LAYER_0.16mm.3mf"),
-                                        (8, "click_piston", 4, 56, 64, "CLICK_2a_8_pistons_PETG_LAYER_0.20mm.3mf"),
-                                        (8, "click_rod", 2, 84, 24, "CLICK_2b_8_rods_PLA_LAYER_0.16mm.3mf")):
+    for n, name, cols, dx, dy, file in ((1, "click_piston", 1, 0, 0, "CLICK_3_test_1_piston_PETG_LAYER_0.20mm.3mf"),
+                                        (1, "click_rod", 1, 0, 0, "CLICK_3_test_1_rod_PLA_LAYER_0.16mm.3mf"),
+                                        (8, "click_piston", 4, 56, 64, "CLICK_3a_8_pistons_PETG_LAYER_0.20mm.3mf"),
+                                        (8, "click_rod", 2, 84, 24, "CLICK_3b_8_rods_PLA_LAYER_0.16mm.3mf")):
         sc = trimesh.Scene()
         for i in range(n):
             m = trimesh.load(f"{HERE}/print/{name}.stl")
