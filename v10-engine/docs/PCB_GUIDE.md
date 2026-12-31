@@ -12,6 +12,9 @@ before an order of 50.
 
 **Rev B list** (found by the stress test, `docs/STRESS_TEST.md` E10, E13, E15, E16): 1 k + 100 nF on the START line, C1 next to the driver, a plug-in footprint for the regulator (EN, VIN, GND, GND, OUT), a 'power off first' label at the motor plug. Rev A works without them. **The rev B draft is drawn: `docs/PCB_REV_B.md`** (not ordered; it waits for engine #1).
 
+> **STOP: don't push the TMC2209 into its sockets (found 2026-12-30, D135).** The board has the driver's two rows **mirrored**.
+> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. Fix first: see D135 in `docs/DECISIONS.md`.
+
 ## What it is
 
 | | |

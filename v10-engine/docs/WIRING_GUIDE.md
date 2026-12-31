@@ -14,6 +14,9 @@ it in. About **1.5 hours**, soldering done **outside**.
 
 ---
 
+> **STOP: don't push the TMC2209 into its sockets (found 2026-12-30, D135).** The board has the driver's two rows **mirrored**.
+> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. Fix first: see D135 in `docs/DECISIONS.md`.
+
 ## The 4 rules
 
 1. **Plug or unplug things only with the 12 V adapter out of the wall.** USB can stay in.

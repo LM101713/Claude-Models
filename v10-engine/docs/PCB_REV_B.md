@@ -10,6 +10,9 @@ boards) now does that job.
 Files: `pcb/revB/` (KiCad board, Gerbers zip `v8_controller_revB_gerbers_JLCPCB.zip`, pictures).
 Rebuild: `PCB_REV=B tools/pcb/build_pcb.sh`. Rev A's files in `pcb/` are untouched.
 
+> **STOP: don't push the TMC2209 into its sockets (found 2026-12-30, D135).** The board has the driver's two rows **mirrored**.
+> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. Fix first: see D135 in `docs/DECISIONS.md`.
+
 ## What stays the same
 
 Same size (90 x 70 mm), same 4 mounting holes, same 5 plugs in the same places with the same

@@ -8,7 +8,7 @@ In JLCPCB's last picture, **two parts were drawn turned round**: the big diode *
 **Done so far:** boards **0001** and **0003** passed step 2 (look: D1 and J3 are the right way round on both)
 and step 3 (meter test: D1 0.217, no shorts). Firmware **1.4.0** is on the ESP32. New power lead made
 (yellow = +), 12 V at its plug. **Step 4 passed on the first board (2026-12-30): 12V hole 11.84, 5V hole 5.09.**
-**Next: step 5.**
+**Next:** the driver (D135), then step 5.
 
 ## 1. Photos first
 
@@ -54,6 +54,9 @@ ESP32 and driver still **out**. Nothing else plugged in.
 | 12V hole reads 0 | D1 is backwards. The board isn't broken. |
 | 5V hole reads 0 or more than 5.3 | U4's legs may be in a different order. **Don't plug in the ESP32.** |
 | Anything hot, or a smell | Adapter out right away. |
+
+> **STOP: don't push the TMC2209 into its sockets (found 2026-12-30, D135).** The board has the driver's two rows **mirrored**.
+> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. Fix first: see D135 in `docs/DECISIONS.md`.
 
 ## 5. Plug in the brains (adapter out of the wall)
 
