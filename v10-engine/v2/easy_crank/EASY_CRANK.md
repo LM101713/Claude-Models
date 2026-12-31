@@ -4,7 +4,7 @@ One print. No pins, no rings, no small bearings. The rods **click** on.
 
 ![easy crank](easy_crank.png)
 
-**Checked in the computer only. Print the small test first.**
+**The small test is printed (2026-12-30): rod B fits best.** Next: the big crank and the 8 rods.
 
 ## 1. The test (do this first)
 
@@ -29,7 +29,7 @@ Tell Claude the letter. Nothing works? Tell Claude that too.
 | File | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
 |---|---|---|---|---|---|---|---|---|
 | `EASY_2_crank_PETG...` | H2S or H2C | PETG | 0.16 | 5 / 25 % | no brim | off | 5 h | 120 g |
-| 8 rods (Claude makes the file, with your letter) | H2S | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 15 | 27 g |
+| `EASY_3_8_rods_B_PLA...` | H2S | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 15 | 27 g |
 
 Leave the crank lying as it comes in, flat side down.
 
