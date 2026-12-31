@@ -137,6 +137,7 @@ def plates():
                                                        n * T["easy_piston"][1] + rods * T["easy_rod_slip"][1]))
     plate(1, 1, "EASY_4a_test_1_piston_1_rod_PLA_LAYER_0.16mm.3mf")
     plate(7, 7, "EASY_4b_7_pistons_7_rods_PLA_LAYER_0.16mm.3mf")
+    plate(8, 8, "EASY_4_ALL_8_pistons_8_rods_PLA_LAYER_0.16mm.3mf")
 
 
 if __name__ == "__main__":

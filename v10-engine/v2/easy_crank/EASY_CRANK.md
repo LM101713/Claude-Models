@@ -47,6 +47,7 @@ Leave the crank lying as it comes in, flat side down.
 |---|---|---|---|---|---|---|---|---|
 | **first:** `EASY_4a_test_1_piston_1_rod...` | H2S or H2C | PLA | 0.16 | 4 / 25 % | no brim | off | 40 min | 17 g |
 | then: `EASY_4b_7_pistons_7_rods...` | the same one, same roll | PLA | 0.16 | 4 / 25 % | no brim | off | 4 h 45 | 118 g |
+| or **all in one**: `EASY_4_ALL_8_pistons_8_rods...` | H2S or H2C | PLA | 0.16 | 4 / 25 % | no brim | off | 5 h 25 | 135 g |
 
 Every piston gets, in this order, from its **flat top** side: **bronze bushing, plastic sleeve, bronze bushing.** They drop in.
 The last one clicks past 3 tiny bumps: press the piston flat on the table. Then a 3 mm rail must fall through by itself.
