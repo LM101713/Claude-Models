@@ -1,7 +1,7 @@
 {
  "01_fascia_GOLD": {
-  "grams": 2.3,
-  "hours": 0.15,
+  "grams": 2.4,
+  "hours": 0.14,
   "warnings": [
    "print warning: Detected print stability issues:",
    "",
@@ -157,7 +157,7 @@
  "PLATE_1_H3C_colour": {
   "filament_changes": 54,
   "grams": 91.3,
-  "hours": 2.77,
+  "hours": 2.76,
   "layers_with_changes": 25,
   "warnings": [
    "print warning: Detected print stability issues:",

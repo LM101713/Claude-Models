@@ -69,6 +69,9 @@ alone on one nozzle, each needs one filament change: gold starts at 5.0 mm on th
 
 ## Personalise it
 
+The files in `models/` are the edition for the current order: PASATIEMPO, EST. 1929, CLUBHOUSE. The name is
+plain lettering, with no club logo. Pasatiempo, Inc. holds registered golf trademarks, so get the club's OK before selling.
+
 ```
 python3 post_clock.py --name "SMITH FAMILY" --est "EST. 1998" --dial "SMITH"
 python3 tools/make_3mf.py

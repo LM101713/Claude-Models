@@ -2,8 +2,8 @@
  "parts": {
   "01_fascia_GOLD": {
    "watertight": true,
-   "volume_cm3": 1.9,
-   "bodies": 27,
+   "volume_cm3": 1.95,
+   "bodies": 26,
    "size": [
     130.0,
     196.0,
@@ -12,7 +12,7 @@
    "min_z": 5.0,
    "widest_unsupported_mm": 0.0,
    "at_z": null,
-   "detail_thinner_than_0.42mm_pct": 0.16
+   "detail_thinner_than_0.42mm_pct": 0.15
   },
   "01_fascia_GREEN": {
    "watertight": true,
