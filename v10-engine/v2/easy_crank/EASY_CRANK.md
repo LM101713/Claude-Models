@@ -4,7 +4,7 @@ One print. No pins, no rings, no small bearings. The rods **click** on.
 
 ![easy crank](easy_crank.png)
 
-**The small test, the big crank and the 8 rods (size B) are printed (2026-12-30).** Next: the easy pistons (section 4).
+**The small test, the big crank and the 8 rods (size B) are printed (2026-12-30).** Next: the click pistons (section 4).
 
 ## 1. The test (do this first)
 
@@ -38,18 +38,27 @@ Leave the crank lying as it comes in, flat side down.
 1. **Shafts:** long shaft on the end that says **FRONT**, short shaft on the other end. 3 screws each, **M3 x 10**, slowly: they cut their own
    thread. No heat inserts.
 2. **Magnet:** one, in the hole in the rim at the rear end. One drop of super glue.
-3. Bushing in each rod, piston on each rod, on the table. **Then** click the 8 rods on.
+3. Pistons and rods: section 4. **Then** click the 8 rods onto the crank.
 4. From there: `docs/BUILD_ALL_8.md`, part 3.
 
-## 4. The easy pistons (nothing is pressed)
+## 4. The click pistons (new 2026-12-30: use these, not the older pistons)
 
-The first big plate (2026-12-30) lost all the loose plastic rings and 4 pistons: the rings came off the bed. Now two files:
+![click piston](click_piston.png)
 
-| File | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
+No wrist pin, no screws, no plastic rings. Everything clicks in from a side you can reach.
+
+| File in `PRINT_THIS_FIRST/` | Printer | Material | Layer | Walls / infill | Brim | Supports | Time | Weight |
 |---|---|---|---|---|---|---|---|---|
-| `EASY_6_ring_card...` (10 rings on a card, snap them off) | H2S or H2C | PLA | 0.16 | 4 / 25 % | no brim | off | 10 min | 1 g |
-| `EASY_5_4_pistons...` (the 4 that failed) | the same one, same roll | PLA | 0.16 | 4 / 25 % | no brim | off | 2 h 10 | 55 g |
+| **test:** `CLICK_1a_test_1_piston_PETG...` | H2C or H2S | PETG, same as the crank | 0.20 | 3 / 10 % | no brim | off | 20 min | 9 g |
+| **test:** `CLICK_1b_test_1_rod_PLA...` | H2S or H2C | PLA, same as the rods | 0.16 | 4 / 40 % | no brim | off | 10 min | 3 g |
+| then: `CLICK_2a_8_pistons_PETG...` | same as 1a | PETG | 0.20 | 3 / 10 % | no brim | off | 2 h 25 | 76 g |
+| then: `CLICK_2b_8_rods_PLA...` | same as 1b | PLA | 0.16 | 4 / 40 % | no brim | off | 1 h 10 | 27 g |
 
-Every piston gets, in this order, from its **flat top** side: **bronze bushing, plastic sleeve, bronze bushing.** They drop in.
-The last one clicks past 3 tiny bumps: press the piston flat on the table. Then a 3 mm rail must fall through by itself.
-The rod gets 1 bronze bushing: it slides in, no glue. The piston keeps it there.
+**Put one together:**
+1. Push 2 bronze bushings into the **open side** of the little tower on the piston, one low, one high.
+2. Slide a 3 mm rail through both.
+3. A drop of oil on the bar inside the piston. Push the **small** end of the rod straight onto it: click.
+4. The **big** end clicks onto the crank as before.
+
+**Good:** the rail slides by itself, the rod swings by itself and does not come off when you pull gently.
+16 bushings for the engine (the rods need none).
