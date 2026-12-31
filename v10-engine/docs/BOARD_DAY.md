@@ -56,7 +56,9 @@ ESP32 and driver still **out**. Nothing else plugged in.
 | Anything hot, or a smell | Adapter out right away. |
 
 > **STOP: don't push the TMC2209 into its sockets (found 2026-12-30, D135).** The board has the driver's two rows **mirrored**.
-> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. Fix first: see D135 in `docs/DECISIONS.md`.
+> A normal TMC2209 (pins on the chip side) burns out in it, whichever way round. **Do it like the picture instead:** EN row in the upper socket, 8 jumper wires for the other row (D136).
+>
+> ![driver with 8 wires](img/wiring/08_driver_ribbon.png)
 
 ## 5. Plug in the brains (adapter out of the wall)
 
