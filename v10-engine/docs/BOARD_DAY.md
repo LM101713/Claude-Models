@@ -8,7 +8,9 @@ In JLCPCB's last picture, **two parts were drawn turned round**: the big diode *
 **Done so far:** boards **0001** and **0003** passed step 2 (look: D1 and J3 are the right way round on both)
 and step 3 (meter test: D1 0.217, no shorts). Firmware **1.4.0** is on the ESP32. New power lead made
 (yellow = +), 12 V at its plug. **Step 4 passed on the first board (2026-12-30): 12V hole 11.84, 5V hole 5.09.**
-**Next:** the driver (D135), then step 5.
+**2026-12-30, evening: Test 2 worked. The motor turned on the factory board**, started with `home`
+over USB, driver on 8 jumper wires (D136). On the way: one jumper wire (VIO) was not pushed in and the ESP32 was not fully seated: both gave fault 4.
+**Next:** the 3 leads (knob, START, hall), then Test 1.
 
 ## 1. Photos first
 
