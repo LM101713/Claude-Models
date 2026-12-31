@@ -14,8 +14,8 @@ def draw(a,f,z,c):
         for r in [g.exterior,*g.interiors]:
             q=np.array(r.coords); v+=list(q); k+=[Path.MOVETO]+[Path.LINETO]*(len(q)-2)+[Path.CLOSEPOLY]
         a.add_patch(PathPatch(Path(v,k),fc=c,ec="none"))
-draw(ax[0],"01_fascia_GREEN.stl",3,"#0f6b45");draw(ax[0],"01_fascia_GOLD.stl",5.6,"#d9a52c");draw(ax[0],"02_dial_CREAM.stl",1.5,"#f3ead0");draw(ax[0],"02_dial_BLACK.stl",3.3,"k")
-draw(ax[0],"03_bezel_GOLD.stl",1,"#d9a52c");draw(ax[0],"13_hour_hand_5.2_BLACK.stl",.8,"#444")
+draw(ax[0],"01_fascia_GREEN.stl",3,"#0f6b45");draw(ax[0],"01_fascia_GREEN.stl",5.8,"#2f9a6b");draw(ax[0],"01_fascia_GOLD.stl",5.6,"#d9a52c");draw(ax[0],"02_dial_CREAM.stl",1.5,"#f3ead0");draw(ax[0],"02_dial_BLACK.stl",3.3,"k")
+draw(ax[0],"03_bezel_GOLD.stl",1,"#d9a52c");
 draw(ax[1],"04_shell_GREEN.stl",20,"#0f6b45");draw(ax[1],"05_back_cover_GREEN.stl",7,"r")
 draw(ax[2],"04_shell_GREEN.stl",39,"#0f6b45");draw(ax[2],"05_back_cover_GREEN.stl",1.8,"#8c8")
 for a in ax: a.set_aspect("equal"); a.set_xlim(-75,75); a.set_ylim(-85,125)

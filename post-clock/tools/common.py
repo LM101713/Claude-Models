@@ -29,7 +29,7 @@ def assembly(hour=10, minute=9, hb="5.2", mb="3.4"):
     y["09"] = P.BASE_H; y["10"] = y["09"] + P.R1_H; y["11"] = y["10"] + P.BAND_H
     y["07"] = y["11"] + P.R2_H; y["12"] = y["07"] + P.POST_L; y["06"] = y["12"] + P.R3_H
     shell_bottom = y["06"] + P.CAP_H
-    zc = shell_bottom + 80 - P.SHELL_IN                       # dial centre height
+    zc = shell_bottom + P.HEAD_BOT - P.SHELL_IN                       # dial centre height
     # head frame: x right, y up, z towards the viewer -> world x, z, -y
     H = T([0, 0, zc]) @ R(np.pi / 2, [1, 0, 0])
     zf = P.SHELL_D / 2 - P.GROOVE                             # fascia back plane, so the shell is centred on the column

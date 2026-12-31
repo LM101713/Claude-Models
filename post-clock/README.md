@@ -2,7 +2,7 @@
 
 [![PC-01 post clock](renders/01_hero.png)](renders/)
 
-A 452 mm (17.8 in) desk version of the classic green and gold golf-club street clock, with a real
+A 449 mm (17.7 in) desk version of the classic green and gold golf-club street clock, with a real
 quartz movement. It is recreated from one reference photo, so the overall size and proportions are
 estimates from that photo.
 
@@ -17,9 +17,9 @@ flag medallion, crossed clubs, and text you can change for each buyer.
 | Order | File in `models/3mf/` | Printer | Filament | Slicer estimate |
 |---|---|---|---|---|
 | 0 | `PC01_TEST_FIRST_fit.3mf` | either | green | 6 g, 0.2 h |
-| 1 | `PC01_PLATE_1_H3C_colour.3mf` (front, dial, gold rings, hands) | H3C | green, gold, cream, black | 91 g + about 3 g purge, 2.9 h |
-| 2 | `PC01_PLATE_2_H3C_base.3mf` (base, plug, band) | H3C | green | 106 g, 3.4 h |
-| 3 | `PC01_PLATE_3_H2S_green.3mf` (head shell, back cover, neck, column) | H2S | green | 192 g, 6.1 h |
+| 1 | `PC01_PLATE_1_H3C_colour.3mf` (front, dial, gold rings, hands) | H3C | green, gold, cream, black | 93 g + about 3 g purge, 2.9 h |
+| 2 | `PC01_PLATE_2_H3C_base.3mf` (base, plug, band) | H3C | green | 104 g, 3.4 h |
+| 3 | `PC01_PLATE_3_H2S_green.3mf` (head shell, back cover, neck, column) | H2S | green | 189 g, 6.0 h |
 
 About 400 g in total. Running both printers together takes about 6.5 hours, plus warm-up and
 calibration.
@@ -50,8 +50,8 @@ photo is a deep green.
 
 0.4 mm nozzle, 0.20 mm layers, 3 walls, 15 % gyroid, 5 top and 4 bottom layers, no supports.
 Use a textured PEI plate. Every part is already the right way up. If Bambu Studio asks about colours when it
-opens the file, match them to your slots. If you ever print the front or the dial
-alone on one nozzle, each needs one filament change: gold starts at 5.0 mm on the front, black at 3.0 mm on the dial.
+opens the file, match them to your slots. The front has green
+and gold on the same layers above 5.0 mm (the raised moulding round the bezel), so print it on the H3C or with an AMS.
 
 ## Assembly (about 30 to 45 minutes)
 

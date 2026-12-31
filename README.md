@@ -6,7 +6,7 @@
 
 [![PC-01 post clock](post-clock/renders/01_hero.png)](post-clock/)
 
-A 452 mm desk version of the classic green and gold **golf-club street clock**, with a real quartz
+A 449 mm desk version of the classic green and gold **golf-club street clock**, with a real quartz
 movement and text you can personalise for each buyer. No supports, split into plates for an H3C and
 an H2S. CAD-checked and test-sliced only: not yet printed.
 

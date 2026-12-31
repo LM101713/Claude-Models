@@ -1,25 +1,25 @@
 {
  "grams": {
-  "GOLD": 22.8,
-  "GREEN": 339.4,
-  "BLACK": 4.2,
+  "GOLD": 22.2,
+  "GREEN": 337.5,
+  "BLACK": 4.3,
   "CREAM": 29.4
  },
  "ballast_cm3": 72,
  "stability": {
   "empty": {
-   "total_g": 453,
-   "centre_height": 228.7,
+   "total_g": 451,
+   "centre_height": 228.2,
    "tip_angle_deg": 14.9
   },
   "dry sand 1.6 g/cm3": {
-   "total_g": 569,
-   "centre_height": 184.8,
+   "total_g": 566,
+   "centre_height": 184.2,
    "tip_angle_deg": 18.5
   },
   "250 g of steel or coins": {
-   "total_g": 703,
-   "centre_height": 151.9,
+   "total_g": 701,
+   "centre_height": 151.3,
    "tip_angle_deg": 22.3
   }
  }

@@ -2,7 +2,7 @@
 """Odd Layer PC-01 post clock: parametric geometry (build123d).
 
 Every part is modelled in its print orientation, sitting on z = 0.
-  python3 post_clock.py                                   default 19th Hole edition
+  python3 post_clock.py                                   the edition in models/
   python3 post_clock.py --name "SMITH FAMILY" --est "EST. 1998" --dial "SMITH"
 """
 import argparse, json, math, os
@@ -25,17 +25,19 @@ FASCIA_T = 5.0      # green plate
 RELIEF = 1.2        # gold on top of the fascia
 LIP_T = 1.2         # ledge the dial rests on
 R_OPEN, R_DIAL_REC = 56.0, 60.5
-RING_IN, RING_OUT, RING_H, RING_SINK = 58.0, 65.0, 3.4, 0.6
+RING_IN, RING_OUT, RING_H, RING_SINK = 58.0, 64.0, 3.4, 0.6
+MOULD = ((68.6, 0.6), (66.4, 1.4))   # stepped green moulding round the bezel: outer radius, height
 DIAL_T, DIAL_INK = 3.0, 0.6
 SHAFT_HOLE = 10.0   # threaded bushing of a standard quartz movement
 SHELL_IN = 2.0      # shell outline inside the fascia outline
 SHELL_T, SHELL_D = 2.4, 40.0
+HEAD_BOT = 77.0     # flat bottom of the shell outline before the inset (the fascia hangs lower)
 GROOVE = 1.2        # shell edge sinks this far into the fascia back
 COVER_T = 2.2
 TAB_T, TAB_H, TAB_B = 1.4, 12.0, 9.5   # snap tab thickness, height, bump height
 TEN_X, TEN_Z, TEN_H = 16.0, 24.0, 12.0
 POST_D, POST_L, SPIG_D, POST_TEN = 32.0, 150.0, 20.0, 14.0
-FLUTES = 20
+FLUTES, FLUTE_R = 16, 2.35
 BASE_R = 65.0
 BASE_H = 38.0
 PLUG_R, PLUG_T = 42.5, 2.4
@@ -45,22 +47,18 @@ HOUR_BORES, MIN_BORES = (5.0, 5.2, 5.4), (3.2, 3.4, 3.6)
 
 
 # ---------------------------------------------------------------- 2D helpers
-def silhouette():
-    """Fascia outline, dial centre at the origin. Arcs and lines only so it offsets cleanly."""
+def _outline(lower):
+    """Head outline, dial centre at the origin, arcs and lines only. `lower` finishes it below the dial."""
     right = [
         ("arc", (0, 121), (24 * math.sin(math.pi / 4), 97 + 24 * math.cos(math.pi / 4)), (24, 97)),
-        ("line", (24, 97), (24, 92)), ("line", (24, 92), (28.5, 92)),
-        ("arc", (28.5, 92), (34.5, 80.5), (46, 74.5)),
-        ("arc", (46, 74.5), (56.5, 72.8), (66, 68)),
-        ("line", (66, 68), (66, 64)),
-        ("arc", (66, 64), (61.8, 60.5), (60, 55)),
+        ("line", (24, 97), (24, 94)), ("line", (24, 94), (28.8, 94)), ("line", (28.8, 94), (28.8, 88.5)),
+        ("arc", (28.8, 88.5), (35.5, 77.6), (48, 72.8)),
+        ("arc", (48, 72.8), (57.5, 71.4), (66.5, 67)),
+        ("line", (66.5, 67), (66.5, 63.5)),
+        ("arc", (66.5, 63.5), (61.8, 60.3), (60, 55)),
         ("line", (60, 55), (60, math.sqrt(70**2 - 60**2))),
         ("arc", (60, math.sqrt(70**2 - 60**2)), (70, 0), (48, -math.sqrt(70**2 - 48**2))),
-        ("line", (48, -math.sqrt(70**2 - 48**2)), (41, -61)),
-        ("line", (41, -61), (41, -68)),
-        ("arc", (41, -68), (33, -71.5), (28, -80)),
-        ("line", (28, -80), (0, -80)),
-    ]
+    ] + lower
     edges = []
     for s in (1, -1):
         for k, *p in right:
@@ -69,23 +67,39 @@ def silhouette():
     return make_face(Wire(edges)).face()
 
 
-_poly = None
+_Y48 = -math.sqrt(70**2 - 48**2)
+
+
+def silhouette():
+    """Fascia: rounded lobes at the lower corners and a curved edge under the year."""
+    e = (25.2, -math.sqrt(80.6**2 - 25.2**2))
+    return _outline([("line", (48, _Y48), (40.4, -74.6)), ("arc", (40.4, -74.6), (37.9, -80.0), (32.6, -82.4)),
+                     ("arc", (32.6, -82.4), (28.2, -80.8), e), ("arc", e, (12.5, -math.sqrt(80.6**2 - 12.5**2)), (0, -80.6))])
+
+
+def shell_outline():
+    """Shell and back cover: same head, plain flat bottom for the neck joint."""
+    B = -HEAD_BOT
+    return _outline([("line", (48, _Y48), (41, -61)), ("line", (41, -61), (41, -66)), ("arc", (41, -66), (33.5, -69.5), (28, B)), ("line", (28, B), (0, B))])
+
+
+_poly = {}
 
 
 def inset(face, d):
     """Fascia outline moved inward by d. Done on a dense polygon because the CAD kernel's own
     2D offset fails on the short arcs; the polygon stays within 0.005 mm of the true curve."""
-    global _poly
     if not d:
         return face
-    if _poly is None:
+    key = round(face.area, 3)
+    if key not in _poly:
         pts = []
         for e in face.outer_wire().order_edges():
             n = 1 if e.geom_type == GeomType.LINE else max(4, int(e.length / 0.25))
             pts += [(p.X, p.Y) for p in (e @ (i / n) for i in range(n))]
-        _poly = Polygon_(pts)
-        assert _poly.is_valid
-    q = _poly.buffer(-d, join_style="mitre", mitre_limit=3).simplify(0.005)
+        _poly[key] = Polygon_(pts)
+        assert _poly[key].is_valid
+    q = _poly[key].buffer(-d, join_style="mitre", mitre_limit=3).simplify(0.005)
     assert q.geom_type == "Polygon", q.geom_type
     return make_face(Polyline(*list(q.exterior.coords)[:-1], close=True))
 
@@ -145,49 +159,61 @@ def capsule(p, q, w):
     return Pos((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) * Rot(0, 0, math.degrees(math.atan2(v[1], v[0]))) * f
 
 
-def scroll(w=1.5):
-    """S-scroll bracket about 16 mm tall, 6 mm wide, centred on the origin."""
-    out = None
+def scroll(L=20.0, w=1.1, r=2.7, bw=5.0):
+    """Bracket: a spiral at each end (turning opposite ways) and a framed, ribbed body. L tall, centred on the origin."""
+    out, yc = None, L / 2 - r - w / 2
     for s in (1, -1):
         pts = []
-        for i in range(29):
-            t = i / 28; a = math.radians(-90 + 430 * t); r = 3.0 * (1 - 0.80 * t)
-            pts.append((s * (r * math.cos(a)), s * (5.0 + r * math.sin(a))))
+        for i in range(33):
+            t = i / 32; a = math.radians(-70 + 400 * t); q = r * (1 - 0.80 * t)
+            pts.append((s * (q * math.cos(a) - 0.6), s * (yc + q * math.sin(a))))
         for a, b in zip(pts, pts[1:]):
             c = capsule(a, b, w); out = c if out is None else out + c
-    for x0, x1 in ((-1.5, -1.5), (1.5, 1.5)):
-        out = out + capsule((x0, -2.4), (x1, 2.4), w * 0.8)
-    out = out + capsule((-1.8, 0), (1.8, 0), w * 0.9)
+    h = yc - r + 0.35                                 # half height of the body
+    n = max(2, round(2 * h / 1.9))
+    for i in range(n + 1):
+        out = out + Pos(0, -h + i * 2 * h / n) * RectangleRounded(bw, 1.05, 0.5)
+    for x in (bw / 2 - 0.5, -bw / 2 + 0.5):
+        out = out + Pos(x, 0) * Rectangle(0.9, 2 * h)
     return out
 
 
-def flame():
-    """Leaf finial standing on the pediment, 15 mm tall, leaning out (+x)."""
-    return make_face(Wire([ThreePointArc((0, 0), (5.0, 4.6), (2.6, 9.6)), ThreePointArc((2.6, 9.6), (2.3, 12.4), (4.6, 15)),
-                           ThreePointArc((4.6, 15), (-2.8, 12.0), (-3.4, 6.4)), ThreePointArc((-3.4, 6.4), (-2.6, 2.4), (0, 0))])).face()
+def _spl(*p):
+    return Spline(*[Vector(*q) for q in p])
 
 
-FLAME_AT = (33.0, 78.5)
+def leaf():
+    """Leaf finial standing on the pediment, about 17 mm tall, tip curling out (+x)."""
+    return make_face(Wire([_spl((2.8, -1.6), (5.6, 3.6), (4.2, 9.2), (6.4, 16.0)), _spl((6.4, 16.0), (0.4, 12.6), (-2.6, 7.0), (-3.2, 1.6)),
+                           Line((-3.2, 1.6), (2.8, -1.6))])).face()
+
+
+LEAF_AT = (41.0, 74.9)
 
 
 def fascia_outline():
     """The head silhouette plus a green backing behind each leaf finial (fascia only, not the shell)."""
     S = silhouette()
-    f = offset(flame(), 1.0, kind=Kind.ARC)
+    f = offset(leaf(), 0.9, kind=Kind.ARC)
     for s in (1, -1):
-        g = f if s > 0 else mirror(f, Plane.YZ)
-        S = S + Pos(s * FLAME_AT[0], FLAME_AT[1]) * g
+        S = S + Pos(s * LEAF_AT[0], LEAF_AT[1]) * (f if s > 0 else mirror(f, Plane.YZ))
     return S
 
 
 def golf_flag(s=1.0):
-    """Original medallion: pin, flag, ball and a rolling green."""
-    hill = make_face(Wire([ThreePointArc((-11.4, -6.2), (-3, -3.4), (4, -6.0)), ThreePointArc((4, -6.0), (8, -7.0), (11.0, -6.4)),
-                           ThreePointArc((11.0, -6.4), (0, -12.7), (-11.4, -6.2))]))
-    pole = Pos(-2, 2.2) * Rectangle(1.3, 16.5)
-    flag = make_face(Polyline((-2.2, 10.4), (7.6, 7.0), (-2.2, 3.6), close=True))
-    ball = Pos(4.8, -3.6) * Circle(1.7)
-    return scale(hill + pole + flag + ball, s)
+    """Original medallion: waving flag, ball and two rolling fairways split by a fine green line."""
+    disc = Circle(13.2)
+    front = make_face(Wire([ThreePointArc((-14, -7.6), (-4, -4.6), (4, -8.0)), ThreePointArc((4, -8.0), (9, -9.6), (14, -8.6)),
+                            Line((14, -8.6), (14, -16)), Line((14, -16), (-14, -16)), Line((-14, -16), (-14, -7.6))])) & disc
+    back = make_face(Wire([ThreePointArc((-14, -4.6), (-3, -2.6), (4.6, -6.4)), ThreePointArc((4.6, -6.4), (0, -4.6), (-3.8, -3.9)),
+                           Line((-3.8, -3.9), (-14, -6.6)), Line((-14, -6.6), (-14, -4.6))]))
+    far = make_face(Wire([ThreePointArc((2.0, -3.6), (8, -2.2), (14, -4.4)), Line((14, -4.4), (14, -7.7)), ThreePointArc((14, -7.7), (9, -8.7), (4.9, -7.6)),
+                          Line((4.9, -7.6), (2.0, -3.6))])) & disc
+    pole = Pos(-2.4, 2.6) * Rectangle(1.2, 15.6)
+    flag = make_face(Wire([ThreePointArc((-2.4, 10.4), (1.6, 11.3), (4.6, 9.4)), ThreePointArc((4.6, 9.4), (6.8, 8.3), (8.8, 8.6)), Line((8.8, 8.6), (7.4, 5.8)),
+                           Line((7.4, 5.8), (8.4, 3.0)), ThreePointArc((8.4, 3.0), (6.2, 2.9), (4.2, 4.0)), ThreePointArc((4.2, 4.0), (1.4, 5.6), (-2.4, 4.6)), Line((-2.4, 4.6), (-2.4, 10.4))]))
+    ball = Pos(6.6, -0.3) * Circle(1.6)
+    return [scale(f, s) for f in (front, far + ball, pole + flag)]
 
 
 def crossed_clubs():
@@ -199,7 +225,7 @@ def crossed_clubs():
         head = make_face(Polyline((s * 4.4, -4.6), (s * 5.8, -5.6), (s * 9.6, -5.0), (s * 9.4, -8.2), (s * 5.0, -7.6), close=True))
         g = shaft + grip + head
         out = g if out is None else out + g
-    return scale(out + Pos(0, -6.9) * Circle(1.9), 1.12)
+    return scale(out + Pos(0, -6.9) * Circle(1.9), 1.22)
 
 
 def up(faces, z0, h):
@@ -228,29 +254,31 @@ def fascia(name, est):
         + Pos(0, 0, 0.4) * extrude(S, FASCIA_T - 0.8) + extrude(fascia_outline(), FASCIA_T)
     g -= cyl(R_OPEN, -1, 20)
     g -= cyl(R_DIAL_REC, LIP_T, 20)
+    for r, h in MOULD:                                  # stepped moulding, printed in green above the face
+        g += extrude(Pos(0, 0, FASCIA_T - 0.4) * ringface(r, R_DIAL_REC + 1), h + 0.4)
     g -= cyl(RING_OUT + C_SLIP, FASCIA_T - RING_SINK, 5)
-    # shadow line round the bezel
-    g -= extrude(Pos(0, 0, FASCIA_T - 0.8) * ringface(68.0, 66.8), 5)
     # groove for the shell edge
-    slot = inset(S, SHELL_IN - C_SLIP) - inset(S, SHELL_IN + SHELL_T + C_SLIP)
-    g -= extrude(slot, GROOVE)
+    H = shell_outline()
+    g -= extrude(inset(H, SHELL_IN - C_SLIP) - inset(H, SHELL_IN + SHELL_T + C_SLIP), GROOVE)
     # gold relief
     gold = []
-    band = inset(S, 1.0) - inset(S, 3.6)
-    keep = Pos(0, 100) * Rectangle(200, 66.0)           # y > 67: the pediment
+    band = inset(S, 0.6) - inset(S, 2.9)
+    keep = Pos(0, 100) * Rectangle(200, 67.4)           # y > 66.3: the pediment
     gold += up(band & keep, FASCIA_T, RELIEF)
     for s in (1, -1):
-        f = flame() if s > 0 else mirror(flame(), Plane.YZ)
-        gold += up(Pos(s * FLAME_AT[0], FLAME_AT[1]) * f, FASCIA_T, RELIEF)
-        sc = scroll()
-        sc = sc if s > 0 else mirror(sc, Plane.YZ)
-        gold += up(Pos(s * 54.6, 51.5) * sc, FASCIA_T, RELIEF)
-        gold += up(Pos(s * 34.2, -65.6) * Rot(0, 0, -s * 62) * scale(sc, 0.78), FASCIA_T, RELIEF)
+        m = (lambda f: f) if s > 0 else (lambda f: mirror(f, Plane.YZ))
+        lf = leaf() - capsule((0.6, 2.4), (2.4, 10.0), 0.7)              # vein
+        gold += up(Pos(s * LEAF_AT[0], LEAF_AT[1]) * m(lf), FASCIA_T, RELIEF)
+        curl = ringface(2.9, 1.75) + Circle(0.85)
+        gold += up(Pos(s * 45.2, 69.0) * curl, FASCIA_T, RELIEF)
+        gold += up(Pos(s * 55.8, 54.0) * m(scroll(18.0)), FASCIA_T, RELIEF)
+        gold += up(Pos(s * 38.3, -67.8) * Rot(0, 0, -s * 21) * m(scroll(18.0, 1.05, 2.4, 4.6)), FASCIA_T, RELIEF)
     gold += up(Pos(0, 98) * ringface(17.0, 15.2), FASCIA_T, RELIEF)
-    gold += up(Pos(0, 98) * golf_flag(1.08), FASCIA_T, RELIEF)
-    t, cap = text_arc(name.upper(), 8.6, 69.9, True, 0.5, 80)
+    for f in golf_flag(1.04):
+        gold += up(Pos(0, 98) * f, FASCIA_T, RELIEF)
+    t, cap = text_arc(name.upper(), 8.9, 70.0, True, 0.6, 78)
     gold += up(t, FASCIA_T, RELIEF)
-    t2, cap2 = text_arc(est.upper(), 5.8, 75.9, False, 0.5, 34)
+    t2, cap2 = text_arc(est.upper(), 6.0, 77.0, False, 0.6, 33)
     gold += up(t2, FASCIA_T, RELIEF)
     return g, fuse(gold), dict(name_cap=cap, est_cap=cap2)
 
@@ -258,7 +286,7 @@ def fascia(name, est):
 NUM = ["", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
 
 
-def numeral(txt, H=12.0, thick=1.9, thin=0.85, serif=0.8):
+def numeral(txt, H=14.0, thick=1.9, thin=0.8, serif=0.8):
     """Condensed clock-face Roman numeral, joined serifs, centred on the origin."""
     W = {"I": 3.7, "V": 7.4, "X": 7.4}
     w = sum(W[c] for c in txt); x = -w / 2
@@ -291,13 +319,13 @@ def dial(word):
     ink = []
     for i in range(1, 12):
         th = -30 * i
-        ink += up((Rot(0, 0, th) * Pos(0, 45.6) * numeral(NUM[i])).faces(), DIAL_T, DIAL_INK)
+        ink += up((Rot(0, 0, th) * Pos(0, 45.0) * numeral(NUM[i])).faces(), DIAL_T, DIAL_INK)
     for a, b in ((56.9, 56.2), (54.0, 53.3)):
         ink += up(ringface(a, b), DIAL_T, DIAL_INK)
     for i in range(60):
         ink += up((Rot(0, 0, 6 * i) * Pos(0, 55.1) * Rectangle(4.0 if i % 5 == 0 else 2.2, 2.5)).faces(), DIAL_T, DIAL_INK)
-    ink += up(Pos(0, 41.8) * crossed_clubs(), DIAL_T, DIAL_INK)
-    ink += up(text_line(word.upper(), 6.4, 21.0, 0.7, 50), DIAL_T, DIAL_INK)
+    ink += up(Pos(0, 41.2) * crossed_clubs(), DIAL_T, DIAL_INK)
+    ink += up(text_line(word.upper(), 6.6, 19.6, 0.7, 50), DIAL_T, DIAL_INK)
     ink = fuse(ink)
     hole = cyl(SHAFT_HOLE / 2, -1, 10)
     return d - hole, ink - hole
@@ -313,19 +341,19 @@ def bezel():
 
 def tab_boxes():
     """(x, y, wx, wy, nx, ny) of the cover's snap tabs, on straight inner walls."""
-    xi = 60 - SHELL_IN - SHELL_T; yi = -(80 - SHELL_IN - SHELL_T)
+    xi = 60 - SHELL_IN - SHELL_T; yi = -(HEAD_BOT - SHELL_IN - SHELL_T)
     return [(xi, 46.0, 0, 12.0, 1, 0), (-xi, 46.0, 0, 12.0, -1, 0), (18.0, yi, 8.0, 0, 0, -1), (-18.0, yi, 8.0, 0, 0, -1)]
 
 
 def shell():
     """Printed front edge down, back opening up."""
-    S = silhouette()
+    S = shell_outline()
     out, inn = inset(S, SHELL_IN), inset(S, SHELL_IN + SHELL_T)
     s = extrude(out, SHELL_D) - extrude(inn, SHELL_D)
     # step the back cover drops into
     s -= extrude(Pos(0, 0, SHELL_D - COVER_T) * inset(S, SHELL_IN + SHELL_T / 2), COVER_T)
     # thick floor block round the tenon
-    yb = -(80 - SHELL_IN)
+    yb = -(HEAD_BOT - SHELL_IN)
     D = 10.0                                            # block depth into the head; its front ramps up at 45 degrees
     prof = make_face(Polyline((0, 0), (SHELL_T, 0), (SHELL_T, GROOVE + 0.4), (SHELL_T + D, GROOVE + 0.4 + D), (SHELL_T + D, 35), (0, 35), close=True))
     s += extrude(Plane(origin=(-(TEN_X + 8) / 2, yb, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * prof, TEN_X + 8)
@@ -340,7 +368,7 @@ def shell():
 
 def cover():
     """Printed outside face down, tabs up."""
-    S = silhouette()
+    S = shell_outline()
     c = extrude(inset(S, SHELL_IN + SHELL_T / 2 + C_COVER), COVER_T)
     # fingernail notch at the top
     c -= Pos(0, 121 - SHELL_IN - SHELL_T / 2, 0) * Box(14, 3.4, 2 * 1.2)
@@ -362,12 +390,17 @@ def cover():
 
 def capital():
     """Neck block between head and column, printed upright."""
-    c = loft([Circle(18), Pos(0, 0, 18) * RectangleRounded(56, 46, 1.5)])
-    c += Pos(0, 0, 18) * extrude(RectangleRounded(56, 46, 1.5), 4)
-    c += Pos(0, 0, 22) * extrude(RectangleRounded(52, 42, 1.5), 4)
-    prof = [(26, 46, 37.5), (28, 43.6, 35.2), (31, 42, 33.6), (35, 42, 33.6), (38.5, 44, 34.6), (41.5, 48, 35.6), (CAP_H, 50, 36)]
+    c = loft([Circle(18), Pos(0, 0, 16) * RectangleRounded(54, 45, 2)])
+    c += Pos(0, 0, 16) * extrude(RectangleRounded(54, 45, 2), 4)
+    c += loft([Pos(0, 0, 20) * RectangleRounded(54, 45, 2), Pos(0, 0, 21) * RectangleRounded(50, 41.5, 1.5)])
+    c += Pos(0, 0, 21) * extrude(RectangleRounded(50, 41.5, 1.5), 4)
+    prof = [(25, 46, 37.0), (27, 42.6, 35.6), (30, 40.4, 34.6), (34, 39.6, 34.2), (37.5, 41.0, 34.4), (40.5, 44.6, 35.0), (CAP_H - 1.0, 48.0, 35.6), (CAP_H, 48, 35.6)]
     for (z0, a0, b0), (z1, a1, b1) in zip(prof, prof[1:]):
         c += loft([Pos(0, 0, z0) * RectangleRounded(a0, b0, 1.2), Pos(0, 0, z1) * RectangleRounded(a1, b1, 1.2)], ruled=True)
+    for x in (12.6, 15.4, 18.2):                        # upright grooves near the edges, front and back
+        for sx in (1, -1):
+            for sy in (1, -1):
+                c -= Pos(sx * x, sy * 17.9, 25.0) * Cylinder(0.95, CAP_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
     t = Pos(0, 0, CAP_H) * Box(TEN_X, TEN_Z, TEN_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
     c += chamfer(t.edges().group_by(Axis.Z)[-1], 1.0)
     c -= socket(POST_TEN + 0.6)
@@ -386,13 +419,9 @@ BASE_SPIG = 18.0
 def column():
     p = Circle(POST_D / 2)
     c = extrude(p, POST_L)
-    r = 1.75
     for i in range(FLUTES):
-        a = 2 * math.pi * i / FLUTES
-        x, y = (POST_D / 2 + 0.35) * math.cos(a), (POST_D / 2 + 0.35) * math.sin(a)
-        f = Pos(x, y, 5) * Cylinder(r, POST_L - 10, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        f += Pos(x, y, 5) * Sphere(r) + Pos(x, y, POST_L - 5) * Sphere(r)
-        c -= f
+        a = 2 * math.pi * (i + 0.5) / FLUTES
+        c -= Pos((POST_D / 2 + 0.4) * math.cos(a), (POST_D / 2 + 0.4) * math.sin(a), -1) * Cylinder(FLUTE_R, POST_L + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     t = cyl(SPIG_D / 2, POST_L, R3_H + POST_TEN)
     c += chamfer(t.edges().group_by(Axis.Z)[-1], 1.0)
     return c - socket(BASE_SPIG + 0.6)
@@ -411,12 +440,11 @@ def band():
 def base():
     R, H = BASE_R, BASE_H
     p = make_face(Wire([
-        Line((0, 0), (R - 0.6, 0)), Line((R - 0.6, 0), (R, 0.6)), Line((R, 0.6), (R, 5)),
-        ThreePointArc((R, 5), (R - 3.2, 11.6), (R - 10, 14.6)),
-        ThreePointArc((R - 10, 14.6), (R - 16, 16.4), (R - 20.5, 20.0)),
-        Line((R - 20.5, 20.0), (R - 22, 20.0)),
-        ThreePointArc((R - 22, 20.0), (R - 23.6, 24.6), (R - 28, 26.6)),
-        ThreePointArc((R - 28, 26.6), (R - 36, 30.2), (R - 40, H)),
+        Line((0, 0), (R - 0.6, 0)), Line((R - 0.6, 0), (R, 0.6)), Line((R, 0.6), (R, 3.6)),
+        ThreePointArc((R, 3.6), (R - 5.4, 12.4), (R - 18, 17.0)),
+        ThreePointArc((R - 18, 17.0), (R - 20.6, 17.7), (R - 22.4, 19.2)),
+        ThreePointArc((R - 22.4, 19.2), (R - 24.0, 22.9), (R - 28, 24.0)),
+        ThreePointArc((R - 28, 24.0), (R - 35.6, 28.8), (R - 40, H)),
         Line((R - 40, H), (0, H)), Line((0, H), (0, 0))]))
     b = revolve(Plane.XZ * p, Axis.Z)
     # ballast pocket from below: 45 degree roof, closed by the plug
@@ -498,7 +526,7 @@ def run(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="THE 19TH HOLE"); ap.add_argument("--est", default="EST. 2026"); ap.add_argument("--dial", default="CLUBHOUSE")
+    ap.add_argument("--name", default="PASATIEMPO"); ap.add_argument("--est", default="EST. 1929"); ap.add_argument("--dial", default="CLUBHOUSE")
     ap.add_argument("--out", default=os.path.join(HERE, "models"))
     ap.add_argument("--only", default="", help="comma separated part numbers, e.g. 01,04")
     a = ap.parse_args()

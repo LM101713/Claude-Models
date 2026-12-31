@@ -1,7 +1,7 @@
 {
  "01_fascia_GOLD": {
-  "grams": 2.4,
-  "hours": 0.14,
+  "grams": 2.5,
+  "hours": 0.16,
   "warnings": [
    "print warning: Detected print stability issues:",
    "",
@@ -14,8 +14,8 @@
   ]
  },
  "01_fascia_GREEN": {
-  "grams": 35.3,
-  "hours": 1.07,
+  "grams": 37.8,
+  "hours": 1.14,
   "warnings": [
    "print warning: Detected print stability issues:",
    "",
@@ -28,7 +28,7 @@
   ]
  },
  "02_dial_BLACK": {
-  "grams": 1.2,
+  "grams": 1.3,
   "hours": 0.12,
   "warnings": [
    "print warning: Detected print stability issues:",
@@ -47,12 +47,12 @@
   "warnings": []
  },
  "03_bezel_GOLD": {
-  "grams": 8.2,
-  "hours": 0.23,
+  "grams": 7.5,
+  "hours": 0.2,
   "warnings": []
  },
  "04_shell_GREEN": {
-  "grams": 65.7,
+  "grams": 65.3,
   "hours": 1.37,
   "warnings": [
    "print warning: Detected print stability issues:",
@@ -66,23 +66,23 @@
   ]
  },
  "05_back_cover_GREEN": {
-  "grams": 45.7,
-  "hours": 1.22,
+  "grams": 45.0,
+  "hours": 1.21,
   "warnings": []
  },
  "06_neck_GREEN": {
-  "grams": 31.6,
-  "hours": 1.11,
+  "grams": 30.7,
+  "hours": 1.13,
   "warnings": []
  },
  "07_column_GREEN": {
-  "grams": 49.3,
-  "hours": 2.55,
+  "grams": 48.7,
+  "hours": 2.51,
   "warnings": []
  },
  "08_base_GREEN": {
-  "grams": 88.0,
-  "hours": 2.94,
+  "grams": 86.2,
+  "hours": 2.89,
   "warnings": [
    "print warning: Detected print stability issues:",
    "",
@@ -155,10 +155,10 @@
   "warnings": []
  },
  "PLATE_1_H3C_colour": {
-  "filament_changes": 54,
-  "grams": 91.3,
-  "hours": 2.76,
-  "layers_with_changes": 25,
+  "filament_changes": 58,
+  "grams": 93.3,
+  "hours": 2.83,
+  "layers_with_changes": 31,
   "warnings": [
    "print warning: Detected print stability issues:",
    "",
@@ -172,8 +172,8 @@
  },
  "PLATE_2_H3C_base": {
   "filament_changes": 0,
-  "grams": 106.3,
-  "hours": 3.42,
+  "grams": 104.4,
+  "hours": 3.37,
   "layers_with_changes": 0,
   "warnings": [
    "print warning: Detected print stability issues:",
@@ -188,8 +188,8 @@
  },
  "PLATE_3_H2S_green": {
   "filament_changes": 0,
-  "grams": 192.4,
-  "hours": 6.06,
+  "grams": 189.3,
+  "hours": 6.01,
   "layers_with_changes": 0,
   "warnings": [
    "print warning: Detected print stability issues:",
