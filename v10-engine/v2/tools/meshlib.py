@@ -15,7 +15,7 @@ def solid(path_or_mesh):
     m = trimesh.load(path_or_mesh, force="mesh") if isinstance(path_or_mesh, str) else path_or_mesh
     m.merge_vertices()
     s = Manifold(Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
-    if "NoError" not in str(s.status()):
+    if "noerror" not in str(s.status()).replace(" ", "").lower():
         raise ValueError(f"not a clean solid ({s.status()}): {path_or_mesh if isinstance(path_or_mesh, str) else 'mesh'}")
     return s
 

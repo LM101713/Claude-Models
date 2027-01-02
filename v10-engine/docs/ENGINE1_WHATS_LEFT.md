@@ -82,7 +82,8 @@ Times are slicer estimates: the real print can be about 20 % shorter or longer.
 4. **Test it now:** Test 1 (`inputs`) with a magnet, `docs/WIRING_GUIDE.md`. After this you can't reach the sensor.
 5. **Pan on:** 4 screws.
 6. **Pulleys and belt:** `docs/ASSEMBLY.md` E3. **Push the motor right up first**, or the belt is too short.
-7. **Board onto the floor panel**, USB end toward the **back** of the engine. All leads come up through the hole in the
+7. **Board onto the floor panel**, USB end toward the **back** of the engine. Put a printed **spacer**
+   (`BOARD_SPACERS_x5`) on each of the 4 posts first, then the board, then 4 screws **M3 x 16**. The wires under the driver need that room. All leads come up through the hole in the
    floor panel, then plug in.
 8. **Test 3** with the engine standing on **two blocks or thick books**, because the wires come out at the bottom. Type `home`: the
    motor turns the engine, the right way round, and it stops with piston 1 at the top.
@@ -94,6 +95,7 @@ Times are slicer estimates: the real print can be about 20 % shorter or longer.
 |---|---|---|---|---|---|---|---|
 | `NEXT_M1d_front_shaft_steel_core...` | front shaft + plug + 2 pulley spacer rings | A1 mini or H2S | PETG | 0.16 | 4 / 100 % | no brim | 50 min |
 | `NEXT_C2_insert_leadin_test...` | heat-insert test piece (**before the pan**) | A1 mini or H2S | PLA | 0.20 | 2 / 10 % | no brim | 20 min |
+| `BOARD_SPACERS_x5...` | 4 spacers under the board + 1 spare | H2S or H2C | PLA | 0.20 | 4 / 100 % | no brim | about 10 min |
 | `NEXT_F8b_pan_floor_panel...` (**new file 2026-12-28**, now with a hole for the wires) | floor panel (219 mm) | **H2S** | PLA | 0.28 | 3 / 15 % | no brim | 1 h 40 |
 
 Stage B printing: about **3 hours**.

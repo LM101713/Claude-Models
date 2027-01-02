@@ -14,6 +14,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+for _d in ("asm", "print"):
+    os.makedirs(os.path.join(HERE, _d), exist_ok=True)
 sys.path.insert(0, os.path.dirname(HERE))
 import spec as S  # noqa: E402
 
