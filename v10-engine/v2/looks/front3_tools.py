@@ -180,7 +180,7 @@ def tetra(F, x, y, z):
 
 def tidy(vf, tol):
     m = Manifold(Mesh64(vert_properties=np.ascontiguousarray(vf[0]), tri_verts=np.ascontiguousarray(vf[1].astype(np.uint64))))
-    if "NoError" not in str(m.status()):
+    if "noerror" not in str(m.status()).replace(" ", "").lower():
         raise ValueError(f"casting is not closed: {m.status()}")
     return m.simplify(tol)
 
@@ -291,7 +291,7 @@ def clean(m, tol=1e-3):
     w = Mesh64(vert_properties=np.ascontiguousarray(v), tri_verts=np.ascontiguousarray(np.asarray(me.tri_verts).astype(np.uint64)))
     w.merge()
     out = Manifold(w)
-    if "NoError" not in str(out.status()):
+    if "noerror" not in str(out.status()).replace(" ", "").lower():
         raise ValueError(f"not a clean solid: {out.status()}")
     return out
 

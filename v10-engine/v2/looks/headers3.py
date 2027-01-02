@@ -62,7 +62,7 @@ DROP = (10.0, 2.0, 0.5, 5.0)                       # straight drop after the joi
 R2, R3 = (60.0, 34.0, 36.0, 30.0), (90.0, 40.0, 50.0, 27.0)      # as big as the room allows: long sweeps look right
 VIA = ((), (((-6.0, -103.0, -12.0), 45.0),), (((-53.0, -104.0, -12.0), 40.0),), ())   # tubes 1 and 2 duck inboard early
 SPIGOT_R, SPIGOT_L = 8.2, 8.0
-SOCKET_R = SPIGOT_R + C.CLEARANCE
+SOCKET_R = SPIGOT_R + C.CLEARANCE + 0.15          # + 0.15 (D140): the builder's printers make holes about 0.3 mm too small, and 4 of these go in at once
 COL_L, COL_R = 40.0, 17.5                          # collector length and outlet radius
 TAIL_R, TAIL_EXIT, TAIL_X = 32.0, 5.0, -146.0      # tail bend radius, last bit points down by this, end of the pipe
 TAIL_WALL = 1.7
@@ -91,7 +91,7 @@ def unit(v):
 
 def solid(v, f):
     m = Manifold(Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32)))
-    if "NoError" not in str(m.status()):
+    if "noerror" not in str(m.status()).replace(" ", "").lower():
         raise ValueError(f"not closed: {m.status()}")
     return m if m.volume() > 0 else Manifold(Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32)[:, ::-1]))
 

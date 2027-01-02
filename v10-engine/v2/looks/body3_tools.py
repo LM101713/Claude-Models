@@ -81,7 +81,7 @@ def resample(p, step):
 # ---------------------------------------------------------------------------
 def solid(v, f):
     m = Manifold(Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32)))
-    if "NoError" not in str(m.status()):
+    if "noerror" not in str(m.status()).replace(" ", "").lower():
         raise ValueError(f"not a closed solid: {m.status()}")
     return m if m.volume() > 0 else Manifold(Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32)[:, ::-1]))
 

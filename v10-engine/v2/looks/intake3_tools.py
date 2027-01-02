@@ -56,7 +56,7 @@ class Grid:
         m = Manifold(Mesh(v, t))
         if m.volume() < 0:
             m = Manifold(Mesh(v, t[:, ::-1]))
-        assert "NoError" in str(m.status()), m.status()
+        assert "noerror" in str(m.status()).replace(" ", "").lower(), m.status()
         return m.simplify(tol)
 
 
@@ -200,7 +200,7 @@ def save(m, path):
         mm = Mesh(np.asarray(out.vert_properties)[:, :3].astype(np.float32), np.asarray(out.tri_verts).astype(np.uint32))
         mm.merge()
         again = Manifold(mm)
-        if "NoError" not in str(again.status()):
+        if "noerror" not in str(again.status()).replace(" ", "").lower():
             continue
         o = again.simplify(tol).to_mesh()
         t = trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)

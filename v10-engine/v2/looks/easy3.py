@@ -115,7 +115,7 @@ def headers():
     thru = lambda k, i: (k == 0 and i == 0) or (k == 3 and i == 1)  # noqa: E731
     seam = H.slab(H.flange_shape(-1.2), H.FACE_W - 0.4, H.FACE_W + 0.4)
     r = H.COL_R                                                                     # collar on the tail pipe: slides 4 mm over the collector's mouth, so it sits straight
-    ring = H.turned([(r + 0.2, -4.5), (r + 1.85, -4.5), (r + 1.85, -3.1), (r + 3.05, -1.9), (r + 3.05, 1.9), (r + 0.25, 4.7), (r + 0.2, 4.7)])
+    ring = H.turned([(r + 0.35, -4.5), (r + 1.85, -4.5), (r + 1.85, -3.1), (r + 3.05, -1.9), (r + 3.05, 1.9), (r + 0.4, 4.7), (r + 0.35, 4.7)])
     fill = H.frame(H.turned([(r - 1.0, -3.0), (r + 0.6, -3.0), (r + 0.6, 4.2), (r - 1.0, 4.2)]), H.OUTLET, H.F, H.CLAMP_EAR)
     collar = H.frame(ring, H.OUTLET, H.F, H.CLAMP_EAR) + fill.trim_by_plane(tuple(-H.UP_BUNDLE), float(-H.OUTLET @ H.UP_BUNDLE))
     for bank in "AB":
@@ -174,6 +174,8 @@ def front():
     m.append(F.slab(band, X_BACK, F.X_BELT + F.BELT_W / 2) - F.rod(GAP_R[1], 100, 200))
     put("belt_drive", F.union(m), BLACK, "E15", "belt, pulleys and rim in one piece", X, order=12, brim=3, walls=4, note="flat back down; stands still")
     hub = (d ^ F.rod(GAP_R[0], 100, 200, seg=200)) + F.hex_bolt6(F.X_HUB, 10, 18) + F.rod(3.0, F.X_HUB - 8.5, F.X_HUB + 0.5)
+    flat = F.P.SHAFT_D / 2 - F.P.SHAFT_FLAT_DEPTH + 0.15                            # plain D hole, no ribs (D140): printed about 0.3 too small it is a hand fit
+    hub -= F.rod(4.25, F.XD - 1, F.X_SHAFT, seg=128) - F.box(F.XD - 2, F.X_SHAFT + 1, -9, 9, flat, 9)
     put("turning_hub", hub.rotate((-F.P.THROW_PIN_A[0], 0, 0)), BLACK, "E16", "hub that turns", X, order=20, turns=True, walls=4, press={"main_shaft": 14.0}, note="flat back down")
 
 
