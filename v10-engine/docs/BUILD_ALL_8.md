@@ -13,7 +13,7 @@ hold, and you can start before the new pistons are done.
 ## Part 0: get ready (do these first, they save pain later)
 
 **Print:** `NEXT_M1d_front_shaft_steel_core_PETG_LAYER_0.16mm.3mf`. PETG, 0.16 mm, 4 walls, 100 % infill,
-no brim, 50 min. Then super-glue one **3 x 60 steel rod** into the hole in its middle, level with the end.
+no brim, 50 min. Put the **plug** into the round plate first (the hole goes right through). Then super-glue one **3 x 60 steel rod** in from the tip, until it stops against the plug.
 Do it now: changing this shaft later means taking the engine apart.
 
 **Heat inserts** (outside or by an open window, 450 °F). Skip the ones that are already in.
