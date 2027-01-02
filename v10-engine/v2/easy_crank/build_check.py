@@ -39,7 +39,7 @@ def parts():
     import rods_pistons as RP
     from click_piston import POCKET, Y, pockets
     from common import cyl_x, move, polar, rot_x, rot_z
-    L = {"crank": [("crank", ML.solid(f"{HERE}/asm/crank.stl"))], "static": {}}
+    L = {"crank": [("crank", ML.solid(f"{HERE}/asm/{os.environ.get('CRANK', 'crank')}.stl"))], "static": {}}
     dx = C.CRANK_DX
     sf = move(rot_x(K.main_shaft(C.SHAFT_JOURNAL_L_FRONT), C.THROW_PIN_A[0]), C.END_WEB_OUTER_X + dx)
     sr = move(rot_x(rot_z(K.main_shaft(), 180), C.THROW_PIN_B[-1]), -C.END_WEB_OUTER_X + dx)
