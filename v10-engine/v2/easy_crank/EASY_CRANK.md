@@ -35,7 +35,7 @@ Leave the crank lying as it comes in, flat side down.
 
 ## 3. Then
 
-(No shafts or plugs? `SHAFT_KIT_PETG...`: long + short shaft, 2 plugs, 2 pulley spacers. PETG, 0.16, 4 walls, 100 %, no brim, about 1 h 30. Then glue a 3 x 60 steel rod into the long one.
+(Long shaft without a hole down the middle: print `LONG_SHAFT_rod_hole_3.5_PETG...`: PETG, 0.16, 4 walls, 100 %, no brim, 50 min, then glue a 3 x 60 steel rod in from the tip. The older files have a 3.2 hole, too tight on these printers. Plugs: `PLUGS_ONLY_x4...`.
 What the plug is: `docs/img/build/19_plug_only.png`.)
 
 1. **Shafts:** long shaft on the end that says **FRONT**, short shaft on the other end. 3 screws each, **M3 x 10**, slowly: they cut their own
