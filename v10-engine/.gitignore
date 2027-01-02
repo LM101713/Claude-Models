@@ -26,3 +26,7 @@ v2/renders/looks/*.png
 # easy version: rebuilt by easy3.py; the plates are kept
 v2/looks/easy/asm/
 v2/looks/easy/print/
+
+# stock car version: rebuilt by race3.py
+v2/looks/race/asm/
+v2/looks/race/print/

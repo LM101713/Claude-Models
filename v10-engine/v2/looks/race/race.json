@@ -1,0 +1,1051 @@
+{
+ "replaces": [
+  "intake_lid",
+  "intake_base",
+  "throttle",
+  "header_",
+  "collector",
+  "boot",
+  "front_cover",
+  "damper",
+  "accessory",
+  "alternator",
+  "valve_cover",
+  "oil_cap",
+  "bellhousing"
+ ],
+ "parts": [
+  {
+   "name": "valley_cover",
+   "file": "v2/looks/race/asm/valley_cover.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E1",
+   "title": "valley cover",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "lies loose in the V",
+   "print": "E1_valley_cover.stl"
+  },
+  {
+   "name": "manifold",
+   "file": "v2/looks/race/asm/manifold.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "R2",
+   "title": "intake with 8 pipes",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 10,
+   "brim": 4,
+   "note": "as it sits on the engine",
+   "print": "R2_manifold.stl"
+  },
+  {
+   "name": "throttle_body4",
+   "file": "v2/looks/race/asm/throttle_body4.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "R3",
+   "title": "throttle body, 4 holes",
+   "qty": 1,
+   "order": 22,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "square flange down",
+   "print": "R3_throttle_body4.stl"
+  },
+  {
+   "name": "throttle_screws",
+   "file": "v2/looks/race/asm/throttle_screws.stl",
+   "mat": "steel",
+   "title": "M3 x 8",
+   "qty": 4,
+   "order": 23,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {
+    "manifold": 30.0
+   },
+   "print": null
+  },
+  {
+   "name": "air_base",
+   "file": "v2/looks/race/asm/air_base.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R4",
+   "title": "air cleaner, bottom",
+   "qty": 1,
+   "order": 24,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat side down",
+   "print": "R4_air_base.stl"
+  },
+  {
+   "name": "air_filter",
+   "file": "v2/looks/race/asm/air_filter.stl",
+   "mat": "petg_red",
+   "colour": "red",
+   "partno": "R5",
+   "title": "air cleaner, red filter",
+   "qty": 1,
+   "order": 25,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 10,
+   "brim": 0,
+   "note": "the thin rib is on top",
+   "print": "R5_air_filter.stl"
+  },
+  {
+   "name": "air_lid",
+   "file": "v2/looks/race/asm/air_lid.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "R6",
+   "title": "air cleaner, lid",
+   "qty": 1,
+   "order": 26,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat side down, ironing on",
+   "print": "R6_air_lid.stl"
+  },
+  {
+   "name": "wing_nut",
+   "file": "v2/looks/race/asm/wing_nut.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R7",
+   "title": "wing nut",
+   "qty": 1,
+   "order": 27,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 4,
+   "infill": 40,
+   "brim": 3,
+   "note": "flat side down",
+   "print": "R7_wing_nut.stl"
+  },
+  {
+   "name": "wing_screw",
+   "file": "v2/looks/race/asm/wing_screw.stl",
+   "mat": "steel",
+   "title": "M3 x 16",
+   "qty": 1,
+   "order": 28,
+   "way": [
+    0,
+    0,
+    1
+   ],
+   "press": {
+    "throttle_body4": 20.0
+   },
+   "print": null
+  },
+  {
+   "name": "fuel_rail_A",
+   "file": "v2/looks/race/asm/fuel_rail_A.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E3A",
+   "title": "fuel rail with 4 injectors",
+   "qty": 1,
+   "order": 21,
+   "way": [
+    0,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {
+    "manifold": 5.0
+   },
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "lies on its flat side",
+   "print": "E3A_fuel_rail_A.stl"
+  },
+  {
+   "name": "fuel_rail_B",
+   "file": "v2/looks/race/asm/fuel_rail_B.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E3B",
+   "title": "fuel rail with 4 injectors",
+   "qty": 1,
+   "order": 21,
+   "way": [
+    0,
+    0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {
+    "manifold": 5.0
+   },
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "lies on its flat side",
+   "print": "E3B_fuel_rail_B.stl"
+  },
+  {
+   "name": "front_cover_r",
+   "file": "v2/looks/race/asm/front_cover_r.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "R11",
+   "title": "front cover with water pump",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "front_magnets": 1.0
+   },
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 10,
+   "brim": 4,
+   "note": "flat back down; tree supports from the bed only, in the hollow at the back",
+   "print": "R11_front_cover_r.stl"
+  },
+  {
+   "name": "front_magnets",
+   "file": "v2/looks/race/asm/front_magnets.stl",
+   "mat": "steel",
+   "title": "magnet 6 x 3",
+   "qty": 3,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "front_cover_r": 1.0
+   },
+   "print": null
+  },
+  {
+   "name": "front_pegs",
+   "file": "v2/looks/race/asm/front_pegs.stl",
+   "mat": "steel",
+   "title": "M3 x 8, from behind",
+   "qty": 2,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "print": null
+  },
+  {
+   "name": "oil_pump",
+   "file": "v2/looks/race/asm/oil_pump.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "R12",
+   "title": "oil pump",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 20,
+   "brim": 3,
+   "note": "stands on its open back",
+   "print": "R12_oil_pump.stl"
+  },
+  {
+   "name": "oil_pump_screw",
+   "file": "v2/looks/race/asm/oil_pump_screw.stl",
+   "mat": "steel",
+   "title": "M3 x 16, from behind",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "oil_pump": 30.0
+   },
+   "print": null
+  },
+  {
+   "name": "oil_hose_1",
+   "file": "v2/looks/race/asm/oil_hose_1.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R13",
+   "title": "oil hose",
+   "qty": 3,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "note": "flat side down",
+   "print": "R13_oil_hose.stl"
+  },
+  {
+   "name": "oil_hose_2",
+   "file": "v2/looks/race/asm/oil_hose_2.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R13",
+   "title": "oil hose",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "note": "flat side down",
+   "print": null
+  },
+  {
+   "name": "oil_hose_3",
+   "file": "v2/looks/race/asm/oil_hose_3.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R13",
+   "title": "oil hose",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "note": "flat side down",
+   "print": null
+  },
+  {
+   "name": "turning_hub_r",
+   "file": "v2/looks/race/asm/turning_hub_r.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "R14",
+   "title": "damper with crank pulley, turns",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "main_shaft": 14.0
+   },
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat back down",
+   "print": "R14_turning_hub_r.stl",
+   "turns": true
+  },
+  {
+   "name": "belt_oil",
+   "file": "v2/looks/race/asm/belt_oil.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R15",
+   "title": "belt of the oil pump",
+   "qty": 1,
+   "order": 30,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "note": "flat back down; stands still",
+   "print": "R15_belt_oil.stl"
+  },
+  {
+   "name": "belt_water",
+   "file": "v2/looks/race/asm/belt_water.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "R16",
+   "title": "belt of the water pump",
+   "qty": 1,
+   "order": 31,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 3,
+   "note": "flat back down; stands still",
+   "print": "R16_belt_water.stl"
+  },
+  {
+   "name": "belt_screws",
+   "file": "v2/looks/race/asm/belt_screws.stl",
+   "mat": "steel",
+   "title": "M3 x 8",
+   "qty": 2,
+   "order": 32,
+   "way": [
+    1,
+    0,
+    0
+   ],
+   "press": {
+    "oil_pump": 30.0,
+    "front_cover_r": 30.0
+   },
+   "print": null
+  },
+  {
+   "name": "header_flange_A",
+   "file": "v2/looks/easy/asm/header_flange_A.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E7A",
+   "title": "header flange, 4 bends, bank A",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat back down",
+   "print": "E7A_header_flange_A.stl",
+   "from_easy": true
+  },
+  {
+   "name": "header_pipes_A",
+   "file": "v2/looks/easy/asm/header_pipes_A.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E8A",
+   "title": "4 pipes in one piece, bank A",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {
+    "header_flange": 1.0
+   },
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 10,
+   "brim": 8,
+   "note": "stands on its round mouth, 211 mm tall",
+   "print": "E8A_header_pipes_A.stl",
+   "from_easy": true
+  },
+  {
+   "name": "tail_pipe_A",
+   "file": "v2/looks/easy/asm/tail_pipe_A.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E9A",
+   "title": "tail pipe, bank A",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 0,
+   "brim": 4,
+   "note": "stands on its open end",
+   "print": "E9A_tail_pipe_A.stl",
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_A1",
+   "file": "v2/looks/easy/asm/plug_boot_A1.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 8,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": "E10_plug_boot.stl",
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_A2",
+   "file": "v2/looks/easy/asm/plug_boot_A2.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_A3",
+   "file": "v2/looks/easy/asm/plug_boot_A3.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_A4",
+   "file": "v2/looks/easy/asm/plug_boot_A4.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "header_screws_A",
+   "file": "v2/looks/easy/asm/header_screws_A.stl",
+   "mat": "steel",
+   "title": "M3 x 16",
+   "qty": 2,
+   "order": 11,
+   "way": [
+    0,
+    -0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {
+    "header_flange": 1.0,
+    "head_": 1.0
+   },
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "header_flange_B",
+   "file": "v2/looks/easy/asm/header_flange_B.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E7B",
+   "title": "header flange, 4 bends, bank B",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat back down",
+   "print": "E7B_header_flange_B.stl",
+   "from_easy": true
+  },
+  {
+   "name": "header_pipes_B",
+   "file": "v2/looks/easy/asm/header_pipes_B.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E8B",
+   "title": "4 pipes in one piece, bank B",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {
+    "header_flange": 1.0
+   },
+   "layer": 0.16,
+   "walls": 3,
+   "infill": 10,
+   "brim": 8,
+   "note": "stands on its round mouth, 211 mm tall",
+   "print": "E8B_header_pipes_B.stl",
+   "from_easy": true
+  },
+  {
+   "name": "tail_pipe_B",
+   "file": "v2/looks/easy/asm/tail_pipe_B.stl",
+   "mat": "pla_dark",
+   "colour": "dark",
+   "partno": "E9B",
+   "title": "tail pipe, bank B",
+   "qty": 1,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.16,
+   "walls": 4,
+   "infill": 0,
+   "brim": 4,
+   "note": "stands on its open end",
+   "print": "E9B_tail_pipe_B.stl",
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_B1",
+   "file": "v2/looks/easy/asm/plug_boot_B1.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_B2",
+   "file": "v2/looks/easy/asm/plug_boot_B2.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_B3",
+   "file": "v2/looks/easy/asm/plug_boot_B3.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "plug_boot_B4",
+   "file": "v2/looks/easy/asm/plug_boot_B4.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E10",
+   "title": "spark plug boot",
+   "qty": 0,
+   "order": 10,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 30,
+   "brim": 3,
+   "note": "thin end up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "header_screws_B",
+   "file": "v2/looks/easy/asm/header_screws_B.stl",
+   "mat": "steel",
+   "title": "M3 x 16",
+   "qty": 2,
+   "order": 11,
+   "way": [
+    0,
+    0.7071067811865476,
+    -0.7071067811865476
+   ],
+   "press": {
+    "header_flange": 1.0,
+    "head_": 1.0
+   },
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "cover_rail_A",
+   "file": "v2/looks/easy/asm/cover_rail_A.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "E17",
+   "title": "cover rail",
+   "qty": 2,
+   "order": 20,
+   "way": [
+    0,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "4 magnet holes up",
+   "print": "E17_cover_rail.stl",
+   "from_easy": true
+  },
+  {
+   "name": "valve_cover_A",
+   "file": "v2/looks/easy/asm/valve_cover_A.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E18A",
+   "title": "valve cover, bank A",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    -0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat side down",
+   "print": "E18A_valve_cover_A.stl",
+   "from_easy": true
+  },
+  {
+   "name": "cover_rail_B",
+   "file": "v2/looks/easy/asm/cover_rail_B.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "E17",
+   "title": "cover rail",
+   "qty": 0,
+   "order": 20,
+   "way": [
+    0,
+    0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "4 magnet holes up",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "valve_cover_B",
+   "file": "v2/looks/easy/asm/valve_cover_B.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E18B",
+   "title": "valve cover, bank B",
+   "qty": 1,
+   "order": 20,
+   "way": [
+    0,
+    0.7071067811865476,
+    0.7071067811865476
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat side down",
+   "print": "E18B_valve_cover_B.stl",
+   "from_easy": true
+  },
+  {
+   "name": "side_cover_A",
+   "file": "v2/looks/easy/asm/side_cover_A.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E19",
+   "title": "side cover",
+   "qty": 2,
+   "order": 5,
+   "way": [
+    0,
+    -1,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "foot down; both sides are the same part",
+   "print": "E19_side_cover.stl",
+   "from_easy": true
+  },
+  {
+   "name": "side_cover_B",
+   "file": "v2/looks/easy/asm/side_cover_B.stl",
+   "mat": "pla_black",
+   "colour": "black",
+   "partno": "E19",
+   "title": "side cover",
+   "qty": 0,
+   "order": 5,
+   "way": [
+    0,
+    1,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "foot down; both sides are the same part",
+   "print": null,
+   "from_easy": true
+  },
+  {
+   "name": "bell_ring",
+   "file": "v2/looks/easy/asm/bell_ring.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "E20",
+   "title": "back cover, ring",
+   "qty": 1,
+   "order": 31,
+   "way": [
+    -1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flange down",
+   "print": "E20_bell_ring.stl",
+   "from_easy": true
+  },
+  {
+   "name": "bell_cover",
+   "file": "v2/looks/easy/asm/bell_cover.stl",
+   "mat": "pla_silver",
+   "colour": "silver",
+   "partno": "E21",
+   "title": "back cover, plate",
+   "qty": 1,
+   "order": 31,
+   "way": [
+    -1,
+    0,
+    0
+   ],
+   "press": {},
+   "layer": 0.2,
+   "walls": 3,
+   "infill": 15,
+   "brim": 0,
+   "note": "flat side down",
+   "print": "E21_bell_cover.stl",
+   "from_easy": true
+  }
+ ]
+}

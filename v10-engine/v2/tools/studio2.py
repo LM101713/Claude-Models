@@ -38,6 +38,10 @@ VIEWS = {
     "headers": ((0.35, -1.0, 0.15), 1.9, (-20, -100, 0)),
     "wires": ((-0.5, -1.0, 0.6), 1.9, (-20, -95, 60)),
     "nose": ((1.0, 0.35, 0.25), 1.8, (140, 0, 20)),
+    "race_front34": ((1.0, 0.9, 0.42), 0.95, (11, 0, 26)),
+    "race_left34": ((0.9, -0.95, 0.42), 0.95, (11, 0, 26)),
+    "race_nose": ((1.0, 0.55, 0.28), 1.75, (135, 5, 12)),
+    "race_top": ((0.8, 0.9, 0.75), 1.8, (0, 0, 138)),
 }
 
 
@@ -62,6 +66,7 @@ MATS = {
     "pla_silver": ((0.50, 0.51, 0.53), 0.25, 0.42, 0.0),
     "pla_black": ((0.022, 0.022, 0.024), 0.0, 0.70, 0.0),
     "pla_dark": ((0.20, 0.205, 0.215), 0.35, 0.40, 0.0),
+    "petg_red": ((0.55, 0.015, 0.012), 0.0, 0.35, 0.0),
     "pla_old": ((0.42, 0.42, 0.42), 0.0, 0.5, 0.0),
     "led_red": ((0.9, 0.04, 0.02), 0.0, 0.3, 0.0),
     "red": ((0.55, 0.015, 0.012), 0.0, 0.32, 0.0),
@@ -196,6 +201,14 @@ def easy():
     d = json.load(open(os.path.join(LOOKS, "easy", "easy.json")))
     black = ("stand", "bracket", "plinth")
     return [(n, f, "pla_black" if n.startswith(black) else "pla_old") for n, f in base(True) if not any(n.startswith(g) for g in d["replaces"])] + \
+           [(p["name"], os.path.join(ROOT, p["file"]), p["mat"]) for p in d["parts"] if "magnets" not in p["name"]]
+
+
+def race():
+    """Engine #1 with the stock car set (v2/looks/race): plain filament, block and banks in black."""
+    d = json.load(open(os.path.join(LOOKS, "race", "race.json")))
+    black = ("stand", "bracket", "plinth", "crankcase", "bank_", "end_plate", "valley_beam")
+    return [(n, f, "pla_black" if n.startswith(black) else "pla_silver") for n, f in base(True) if not any(n.startswith(g) for g in d["replaces"])] + \
            [(p["name"], os.path.join(ROOT, p["file"]), p["mat"]) for p in d["parts"] if "magnets" not in p["name"]]
 
 
@@ -354,7 +367,7 @@ def shoot(scene_name, items, views, size, samples):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("scene", choices=["before", "recolour", "after", "easy"])
+    ap.add_argument("scene", choices=["before", "recolour", "after", "easy", "race"])
     ap.add_argument("views", nargs="+")
     ap.add_argument("--size", default="1600x1200")
     ap.add_argument("--samples", type=int, default=96)
@@ -366,7 +379,7 @@ def main():
     size = tuple(int(v) for v in a.size.split("x"))
     if a.quick:
         size, a.samples = (800, 600), 16
-    items = before() if a.scene == "before" else easy() if a.scene == "easy" else after(None, True, False) if a.scene == "recolour" else after(a.only.split(",") if a.only else None, a.engine1)
+    items = before() if a.scene == "before" else easy() if a.scene == "easy" else race() if a.scene == "race" else after(None, True, False) if a.scene == "recolour" else after(a.only.split(",") if a.only else None, a.engine1)
     shoot(a.name or a.scene, items, a.views, size, a.samples)
 
 

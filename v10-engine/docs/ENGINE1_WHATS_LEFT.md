@@ -113,11 +113,8 @@ These files are in **`stl/plates/`** (not `PRINT_THIS_FIRST`).
 > **New files 2026-12-28.** All of these were checked again and most were fixed (D126, D128, D129): a plug that was
 > missing, a box too small for the START button, a damper that would have jammed. **Throw away older copies.**
 >
-> **Wait before you print stage C.** There is a much better-looking set now (intake, headers with plug wires, front, covers). Look at
-> the pictures and pick in **`v2/looks/CHOOSE.md`** first, so you don't print this twice.
->
-> **Claude's advice: the easy version, `v2/looks/easy/EASY.md`** (35 pieces, 16 screws, no paint). It replaces every plate below except
-> `F10` and `F11`.
+> **Don't print stage C from here.** Picked on 2027-01-02: the **stock car look, `v2/looks/race/RACE.md`** (39 pieces, 14 screws, no paint).
+> It replaces every plate below except `F10` and `F11`. Print it last, after the engine runs.
 
 | Plate | What | Printer | Layer | Walls / infill | Brim | Supports | Time |
 |---|---|---|---|---|---|---|---|

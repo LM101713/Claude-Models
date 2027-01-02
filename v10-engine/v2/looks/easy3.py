@@ -43,13 +43,18 @@ def one(m):
     return b[0]
 
 
-def store(m, path):
+def store(m, path, spin=False):
+    for a in (0, 7, 13, 29) if spin else ():                                        # turned a little on the bed: the file's rounding falls elsewhere and the mesh stays closed
+        try:
+            return T.save(m.rotate((0, 0, a)) if a else m, path)
+        except ValueError:
+            pass
     for tol in (0, 0.003, 0.01, 0.02):                                              # merged castings can leave slivers: a hair of simplification closes them
         try:
             return T.save(m.simplify(tol) if tol else m, path)
         except ValueError:
             pass
-    raise ValueError(path)
+    return I.save(m, path)                                                          # last way: weld the corners first, then close it again
 
 
 def put(name, m, colour, no, title, up, qty=1, order=10, way=(1, 0, 0), layer=0.2, walls=3, infill=15, brim=0, note="", press=None, turns=False, file=None):
@@ -61,7 +66,7 @@ def put(name, m, colour, no, title, up, qty=1, order=10, way=(1, 0, 0), layer=0.
         p["turns"] = True
     if qty:
         p["print"] = f"{no}_{file or name}.stl"
-        store(H.lay(m, np.array(up, float)), os.path.join(OUT, "print", p["print"]))
+        store(H.lay(m, np.array(up, float)), os.path.join(OUT, "print", p["print"]), True)
     PARTS.append(p)
     print(f"  {no:4s} {name:18s} {m.volume() / 1000:6.1f} cm3", flush=True)
 
@@ -190,6 +195,10 @@ def body():
         put(f"valve_cover_{b}", B.bank(c, b), BLACK, "E18" + b, f"valve cover, bank {b}", w, order=20, way=w, note="flat side down")
     k = B.skirt() + T.union([T.frame(T.screw(8.0) + T.cyl(1.9, -8.7, 0.4), (x, B.SK["seat"], B.SK["bolt_z"]), (0, 1, 0)) for x in B.SKIRT_BOLTS])
     k += T.union([T.frame(B.core_plug() + T.cyl(7.3, 0, 1.6), (x, B.PLUG["floor"], B.PLUG["z"]), (0, 1, 0)) for x in B.PLUGS])
+    for x in B.SKIRT_BOLTS:                                                          # a 45 degree wedge under each head: nothing starts in mid-air
+        at = lambda q: T.frame(q, (x, B.SK["seat"], B.SK["bolt_z"]), (0, 1, 0))  # noqa: B023,E731
+        w = at(T.cyl(2.6, 0, 2.7)) + at(T.cyl(2.6, -0.3, 0.05)).translate((0, 0, -2.7))
+        k += w.hull().trim_by_plane((0, 0, -1), -(B.SK["bolt_z"] - 1.7))
     for b in "AB":
         m = k if b == "B" else k.rotate((0, 0, 180))
         put(f"side_cover_{b}", m, BLACK, "E19", "side cover", (0, 0, 1), qty=2 if b == "A" else 0, order=5, way=(0, -1 if b == "A" else 1, 0), file="side_cover", note="foot down; both sides are the same part")

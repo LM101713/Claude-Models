@@ -1,3 +1,6 @@
+> **Replaced by the stock car look: `../race/RACE.md`.** Print from there. This page is only kept for the glue steps of the headers, valve covers and back cover.
+> The old plates are gone: their holes were too tight, and the top and front are new.
+
 # The easy version (engine #1's outside)
 
 **35 printed pieces, 16 screws, 14 magnets, no paint.** The full version has about 97 pieces and 180 screws.

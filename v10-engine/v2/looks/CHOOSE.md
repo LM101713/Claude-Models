@@ -1,5 +1,7 @@
 # Pick the look
 
+**Picked on 2027-01-02: the stock car look, `race/RACE.md`.** The rest of this page is the older choice.
+
 **Too much work? There is an easy version: `easy/EASY.md`** (35 pieces, 16 screws, no paint). Start with that one.
 
 **Nothing changes until you say yes.** Each row can be picked on its own. It fits engine #1 and the 50.
