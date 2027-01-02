@@ -4,7 +4,7 @@ One print. No pins, no rings, no small bearings. The rods **click** on.
 
 ![easy crank](easy_crank.png)
 
-**The small test, the big crank and the 8 rods (size B) are printed (2026-12-30).** Next: the click pistons (section 4).
+**The small test, the big crank and the 8 rods (size B) are printed (2026-12-30).** The 8 click pistons (black PLA) and the new rods are on the crank (2027-01-01).
 
 ## 1. The test (do this first)
 
@@ -34,6 +34,9 @@ Tell Claude the letter. Nothing works? Tell Claude that too.
 Leave the crank lying as it comes in, flat side down.
 
 ## 3. Then
+
+(No shafts or plugs? `SHAFT_KIT_PETG...`: long + short shaft, 2 plugs, 2 pulley spacers. PETG, 0.16, 4 walls, 100 %, no brim, about 1 h 30. Then glue a 3 x 60 steel rod into the long one.
+What the plug is: `docs/img/build/19_plug_only.png`.)
 
 1. **Shafts:** long shaft on the end that says **FRONT**, short shaft on the other end. 3 screws each, **M3 x 10**, slowly: they cut their own
    thread. No heat inserts.
